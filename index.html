@@ -331,6 +331,15 @@
           <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">लग्न, नवमांश, दशमांश, चंद्र कुंडली, महादशा, साढ़ेसाती व निवारण</p>
         </button>
 
+        <button id="tabHomeDesignBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border border-sky-400/50 bg-gradient-to-br from-sky-950/60 via-indigo-950/45 to-emerald-950/35">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-xl sm:text-2xl">🏗️</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[95px] font-bold bg-sky-500/25 text-sky-200">2D + 3D + Unit</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">होम डिजाइन, 3D नक्शा व कन्वर्टर</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">बीघा-हेक्टेयर कन्वर्टर, वास्तु 2D नक्शा, रूम साइज सुझाव और 3D मकान</p>
+        </button>
+
         <button id="tabPanchangBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/45 bg-gradient-to-br from-orange-950/65 via-[#190e2b] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
             <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-xl sm:text-2xl">📅</span>
@@ -483,6 +492,8 @@
           <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">AI वास्तु नक्शा स्कैनर</div>
           <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">घर/ऑफिस का नक्शा अपलोड करें और बिना तोड़-फोड़ वास्तु उपाय पाएं</p>
         </button>
+
+
       </div>
     </section>
 
@@ -2127,6 +2138,169 @@
       </div>
 
       <div id="vastuMapResultWrap" class="hidden space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 20: VASTU HOME DESIGN, 2D/3D FLOORPLAN & LAND UNIT CONVERTER ==================== -->
+    <section id="homeDesignView" class="hidden space-y-6">
+      <!-- Part A: Indian Land Unit Converter (Bigha, Hectare, Acre, Gaj, Biswa, Katha, Sq.Ft, Sq.M) -->
+      <div class="gold-card rounded-2xl p-5 sm:p-6 space-y-4 border border-emerald-400/40">
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">📐 संपूर्ण भारतीय जमीन यूनिट कन्वर्टर</span>
+          <h2 class="mystic-title text-xl sm:text-2xl font-bold text-amber-200">जमीन माप कन्वर्टर (बीघा • हेक्टेयर • एकड़ • गज • वर्ग फुट)</h2>
+          <p class="text-xs sm:text-sm text-purple-200/85">अपनी जमीन का क्षेत्रफल किसी भी यूनिट में डालें — सभी यूनिट्स में तुरंत मान देखें और 1 क्लिक में नक्शे का साइज सेट करें।</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs sm:text-sm items-end">
+          <div class="sm:col-span-4">
+            <label for="landConvValue" class="block font-semibold text-amber-200 mb-1">जमीन का मान (Area Value)</label>
+            <input id="landConvValue" type="number" min="0.0001" step="any" value="1500" class="w-full rounded-xl px-3 py-2.5 bg-black/60 border border-amber-400/35 text-purple-50" />
+          </div>
+          <div class="sm:col-span-5">
+            <label for="landConvUnit" class="block font-semibold text-amber-200 mb-1">इकाई चुनें (Unit)</label>
+            <select id="landConvUnit" class="w-full rounded-xl px-3 py-2.5 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="sqft">वर्ग फुट (Sq. Feet)</option>
+              <option value="sqyd">गज / वर्ग गज (Sq. Yard / Gaj)</option>
+              <option value="sqm">वर्ग मीटर (Sq. Meter)</option>
+              <option value="bigha_up">पक्का बीघा — UP/उत्तराखंड/पंजाब (27,225 Sq.ft)</option>
+              <option value="bigha_std">बीघा — बिहार/राजस्थान/MP (17,424 Sq.ft)</option>
+              <option value="biswa">बिस्वा — UP पक्का (1,361.25 Sq.ft)</option>
+              <option value="katha">कठ्ठा — बिहार/बंगाल मानक (1,361 Sq.ft)</option>
+              <option value="acre">एकड़ (Acre — 43,560 Sq.ft)</option>
+              <option value="hectare">हेक्टेयर (Hectare — 1,07,639 Sq.ft)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <button id="applyLandToPlanBtn" type="button" class="btn-gold w-full py-2.5 px-3 rounded-xl text-xs font-bold">✨ नक्शे में साइज भरें</button>
+          </div>
+        </div>
+
+        <div id="landConvResultsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+      </div>
+
+      <!-- Part B: Vastu Home Design & Room Requirements Form -->
+      <div class="gold-card rounded-2xl p-5 sm:p-6 space-y-4 border border-sky-400/45">
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">🏗️ Vastu Architect • 2D नक्शा + 3D मकान डिजाइनर</span>
+          <h2 class="mystic-title text-xl sm:text-2xl font-bold text-amber-200">अपने घर का वास्तु नक्शा व 3D डिजाइन बनाएं</h2>
+          <p class="text-xs sm:text-sm text-purple-200/85">प्लॉट का साइज, परिवार के सदस्य और अपनी पसंद के कमरे चुनें — सिस्टम खुद जेनुइन रूम साइज सजेस्ट करेगा, वास्तु अनुसार कहाँ क्या बनेगा यह बताएगा, और 2D नक्शा व घूमने वाला 3D मकान तैयार करेगा।</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs sm:text-sm">
+          <div>
+            <label for="hdPlotWidth" class="block font-semibold text-amber-200 mb-1">चौड़ाई / फ्रंट (फीट)</label>
+            <input id="hdPlotWidth" type="number" min="15" max="150" value="30" class="w-full rounded-xl px-3 py-2 bg-black/60 border border-amber-400/35 text-purple-50" />
+          </div>
+          <div>
+            <label for="hdPlotLength" class="block font-semibold text-amber-200 mb-1">लंबाई / गहराई (फीट)</label>
+            <input id="hdPlotLength" type="number" min="20" max="200" value="50" class="w-full rounded-xl px-3 py-2 bg-black/60 border border-amber-400/35 text-purple-50" />
+          </div>
+          <div>
+            <label for="hdFacing" class="block font-semibold text-amber-200 mb-1">मुख्य द्वार दिशा</label>
+            <select id="hdFacing" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="East">🌅 पूर्वमुखी (East)</option>
+              <option value="North">🧭 उत्तरमुखी (North)</option>
+              <option value="West">🌇 पश्चिममुखी (West)</option>
+              <option value="South">☀️ दक्षिणमुखी (South)</option>
+            </select>
+          </div>
+          <div>
+            <label for="hdFamilyCount" class="block font-semibold text-amber-200 mb-1">परिवार के सदस्य</label>
+            <input id="hdFamilyCount" type="number" min="1" max="20" value="5" class="w-full rounded-xl px-3 py-2 bg-black/60 border border-amber-400/35 text-purple-50" />
+          </div>
+          <div>
+            <label for="hdBedrooms" class="block font-semibold text-amber-200 mb-1">कुल बेडरूम</label>
+            <select id="hdBedrooms" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="1">1 बेडरूम (1 BHK)</option>
+              <option value="2">2 बेडरूम (2 BHK)</option>
+              <option value="3" selected>3 बेडरूम (3 BHK)</option>
+              <option value="4">4 बेडरूम (4 BHK)</option>
+              <option value="5">5 बेडरूम (5 BHK)</option>
+            </select>
+          </div>
+          <div>
+            <label for="hdFloors" class="block font-semibold text-amber-200 mb-1">मंजिल (Floors)</label>
+            <select id="hdFloors" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="1">1 मंजिल (Ground)</option>
+              <option value="2" selected>2 मंजिल (G+1 Duplex)</option>
+              <option value="3">3 मंजिल (G+2)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hdFamilyAutoHint" class="p-2.5 rounded-xl bg-sky-950/40 border border-sky-400/30 text-xs text-sky-100"></div>
+
+        <!-- Custom Room & Feature Selection Checkboxes -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-amber-200">🏠 घर में क्या-क्या चाहिए? (अपनी पसंद चुनें):</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptAttachedBath" type="checkbox" checked class="accent-amber-400" /> <span>🚿 अटैच्ड बाथरूम</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptDrawing" type="checkbox" checked class="accent-amber-400" /> <span>🛋️ ड्राइंग रूम / हॉल</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptDining" type="checkbox" checked class="accent-amber-400" /> <span>🍽️ डाइनिंग टेबल एरिया</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptGuest" type="checkbox" checked class="accent-amber-400" /> <span>🛏️ गेस्ट रूम / हाउस</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptKitchen" type="checkbox" checked class="accent-amber-400" /> <span>🔥 वास्तु रसोई (Kitchen)</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptPuja" type="checkbox" checked class="accent-amber-400" /> <span>🕉️ पूजा घर (मंदिर)</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptParking" type="checkbox" checked class="accent-amber-400" /> <span>🚗 कार पार्किंग / पोर्च</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptStairs" type="checkbox" checked class="accent-amber-400" /> <span>🪜 सीढ़ियाँ (Stairs)</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptLawn" type="checkbox" class="accent-amber-400" /> <span>🌿 लॉन / आँगन</span></label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-black/45 border border-purple-400/25 cursor-pointer"><input id="hdOptStore" type="checkbox" class="accent-amber-400" /> <span>📦 स्टोर रूम</span></label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="generateHomeDesignBtn" type="button" class="btn-gold px-6 py-3 rounded-xl text-sm font-bold">🏗️ 2D नक्शा और 3D मकान तैयार करें</button>
+          <button id="printHomeDesignPdfBtn" type="button" class="hidden btn-outline-gold px-4 py-3 rounded-xl text-xs font-bold">📄 नक्शा PDF डाउनलोड</button>
+        </div>
+      </div>
+
+      <!-- Part C: Generated Results (KPIs + 2D Blueprint + Interactive 3D Canvas + Room Table + AI Architect) -->
+      <div id="homeDesignResultWrap" class="hidden space-y-5">
+        <div id="hdSummaryKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- 2D Architectural Vastu Blueprint -->
+          <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-amber-400/40">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-amber-200">📐 2D वास्तु आर्किटेक्चर नक्शा (Floorplan)</h3>
+              <span id="hd2dDimsBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200"></span>
+            </div>
+            <div id="hd2dSvgBox" class="rounded-xl bg-[#0c1324] border border-sky-400/35 p-2 flex items-center justify-center overflow-x-auto"></div>
+            <p class="text-[11px] text-purple-200/80">हर कमरे का सटीक साइज (फीट में), वास्तु दिशा, दरवाज़े, बेड, सोफा, डाइनिंग टेबल और पार्किंग नक्शे में दर्शाई गई है।</p>
+          </div>
+
+          <!-- Interactive 3D Cutaway House Model -->
+          <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-sky-400/45">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-sky-200">🏠 इंटरैक्टिव 3D मकान मॉडल (360° घुमाकर देखें)</h3>
+              <button id="hdToggleRoofBtn" type="button" class="no-print btn-outline-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">🏠 छत: OFF (अंदर देखें)</button>
+            </div>
+            <div class="rounded-xl bg-[#090d1a] border border-sky-400/35 overflow-hidden relative">
+              <canvas id="hd3dCanvas" width="640" height="460" class="w-full h-auto block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            </div>
+            <div class="no-print grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] bg-black/45 p-2.5 rounded-xl border border-sky-400/25">
+              <div class="flex items-center gap-2">
+                <span class="text-sky-200 font-bold shrink-0">🔄 घुमाएँ:</span>
+                <input id="hd3dYawSlider" type="range" min="0" max="360" value="38" class="flex-1 accent-sky-400" />
+                <span id="hd3dYawVal" class="text-amber-300 w-8 text-right">38°</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sky-200 font-bold shrink-0">📐 झुकाव:</span>
+                <input id="hd3dPitchSlider" type="range" min="20" max="75" value="44" class="flex-1 accent-amber-400" />
+                <span id="hd3dPitchVal" class="text-amber-300 w-8 text-right">44°</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-sky-200/80">उंगली या माउस से खींचकर 3D मकान को चारों तरफ़ घुमाएँ और सभी कमरों, फर्नीचर व वास्तु लेआउट को 3D में देखें।</p>
+          </div>
+        </div>
+
+        <!-- Detailed Room-by-Room Genuine Size & Vastu Direction Table -->
+        <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-amber-400/35">
+          <h3 class="text-sm sm:text-base font-bold text-amber-200">📋 हर कमरे का जेनुइन साइज, वास्तु दिशा और निर्माण विवरण</h3>
+          <div id="hdRoomScheduleTable" class="overflow-x-auto text-xs"></div>
+        </div>
+
+        <!-- Real Gemini AI Architect & Budget Suggestion -->
+        <div id="hdAiArchitectCard" class="gold-card rounded-2xl p-5 space-y-3 border border-emerald-400/40 bg-gradient-to-br from-emerald-950/35 via-indigo-950/40 to-black/60"></div>
+      </div>
     </section>
   </main>
 
@@ -10131,7 +10305,8 @@
         mind: '🧠 माइंड रीडर व प्रश्न कुंडली',
         marriage: '💑 विवाह व जीवनसाथी AI स्केच',
         tarot: '🃏 AI टैरो कार्ड रीडिंग',
-        vastumap: '🗺️ AI वास्तु नक्शा स्कैनर'
+        vastumap: '🗺️ AI वास्तु नक्शा स्कैनर',
+        homedesign: '🏗️ होम डिजाइन, 3D नक्शा व कन्वर्टर'
       };
       let currentActiveScreen = 'dashboard';
 
@@ -10140,7 +10315,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -10200,6 +10375,9 @@
           el('tarotView').classList.remove('hidden');
         } else if (currentActiveScreen === 'vastumap') {
           el('vastuMapView').classList.remove('hidden');
+        } else if (currentActiveScreen === 'homedesign') {
+          el('homeDesignView').classList.remove('hidden');
+          if (typeof updateLandConverterUI === 'function') updateLandConverterUI();
           resetMindNumberGame();
         } else {
           el('scannerView').classList.remove('hidden');
@@ -11470,6 +11648,463 @@
       }
 
 
+      
+      // =========================================================================
+      // VASTU HOME DESIGN, LAND UNIT CONVERTER, 2D BLUEPRINT & INTERACTIVE 3D ENGINE
+      // =========================================================================
+      const LAND_UNITS_SQFT = {
+        sqft: 1,
+        sqyd: 9,
+        sqm: 10.7639104,
+        bigha_up: 27225,
+        bigha_std: 17424,
+        biswa: 1361.25,
+        katha: 1361,
+        acre: 43560,
+        hectare: 107639.104
+      };
+
+      function updateLandConverterUI() {
+        const val = Math.max(0, Number(el('landConvValue')?.value) || 0);
+        const unit = el('landConvUnit')?.value || 'sqft';
+        const sqft = val * (LAND_UNITS_SQFT[unit] || 1);
+        const fmt = (n) => (n >= 100 ? n.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : n.toFixed(4).replace(/\.?0+$/, ''));
+        const rows = [
+          { lbl: 'वर्ग फुट (Sq. Ft)', v: fmt(sqft), col: 'text-amber-300' },
+          { lbl: 'गज (Sq. Yard)', v: fmt(sqft / 9), col: 'text-cyan-300' },
+          { lbl: 'वर्ग मीटर (Sq. M)', v: fmt(sqft / 10.7639104), col: 'text-emerald-300' },
+          { lbl: 'पक्का बीघा (UP)', v: fmt(sqft / 27225), col: 'text-pink-300' },
+          { lbl: 'बीघा (बिहार/राज./MP)', v: fmt(sqft / 17424), col: 'text-purple-200' },
+          { lbl: 'बिस्वा / कठ्ठा', v: fmt(sqft / 1361.25), col: 'text-amber-200' },
+          { lbl: 'एकड़ (Acre)', v: fmt(sqft / 43560), col: 'text-sky-300' },
+          { lbl: 'हेक्टेयर (Hectare)', v: fmt(sqft / 107639.104), col: 'text-emerald-200' }
+        ];
+        const grid = el('landConvResultsGrid');
+        if (grid) {
+          grid.innerHTML = rows.map((r) => `
+            <div class="p-2.5 rounded-xl bg-black/45 border border-emerald-400/25">
+              <div class="text-[10px] text-purple-300">${r.lbl}</div>
+              <div class="text-sm sm:text-base font-extrabold ${r.col}">${r.v}</div>
+            </div>
+          `).join('');
+        }
+        return sqft;
+      }
+
+      function updateFamilyAutoSuggestion() {
+        const fam = Math.max(1, Math.min(20, Number(el('hdFamilyCount')?.value) || 5));
+        const w = Math.max(15, Number(el('hdPlotWidth')?.value) || 30);
+        const l = Math.max(20, Number(el('hdPlotLength')?.value) || 50);
+        const area = w * l;
+        const recBeds = fam <= 2 ? 1 : fam <= 4 ? 2 : fam <= 6 ? 3 : fam <= 9 ? 4 : 5;
+        const recBaths = Math.max(2, Math.ceil(recBeds * 0.8));
+        const hint = el('hdFamilyAutoHint');
+        if (hint) {
+          hint.innerHTML = `💡 <strong>${fam} सदस्यों व ${area.toLocaleString('en-IN')} Sq.ft (${w}' × ${l}') प्लॉट के लिए जेनुइन सुझाव:</strong> कम से कम <strong>${recBeds} बेडरूम</strong> (मास्टर बेडरूम 12'×14', अन्य 11'×12'), <strong>${recBaths} बाथरूम</strong>, रसोई 8'×10' और हॉल 13'×16' आदर्श रहेगा। ${area < recBeds * 320 ? 'प्लॉट कॉम्पैक्ट है, इसलिए <strong>G+1 (2 मंजिल)</strong> बनाना सबसे बेहतर रहेगा।' : 'यह प्लॉट सिंगल या डुप्लेक्स दोनों के लिए शानदार है।'}`;
+        }
+      }
+
+      let hdCurrentPlan = null;
+      let hd3dYaw = 38;
+      let hd3dPitch = 44;
+      let hd3dShowRoof = false;
+
+      function buildVastuFloorplanData() {
+        const W = Math.max(15, Math.min(150, Number(el('hdPlotWidth')?.value) || 30));
+        const L = Math.max(20, Math.min(200, Number(el('hdPlotLength')?.value) || 50));
+        const facing = el('hdFacing')?.value || 'East';
+        const family = Math.max(1, Math.min(20, Number(el('hdFamilyCount')?.value) || 5));
+        const beds = Math.max(1, Math.min(5, Number(el('hdBedrooms')?.value) || 3));
+        const floors = Math.max(1, Math.min(3, Number(el('hdFloors')?.value) || 2));
+
+        const opts = {
+          attachedBath: Boolean(el('hdOptAttachedBath')?.checked),
+          drawing: Boolean(el('hdOptDrawing')?.checked),
+          dining: Boolean(el('hdOptDining')?.checked),
+          guest: Boolean(el('hdOptGuest')?.checked),
+          kitchen: Boolean(el('hdOptKitchen')?.checked),
+          puja: Boolean(el('hdOptPuja')?.checked),
+          parking: Boolean(el('hdOptParking')?.checked),
+          stairs: Boolean(el('hdOptStairs')?.checked),
+          lawn: Boolean(el('hdOptLawn')?.checked),
+          store: Boolean(el('hdOptStore')?.checked)
+        };
+
+        // 3-Row Architectural Grid Allocation (Front Entry Band + Middle Hall/Utility Band + Rear Private Band)
+        // Coordinates are in feet: x in [0..W], y in [0..L] (y=L is Front Road/Entry, y=0 is Rear)
+        const rearH = Math.round(L * 0.34);
+        const midH = Math.round(L * 0.34);
+        const frontH = L - rearH - midH;
+
+        const rooms = [];
+        const addR = (name, hi, x, y, rw, rh, dir, color, floorCol, kind) => {
+          if (rw < 3 || rh < 3) return;
+          rooms.push({
+            name, hi,
+            x: Number(x.toFixed(1)), y: Number(y.toFixed(1)),
+            w: Number(rw.toFixed(1)), h: Number(rh.toFixed(1)),
+            dir, color, floorCol, kind
+          });
+        };
+
+        // --- ROW 1 (REAR: y = 0 to rearH): Master Bedroom + Attached Bath + Bedroom 2 / Kitchen ---
+        const masterW = Math.round(W * 0.52);
+        const bathW = opts.attachedBath ? Math.max(5, Math.min(8, Math.round(W * 0.16))) : 0;
+        const rightRearW = W - masterW - bathW;
+
+        addR('Master Bedroom', 'मास्टर बेडरूम', 0, 0, masterW, rearH, facing === 'East' || facing === 'North' ? 'नैऋत्य (SW)' : 'दक्षिण-पश्चिम (SW)', '#6366f1', '#27244d', 'bed');
+        if (bathW > 0) {
+          addR('Attached Bath', 'अटैच्ड बाथ', masterW, 0, bathW, Math.round(rearH * 0.55), 'पश्चिम/दक्षिण', '#06b6d4', '#163847', 'bath');
+          addR(opts.store ? 'Store / Dress' : 'Common Bath', opts.store ? 'स्टोर / ड्रेसिंग' : 'कॉमन बाथ', masterW, Math.round(rearH * 0.55), bathW, rearH - Math.round(rearH * 0.55), 'मध्य-पश्चिम', '#0ea5e9', '#142f42', 'bath');
+        }
+        if (beds >= 2) {
+          addR('Bedroom 2', 'बेडरूम 2', masterW + bathW, 0, rightRearW, rearH, 'वायव्य / उत्तर-पश्चिम (NW)', '#8b5cf6', '#2d204a', 'bed');
+        } else if (opts.kitchen) {
+          addR('Vastu Kitchen', 'वास्तु रसोई', masterW + bathW, 0, rightRearW, rearH, 'आग्नेय (SE)', '#f97316', '#3d2216', 'kitchen');
+        }
+
+        // --- ROW 2 (MIDDLE: y = rearH to rearH + midH): Living/Dining Hall + Kitchen + Puja + Stairs ---
+        const leftMidW = opts.kitchen ? Math.max(8, Math.round(W * 0.30)) : 0;
+        const rightMidW = (opts.stairs || opts.puja) ? Math.max(7, Math.round(W * 0.24)) : 0;
+        const centerHallW = W - leftMidW - rightMidW;
+
+        if (leftMidW > 0) {
+          const kitH = opts.puja ? Math.round(midH * 0.65) : midH;
+          addR('Vastu Kitchen', 'वास्तु रसोई', 0, rearH, leftMidW, kitH, 'आग्नेय कोण (SE)', '#f97316', '#3d2216', 'kitchen');
+          if (opts.puja) {
+            addR('Puja Mandir', 'पूजा घर (मंदिर)', 0, rearH + kitH, leftMidW, midH - kitH, 'ईशान कोण (NE)', '#f59e0b', '#3d2e14', 'puja');
+          }
+        }
+        const hallLabel = opts.dining && opts.drawing ? 'हॉल व डाइनिंग एरिया' : opts.dining ? 'डाइनिंग हॉल' : 'लिविंग हॉल (ब्रह्मस्थान)';
+        addR('Living & Dining', hallLabel, leftMidW, rearH, centerHallW, midH, 'ब्रह्मस्थान / मध्य', '#10b981', '#14332a', 'dining');
+
+        if (rightMidW > 0) {
+          if (opts.stairs) {
+            const stH = beds >= 3 ? Math.round(midH * 0.52) : midH;
+            addR('Staircase', 'सीढ़ियाँ (Stairs)', leftMidW + centerHallW, rearH, rightMidW, stH, 'दक्षिण / पश्चिम', '#94a3b8', '#242b38', 'stairs');
+            if (beds >= 3) {
+              addR('Bedroom 3', 'बेडरूम 3 / स्टडी', leftMidW + centerHallW, rearH + stH, rightMidW, midH - stH, 'उत्तर / पूर्व', '#a855f7', '#2f1f47', 'bed');
+            }
+          } else if (opts.puja) {
+            addR('Puja Mandir', 'पूजा घर (मंदिर)', leftMidW + centerHallW, rearH, rightMidW, midH, 'ईशान कोण (NE)', '#f59e0b', '#3d2e14', 'puja');
+          }
+        }
+
+        // --- ROW 3 (FRONT: y = rearH + midH to L): Guest Room / Drawing Room + Car Parking / Lawn ---
+        const parkW = (opts.parking || opts.lawn) ? Math.max(10, Math.round(W * 0.42)) : 0;
+        const frontLeftW = W - parkW;
+
+        if (frontLeftW > 0) {
+          if (opts.guest && opts.drawing && frontLeftW >= 18) {
+            const gW = Math.round(frontLeftW * 0.5);
+            addR('Guest Room', 'गेस्ट रूम', 0, rearH + midH, gW, frontH, 'वायव्य / उत्तर-पूर्व', '#ec4899', '#3d1930', 'bed');
+            addR('Drawing Room', 'ड्राइंग रूम', gW, rearH + midH, frontLeftW - gW, frontH, 'पूर्व / उत्तर', '#3b82f6', '#162747', 'sofa');
+          } else if (opts.guest) {
+            addR('Guest Room', 'गेस्ट रूम / हाउस', 0, rearH + midH, frontLeftW, frontH, 'वायव्य (NW)', '#ec4899', '#3d1930', 'bed');
+          } else {
+            addR('Drawing Room', 'ड्राइंग रूम', 0, rearH + midH, frontLeftW, frontH, 'पूर्व / उत्तर', '#3b82f6', '#162747', 'sofa');
+          }
+        }
+        if (parkW > 0) {
+          const pName = opts.parking && opts.lawn ? 'पार्किंग व लॉन' : opts.parking ? 'कार पार्किंग / पोर्च' : 'लॉन / बरामदा';
+          addR('Parking & Porch', pName, frontLeftW, rearH + midH, parkW, frontH, facing + ' मुख्य द्वार', '#22c55e', '#173321', 'parking');
+        }
+
+        const totalPlotArea = W * L;
+        const builtUpArea = Math.round(totalPlotArea * 0.85 * floors);
+        const estCostMinLakh = ((builtUpArea * 1450) / 100000).toFixed(1);
+        const estCostMaxLakh = ((builtUpArea * 1950) / 100000).toFixed(1);
+        const firstFloorNote = floors >= 2 && beds >= 3
+          ? `अतिरिक्त ${Math.max(1, beds - 2)} बेडरूम, बड़ी बालकनी और फैमिली लाउंज पहली मंजिल (First Floor) पर बनेंगे।`
+          : 'सभी मुख्य कमरे ग्राउंड फ्लोर पर वास्तु अनुसार व्यवस्थित हैं।';
+
+        return { W, L, facing, family, beds, floors, opts, rooms, totalPlotArea, builtUpArea, estCostMinLakh, estCostMaxLakh, firstFloorNote };
+      }
+
+      function render2DBlueprintSvg(plan) {
+        const pad = 42;
+        const maxSvgW = 500;
+        const scale = Math.min((maxSvgW - pad * 2) / plan.W, 480 / plan.L);
+        const sw = Math.round(plan.W * scale + pad * 2);
+        const sh = Math.round(plan.L * scale + pad * 2);
+
+        let roomsSvg = '';
+        plan.rooms.forEach((r) => {
+          const rx = pad + r.x * scale;
+          const ry = pad + r.y * scale;
+          const rw = r.w * scale;
+          const rh = r.h * scale;
+          // Subtle furniture icon inside 2D blueprint
+          let furn = '';
+          if (r.kind === 'bed' && rw > 45 && rh > 45) {
+            furn = `<rect x="${rx + rw * 0.25}" y="${ry + 8}" width="${rw * 0.5}" height="${Math.min(34, rh * 0.35)}" rx="3" fill="none" stroke="${r.color}" stroke-width="1" opacity="0.55"/>`;
+          } else if (r.kind === 'dining' && rw > 55 && rh > 45) {
+            furn = `<rect x="${rx + rw * 0.3}" y="${ry + rh * 0.58}" width="${rw * 0.4}" height="${Math.min(24, rh * 0.24)}" rx="4" fill="none" stroke="#34d399" stroke-width="1.1" opacity="0.65"/>`;
+          } else if (r.kind === 'parking' && rw > 50 && rh > 50) {
+            furn = `<rect x="${rx + rw * 0.28}" y="${ry + rh * 0.22}" width="${rw * 0.44}" height="${rh * 0.55}" rx="8" fill="none" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>`;
+          } else if (r.kind === 'stairs') {
+            let lines = '';
+            for (let s = 1; s <= 6; s++) {
+              const sy = ry + (rh / 7) * s;
+              lines += `<line x1="${rx + 4}" y1="${sy}" x2="${rx + rw - 4}" y2="${sy}" stroke="#cbd5e1" stroke-width="0.8" opacity="0.45"/>`;
+            }
+            furn = lines;
+          }
+          const fontSize = rw < 65 ? 8.5 : 10.5;
+          roomsSvg += `
+            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${r.floorCol}" stroke="${r.color}" stroke-width="2"/>
+            ${furn}
+            <text x="${rx + rw / 2}" y="${ry + rh / 2 - 4}" fill="#fef3c7" font-size="${fontSize}" font-weight="bold" text-anchor="middle">${escapeHtml(r.hi)}</text>
+            <text x="${rx + rw / 2}" y="${ry + rh / 2 + 10}" fill="#93c5fd" font-size="${Math.max(8, fontSize - 1.2)}" text-anchor="middle">${r.w}' × ${r.h}'</text>
+          `;
+        });
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sw} ${sh}" class="w-full max-w-[520px] h-auto">
+          <rect width="${sw}" height="${sh}" fill="#0b1222" rx="10"/>
+          <!-- Outer Architectural Plot Boundary -->
+          <rect x="${pad - 3}" y="${pad - 3}" width="${plan.W * scale + 6}" height="${plan.L * scale + 6}" fill="none" stroke="#f7d77e" stroke-width="3.5"/>
+          ${roomsSvg}
+          <!-- Width Dimension Top -->
+          <text x="${sw / 2}" y="22" fill="#f7d77e" font-size="11.5" font-weight="bold" text-anchor="middle">← चौड़ाई: ${plan.W} फीट →</text>
+          <!-- Length Dimension Left -->
+          <text x="16" y="${sh / 2}" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle" transform="rotate(-90 16 ${sh / 2})">← लंबाई: ${plan.L} फीट →</text>
+          <!-- Main Entrance Road Label Bottom -->
+          <rect x="${sw / 2 - 78}" y="${sh - 28}" width="156" height="20" rx="5" fill="#14532d" stroke="#4ade80" stroke-width="1.2"/>
+          <text x="${sw / 2}" y="${sh - 14}" fill="#bbf7d0" font-size="10.5" font-weight="bold" text-anchor="middle">🚪 मुख्य द्वार (${escapeHtml(plan.facing)})</text>
+          <!-- Compass Badge -->
+          <circle cx="${sw - 22}" cy="22" r="14" fill="#1e1b4b" stroke="#f7d77e" stroke-width="1.2"/>
+          <text x="${sw - 22}" y="26" fill="#fde68a" font-size="11" font-weight="bold" text-anchor="middle">N↑</text>
+        </svg>`;
+        if (el('hd2dSvgBox')) el('hd2dSvgBox').innerHTML = svg;
+      }
+
+      function render3DHouseCanvas() {
+        const canvas = el('hd3dCanvas');
+        if (!canvas || !hdCurrentPlan) return;
+        const ctx = canvas.getContext('2d');
+        const cw = canvas.width, ch = canvas.height;
+        const plan = hdCurrentPlan;
+
+        // Sky-to-night gradient backdrop
+        const bg = ctx.createLinearGradient(0, 0, 0, ch);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, cw, ch);
+
+        const yaw = (hd3dYaw * Math.PI) / 180;
+        const pitch = (hd3dPitch * Math.PI) / 180;
+        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+
+        const maxDim = Math.max(plan.W, plan.L);
+        const scale = Math.min(cw, ch) * 0.64 / maxDim;
+        const cx = cw / 2;
+        const cy = ch * 0.56;
+
+        const proj = (x, y, z) => {
+          const rx = x - plan.W / 2;
+          const ry = y - plan.L / 2;
+          const x1 = rx * cosY - ry * sinY;
+          const y1 = rx * sinY + ry * cosY;
+          const sx = cx + x1 * scale;
+          const sy = cy + y1 * sinP * scale - z * cosP * scale;
+          const depth = y1 * cosP + z * sinP;
+          return { x: sx, y: sy, depth };
+        };
+
+        const drawPoly = (pts, fill, stroke, lw = 1) => {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        };
+
+        // 1. Base Plinth / Ground Slab
+        const plinthFaces = [];
+        const addBox = (x, y, z, bw, bh, bz, topCol, sideCol1, sideCol2, strokeCol) => {
+          const p000 = proj(x, y, z), p100 = proj(x + bw, y, z), p110 = proj(x + bw, y + bh, z), p010 = proj(x, y + bh, z);
+          const p001 = proj(x, y, z + bz), p101 = proj(x + bw, y, z + bz), p111 = proj(x + bw, y + bh, z + bz), p011 = proj(x, y + bh, z + bz);
+          const faces = [
+            { pts: [p000, p100, p101, p001], col: sideCol1, d: (p000.depth + p100.depth + p101.depth + p001.depth) / 4 },
+            { pts: [p100, p110, p111, p101], col: sideCol2, d: (p100.depth + p110.depth + p111.depth + p101.depth) / 4 },
+            { pts: [p110, p010, p011, p111], col: sideCol1, d: (p110.depth + p010.depth + p011.depth + p111.depth) / 4 },
+            { pts: [p010, p000, p001, p011], col: sideCol2, d: (p010.depth + p000.depth + p001.depth + p011.depth) / 4 },
+            { pts: [p001, p101, p111, p011], col: topCol, d: (p001.depth + p101.depth + p111.depth + p011.depth) / 4 + 0.05 }
+          ];
+          faces.forEach((f) => plinthFaces.push({ ...f, stroke: strokeCol }));
+        };
+
+        // Draw Ground Plinth
+        addBox(-1, -1, -1.6, plan.W + 2, plan.L + 2, 1.6, '#1e293b', '#0f172a', '#172033', '#475569');
+        plinthFaces.sort((a, b) => a.d - b.d).forEach((f) => drawPoly(f.pts, f.col, f.stroke, 1));
+
+        // 2. Draw Each Room Floor Tile
+        plan.rooms.forEach((r) => {
+          const fPts = [proj(r.x, r.y, 0), proj(r.x + r.w, r.y, 0), proj(r.x + r.w, r.y + r.h, 0), proj(r.x, r.y + r.h, 0)];
+          drawPoly(fPts, r.floorCol, r.color, 1.2);
+        });
+
+        // 3. Collect all 3D Walls & 3D Furniture Boxes for Painter's Depth Sort
+        const drawList = [];
+        const wallH = hd3dShowRoof ? 9.5 : 6.2;
+        const pushBox = (x, y, z, bw, bh, bz, topCol, s1, s2, stCol) => {
+          const p000 = proj(x, y, z), p100 = proj(x + bw, y, z), p110 = proj(x + bw, y + bh, z), p010 = proj(x, y + bh, z);
+          const p001 = proj(x, y, z + bz), p101 = proj(x + bw, y, z + bz), p111 = proj(x + bw, y + bh, z + bz), p011 = proj(x, y + bh, z + bz);
+          const cx3 = (p000.depth + p111.depth) / 2;
+          const faces = [
+            { pts: [p000, p100, p101, p001], col: s1, d: (p000.depth + p100.depth) / 2 },
+            { pts: [p100, p110, p111, p101], col: s2, d: (p100.depth + p110.depth) / 2 },
+            { pts: [p110, p010, p011, p111], col: s1, d: (p110.depth + p010.depth) / 2 },
+            { pts: [p010, p000, p001, p011], col: s2, d: (p010.depth + p000.depth) / 2 },
+            { pts: [p001, p101, p111, p011], col: topCol, d: cx3 + 0.2 }
+          ];
+          faces.forEach((f) => drawList.push({ ...f, stroke: stCol }));
+        };
+
+        // Room Partition Walls (semi-translucent cutaway style so interior stays crystal clear)
+        const wt = 0.55;
+        plan.rooms.forEach((r) => {
+          // Back & Left walls for each room
+          pushBox(r.x, r.y, 0, r.w, wt, wallH, '#e2e8f0', 'rgba(203,213,225,0.88)', 'rgba(148,163,184,0.85)', '#475569');
+          pushBox(r.x, r.y, 0, wt, r.h, wallH, '#e2e8f0', 'rgba(148,163,184,0.85)', 'rgba(203,213,225,0.88)', '#475569');
+
+          // 3D Furniture inside each room
+          if (r.kind === 'bed' && r.w >= 7 && r.h >= 7) {
+            pushBox(r.x + r.w * 0.22, r.y + 1.4, 0, Math.min(6, r.w * 0.52), Math.min(6.5, r.h * 0.52), 1.6, '#c7d2fe', '#6366f1', '#4f46e5', '#312e81');
+          } else if (r.kind === 'dining' && r.w >= 8 && r.h >= 7) {
+            pushBox(r.x + r.w * 0.28, r.y + r.h * 0.34, 0, Math.min(6.5, r.w * 0.44), Math.min(4, r.h * 0.32), 2.2, '#fde68a', '#b45309', '#92400e', '#78350f');
+          } else if (r.kind === 'sofa' && r.w >= 7 && r.h >= 6) {
+            pushBox(r.x + 1.5, r.y + 1.5, 0, Math.min(7, r.w * 0.6), 2.5, 2.0, '#93c5fd', '#2563eb', '#1d4ed8', '#1e3a8a');
+          } else if (r.kind === 'kitchen' && r.w >= 6) {
+            pushBox(r.x + 0.8, r.y + 0.8, 0, r.w - 1.6, 2.1, 2.6, '#fed7aa', '#ea580c', '#c2410c', '#7c2d12');
+          } else if (r.kind === 'parking' && r.w >= 8 && r.h >= 8) {
+            pushBox(r.x + r.w * 0.25, r.y + r.h * 0.22, 0, Math.min(5.5, r.w * 0.45), Math.min(9.5, r.h * 0.55), 2.6, '#86efac', '#16a34a', '#15803d', '#14532d');
+          } else if (r.kind === 'stairs') {
+            for (let st = 0; st < 5; st++) {
+              pushBox(r.x + 0.8, r.y + 0.8 + st * (r.h * 0.16), st * 1.1, Math.max(2, r.w - 1.6), Math.max(1.2, r.h * 0.16), 1.1, '#cbd5e1', '#64748b', '#475569', '#334155');
+            }
+          }
+        });
+
+        // Outer Right & Front low parapet walls
+        pushBox(plan.W - wt, 0, 0, wt, plan.L, wallH * 0.55, '#f7d77e', 'rgba(203,213,225,0.72)', 'rgba(148,163,184,0.72)', '#475569');
+        pushBox(0, plan.L - wt, 0, plan.W, wt, wallH * 0.45, '#f7d77e', 'rgba(203,213,225,0.72)', 'rgba(148,163,184,0.72)', '#475569');
+
+        // Optional Roof / 2nd Floor Slab
+        if (hd3dShowRoof) {
+          pushBox(-0.4, -0.4, wallH, plan.W + 0.8, plan.L + 0.8, 1.0, '#f59e0b', '#b45309', '#92400e', '#fde68a');
+          if (plan.floors >= 2) {
+            pushBox(1, 1, wallH + 1, plan.W - 2, plan.L * 0.62, 7.5, '#fbbf24', 'rgba(226,232,240,0.9)', 'rgba(148,163,184,0.9)', '#475569');
+          }
+        }
+
+        drawList.sort((a, b) => a.d - b.d).forEach((f) => drawPoly(f.pts, f.col, f.stroke, 0.8));
+
+        // 4. Floating Crisp Hindi Room Labels (when roof is OFF)
+        if (!hd3dShowRoof) {
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          plan.rooms.forEach((r) => {
+            const c = proj(r.x + r.w / 2, r.y + r.h / 2, 3.2);
+            const tw = ctx.measureText(r.hi).width;
+            ctx.fillStyle = 'rgba(10, 6, 22, 0.82)';
+            ctx.fillRect(c.x - tw / 2 - 5, c.y - 10, tw + 10, 16);
+            ctx.strokeStyle = r.color;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(c.x - tw / 2 - 5, c.y - 10, tw + 10, 16);
+            ctx.fillStyle = '#fef3c7';
+            ctx.fillText(r.hi, c.x, c.y + 2);
+          });
+        }
+      }
+
+      async function generateHomeDesign() {
+        const plan = buildVastuFloorplanData();
+        hdCurrentPlan = plan;
+        el('homeDesignResultWrap')?.classList.remove('hidden');
+        el('printHomeDesignPdfBtn')?.classList.remove('hidden');
+        if (el('hd2dDimsBadge')) el('hd2dDimsBadge').textContent = `${plan.W}' × ${plan.L}' (${plan.totalPlotArea.toLocaleString('en-IN')} Sq.ft • ${plan.facing})`;
+
+        if (el('hdSummaryKpis')) {
+          el('hdSummaryKpis').innerHTML = `
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[11px] text-purple-300">प्लॉट क्षेत्रफल</div><div class="text-lg font-extrabold text-amber-300">${plan.totalPlotArea.toLocaleString('en-IN')} Sq.ft</div><div class="text-[11px] text-purple-200">${(plan.totalPlotArea / 9).toFixed(1)} गज • ${plan.W}' × ${plan.L}'</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[11px] text-purple-300">कुल निर्माण (Built-up)</div><div class="text-lg font-extrabold text-sky-300">${plan.builtUpArea.toLocaleString('en-IN')} Sq.ft</div><div class="text-[11px] text-purple-200">${plan.floors} मंजिल • ${plan.beds} BHK (${plan.family} सदस्य)</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[11px] text-purple-300">अनुमानित निर्माण लागत</div><div class="text-lg font-extrabold text-emerald-300">₹${plan.estCostMinLakh} – ₹${plan.estCostMaxLakh} लाख</div><div class="text-[11px] text-purple-200">मानक भारतीय सामग्री अनुसार</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[11px] text-purple-300">वास्तु दिशा व मंजिल</div><div class="text-base font-extrabold text-pink-300">${plan.facing} Facing</div><div class="text-[11px] text-purple-200">${plan.firstFloorNote.slice(0, 44)}</div></div>
+          `;
+        }
+
+        render2DBlueprintSvg(plan);
+        render3DHouseCanvas();
+
+        if (el('hdRoomScheduleTable')) {
+          el('hdRoomScheduleTable').innerHTML = `
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-amber-400/30 text-amber-300">
+                  <th class="py-2 pr-3">कमरा / हिस्सा</th>
+                  <th class="py-2 pr-3">जेनुइन साइज (फीट)</th>
+                  <th class="py-2 pr-3">क्षेत्रफल (Sq.ft)</th>
+                  <th class="py-2">वास्तु दिशा</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-purple-400/15 text-purple-100">
+                ${plan.rooms.map((r) => `
+                  <tr>
+                    <td class="py-2 pr-3 font-bold text-amber-200">${escapeHtml(r.hi)}</td>
+                    <td class="py-2 pr-3 font-mono text-cyan-200">${r.w}' × ${r.h}'</td>
+                    <td class="py-2 pr-3">${Math.round(r.w * r.h)} Sq.ft</td>
+                    <td class="py-2 text-emerald-200">${escapeHtml(r.dir)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+            <p class="text-[11px] text-sky-200/90 pt-2">📌 ${escapeHtml(plan.firstFloorNote)}</p>
+          `;
+        }
+
+        const aiCard = el('hdAiArchitectCard');
+        if (aiCard) {
+          aiCard.innerHTML = `<div class="flex items-center gap-2 text-xs text-emerald-200"><span class="w-4 h-4 border-2 border-emerald-400/30 border-t-amber-300 rounded-full animate-spin inline-block"></span> Real Gemini AI वास्तु आर्किटेक्ट आपके ${plan.W}'×${plan.L}' मकान के लिए विस्तृत सलाह तैयार कर रहा है...</div>`;
+          try {
+            const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+            const res = await fetch(`${base}/api/ai-jyotish`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                mode: 'home_design',
+                language: state.lang || 'hi',
+                data: {
+                  widthFt: plan.W, lengthFt: plan.L, totalSqFt: plan.totalPlotArea, facing: plan.facing,
+                  familyMembers: plan.family, bedrooms: plan.beds, floors: plan.floors,
+                  rooms: plan.rooms.map((r) => ({ room: r.hi, size: `${r.w}x${r.h} ft`, direction: r.dir }))
+                }
+              })
+            });
+            if (!res.ok) throw new Error('AI busy');
+            const ai = await res.json();
+            const vList = Array.isArray(ai.vastu_highlights) ? ai.vastu_highlights : [];
+            aiCard.innerHTML = `
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-emerald-200">✨ Real AI वास्तु आर्किटेक्ट एवं बजट सलाह</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">AI Architect</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-purple-100/90 leading-relaxed">
+                <div class="p-3 rounded-xl bg-black/45 border border-emerald-400/25"><strong class="text-amber-200 block mb-1">🧭 वास्तु लेआउट सारांश:</strong>${escapeHtml(ai.layout_summary || '')}</div>
+                <div class="p-3 rounded-xl bg-black/45 border border-sky-400/25"><strong class="text-sky-200 block mb-1">📏 रूम साइज व वेंटिलेशन सलाह:</strong>${escapeHtml(ai.room_size_advice || '')}</div>
+                <div class="p-3 rounded-xl bg-black/45 border border-amber-400/25 md:col-span-2"><strong class="text-amber-300 block mb-1">💰 निर्माण बजट व मटेरियल टिप:</strong>${escapeHtml(ai.construction_budget_tip || '')}</div>
+              </div>
+              ${vList.length ? `<div class="p-3 rounded-xl bg-black/45 border border-purple-400/25 text-xs text-purple-100 space-y-1"><strong class="text-cyan-200 block">✅ प्रमुख वास्तु बिंदु:</strong><ul class="list-disc pl-4 space-y-1">${vList.map((v) => `<li>${escapeHtml(v)}</li>`).join('')}</ul></div>` : ''}
+            `;
+          } catch (_) {
+            aiCard.innerHTML = `<div class="text-xs sm:text-sm text-purple-100/90"><strong class="text-amber-200">🧭 वास्तु टिप:</strong> ${plan.facing} मुखी ${plan.W}'×${plan.L}' प्लॉट में ईशान कोण (NE) में पूजा घर, आग्नेय (SE) में रसोई, नैऋत्य (SW) में मास्टर बेडरूम और मध्य ब्रह्मस्थान को खुला रखना सबसे शुभ माना जाता है।</div>`;
+          }
+        }
+      }
+
       function init() {
         state.lang = safeGetStorage(STORAGE_KEYS.LANG, 'hi') === 'en' ? 'en' : 'hi';
         state.backendUrl = safeGetStorage(STORAGE_KEYS.BACKEND_URL, '');
@@ -11915,6 +12550,67 @@
         if (el('openTermsModalBtn')) el('openTermsModalBtn').addEventListener('click', () => openLegal('📜 नियम, शर्तें एवं अस्वीकरण (Terms & Disclaimer)'));
         if (el('closeLegalModalBtn')) el('closeLegalModalBtn').addEventListener('click', () => el('legalPrivacyModal')?.classList.add('hidden'));
         if (el('okLegalModalBtn')) el('okLegalModalBtn').addEventListener('click', () => el('legalPrivacyModal')?.classList.add('hidden'));
+                if (el('tabHomeDesignBtn')) el('tabHomeDesignBtn').addEventListener('click', () => {
+          switchPrimaryTab('homedesign');
+          updateLandConverterUI();
+          updateFamilyAutoSuggestion();
+        });
+        if (el('landConvValue')) el('landConvValue').addEventListener('input', updateLandConverterUI);
+        if (el('landConvUnit')) el('landConvUnit').addEventListener('change', updateLandConverterUI);
+        if (el('applyLandToPlanBtn')) el('applyLandToPlanBtn').addEventListener('click', () => {
+          const sqft = updateLandConverterUI();
+          if (sqft < 300) { showToast('नक्शे के लिए कम से कम 300 Sq.ft जमीन होनी चाहिए।'); return; }
+          const estW = Math.max(15, Math.min(150, Math.round(Math.sqrt(sqft * 0.65))));
+          const estL = Math.max(20, Math.min(200, Math.round(sqft / estW)));
+          if (el('hdPlotWidth')) el('hdPlotWidth').value = String(estW);
+          if (el('hdPlotLength')) el('hdPlotLength').value = String(estL);
+          updateFamilyAutoSuggestion();
+          showToast(`✓ नक्शे का साइज ${estW}' × ${estL}' (${Math.round(sqft).toLocaleString('en-IN')} Sq.ft) सेट हो गया!`);
+        });
+        ['hdFamilyCount', 'hdPlotWidth', 'hdPlotLength'].forEach((id) => {
+          if (el(id)) el(id).addEventListener('input', updateFamilyAutoSuggestion);
+        });
+        if (el('generateHomeDesignBtn')) el('generateHomeDesignBtn').addEventListener('click', generateHomeDesign);
+        if (el('printHomeDesignPdfBtn')) el('printHomeDesignPdfBtn').addEventListener('click', () => generateAndShowPdfModal('homeDesignResultWrap', 'MAHAJYOTISH_Home_Design_3D'));
+        if (el('hd3dYawSlider')) el('hd3dYawSlider').addEventListener('input', (e) => {
+          hd3dYaw = Number(e.target.value) || 0;
+          if (el('hd3dYawVal')) el('hd3dYawVal').textContent = hd3dYaw + '°';
+          render3DHouseCanvas();
+        });
+        if (el('hd3dPitchSlider')) el('hd3dPitchSlider').addEventListener('input', (e) => {
+          hd3dPitch = Number(e.target.value) || 44;
+          if (el('hd3dPitchVal')) el('hd3dPitchVal').textContent = hd3dPitch + '°';
+          render3DHouseCanvas();
+        });
+        if (el('hdToggleRoofBtn')) el('hdToggleRoofBtn').addEventListener('click', () => {
+          hd3dShowRoof = !hd3dShowRoof;
+          el('hdToggleRoofBtn').textContent = hd3dShowRoof ? '🏠 छत: ON (बाहरी 3D)' : '🏠 छत: OFF (अंदर देखें)';
+          render3DHouseCanvas();
+        });
+        // Mouse & Touch drag rotation on 3D Canvas
+        if (el('hd3dCanvas')) {
+          let dragging3d = false, lastX3d = 0, lastY3d = 0;
+          const startDrag = (x, y) => { dragging3d = true; lastX3d = x; lastY3d = y; };
+          const moveDrag = (x, y) => {
+            if (!dragging3d) return;
+            hd3dYaw = (hd3dYaw + (x - lastX3d) * 0.8 + 360) % 360;
+            hd3dPitch = Math.max(20, Math.min(75, hd3dPitch + (y - lastY3d) * 0.4));
+            lastX3d = x; lastY3d = y;
+            if (el('hd3dYawSlider')) el('hd3dYawSlider').value = String(Math.round(hd3dYaw));
+            if (el('hd3dYawVal')) el('hd3dYawVal').textContent = Math.round(hd3dYaw) + '°';
+            if (el('hd3dPitchSlider')) el('hd3dPitchSlider').value = String(Math.round(hd3dPitch));
+            if (el('hd3dPitchVal')) el('hd3dPitchVal').textContent = Math.round(hd3dPitch) + '°';
+            render3DHouseCanvas();
+          };
+          const endDrag = () => { dragging3d = false; };
+          const c3d = el('hd3dCanvas');
+          c3d.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+          window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+          window.addEventListener('mouseup', endDrag);
+          c3d.addEventListener('touchstart', (e) => { if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          c3d.addEventListener('touchmove', (e) => { if (e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          c3d.addEventListener('touchend', endDrag);
+        }
         if (el('printVastuMapPdfBtn')) el('printVastuMapPdfBtn').addEventListener('click', () => generateAndShowPdfModal('vastuMapResultWrap', 'MAHAJYOTISH_Vastu_Map_Report'));
         el('kundliCitySearch').addEventListener('input', (e) => populateCityDropdown('kundliCitySelect', e.target.value));
         el('kundliWebPlaceSearchBtn').addEventListener('click', searchAnyIndianTownOnline);
