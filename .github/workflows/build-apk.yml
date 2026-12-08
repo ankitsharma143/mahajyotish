@@ -26,26 +26,20 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Auto-Prepare Android Project (No Folder Upload Needed)
+      - name: Auto-Prepare Clean Android Project (Safe Header + No Test Ads)
         run: |
-          if [ ! -f "android-app/settings.gradle" ]; then
-            if [ -f "MAHAJYOTISH_GitHub_AutoAPK_Full_Repo.zip" ]; then
-              unzip -o MAHAJYOTISH_GitHub_AutoAPK_Full_Repo.zip "android-app/*"
-            fi
+          rm -rf android-app
+          mkdir -p android-app/app/src/main/java/com/mahaindustries/mahajyotish
+          mkdir -p android-app/app/src/main/res/layout
+          mkdir -p android-app/app/src/main/res/drawable
+
+          if [ -f "icon-512.png" ]; then
+            cp icon-512.png android-app/app/src/main/res/drawable/app_logo.png
+          elif [ -f "icon-192.png" ]; then
+            cp icon-192.png android-app/app/src/main/res/drawable/app_logo.png
           fi
 
-          if [ ! -f "android-app/settings.gradle" ]; then
-            mkdir -p android-app/app/src/main/java/com/mahaindustries/mahajyotish
-            mkdir -p android-app/app/src/main/res/layout
-            mkdir -p android-app/app/src/main/res/drawable
-
-            if [ -f "icon-512.png" ]; then
-              cp icon-512.png android-app/app/src/main/res/drawable/app_logo.png
-            elif [ -f "icon-192.png" ]; then
-              cp icon-192.png android-app/app/src/main/res/drawable/app_logo.png
-            fi
-
-            cat << 'EOF' > android-app/settings.gradle
+          cat << 'EOF' > android-app/settings.gradle
           pluginManagement {
               repositories {
                   google()
@@ -64,19 +58,19 @@ jobs:
           include ':app'
           EOF
 
-            cat << 'EOF' > android-app/build.gradle
+          cat << 'EOF' > android-app/build.gradle
           plugins {
               id 'com.android.application' version '8.5.2' apply false
           }
           EOF
 
-            cat << 'EOF' > android-app/gradle.properties
+          cat << 'EOF' > android-app/gradle.properties
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
           android.useAndroidX=true
           android.nonTransitiveRClass=true
           EOF
 
-            cat << 'EOF' > android-app/app/build.gradle
+          cat << 'EOF' > android-app/app/build.gradle
           plugins {
               id 'com.android.application'
           }
@@ -87,8 +81,8 @@ jobs:
                   applicationId "com.mahaindustries.mahajyotish"
                   minSdk 24
                   targetSdk 35
-                  versionCode 1
-                  versionName "1.0.0"
+                  versionCode 2
+                  versionName "1.0.2"
               }
               buildTypes {
                   release {
@@ -107,7 +101,7 @@ jobs:
           }
           EOF
 
-            cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
+          cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
@@ -140,11 +134,13 @@ jobs:
           </manifest>
           EOF
 
-            cat << 'EOF' > android-app/app/src/main/res/layout/activity_main.xml
+          cat << 'EOF' > android-app/app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/rootContainer"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
+              android:fitsSystemWindows="true"
               android:orientation="vertical"
               android:background="#0E081C">
               <LinearLayout
@@ -153,8 +149,12 @@ jobs:
                   android:layout_height="wrap_content"
                   android:orientation="horizontal"
                   android:gravity="center_vertical"
-                  android:padding="8dp"
-                  android:background="#1A1033">
+                  android:paddingStart="12dp"
+                  android:paddingEnd="12dp"
+                  android:paddingTop="8dp"
+                  android:paddingBottom="8dp"
+                  android:background="#1A1033"
+                  android:visibility="gone">
                   <TextView
                       android:layout_width="0dp"
                       android:layout_height="wrap_content"
@@ -183,11 +183,12 @@ jobs:
                   android:id="@+id/adBannerContainer"
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:background="#0E081C" />
+                  android:background="#0E081C"
+                  android:visibility="gone" />
           </LinearLayout>
           EOF
 
-            cat << 'EOF' > android-app/app/src/main/java/com/mahaindustries/mahajyotish/MainActivity.java
+          cat << 'EOF' > android-app/app/src/main/java/com/mahaindustries/mahajyotish/MainActivity.java
           package com.mahaindustries.mahajyotish;
 
           import android.Manifest;
@@ -196,6 +197,7 @@ jobs:
           import android.content.Intent;
           import android.content.SharedPreferences;
           import android.content.pm.PackageManager;
+          import android.graphics.Color;
           import android.net.Uri;
           import android.os.Bundle;
           import android.os.Environment;
@@ -221,6 +223,9 @@ jobs:
           import androidx.appcompat.app.AppCompatActivity;
           import androidx.core.app.ActivityCompat;
           import androidx.core.content.ContextCompat;
+          import androidx.core.graphics.Insets;
+          import androidx.core.view.ViewCompat;
+          import androidx.core.view.WindowInsetsCompat;
           import com.google.android.gms.ads.AdRequest;
           import com.google.android.gms.ads.AdSize;
           import com.google.android.gms.ads.AdView;
@@ -231,8 +236,12 @@ jobs:
 
           public class MainActivity extends AppCompatActivity {
               private static final String START_URL = "https://mahajyotish.ankitbhartiya143.workers.dev/";
-              private static final String ADMOB_BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
-              private static final String ADMOB_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712";
+
+              // Set SHOW_ADS = true ONLY after replacing with your REAL AdMob Banner & Interstitial Unit IDs
+              private static final boolean SHOW_ADS = false;
+              private static final String ADMOB_BANNER_ID = "";
+              private static final String ADMOB_INTERSTITIAL_ID = "";
+
               private static final String MERCHANT_UPI_ID = "7500343487@ybl";
               private static final String SUPPORT_WHATSAPP = "917500343487";
               private static final String CODE_MONTHLY_499 = "MJ499MONTH";
@@ -264,7 +273,17 @@ jobs:
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
+                  getWindow().setStatusBarColor(Color.parseColor("#0E081C"));
+                  getWindow().setNavigationBarColor(Color.parseColor("#0E081C"));
                   setContentView(R.layout.activity_main);
+
+                  View root = findViewById(R.id.rootContainer);
+                  ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+                      Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                      v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                      return insets;
+                  });
+
                   requestAppPermissions();
 
                   webView = findViewById(R.id.mainWebView);
@@ -277,7 +296,7 @@ jobs:
                   isPremium = prefs.getLong(KEY_PREMIUM_UNTIL, 0L) > System.currentTimeMillis();
                   updatePremiumUI();
                   setupWebView();
-                  if (!isPremium) initAdMob();
+                  if (SHOW_ADS && !isPremium && !ADMOB_BANNER_ID.isEmpty()) initAdMob();
               }
 
               private void setupWebView() {
@@ -305,7 +324,7 @@ jobs:
                       public void onPageFinished(WebView view, String url) {
                           super.onPageFinished(view, url);
                           pageNavCount++;
-                          if (!isPremium && interstitialAd != null && pageNavCount % 4 == 0) {
+                          if (SHOW_ADS && !isPremium && interstitialAd != null && pageNavCount % 4 == 0) {
                               interstitialAd.show(MainActivity.this);
                               interstitialAd = null;
                               loadInterstitialAd();
@@ -347,7 +366,7 @@ jobs:
 
               private void initAdMob() {
                   MobileAds.initialize(this, status -> runOnUiThread(() -> {
-                      if (isPremium) return;
+                      if (isPremium || !SHOW_ADS) return;
                       bannerAdView = new AdView(this);
                       bannerAdView.setAdUnitId(ADMOB_BANNER_ID);
                       bannerAdView.setAdSize(AdSize.BANNER);
@@ -359,7 +378,7 @@ jobs:
               }
 
               private void loadInterstitialAd() {
-                  if (isPremium) return;
+                  if (isPremium || !SHOW_ADS || ADMOB_INTERSTITIAL_ID.isEmpty()) return;
                   InterstitialAd.load(this, ADMOB_INTERSTITIAL_ID, new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
                       @Override public void onAdLoaded(@NonNull InterstitialAd ad) { interstitialAd = ad; }
                       @Override public void onAdFailedToLoad(@NonNull LoadAdError err) { interstitialAd = null; }
@@ -403,84 +422,4 @@ jobs:
                   input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
                   new AlertDialog.Builder(this)
                       .setTitle("🔑 Premium कोड डालें")
-                      .setView(input)
-                      .setPositiveButton("सक्रिय करें", (d, w) -> {
-                          String c = input.getText().toString().trim().toUpperCase();
-                          if (c.equals(CODE_MONTHLY_499)) activateDays(30);
-                          else if (c.equals(CODE_LIFETIME_1299)) activateDays(36500);
-                          else Toast.makeText(this, "गलत कोड! WhatsApp 7500343487 पर संपर्क करें।", Toast.LENGTH_LONG).show();
-                      })
-                      .setNegativeButton("रद्द करें", null).show();
-              }
-
-              private void activateDays(int days) {
-                  long until = System.currentTimeMillis() + (days * 86400000L);
-                  getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putLong(KEY_PREMIUM_UNTIL, until).apply();
-                  isPremium = true;
-                  updatePremiumUI();
-                  Toast.makeText(this, "🎉 MAHAJYOTISH Ad-Free सक्रिय हो गया!", Toast.LENGTH_LONG).show();
-              }
-
-              private void updatePremiumUI() {
-                  if (isPremium) {
-                      premiumBar.setVisibility(View.GONE);
-                      adBannerContainer.setVisibility(View.GONE);
-                      adBannerContainer.removeAllViews();
-                      if (bannerAdView != null) { bannerAdView.destroy(); bannerAdView = null; }
-                      interstitialAd = null;
-                  } else {
-                      premiumBar.setVisibility(View.VISIBLE);
-                      adBannerContainer.setVisibility(View.VISIBLE);
-                  }
-              }
-
-              private void requestAppPermissions() {
-                  String[] perms = new String[]{ Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.ACCESS_FINE_LOCATION };
-                  for (String p : perms) {
-                      if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) {
-                          ActivityCompat.requestPermissions(this, perms, 101);
-                          break;
-                      }
-                  }
-              }
-
-              @Override
-              public void onBackPressed() {
-                  if (webView != null && webView.canGoBack()) webView.goBack();
-                  else super.onBackPressed();
-              }
-          }
-          EOF
-          fi
-
-      - name: Build Debug APK (Ready to Install on Android)
-        working-directory: android-app
-        run: gradle assembleDebug --no-daemon
-
-      - name: Generate Release Keystore & Signed APK + AAB
-        working-directory: android-app
-        run: |
-          keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 \
-            -alias mahajyotish -storepass mahajyotish123 -keypass mahajyotish123 \
-            -dname "CN=MAHAJYOTISH, OU=Mahaindustries, O=Mahaindustries, L=India, S=UP, C=IN"
-          gradle assembleRelease bundleRelease --no-daemon \
-            -Pandroid.injected.signing.store.file="$PWD/release-key.jks" \
-            -Pandroid.injected.signing.store.password=mahajyotish123 \
-            -Pandroid.injected.signing.key.alias=mahajyotish \
-            -Pandroid.injected.signing.key.password=mahajyotish123 || true
-
-      - name: Upload Ready-to-Install Debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: MAHAJYOTISH-Installable-APK
-          path: android-app/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-
-      - name: Upload Signed Release APK & AAB (If Built)
-        uses: actions/upload-artifact@v4
-        with:
-          name: MAHAJYOTISH-Release-Store-Bundle
-          path: |
-            android-app/app/build/outputs/apk/release/*.apk
-            android-app/app/build/outputs/bundle/release/*.aab
-          if-no-files-found: ignore
+                  
