@@ -422,4 +422,83 @@ jobs:
                   input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
                   new AlertDialog.Builder(this)
                       .setTitle("🔑 Premium कोड डालें")
-                  
+                      .setView(input)
+                      .setPositiveButton("सक्रिय करें", (d, w) -> {
+                          String c = input.getText().toString().trim().toUpperCase();
+                          if (c.equals(CODE_MONTHLY_499)) activateDays(30);
+                          else if (c.equals(CODE_LIFETIME_1299)) activateDays(36500);
+                          else Toast.makeText(this, "गलत कोड! WhatsApp 7500343487 पर संपर्क करें।", Toast.LENGTH_LONG).show();
+                      })
+                      .setNegativeButton("रद्द करें", null).show();
+              }
+
+              private void activateDays(int days) {
+                  long until = System.currentTimeMillis() + (days * 86400000L);
+                  getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putLong(KEY_PREMIUM_UNTIL, until).apply();
+                  isPremium = true;
+                  updatePremiumUI();
+                  Toast.makeText(this, "🎉 MAHAJYOTISH Ad-Free सक्रिय हो गया!", Toast.LENGTH_LONG).show();
+              }
+
+              private void updatePremiumUI() {
+                  if (isPremium || !SHOW_ADS) {
+                      premiumBar.setVisibility(View.GONE);
+                      adBannerContainer.setVisibility(View.GONE);
+                      adBannerContainer.removeAllViews();
+                      if (bannerAdView != null) { bannerAdView.destroy(); bannerAdView = null; }
+                      interstitialAd = null;
+                  } else {
+                      premiumBar.setVisibility(View.VISIBLE);
+                      adBannerContainer.setVisibility(View.VISIBLE);
+                  }
+              }
+
+              private void requestAppPermissions() {
+                  String[] perms = new String[]{ Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.ACCESS_FINE_LOCATION };
+                  for (String p : perms) {
+                      if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) {
+                          ActivityCompat.requestPermissions(this, perms, 101);
+                          break;
+                      }
+                  }
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (webView != null && webView.canGoBack()) webView.goBack();
+                  else super.onBackPressed();
+              }
+          }
+          EOF
+
+      - name: Build Debug APK (Ready to Install on Android)
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+
+      - name: Generate Release Keystore & Signed APK + AAB
+        working-directory: android-app
+        run: |
+          keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias mahajyotish -storepass mahajyotish123 -keypass mahajyotish123 \
+            -dname "CN=MAHAJYOTISH, OU=Mahaindustries, O=Mahaindustries, L=India, S=UP, C=IN"
+          gradle assembleRelease bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$PWD/release-key.jks" \
+            -Pandroid.injected.signing.store.password=mahajyotish123 \
+            -Pandroid.injected.signing.key.alias=mahajyotish \
+            -Pandroid.injected.signing.key.password=mahajyotish123 || true
+
+      - name: Upload Ready-to-Install Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAHAJYOTISH-Installable-APK
+          path: android-app/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload Signed Release APK & AAB (If Built)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAHAJYOTISH-Release-Store-Bundle
+          path: |
+            android-app/app/build/outputs/apk/release/*.apk
+            android-app/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: ignore
