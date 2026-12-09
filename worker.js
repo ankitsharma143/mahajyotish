@@ -87,11 +87,18 @@ async function callGemini(apiKey, preferredModel, payload) {
 }
 
 
+function base64ToUint8Array(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
 async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', mimeType = 'image/jpeg', env = null) {
   const cleanB64 = String(imageBase64 || '').replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').trim();
   let lastErr = '';
 
-  // Priority 1: Gemini Native Image (runs instantly if API key has image quota / billing enabled)
+  // Priority 1: Gemini Native Image (runs if API key has paid image quota; fast-breaks on 429)
   if (apiKey) {
     const parts = [];
     if (cleanB64) {
@@ -101,7 +108,6 @@ async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', m
 
     const imgModels = [
       'gemini-2.5-flash-image',
-      'gemini-2.0-flash-preview-image-generation',
       'gemini-3.1-flash-image-preview'
     ];
 
@@ -115,7 +121,7 @@ async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', m
             contents: [{ role: 'user', parts }],
             generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
           }),
-          signal: AbortSignal.timeout(18000)
+          signal: AbortSignal.timeout(15000)
         });
         if (res.ok) {
           const j = await res.json();
@@ -133,7 +139,6 @@ async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', m
           const status = res.status;
           const errTxt = await res.text().catch(() => '');
           lastErr = `${im} -> HTTP ${status}`;
-          // Fast-break on 429 quota exceeded so Cloudflare Workers AI runs immediately!
           if (status === 429 || errTxt.includes('RESOURCE_EXHAUSTED') || errTxt.includes('quota')) {
             break;
           }
@@ -144,41 +149,51 @@ async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', m
     }
   }
 
-  // Priority 2: Cloudflare Workers AI (FREE 10,000 neurons/day, Flux-1-Schnell photorealistic, ZERO watermarks, ZERO ads!)
+  // Priority 2A: Cloudflare Workers AI FLUX.2 [klein] 4B (Supports real photo reference editing + super fast 4-step!)
   if (env && env.AI) {
     try {
-      const fluxRes = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', {
-        prompt: String(promptText || '').slice(0, 1200),
-        num_steps: 4
+      const form = new FormData();
+      form.append('prompt', String(promptText || '').slice(0, 1400));
+      form.append('width', '768');
+      form.append('height', '768');
+      if (cleanB64) {
+        const imgBytes = base64ToUint8Array(cleanB64);
+        const blob = new Blob([imgBytes], { type: mimeType || 'image/jpeg' });
+        form.append('input_image_0', blob, 'photo.jpg');
+      }
+      const formRes = new Response(form);
+      const kleinRes = await env.AI.run('@cf/black-forest-labs/flux-2-klein-4b', {
+        multipart: {
+          body: formRes.body,
+          contentType: formRes.headers.get('content-type')
+        }
       });
-      if (fluxRes && typeof fluxRes.image === 'string' && fluxRes.image.length > 200) {
+      if (kleinRes && typeof kleinRes.image === 'string' && kleinRes.image.length > 200) {
         return {
-          imageDataUrl: `data:image/jpeg;base64,${fluxRes.image}`,
-          engine: 'MAHAJYOTISH AI Studio ✓',
+          imageDataUrl: `data:image/jpeg;base64,${kleinRes.image}`,
+          engine: 'MAHAJYOTISH AI Studio (FLUX.2) ✓',
           errorDetail: ''
         };
       }
     } catch (e) {
-      lastErr = `CF-Flux -> ${e?.message || 'err'}`;
+      lastErr = `CF-Flux2 -> ${e?.message || 'err'}`;
     }
 
-    // Backup Cloudflare Workers AI SDXL model
+    // Priority 2B: Cloudflare Workers AI FLUX.1 [schnell] (Official exact schema: { prompt, steps: 4 })
     try {
-      const sdxlRes = await env.AI.run('@cf/stabilityai/stable-diffusion-xl-base-1.0', {
-        prompt: String(promptText || '').slice(0, 1000)
+      const fluxRes = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', {
+        prompt: String(promptText || '').slice(0, 1400),
+        steps: 4
       });
-      if (sdxlRes) {
-        const buf = await new Response(sdxlRes).arrayBuffer();
-        if (buf.byteLength > 2000) {
-          return {
-            imageDataUrl: `data:image/png;base64,${arrayBufferToBase64(buf)}`,
-            engine: 'MAHAJYOTISH AI Studio ✓',
-            errorDetail: ''
-          };
-        }
+      if (fluxRes && typeof fluxRes.image === 'string' && fluxRes.image.length > 200) {
+        return {
+          imageDataUrl: `data:image/jpeg;base64,${fluxRes.image}`,
+          engine: 'MAHAJYOTISH AI Studio (FLUX.1) ✓',
+          errorDetail: ''
+        };
       }
     } catch (e) {
-      lastErr = `CF-SDXL -> ${e?.message || 'err'}`;
+      lastErr = `CF-Flux1 -> ${e?.message || 'err'}`;
     }
   } else {
     lastErr = 'wrangler.jsonc को GitHub पर अपलोड करें ताकि फ्री Cloudflare AI इमेज चालू हो जाए।';
