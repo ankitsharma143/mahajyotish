@@ -808,6 +808,208 @@ Return ONLY valid JSON with keys:
       }
     }
 
+
+    if (path === '/api/personality-analyze' && request.method === 'POST') {
+      try {
+        const body = await request.json().catch(() => ({}));
+        const imageBase64 = String(body.imageBase64 || '').replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').trim();
+        const mimeType = String(body.mimeType || 'image/jpeg').trim();
+        const gender = String(body.gender || 'Boy').trim();
+        const occasion = String(body.occasion || 'Wedding / Shaadi').trim();
+        const userGoal = String(body.userGoal || '').trim();
+        const isFemale = /girl|female|woman/i.test(gender);
+
+        const defaultColors = isFemale
+          ? [
+              { name_hi: 'रॉयल एमरल्ड ग्रीन', color_en: 'emerald green', hex: '#059669', why_hi: 'चेहरे पर प्राकृतिक निखार और शाही ग्रेस लाता है।', outfit_en: 'designer embroidered lehenga or silk saree with subtle gold border' },
+              { name_hi: 'वाइन मरून / बरगंडी', color_en: 'deep wine maroon', hex: '#881337', why_hi: 'फेस्टिव व शादी में बेहद आकर्षक और क्लासी दिखता है।', outfit_en: 'rich wine maroon anarkali gown with gold dupatta' },
+              { name_hi: 'पीच / रोज़ गोल्ड', color_en: 'soft peach rose gold', hex: '#fb7185', why_hi: 'स्किन टोन को फ्रेश, यंग और ग्लोइंग बनाता है।', outfit_en: 'pastel peach floral georgette saree or indo-western gown' },
+              { name_hi: 'रॉयल नेवी ब्लू', color_en: 'royal navy blue', hex: '#1e3a8a', why_hi: 'ऑफिस, पार्टी और शाम के फंक्शन में बेहद स्मार्ट व कॉन्फिडेंट लुक देता है।', outfit_en: 'tailored navy blue evening dress or chic blazer set' }
+            ]
+          : [
+              { name_hi: 'रॉयल नेवी ब्लू', color_en: 'royal navy blue', hex: '#1e3a8a', why_hi: 'हर स्किन टोन पर शार्प, रॉयल और आत्मविश्वासी लुक देता है।', outfit_en: 'tailored navy blue bandhgala blazer with crisp white shirt' },
+              { name_hi: 'एमरल्ड बॉटल ग्रीन', color_en: 'emerald bottle green', hex: '#065f46', why_hi: 'शादी, पार्टी और फेस्टिव में भीड़ से अलग और क्लासी दिखता है।', outfit_en: 'emerald green silk kurta with embroidered Nehru jacket' },
+              { name_hi: 'वाइन मरून / बरगंडी', color_en: 'deep wine maroon', hex: '#7f1d1d', why_hi: 'शाम के फंक्शन व डेट पर दमदार और आकर्षक पर्सनैलिटी बनाता है।', outfit_en: 'sharp wine maroon tailored suit or indo-western sherwani' },
+              { name_hi: 'आइवरी / क्रीम बेज', color_en: 'ivory cream beige', hex: '#d6c3a5', why_hi: 'दिन के फंक्शन, ऑफिस और कैज़ुअल लुक में साफ व लग्ज़री फील देता है।', outfit_en: 'ivory linen shirt with tailored beige chinos and brown loafers' }
+            ];
+
+        if (apiKey && imageBase64) {
+          try {
+            const vEp = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const promptText = `You are India's top Celebrity Stylist, Grooming Coach, and Personality Development Expert. Analyze the uploaded photo of this ${isFemale ? 'Indian young woman/girl' : 'Indian young man/boy'} for the occasion "${occasion}"${userGoal ? ` (User goal: ${userGoal})` : ''}.
+Be warm, encouraging, respectful, and deeply practical in Hindi. If you notice any visible dullness, uneven tone, dark circles, or minor blemishes/spots on the face, give gentle, safe daily skincare & grooming advice (sunscreen, gentle cleanser, vitamin C/niacinamide, hydration, sleep, plus advising a dermatologist for persistent marks — never diagnose medical diseases).
+Return STRICT JSON with these exact keys:
+{
+  "face_shape": "Hindi face shape e.g. ओवल (Oval) / चौकोर / गोल",
+  "skin_tone": "Hindi skin tone & undertone",
+  "best_hairstyle_hi": "Best flattering hairstyle name in Hindi",
+  "best_hairstyle_en": "Concise English hairstyle name for AI image rendering",
+  "hairstyle_advice_hi": "2-3 sentences in Hindi on exact haircut, styling & beard/eyebrow grooming",
+  "outfit_advice_hi": "Detailed Hindi advice on exact outfit silhouette, fabric, and styling for ${occasion}",
+  "best_colors": [
+    {"name_hi":"Color name in Hindi","color_en":"color in English","hex":"#RRGGBB","why_hi":"Why it flatters this person in Hindi","outfit_en":"Specific stylish ${occasion} outfit in English for this color"}
+  ],
+  "face_beauty_skincare_hi": ["4-5 actionable Hindi bullet points for face glow, spots/blemishes care, dark circles, grooming"],
+  "body_fitness_posture_hi": ["3-4 actionable Hindi bullet points for body maintenance, posture, fitness & dressing proportion"],
+  "clothing_upgrade_hi": ["3-4 actionable Hindi bullet points for fit, footwear, watch/accessories, fragrance"],
+  "personality_confidence_hi": ["3-4 actionable Hindi bullet points for speaking style, eye contact, smile, charisma"],
+  "english_person_desc": "Concise respectful 15-word English description of the person's age group, gender, skin tone, and build for fashion portrait generation"
+}
+Provide exactly 4 distinct flattering colors in best_colors.`;
+
+            const res = await fetch(vEp, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  role: 'user',
+                  parts: [
+                    { inlineData: { mimeType, data: imageBase64 } },
+                    { text: promptText }
+                  ]
+                }],
+                generationConfig: { responseMimeType: 'application/json', temperature: 0.45 }
+              }),
+              signal: AbortSignal.timeout(13000)
+            });
+            if (res.ok) {
+              const j = await res.json();
+              const raw = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              const parsed = JSON.parse(raw);
+              if (parsed && parsed.outfit_advice_hi) {
+                if (!Array.isArray(parsed.best_colors) || parsed.best_colors.length < 3) {
+                  parsed.best_colors = defaultColors;
+                }
+                return jsonRes({ ok: true, engine: 'Gemini Vision Stylist ✓', ...parsed });
+              }
+            }
+          } catch (_) {}
+        }
+
+        // Rich smart fallback if AI Vision is busy
+        return jsonRes({
+          ok: true,
+          engine: 'MAHAJYOTISH Style Engine ✓',
+          face_shape: 'ओवल / संतुलित चेहरा',
+          skin_tone: 'वार्म इंडियन स्किन टोन',
+          best_hairstyle_hi: isFemale ? 'सॉफ्ट लेयर्ड वेव्स व साइड पार्टिंग' : 'टेक्सचर्ड साइड-फेड व वॉल्यूम क्विफ',
+          best_hairstyle_en: isFemale ? 'soft layered waves with side parting' : 'modern textured side fade with voluminous quiff and neat trimmed beard',
+          hairstyle_advice_hi: isFemale
+            ? 'चेहरे के किनारों पर सॉफ्ट लेयर्स रखने से जॉलाइन और गाल बेहद आकर्षक दिखते हैं। फंक्शन के अनुसार हल्के वेव्स या लो-बन बहुत क्लासी लगेगा।'
+            : 'किनारों से साफ टेपर फेड और ऊपर हल्का वॉल्यूम रखने से चेहरा शार्प व लंबा दिखता है। दाढ़ी को क्लीन लाइन में ट्रिम रखें।',
+          outfit_advice_hi: isFemale
+            ? `${occasion} के लिए फिटेड सिलुएट, हल्की एम्ब्रॉयडरी और फ्लोई फैब्रिक (जॉर्जेट/सिल्क/क्रेप) चुनें। गले में मिनिमल जूलरी और मैचिंग हील्स/जूती से पूरा लुक रॉयल दिखेगा।`
+            : `${occasion} के लिए परफेक्ट शोल्डर-फिट ब्लेज़र, कुर्ता-जैकेट या क्रिस्प शर्ट-ट्राउज़र पहनें। ओवरसाइज़ या ढीले कपड़ों के बजाय टेलर्ड फिट चुनें।`,
+          best_colors: defaultColors,
+          face_beauty_skincare_hi: [
+            'दिन में दो बार माइल्ड फेस वॉश से चेहरा साफ करें और रोज़ सुबह SPF 50 सनस्क्रीन ज़रूर लगाएं।',
+            'चेहरे पर हल्के दाग-धब्बे या टैन के लिए विटामिन-C सीरम या नियासिनामाइड (Niacinamide) और रात में एलोवेरा जेल लाभकारी है।',
+            'रोज़ कम से कम 3 लीटर पानी पिएं, 7-8 घंटे नींद लें और हफ्ते में 1 बार हल्का स्क्रब/मुल्तानी मिट्टी पैक इस्तेमाल करें।',
+            'यदि किसी दाग या पिंपल की समस्या लंबे समय से है तो किसी डर्मेटोलॉजिस्ट (त्वचा विशेषज्ञ) की सलाह ज़रूर लें।'
+          ],
+          body_fitness_posture_hi: [
+            'हमेशा कंधे सीधे और रीढ़ तनी हुई रखकर चलें — अच्छा पोस्चर आपकी पर्सनैलिटी को तुरंत 2 गुना आकर्षक बनाता है।',
+            'रोज़ 30 मिनट तेज़ वॉक, पुश-अप्स/योगा और प्रोटीन-युक्त संतुलित आहार (दाल, पनीर, अंकुरित, फल) से बॉडी टोन रखें।',
+            'कपड़े हमेशा अपनी बॉडी फिटिंग के अनुसार टेलर से सही कराएं — सही फिटिंग बॉडी को ज़्यादा एथलेटिक और स्मार्ट दिखाती है।'
+          ],
+          clothing_upgrade_hi: [
+            'हमेशा साफ और पॉलिश किए हुए जूते/सैंडल पहनें — लोग सबसे पहले चेहरे के बाद जूतों पर ध्यान देते हैं।',
+            'एक क्लासिक रिस्ट वॉच (धातु या लेदर स्ट्रैप) और हल्का लॉन्ग-लास्टिंग परफ्यूम आपके लुक में तुरंत क्लास जोड़ देता है।',
+            'एक साथ 3 से ज़्यादा भड़कीले रंग न पहनें; न्यूट्रल बेस के साथ 1 रॉयल कलर का कॉम्बिनेशन सबसे प्रीमियम दिखता है।'
+          ],
+          personality_confidence_hi: [
+            'बात करते समय सामने वाले की आँखों में देखकर हल्की मुस्कान के साथ शांत और स्पष्ट आवाज़ में बोलें।',
+            'जल्दबाज़ी में बोलने की जगह थोड़ा ठहराव (Pause) रखें — यह लीडरशिप और आत्मविश्वास की पहचान है।',
+            'दूसरों की बात ध्यान से सुनें और रोज़ 10 मिनट अच्छी किताब या नया स्किल सीखें।'
+          ],
+          english_person_desc: isFemale ? 'stylish young Indian woman with warm skin tone and confident smile' : 'stylish young Indian man with warm skin tone and confident smile'
+        });
+      } catch (err) {
+        return jsonRes({ error: 'PERSONALITY_ANALYZE_FAILED', message: err?.message || 'Analyze failed' }, 500);
+      }
+    }
+
+    if (path === '/api/personality-look' && request.method === 'POST') {
+      try {
+        const body = await request.json().catch(() => ({}));
+        const imageBase64 = String(body.imageBase64 || '').replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').trim();
+        const mimeType = String(body.mimeType || 'image/jpeg').trim();
+        const gender = String(body.gender || 'Boy').trim();
+        const occasion = String(body.occasion || 'Wedding').trim();
+        const outfitColor = String(body.outfitColor || 'royal navy blue').trim();
+        const outfitDesc = String(body.outfitDesc || 'stylish Indian designer outfit').trim();
+        const hairstyle = String(body.hairstyle || 'modern flattering hairstyle').trim();
+        const personDesc = String(body.personDesc || (/girl|female|woman/i.test(gender) ? 'stylish young Indian woman' : 'stylish young Indian man')).trim();
+        const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
+
+        const editPrompt = `Transform this exact person from the uploaded photo into a stunning, photorealistic ${occasion} fashion portrait. STRICTLY preserve the person's exact face, facial features, skin tone, and identity from the input image. Dress them in a perfectly fitted ${outfitColor} ${outfitDesc}, style their hair into a flattering ${hairstyle}, add natural radiant skin finish and confident smile, magazine-quality studio/event background lighting, upper-body fashion portrait, ultra detailed 8k photography, no text, no watermark.`;
+
+        // Tier 1: Gemini Native Image-to-Image Makeover (Preserves User's Real Face!)
+        if (apiKey && imageBase64) {
+          const imgModels = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
+          for (const im of imgModels) {
+            try {
+              const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const res = await fetch(ep, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    role: 'user',
+                    parts: [
+                      { inlineData: { mimeType, data: imageBase64 } },
+                      { text: editPrompt }
+                    ]
+                  }],
+                  generationConfig: { responseModalities: ['IMAGE'] }
+                }),
+                signal: AbortSignal.timeout(11000)
+              });
+              if (res.ok) {
+                const j = await res.json();
+                const parts = j?.candidates?.[0]?.content?.parts || [];
+                const imgPart = parts.find((p) => p?.inlineData?.data);
+                if (imgPart) {
+                  const outMime = imgPart.inlineData.mimeType || 'image/png';
+                  return jsonRes({
+                    imageDataUrl: `data:${outMime};base64,${imgPart.inlineData.data}`,
+                    engine: 'Nano Banana / Gemini AI Look ✓'
+                  });
+                }
+              }
+            } catch (_) {}
+          }
+        }
+
+        // Tier 2: Photorealistic Flux Fashion Portrait Fallback
+        const fluxPrompt = `Photorealistic 8k Indian fashion portrait of a ${personDesc}, wearing a tailored ${outfitColor} ${outfitDesc} for ${occasion}, ${hairstyle}, glowing healthy skin, confident smile, soft cinematic bokeh lighting, Vogue India editorial style, no text, no watermark`;
+        try {
+          const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fluxPrompt.slice(0, 260))}?model=flux&width=640&height=800&nologo=true&seed=${seed}`;
+          const pRes = await fetch(pollUrl, {
+            headers: { 'User-Agent': 'Mozilla/5.0' },
+            signal: AbortSignal.timeout(14000)
+          });
+          if (pRes.ok) {
+            const ctype = pRes.headers.get('content-type') || 'image/jpeg';
+            if (ctype.startsWith('image/')) {
+              const buf = await pRes.arrayBuffer();
+              if (buf.byteLength > 2500) {
+                return jsonRes({
+                  imageDataUrl: `data:${ctype.split(';')[0]};base64,${arrayBufferToBase64(buf)}`,
+                  engine: 'AI Fashion Studio ✓',
+                  fallbackPrompt: fluxPrompt
+                });
+              }
+            }
+          }
+        } catch (_) {}
+
+        return jsonRes({ error: 'LOOK_BUSY', fallbackPrompt: fluxPrompt }, 503);
+      } catch (err) {
+        return jsonRes({ error: 'LOOK_FAILED', message: err?.message || 'Look generation failed' }, 500);
+      }
+    }
+
     // 7. Serve all static frontend files (index.html, manifest.json, sw.js, icons)
     if (env && env.ASSETS) {
       return env.ASSETS.fetch(request);

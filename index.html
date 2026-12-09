@@ -340,6 +340,15 @@
           <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">बीघा-हेक्टेयर कन्वर्टर, वास्तु 2D नक्शा, रूम साइज सुझाव और 3D मकान</p>
         </button>
 
+        <button id="tabPersonalityBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/60 via-purple-950/50 to-amber-950/35">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-fuchsia-500/20 border border-fuchsia-400/50 flex items-center justify-center text-xl sm:text-2xl">✨</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[105px] font-bold bg-fuchsia-500/25 text-fuchsia-200">AI Makeover</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">पर्सनैलिटी व AI स्टाइल मेकओवर</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">फोटो से कपड़े, हेयरस्टाइल, मल्टीपल ड्रेस कलर, फेस ग्लो व बॉडी फिटनेस गाइड</p>
+        </button>
+
         <button id="tabPanchangBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/45 bg-gradient-to-br from-orange-950/65 via-[#190e2b] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
             <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-xl sm:text-2xl">📅</span>
@@ -2426,6 +2435,103 @@
           </div>
           <div id="hdRedesignTipsBox" class="p-3.5 rounded-xl bg-indigo-950/50 border border-fuchsia-400/30 text-xs text-purple-100 whitespace-pre-line leading-relaxed"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 21: PERSONALITY DEVELOPMENT & AI STYLE MAKEOVER STUDIO ==================== -->
+    <section id="personalityView" class="hidden space-y-6">
+      <div class="gold-card rounded-2xl p-4 sm:p-6 space-y-4 border border-fuchsia-400/45 bg-gradient-to-br from-fuchsia-950/35 via-purple-950/35 to-black/70">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="mystic-title text-lg sm:text-2xl font-extrabold text-amber-200">✨ AI पर्सनैलिटी डेवलपमेंट व स्टाइल मेकओवर स्टूडियो</h2>
+            <p class="text-xs sm:text-sm text-purple-200/85 mt-1">अपनी फोटो अपलोड करें — Boy या Girl और फंक्शन के अनुसार AI आपको बेस्ट कपड़े, नया हेयरस्टाइल, मल्टीपल ड्रेस कलर फोटो, फेस ग्लो/दाग-धब्बे केयर और बॉडी फिटनेस सलाह देगा।</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-fuchsia-500/20 border border-fuchsia-400/45 text-fuchsia-200">Nano Banana AI Stylist</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- Photo Upload + Preview -->
+          <div class="md:col-span-4 flex flex-col items-center gap-2.5 p-3.5 rounded-2xl bg-black/55 border border-fuchsia-400/35">
+            <div id="pdUploadPreviewBox" class="w-32 h-32 rounded-2xl bg-indigo-950/60 border-2 border-dashed border-amber-400/50 flex items-center justify-center overflow-hidden text-center p-2">
+              <span class="text-xs text-purple-200/80">📸 अपनी साफ फोटो चुनें</span>
+            </div>
+            <input id="pdPhotoFile" type="file" accept="image/*" class="w-full text-[11px] text-purple-100 bg-black/60 rounded-xl px-2.5 py-1.5 border border-amber-400/35" />
+          </div>
+
+          <!-- Gender, Function & Goal Controls -->
+          <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label for="pdGender" class="block font-semibold text-amber-200 mb-1">1. जेंडर चुनें (Boys / Girls)</label>
+              <select id="pdGender" class="w-full rounded-xl px-3 py-2.5 bg-black/70 border border-amber-400/35 text-purple-50">
+                <option value="Boy" selected>👦 लड़का / पुरुष (Boys &amp; Men)</option>
+                <option value="Girl">👧 लड़की / महिला (Girls &amp; Women)</option>
+              </select>
+            </div>
+            <div>
+              <label for="pdOccasion" class="block font-semibold text-amber-200 mb-1">2. किस फंक्शन के लिए लुक चाहिए?</label>
+              <select id="pdOccasion" class="w-full rounded-xl px-3 py-2.5 bg-black/70 border border-amber-400/35 text-purple-50">
+                <option value="Wedding / Shaadi" selected>💍 शादी / वेडिंग / रिसेप्शन</option>
+                <option value="Office / Interview">💼 ऑफिस / जॉब इंटरव्यू / बिज़नेस</option>
+                <option value="Party / Date Night">🎉 पार्टी / डिनर / डेट नाइट</option>
+                <option value="College / Smart Casual">🎒 कॉलेज / डेली स्मार्ट कैज़ुअल</option>
+                <option value="Festive / Traditional">🪔 त्योहार / पूजा / ट्रेडिशनल</option>
+                <option value="Gym / Athleisure">💪 जिम / फिटनेस / स्पोर्टी लुक</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="pdGoal" class="block font-semibold text-amber-200 mb-1">3. आप क्या खास सुधारना चाहते हैं? (वैकल्पिक)</label>
+              <input id="pdGoal" type="text" placeholder="जैसे: चेहरे के दाग कम करना, बेहतर हेयरस्टाइल, शादी का शाही लुक, फिट बॉडी..." class="w-full rounded-xl px-3 py-2.5 bg-black/70 border border-amber-400/35 text-purple-50" />
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap gap-2.5 pt-1">
+              <button id="pdAnalyzeBtn" type="button" onclick="window.runPersonalityMakeover && window.runPersonalityMakeover()" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">✨ मेरा AI पर्सनैलिटी व स्टाइल मेकओवर बनाएं</button>
+              <button id="pdPrintPdfBtn" type="button" class="hidden btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-bold">📄 रिपोर्ट PDF डाउनलोड</button>
+              <button id="pdSpeakBtn" type="button" onclick="window.toggleGlobalHindiVoice && window.toggleGlobalHindiVoice()" class="hidden btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-bold border-cyan-400/50 text-cyan-200">🔊 हिंदी में सुनें</button>
+            </div>
+            <div id="pdStatusMsg" class="sm:col-span-2 text-[11px] text-fuchsia-200/90"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personality Results Container (Captured cleanly into PDF too) -->
+      <div id="pdResultWrap" class="hidden space-y-5">
+        <!-- KPI Summary -->
+        <div id="pdKpiRow" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+
+        <!-- Side-by-Side Before -> Best AI Makeover Look -->
+        <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-amber-400/45">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-amber-200">🌟 आपका बेस्ट AI मेकओवर लुक (कपड़े + नया हेयरस्टाइल)</h3>
+            <div class="no-print flex items-center gap-2">
+              <button type="button" onclick="window.generatePersonalityLookPhoto && window.generatePersonalityLookPhoto(0, true)" class="btn-outline-gold px-3 py-1 rounded-lg text-[11px] font-bold">🔄 नया लुक</button>
+              <button id="pdBestDlBtn" type="button" onclick="window.downloadPersonalityLook && window.downloadPersonalityLook(0)" class="hidden px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600/35 border border-emerald-400/50 text-emerald-100">⬇️ फोटो सेव करें</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl overflow-hidden bg-black/60 border border-purple-400/35">
+              <div class="px-3 py-1.5 bg-purple-950/75 text-[11px] font-bold text-purple-200">📷 आपकी असली फोटो (BEFORE)</div>
+              <img id="pdBeforeImg" src="" alt="Your Photo" class="w-full max-h-[380px] object-contain bg-black/80" />
+            </div>
+            <div class="rounded-2xl overflow-hidden bg-black/60 border border-amber-400/55 relative">
+              <div id="pdBestLookBadge" class="px-3 py-1.5 bg-amber-950/75 text-[11px] font-bold text-amber-200">✨ आपका बेस्ट AI लुक (AFTER)</div>
+              <div id="pdLookBox_0" class="w-full min-h-[300px] max-h-[380px] flex items-center justify-center bg-black/80 overflow-hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multiple Dress Colors Gallery with Real Photos -->
+        <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-4 border border-fuchsia-400/40">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-amber-200">🎨 आप पर सबसे अच्छे लगने वाले ड्रेस कलर्स (मल्टीपल कलर फोटो के साथ)</h3>
+              <p class="text-[11px] text-purple-200/85">आपकी स्किन टोन और फंक्शन के अनुसार 4 बेस्ट रंग — हर रंग में अपना रियल AI लुक देखें:</p>
+            </div>
+            <button id="pdGenAllColorsBtn" type="button" onclick="window.generateAllPersonalityColors && window.generateAllPersonalityColors()" class="no-print btn-gold px-4 py-2 rounded-xl text-xs font-bold shrink-0">✨ सभी 4 कलर में फोटो बनाएं</button>
+          </div>
+          <div id="pdColorsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Complete 6-Pillar Personality Development & Grooming Advice -->
+        <div id="pdAdviceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"></div>
       </div>
     </section>
   </main>
@@ -10432,7 +10538,8 @@
         marriage: '💑 विवाह व जीवनसाथी AI स्केच',
         tarot: '🃏 AI टैरो कार्ड रीडिंग',
         vastumap: '🗺️ AI वास्तु नक्शा स्कैनर',
-        homedesign: '🏗️ होम डिजाइन, 3D नक्शा व कन्वर्टर'
+        homedesign: '🏗️ होम डिजाइन, 3D नक्शा व कन्वर्टर',
+        personality: '✨ पर्सनैलिटी व AI स्टाइल मेकओवर'
       };
       let currentActiveScreen = 'dashboard';
 
@@ -10441,7 +10548,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -10505,6 +10612,8 @@
           el('homeDesignView').classList.remove('hidden');
           if (typeof updateLandConverterUI === 'function') updateLandConverterUI();
           resetMindNumberGame();
+        } else if (currentActiveScreen === 'personality') {
+          el('personalityView').classList.remove('hidden');
         } else {
           el('scannerView').classList.remove('hidden');
         }
@@ -13047,6 +13156,246 @@
         }
       }
 
+
+      // ==================== PERSONALITY DEVELOPMENT & AI STYLE MAKEOVER STUDIO ====================
+      let pdSession = {
+        imageDataUrl: '',
+        gender: 'Boy',
+        occasion: 'Wedding / Shaadi',
+        analysis: null,
+        lookUrls: {}
+      };
+
+      window.downloadPersonalityLook = function(idx) {
+        const url = pdSession.lookUrls[idx];
+        if (!url) return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.download = `MAHAJYOTISH_Style_Look_${idx + 1}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+
+      window.generatePersonalityLookPhoto = async function(idx, forceRegen = false) {
+        const an = pdSession.analysis;
+        if (!an || !Array.isArray(an.best_colors) || !an.best_colors[idx]) return;
+        const col = an.best_colors[idx];
+        const boxes = idx === 0 ? [el('pdLookBox_0'), el('pdColorLookBox_0')] : [el(`pdColorLookBox_${idx}`)];
+        const validBoxes = boxes.filter(Boolean);
+        if (!validBoxes.length) return;
+
+        const seed = Math.floor(Math.random() * 899999 + 100000);
+        const loadingHtml = `
+          <div class="w-full h-full min-h-[260px] flex flex-col items-center justify-center gap-2 p-4 text-center bg-gradient-to-br from-fuchsia-950/70 to-black/90">
+            <span class="w-7 h-7 border-2 border-fuchsia-400/30 border-t-amber-300 rounded-full animate-spin inline-block"></span>
+            <div class="text-xs font-bold text-amber-200">✨ ${escapeHtml(col.name_hi)} लुक तैयार हो रहा है...</div>
+            <div class="text-[10px] text-purple-200/75">कपड़े + नया हेयरस्टाइल • Nano Banana AI</div>
+          </div>`;
+        validBoxes.forEach((b) => { b.innerHTML = loadingHtml; });
+
+        let finalUrl = '';
+        let badge = '✨ AI Style Look';
+        let fallbackPrompt = `Photorealistic 8k Indian fashion portrait of a ${an.english_person_desc || (/girl/i.test(pdSession.gender) ? 'stylish young Indian woman' : 'stylish young Indian man')}, wearing a tailored ${col.color_en} ${col.outfit_en || 'designer outfit'} for ${pdSession.occasion}, ${an.best_hairstyle_en || 'modern flattering hairstyle'}, radiant skin, confident smile, editorial lighting, no text`;
+
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const ctrl = new AbortController();
+          const tId = setTimeout(() => ctrl.abort(), 18000);
+          const resp = await fetch(`${base}/api/personality-look`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              imageBase64: pdSession.imageDataUrl,
+              mimeType: 'image/jpeg',
+              gender: pdSession.gender,
+              occasion: pdSession.occasion,
+              outfitColor: col.color_en,
+              outfitDesc: col.outfit_en || 'stylish Indian designer outfit',
+              hairstyle: an.best_hairstyle_en || 'modern flattering hairstyle',
+              personDesc: an.english_person_desc || '',
+              seed
+            })
+          });
+          clearTimeout(tId);
+          if (resp.ok) {
+            const j = await resp.json();
+            if (j.fallbackPrompt) fallbackPrompt = j.fallbackPrompt;
+            if (j.imageDataUrl) {
+              finalUrl = j.imageDataUrl;
+              badge = j.engine || '✨ Nano Banana AI Look';
+            }
+          }
+        } catch (_) {}
+
+        if (!finalUrl) {
+          finalUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackPrompt.slice(0, 260))}?width=640&height=800&nologo=true&model=flux&seed=${seed}`;
+          badge = '✨ AI Fashion Look';
+        }
+
+        pdSession.lookUrls[idx] = finalUrl;
+        validBoxes.forEach((b) => {
+          b.innerHTML = `
+            <div class="relative w-full h-full flex items-center justify-center bg-black/85">
+              <img src="${finalUrl}" alt="${escapeHtml(col.name_hi)}" class="w-full max-h-[380px] object-cover" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/75 border border-amber-400/45 text-amber-200">${escapeHtml(badge)}</span>
+            </div>`;
+        });
+        if (idx === 0 && el('pdBestDlBtn')) el('pdBestDlBtn').classList.remove('hidden');
+        const cDl = el(`pdColorDlBtn_${idx}`);
+        if (cDl) cDl.classList.remove('hidden');
+      };
+
+      window.generateAllPersonalityColors = async function() {
+        const an = pdSession.analysis;
+        if (!an || !Array.isArray(an.best_colors)) return;
+        const btn = el('pdGenAllColorsBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ सभी 4 कलर की फोटो बन रही हैं...'; }
+        for (let i = 0; i < an.best_colors.length; i++) {
+          if (!pdSession.lookUrls[i]) {
+            await window.generatePersonalityLookPhoto(i, false);
+          }
+        }
+        if (btn) { btn.disabled = false; btn.textContent = '✅ सभी 4 कलर फोटो तैयार हैं'; }
+      };
+
+      window.runPersonalityMakeover = async function() {
+        const fileInput = el('pdPhotoFile');
+        const statusEl = el('pdStatusMsg');
+        const btn = el('pdAnalyzeBtn');
+        const file = fileInput?.files?.[0];
+        if (!file) {
+          if (statusEl) statusEl.textContent = '⚠️ कृपया पहले अपनी एक साफ फोटो अपलोड करें।';
+          return;
+        }
+
+        const gender = el('pdGender')?.value || 'Boy';
+        const occasion = el('pdOccasion')?.value || 'Wedding / Shaadi';
+        const userGoal = (el('pdGoal')?.value || '').trim();
+
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ AI आपकी पर्सनैलिटी व स्टाइल विश्लेषण कर रहा है...'; }
+        if (statusEl) statusEl.textContent = 'आपकी फोटो स्कैन करके फेस, स्किन टोन, हेयरस्टाइल और बेस्ट कलर्स चुने जा रहे हैं...';
+
+        // Compress photo safely to max 900px JPEG
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 900;
+              const sc = Math.min(1, maxSide / Math.max(img.width, img.height));
+              const c = document.createElement('canvas');
+              c.width = Math.round(img.width * sc);
+              c.height = Math.round(img.height * sc);
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL('image/jpeg', 0.85));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        pdSession = { imageDataUrl: dataUrl, gender, occasion, analysis: null, lookUrls: {} };
+        if (el('pdBeforeImg')) el('pdBeforeImg').src = dataUrl;
+
+        let analysis = null;
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const res = await fetch(`${base}/api/personality-analyze`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageBase64: dataUrl, mimeType: 'image/jpeg', gender, occasion, userGoal })
+          });
+          if (res.ok) analysis = await res.json();
+        } catch (_) {}
+
+        if (!analysis || !Array.isArray(analysis.best_colors)) {
+          if (statusEl) statusEl.textContent = '⚠️ सर्वर व्यस्त है, कृपया दोबारा प्रयास करें।';
+          if (btn) { btn.disabled = false; btn.textContent = '✨ मेरा AI पर्सनैलिटी व स्टाइल मेकओवर बनाएं'; }
+          return;
+        }
+
+        pdSession.analysis = analysis;
+        el('pdResultWrap')?.classList.remove('hidden');
+        el('pdPrintPdfBtn')?.classList.remove('hidden');
+        el('pdSpeakBtn')?.classList.remove('hidden');
+
+        if (el('pdKpiRow')) {
+          el('pdKpiRow').innerHTML = `
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[10px] text-purple-300">फेस शेप (Face Shape)</div><div class="text-sm sm:text-base font-extrabold text-amber-200 mt-0.5">${escapeHtml(analysis.face_shape || 'संतुलित')}</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[10px] text-purple-300">स्किन टोन (Skin Tone)</div><div class="text-sm sm:text-base font-extrabold text-fuchsia-200 mt-0.5">${escapeHtml(analysis.skin_tone || 'वार्म इंडियन')}</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[10px] text-purple-300">बेस्ट हेयरस्टाइल</div><div class="text-sm sm:text-base font-extrabold text-cyan-200 mt-0.5">${escapeHtml(analysis.best_hairstyle_hi || 'मॉडर्न स्टाइल')}</div></div>
+          `;
+        }
+
+        // Render Multiple Dress Color Cards
+        if (el('pdColorsGrid')) {
+          el('pdColorsGrid').innerHTML = analysis.best_colors.slice(0, 4).map((c, idx) => `
+            <div class="rounded-2xl overflow-hidden bg-black/55 border border-amber-400/30 flex flex-col justify-between">
+              <div id="pdColorLookBox_${idx}" class="w-full min-h-[260px] bg-gradient-to-br from-[#160f29] to-black flex flex-col items-center justify-center gap-2 p-4 text-center border-b border-amber-400/20">
+                <span class="w-10 h-10 rounded-full border-2 border-white/60 shadow-lg" style="background:${escapeHtml(c.hex || '#1e3a8a')}"></span>
+                <div class="text-xs font-bold text-amber-200">${escapeHtml(c.name_hi)}</div>
+                <button type="button" onclick="window.generatePersonalityLookPhoto(${idx}, false)" class="no-print btn-gold px-3.5 py-1.5 rounded-lg text-[11px] font-bold">📸 इस कलर में मेरी फोटो बनाएं</button>
+              </div>
+              <div class="p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full border border-white/60 shrink-0" style="background:${escapeHtml(c.hex || '#1e3a8a')}"></span>
+                    <strong class="text-xs sm:text-sm text-amber-200">${escapeHtml(c.name_hi)}</strong>
+                  </div>
+                  <div class="no-print flex items-center gap-1.5">
+                    <button type="button" onclick="window.generatePersonalityLookPhoto(${idx}, true)" class="btn-outline-gold px-2 py-1 rounded-lg text-[10px] font-bold">🔄</button>
+                    <button id="pdColorDlBtn_${idx}" type="button" onclick="window.downloadPersonalityLook(${idx})" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600/35 border border-emerald-400/45 text-emerald-100">⬇️</button>
+                  </div>
+                </div>
+                <p class="text-[11px] text-purple-100/90 leading-relaxed">${escapeHtml(c.why_hi || '')}</p>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const listHtml = (arr) => (Array.isArray(arr) ? arr : []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+        if (el('pdAdviceGrid')) {
+          el('pdAdviceGrid').innerHTML = `
+            <div class="gold-card rounded-2xl p-4 space-y-2 border border-cyan-400/35">
+              <h4 class="font-bold text-cyan-200">💇 बेस्ट हेयरस्टाइल व ग्रूमिंग सलाह</h4>
+              <p class="text-xs text-purple-100/90 leading-relaxed">${escapeHtml(analysis.hairstyle_advice_hi || '')}</p>
+            </div>
+            <div class="gold-card rounded-2xl p-4 space-y-2 border border-amber-400/35">
+              <h4 class="font-bold text-amber-200">👔 ${escapeHtml(occasion)} के लिए बेस्ट आउटफिट सलाह</h4>
+              <p class="text-xs text-purple-100/90 leading-relaxed">${escapeHtml(analysis.outfit_advice_hi || '')}</p>
+            </div>
+            <div class="gold-card rounded-2xl p-4 space-y-2 border border-pink-400/35">
+              <h4 class="font-bold text-pink-200">✨ फेस ब्यूटी, ग्लो और दाग-धब्बे केयर (Skincare)</h4>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs text-purple-100/90 leading-relaxed">${listHtml(analysis.face_beauty_skincare_hi)}</ul>
+            </div>
+            <div class="gold-card rounded-2xl p-4 space-y-2 border border-emerald-400/35">
+              <h4 class="font-bold text-emerald-200">💪 बॉडी मेंटेनेंस, फिटनेस और पोस्चर गाइड</h4>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs text-purple-100/90 leading-relaxed">${listHtml(analysis.body_fitness_posture_hi)}</ul>
+            </div>
+            <div class="gold-card rounded-2xl p-4 space-y-2 border border-sky-400/35">
+              <h4 class="font-bold text-sky-200">⌚ कपड़ों का लुक और स्टाइलिंग अपग्रेड</h4>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs text-purple-100/90 leading-relaxed">${listHtml(analysis.clothing_upgrade_hi)}</ul>
+            </div>
+            <div class="gold-card rounded-2xl p-4 space-y-2 border border-purple-400/40">
+              <h4 class="font-bold text-purple-200">🌟 पर्सनैलिटी डेवलपमेंट व आत्मविश्वास टिप्स</h4>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs text-purple-100/90 leading-relaxed">${listHtml(analysis.personality_confidence_hi)}</ul>
+            </div>
+          `;
+        }
+
+        if (statusEl) statusEl.textContent = '✅ आपका विश्लेषण तैयार है! अब आपके बेस्ट कलर लुक्स की रियल AI फोटो बन रही हैं...';
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 फिर से नया AI मेकओवर बनाएं'; }
+
+        // Auto-generate Real AI photos for the top 2 colors immediately!
+        window.generatePersonalityLookPhoto(0, false);
+        setTimeout(() => window.generatePersonalityLookPhoto(1, false), 500);
+      };
+
       function init() {
         state.lang = safeGetStorage(STORAGE_KEYS.LANG, 'hi') === 'en' ? 'en' : 'hi';
         state.backendUrl = safeGetStorage(STORAGE_KEYS.BACKEND_URL, '');
@@ -13492,7 +13841,21 @@
         if (el('openTermsModalBtn')) el('openTermsModalBtn').addEventListener('click', () => openLegal('📜 नियम, शर्तें एवं अस्वीकरण (Terms & Disclaimer)'));
         if (el('closeLegalModalBtn')) el('closeLegalModalBtn').addEventListener('click', () => el('legalPrivacyModal')?.classList.add('hidden'));
         if (el('okLegalModalBtn')) el('okLegalModalBtn').addEventListener('click', () => el('legalPrivacyModal')?.classList.add('hidden'));
-                if (el('tabHomeDesignBtn')) el('tabHomeDesignBtn').addEventListener('click', () => {
+                if (el('tabPersonalityBtn')) el('tabPersonalityBtn').addEventListener('click', () => {
+        switchPrimaryTab('personality');
+      });
+      if (el('pdPhotoFile')) el('pdPhotoFile').addEventListener('change', (ev) => {
+        const f = ev.target?.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const box = el('pdUploadPreviewBox');
+          if (box) box.innerHTML = `<img src="${r.result}" alt="Preview" class="w-full h-full object-cover rounded-xl" />`;
+        };
+        r.readAsDataURL(f);
+      });
+      if (el('pdPrintPdfBtn')) el('pdPrintPdfBtn').addEventListener('click', () => generateAndShowPdfModal('pdResultWrap', 'MAHAJYOTISH_Personality_Style_Report'));
+            if (el('tabHomeDesignBtn')) el('tabHomeDesignBtn').addEventListener('click', () => {
           switchPrimaryTab('homedesign');
           updateLandConverterUI();
           updateFamilyAutoSuggestion();
