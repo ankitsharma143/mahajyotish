@@ -423,7 +423,7 @@ Return ONLY valid JSON with keys:
     if (path === '/api/marriage-sketch' && request.method === 'POST') {
       try {
         const body = await request.json().catch(() => ({}));
-        const promptEn = String(body.promptEn || '').trim() || 'Hand-drawn graphite pencil portrait sketch of a graceful young Indian person smiling warmly, fine charcoal shading, detailed eyes, sketchbook paper, no text';
+        const promptEn = String(body.promptEn || body.prompt || '').trim() || 'Hand-drawn graphite pencil portrait sketch of a graceful young Indian person smiling warmly, fine charcoal shading, detailed eyes, sketchbook paper, no text';
         const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
         const spouseGender = String(body.spouseGender || (promptEn.toLowerCase().includes('man') && !promptEn.toLowerCase().includes('woman') ? 'male' : 'female'));
 
@@ -625,7 +625,7 @@ Return ONLY valid JSON with keys:
     if (path === '/api/home-room-image' && request.method === 'POST') {
       try {
         const body = await request.json().catch(() => ({}));
-        const promptEn = String(body.promptEn || '').trim() || 'Photorealistic modern luxury Indian home living room interior design, warm ambient lighting, sofa, dining area, architectural photography 8k';
+        const promptEn = String(body.promptEn || body.prompt || '').trim() || 'Photorealistic modern luxury Indian home living room interior design, warm ambient lighting, sofa, dining area, architectural photography 8k';
         const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
         const fullPrompt = `${promptEn}, photorealistic architectural interior photography, ultra detailed modern Indian home decor, natural daylight and warm cove lighting, realistic furniture placement, magazine quality, no text, no watermark`;
 
@@ -685,6 +685,126 @@ Return ONLY valid JSON with keys:
         return jsonRes({ error: 'ROOM_IMAGE_BUSY', message: 'Image server busy, client fallback will load directly.' }, 503);
       } catch (err) {
         return jsonRes({ error: 'ROOM_IMAGE_FAILED', message: err?.message || 'Room image failed.' }, 500);
+      }
+    }
+
+
+    if (path === '/api/room-redesign' && request.method === 'POST') {
+      try {
+        const body = await request.json().catch(() => ({}));
+        const imageBase64 = String(body.imageBase64 || '').replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').trim();
+        const mimeType = String(body.mimeType || 'image/jpeg').trim();
+        const roomType = String(body.roomType || 'Living Room').trim();
+        const style = String(body.style || 'Modern Indian Luxury').trim();
+        const instructions = String(body.instructions || '').trim();
+        const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
+
+        const editPrompt = `Redesign this exact ${roomType} photo in ${style} Indian interior design style. Keep the exact room walls, doors, windows, ceiling height, and camera perspective intact, while transforming flooring, wall finish, warm cove lighting, curtains, and realistic Vastu-friendly furniture placement. ${instructions ? 'Extra user preference: ' + instructions + '.' : ''} Photorealistic 8k interior architectural photography, no text, no watermark.`;
+
+        let designNotesHi = '';
+        let imageDataUrl = '';
+        let engine = '';
+
+        // Step A: Try Gemini Vision text analysis for exact Hindi placement advice on this room photo
+        if (apiKey && imageBase64) {
+          try {
+            const vModel = 'gemini-2.5-flash';
+            const vEp = `https://generativelanguage.googleapis.com/v1beta/models/${vModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const vRes = await fetch(vEp, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  role: 'user',
+                  parts: [
+                    { inlineData: { mimeType, data: imageBase64 } },
+                    { text: `You are an expert Indian Vastu & Interior Designer. Look at this uploaded ${roomType} photo. Give 4 concise bullet points in Hindi explaining exactly where to place furniture, lighting, wall colors, and key items for a "${style}" makeover${instructions ? ` (${instructions})` : ''}. Also provide a 1-sentence English photorealistic prompt describing the redesigned room matching this photo's layout. Return JSON: {"hindi_tips":["..."],"english_render_prompt":"..."}` }
+                  ]
+                }],
+                generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
+              }),
+              signal: AbortSignal.timeout(10000)
+            });
+            if (vRes.ok) {
+              const vj = await vRes.json();
+              const rawTxt = vj?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              const parsed = JSON.parse(rawTxt);
+              if (Array.isArray(parsed.hindi_tips) && parsed.hindi_tips.length) {
+                designNotesHi = parsed.hindi_tips.join('\n');
+              }
+              if (parsed.english_render_prompt) {
+                body._visionPrompt = String(parsed.english_render_prompt).trim();
+              }
+            }
+          } catch (_) {}
+        }
+
+        // Step B: Tier 1 — Gemini Native Image-to-Image Redesign (Nano Banana / Gemini Image)
+        if (apiKey && imageBase64) {
+          const imgModels = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
+          for (const im of imgModels) {
+            try {
+              const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const res = await fetch(ep, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    role: 'user',
+                    parts: [
+                      { inlineData: { mimeType, data: imageBase64 } },
+                      { text: editPrompt }
+                    ]
+                  }],
+                  generationConfig: { responseModalities: ['IMAGE'] }
+                }),
+                signal: AbortSignal.timeout(11000)
+              });
+              if (res.ok) {
+                const j = await res.json();
+                const parts = j?.candidates?.[0]?.content?.parts || [];
+                const imgPart = parts.find((p) => p?.inlineData?.data);
+                if (imgPart) {
+                  const outMime = imgPart.inlineData.mimeType || 'image/png';
+                  imageDataUrl = `data:${outMime};base64,${imgPart.inlineData.data}`;
+                  engine = 'Nano Banana / Gemini AI Redesign ✓';
+                  break;
+                }
+              }
+            } catch (_) {}
+          }
+        }
+
+        // Step C: Tier 2 — Vision-guided Photorealistic Flux Render
+        const fallbackPrompt = (body._visionPrompt || `Photorealistic interior architectural makeover of a ${style} Indian ${roomType}, ${instructions || 'warm cove lighting, luxury furniture, curtains, wooden accents'}, 8k architectural photography, no text`).slice(0, 260);
+        if (!imageDataUrl) {
+          try {
+            const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackPrompt)}?model=flux&width=768&height=512&nologo=true&seed=${seed}`;
+            const pRes = await fetch(pollUrl, {
+              headers: { 'User-Agent': 'Mozilla/5.0' },
+              signal: AbortSignal.timeout(14000)
+            });
+            if (pRes.ok) {
+              const ctype = pRes.headers.get('content-type') || 'image/jpeg';
+              if (ctype.startsWith('image/')) {
+                const buf = await pRes.arrayBuffer();
+                if (buf.byteLength > 2500) {
+                  imageDataUrl = `data:${ctype.split(';')[0]};base64,${arrayBufferToBase64(buf)}`;
+                  engine = 'AI Vision + 3D Redesign ✓';
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        return jsonRes({
+          imageDataUrl,
+          engine: engine || 'Client Fallback',
+          fallbackPrompt,
+          designNotesHi: designNotesHi || `• ${roomType} की दीवारों पर हल्का क्रीम/वार्म न्यूट्रल पेंट और फॉल्स सीलिंग कोव लाइटिंग लगाएं।\n• ${style} लुक के लिए मुख्य फर्नीचर को दक्षिण/पश्चिम दीवार के साथ व्यवस्थित करें।\n• खिड़की पर डबल-लेयर पर्दे और कोने में एक इंडोर प्लांट व वार्म लैंप रखें।\n• फर्श पर एंटी-स्किड मैट टाइल्स या सॉफ्ट कालीन से कमरा बड़ा और शाही दिखेगा।`
+        });
+      } catch (err) {
+        return jsonRes({ error: 'REDESIGN_FAILED', message: err?.message || 'Redesign failed' }, 500);
       }
     }
 

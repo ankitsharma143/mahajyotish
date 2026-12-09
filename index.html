@@ -2257,12 +2257,19 @@
         <div class="flex flex-wrap gap-3 pt-1">
           <button id="generateHomeDesignBtn" type="button" class="btn-gold px-6 py-3 rounded-xl text-sm font-bold">🏗️ 2D/3D नक्शा, सजावट और रियल AI फोटो बनाएं</button>
           <button id="printHomeDesignPdfBtn" type="button" class="hidden btn-outline-gold px-4 py-3 rounded-xl text-xs font-bold">📄 नक्शा PDF डाउनलोड</button>
+          <button id="hdSpeakReportBtn" type="button" onclick="window.toggleHomeDesignVoice && window.toggleHomeDesignVoice()" class="hidden btn-outline-gold px-4 py-3 rounded-xl text-xs font-bold border-cyan-400/50 text-cyan-200">🔊 हिंदी में सुनें</button>
         </div>
       </div>
 
       <!-- Part C: Generated Results (KPIs + 2D Blueprint + Interactive 3D Canvas + Room Table + AI Architect) -->
       <div id="homeDesignResultWrap" class="hidden space-y-5">
         <div id="hdSummaryKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+
+        <!-- Multi-Floor Switcher Tabs (Ground / 1st / 2nd Floor) -->
+        <div id="hdFloorTabsWrap" class="no-print hidden gold-card rounded-2xl p-3 border border-sky-400/40 flex items-center justify-between flex-wrap gap-2">
+          <div class="text-xs font-bold text-sky-200">🏢 मंजिल चुनें (हर फ्लोर का अलग 2D/3D नक्शा व फोटो):</div>
+          <div id="hdFloorTabsBar" class="flex flex-wrap gap-2"></div>
+        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- 2D Architectural Vastu Blueprint -->
@@ -2318,8 +2325,107 @@
           <div id="hdRoomsDecorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
+        <!-- Real-Time Construction Material & Budget Calculator (BOQ) -->
+        <div id="hdBoqCard" class="gold-card rounded-2xl p-4 sm:p-5 space-y-4 border border-cyan-400/40 bg-gradient-to-br from-slate-950/75 via-indigo-950/40 to-black/70">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-cyan-200">🧱 पूरे मकान का मटेरियल व बजट कैलकुलेटर (Real-Time BOQ)</h3>
+              <p class="text-[11px] text-purple-200/80">सीमेंट, सरिया (TMT), ईंटें, रेत, गिट्टी, टाइल्स, पेंट और कुल निर्माण खर्च का सटीक अनुमान:</p>
+            </div>
+            <div class="no-print flex items-center gap-1.5 text-[11px]" id="hdBoqTierBtns">
+              <button type="button" data-tier="standard" onclick="window.setHdBoqTier('standard')" class="hd-boq-tier px-2.5 py-1 rounded-lg font-bold bg-amber-400 text-black">स्टैंडर्ड (₹1450)</button>
+              <button type="button" data-tier="premium" onclick="window.setHdBoqTier('premium')" class="hd-boq-tier px-2.5 py-1 rounded-lg font-bold bg-black/60 border border-amber-400/35 text-amber-200">प्रीमियम (₹1850)</button>
+              <button type="button" data-tier="luxury" onclick="window.setHdBoqTier('luxury')" class="hd-boq-tier px-2.5 py-1 rounded-lg font-bold bg-black/60 border border-amber-400/35 text-amber-200">लग्ज़री (₹2400)</button>
+            </div>
+          </div>
+          <div id="hdBoqContent" class="space-y-3"></div>
+        </div>
+
         <!-- Real Gemini AI Architect & Budget Suggestion -->
         <div id="hdAiArchitectCard" class="gold-card rounded-2xl p-5 space-y-3 border border-emerald-400/40 bg-gradient-to-br from-emerald-950/35 via-indigo-950/40 to-black/60"></div>
+
+        <!-- Branded MAHAJYOTISH Seal, QR Code & 1-Click UPI/WhatsApp Lead Card (Also included in PDF) -->
+        <div id="hdBrandedLeadCard" class="gold-card rounded-2xl p-4 sm:p-5 border-2 border-amber-400/55 bg-gradient-to-r from-[#1a0d2e] via-[#121633] to-[#0c1a24] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="space-y-2 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-[10px] font-bold text-amber-300">✦ OFFICIAL MAHAJYOTISH ARCHITECT &amp; VASTU REPORT ✦</div>
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-200">MAHAJYOTISH – By Mahaindustries</h3>
+            <p class="text-xs text-purple-100/90"><strong>Pro. Ankit Sharma</strong> • वास्तु, ज्योतिष एवं 3D होम नक्शा विशेषज्ञ • WhatsApp: <strong class="text-emerald-300">7500343487</strong></p>
+            <p class="text-[11px] text-purple-200/80">क्या आप इस प्लॉट का AutoCAD वर्किंग ड्राइंग, बीम-कॉलम स्ट्रक्चर या पर्सनल वास्तु कंसल्टेशन बनवाना चाहते हैं?</p>
+            <div class="no-print flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+              <button id="hdWhatsappLeadBtn" type="button" onclick="window.bookHomeDesignWhatsApp && window.bookHomeDesignWhatsApp()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow">💬 यह नक्शा WhatsApp पर भेजें</button>
+              <button id="hdUpiLeadBtn" type="button" onclick="window.bookHomeDesignUpi && window.bookHomeDesignUpi()" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold">💳 पर्सनल नक्शा / वास्तु बुक करें (₹499)</button>
+            </div>
+          </div>
+          <div class="shrink-0 flex flex-col items-center gap-1.5 bg-white p-2.5 rounded-xl border-2 border-amber-400 shadow-lg">
+            <img id="hdLeadQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https%3A%2F%2Fwa.me%2F917500343487%3Ftext%3DNamaste%2520Ankit%2520Ji%2C%2520mujhe%2520MAHAJYOTISH%2520se%2520Home%2520Design%2520Vastu%2520consult%2520karwana%2520hai" alt="WhatsApp QR" class="w-24 h-24 rounded" />
+            <span class="text-[9px] font-extrabold text-slate-900">स्कैन करें • 7500343487</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part D: Before -> After Real Room Photo AI Redesign (Standalone Tool Inside Home Design) -->
+      <div id="hdRoomRedesignCard" class="no-print gold-card rounded-2xl p-4 sm:p-5 space-y-4 border border-fuchsia-400/45 bg-gradient-to-br from-fuchsia-950/30 via-purple-950/30 to-black/65">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-fuchsia-200">📸 असली कमरे की फोटो से AI री-डिजाइन (Before → After)</h3>
+            <p class="text-[11px] sm:text-xs text-purple-200/85">अपने खाली या पुराने कमरे/किचन की फोटो अपलोड करें — AI उसी कमरे को मॉडर्न व वास्तु अनुसार सजाकर असली फोटो दिखाएगा।</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200">Nano Banana AI</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label for="hdRedesignFile" class="block font-semibold text-amber-200 mb-1">1. कमरे की फोटो चुनें / खींचें</label>
+            <input id="hdRedesignFile" type="file" accept="image/*" class="w-full rounded-xl px-2.5 py-1.5 bg-black/65 border border-fuchsia-400/40 text-purple-100 text-[11px]" />
+          </div>
+          <div>
+            <label for="hdRedesignRoomType" class="block font-semibold text-amber-200 mb-1">2. कमरा कौन-सा है?</label>
+            <select id="hdRedesignRoomType" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="Living Room">ड्राइंग / लिविंग रूम</option>
+              <option value="Modular Kitchen">रसोई (Kitchen)</option>
+              <option value="Bedroom">बेडरूम (Bedroom)</option>
+              <option value="Guest Room">गेस्ट रूम (Guest Room)</option>
+              <option value="Puja Mandir Room">पूजा घर (Puja Room)</option>
+              <option value="Bathroom">बाथरूम (Bathroom)</option>
+              <option value="House Exterior Front">मकान का बाहरी फ्रंट</option>
+            </select>
+          </div>
+          <div>
+            <label for="hdRedesignStyle" class="block font-semibold text-amber-200 mb-1">3. नया स्टाइल चुनें</label>
+            <select id="hdRedesignStyle" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="Modern Indian Luxury">मॉडर्न इंडियन लग्ज़री</option>
+              <option value="Royal Traditional Indian">रॉयल पारंपरिक भारतीय</option>
+              <option value="Minimalist Contemporary">मिनिमलिस्ट व क्लीन</option>
+              <option value="Budget Smart Indian">बजट स्मार्ट भारतीय</option>
+            </select>
+          </div>
+          <div>
+            <label for="hdRedesignNote" class="block font-semibold text-amber-200 mb-1">4. खास पसंद (वैकल्पिक)</label>
+            <input id="hdRedesignNote" type="text" placeholder="जैसे: क्रीम रंग, L-सोफा, चिमनी..." class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="hdRunRedesignBtn" type="button" onclick="window.runRealRoomRedesign && window.runRealRoomRedesign()" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">✨ मेरे कमरे को AI से सजाकर दिखाएं (Before → After)</button>
+          <span id="hdRedesignStatus" class="text-[11px] text-fuchsia-200/90"></span>
+        </div>
+
+        <div id="hdRedesignResultBox" class="hidden space-y-3 pt-1">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl overflow-hidden bg-black/60 border border-purple-400/35">
+              <div class="px-3 py-1.5 bg-purple-950/70 text-[11px] font-bold text-purple-200">📷 BEFORE (आपका मौजूदा कमरा)</div>
+              <img id="hdRedesignBeforeImg" src="" alt="Before Room" class="w-full aspect-[16/10] object-cover" />
+            </div>
+            <div class="rounded-xl overflow-hidden bg-black/60 border border-amber-400/50 relative">
+              <div class="px-3 py-1.5 bg-amber-950/70 flex items-center justify-between text-[11px] font-bold text-amber-200">
+                <span id="hdRedesignAfterLabel">✨ AFTER (AI द्वारा सजाया गया कमरा)</span>
+                <button id="hdRedesignDlBtn" type="button" onclick="window.downloadRedesignPhoto && window.downloadRedesignPhoto()" class="px-2 py-0.5 rounded bg-emerald-600/40 border border-emerald-400/50 text-emerald-100 text-[10px]">⬇️ सेव</button>
+              </div>
+              <div id="hdRedesignAfterFrame" class="w-full aspect-[16/10] flex items-center justify-center bg-black/80"></div>
+            </div>
+          </div>
+          <div id="hdRedesignTipsBox" class="p-3.5 rounded-xl bg-indigo-950/50 border border-fuchsia-400/30 text-xs text-purple-100 whitespace-pre-line leading-relaxed"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -11838,7 +11944,51 @@
           ? `अतिरिक्त ${Math.max(1, beds - 2)} बेडरूम, बड़ी बालकनी और फैमिली लाउंज पहली मंजिल (First Floor) पर बनेंगे।`
           : 'सभी मुख्य कमरे ग्राउंड फ्लोर पर वास्तु अनुसार व्यवस्थित हैं।';
 
-        return { W, L, facing, family, beds, floors, opts, rooms, totalPlotArea, builtUpArea, estCostMinLakh, estCostMaxLakh, firstFloorNote };
+        // Build Multi-Floor Architectural Plans (Ground, First Floor, Second Floor)
+        const floorPlans = [
+          { index: 0, label: 'ग्राउंड फ्लोर (Ground)', shortLabel: 'ग्राउंड फ्लोर', rooms }
+        ];
+        if (floors >= 2) {
+          const ffRooms = [];
+          const addFF = (name, hi, x, y, rw, rh, dir, color, floorCol, kind) => {
+            if (rw < 3 || rh < 3) return;
+            ffRooms.push({ name, hi, x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), w: Number(rw.toFixed(1)), h: Number(rh.toFixed(1)), dir, color, floorCol, kind });
+          };
+          const fRearH = Math.round(L * 0.36);
+          const fMidH = Math.round(L * 0.34);
+          const fFrontH = L - fRearH - fMidH;
+          const fMasterW = Math.round(W * 0.50);
+          const fBathW = Math.max(5, Math.min(8, Math.round(W * 0.16)));
+          const fRightW = W - fMasterW - fBathW;
+          addFF('Master Bedroom', 'फर्स्ट फ्लोर मास्टर बेड', 0, 0, fMasterW, fRearH, 'नैऋत्य (SW)', '#6366f1', '#27244d', 'bed');
+          addFF('Attached Bath', 'अटैच्ड बाथ व ड्रेस', fMasterW, 0, fBathW, fRearH, 'पश्चिम', '#06b6d4', '#163847', 'bath');
+          addFF('Bedroom 2', 'बेडरूम (किड्स/फैमिली)', fMasterW + fBathW, 0, fRightW, fRearH, 'वायव्य (NW)', '#8b5cf6', '#2d204a', 'bed');
+          const fStW = Math.max(7, Math.round(W * 0.24));
+          addFF('Family Lounge', 'फैमिली लाउंज / सिटिंग', 0, fRearH, W - fStW, fMidH, 'ब्रह्मस्थान / मध्य', '#10b981', '#14332a', 'sofa');
+          addFF('Staircase', 'सीढ़ियाँ लॉबी', W - fStW, fRearH, fStW, fMidH, 'दक्षिण / पश्चिम', '#94a3b8', '#242b38', 'stairs');
+          const fBed3W = Math.round(W * 0.52);
+          addFF('Bedroom 3', 'बेडरूम 3 / स्टडी रूम', 0, fRearH + fMidH, fBed3W, fFrontH, 'उत्तर / पूर्व', '#a855f7', '#2f1f47', 'bed');
+          addFF('Balcony & Sit-out', 'बड़ी फ्रंट बालकनी', fBed3W, fRearH + fMidH, W - fBed3W, fFrontH, facing + ' फ्रंट व्यू', '#22c55e', '#173321', 'balcony');
+          floorPlans.push({ index: 1, label: 'पहली मंजिल (1st Floor)', shortLabel: 'पहली मंजिल', rooms: ffRooms });
+        }
+        if (floors >= 3) {
+          const sfRooms = [];
+          const addSF = (name, hi, x, y, rw, rh, dir, color, floorCol, kind) => {
+            if (rw < 3 || rh < 3) return;
+            sfRooms.push({ name, hi, x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), w: Number(rw.toFixed(1)), h: Number(rh.toFixed(1)), dir, color, floorCol, kind });
+          };
+          const sRearH = Math.round(L * 0.40);
+          const sFrontH = L - sRearH;
+          const sSuiteW = Math.round(W * 0.56);
+          const sStW = Math.max(7, Math.round(W * 0.22));
+          addSF('Guest Room', 'टॉप फ्लोर गेस्ट सूइट', 0, 0, sSuiteW, sRearH, 'नैऋत्य / पश्चिम', '#ec4899', '#3d1930', 'bed');
+          addSF('Common Bath', 'कॉमन बाथ व यूटिलिटी', sSuiteW, 0, W - sSuiteW - sStW, sRearH, 'पश्चिम', '#06b6d4', '#163847', 'bath');
+          addSF('Staircase', 'ममटी व सीढ़ियाँ', W - sStW, 0, sStW, sRearH, 'दक्षिण', '#94a3b8', '#242b38', 'stairs');
+          addSF('Terrace Garden', 'ओपन टेरेस गार्डन व सिट-आउट', 0, sRearH, W, sFrontH, facing + ' खुली छत', '#22c55e', '#133322', 'terrace');
+          floorPlans.push({ index: 2, label: 'दूसरी मंजिल (2nd Floor / Terrace)', shortLabel: 'दूसरी मंजिल', rooms: sfRooms });
+        }
+
+        return { W, L, facing, family, beds, floors, opts, rooms, floorPlans, activeFloor: 0, totalPlotArea, builtUpArea, estCostMinLakh, estCostMaxLakh, firstFloorNote };
       }
 
       function render2DBlueprintSvg(plan) {
@@ -12198,6 +12348,39 @@
           essentials: ['हैवी-ड्यूटी पार्किंग टाइल्स', 'EV चार्जिंग पॉइंट', 'बंद शू-रैक', 'वाटरप्रूफ सीलिंग लाइट्स', 'गार्डन प्लांटर व नल', 'CCTV कैमरा पॉइंट'],
           promptFn: (r, plan, style) => `Photorealistic architectural photography of a ${style} Indian house covered car parking porch and small front lawn (${r.w}x${r.h} ft), parked SUV, textured anti-skid stone tiles, sleek wooden shoe cabinet near main entrance door, potted green plants, warm outdoor ceiling lights, ultra detailed 8k architectural photography, no text, no watermark`
         },
+        'Balcony & Sit-out': {
+          icon: '🌿',
+          tagline: 'खुली फ्रंट बालकनी — झूला, चाय की टेबल और ग्रीन वर्टिकल गार्डन',
+          placement: [
+            '🪑 2 वेदर-प्रूफ विकर चेयर व टी-टेबल: सुबह की धूप और शाम की चाय के लिए कोने में।',
+            '🪴 वर्टिकल प्लांटर्स व गमले: रेलिंग के साथ तुलसी, मनी प्लांट और मौसमी फूल।',
+            '💡 वार्म वॉल लैंटर्न व वुडन फ्लोर टाइल्स: ग्लास रेलिंग के साथ वुड-फिनिश एंटी-स्किड टाइल्स।'
+          ],
+          essentials: ['ग्लास/SS रेलिंग', '2 आउटडोर चेयर + कॉफी टेबल', 'झूला (Swing Chair)', 'वर्टिकल प्लांटर्स', 'वाटरप्रूफ वॉल लाइट्स'],
+          promptFn: (r, plan, style) => `Photorealistic architectural photography of a ${style} Indian home wide front balcony (${r.w}x${r.h} ft), toughened glass railing, cozy rattan swing chair and two coffee chairs, lush potted green plants and vertical garden wall, wood-finish tiles, warm golden hour sunset lighting, ultra detailed 8k photography, no text, no watermark`
+        },
+        'Family Lounge': {
+          icon: '🛋️',
+          tagline: 'पहली मंजिल का फैमिली लाउंज — टीवी, इनडोर गेम्स और आरामदायक सिटिंग',
+          placement: [
+            '🛋️ आरामदायक सेक्शनल सोफा या रीक्लाइनर: परिवार के साथ मूवी व बातचीत के लिए।',
+            '📚 बुकशेल्फ व मिनी कॉफी कॉर्नर: एक कोने में किताबें व चाय/कॉफी कैबिनेट।',
+            '✨ सॉफ्ट कोव लाइट व पेस्टल दीवारें: शांत और हवादार माहौल।'
+          ],
+          essentials: ['सेक्शनल सोफा / रीक्लाइनर', 'कॉफी टेबल', 'बुकशेल्फ व टीवी यूनिट', 'सॉफ्ट रग (कालीन)', 'AC व कोव लाइट्स'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a cozy ${style} Indian first-floor family lounge (${r.w}x${r.h} ft), plush sectional sofa, soft area rug, modern bookshelf and TV wall, warm ambient recessed lighting, indoor plants, bright airy hall, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Terrace Garden': {
+          icon: '🪴',
+          tagline: 'ओपन टेरेस गार्डन व रूफटॉप सिट-आउट — पेर्गोला, लॉन और सोलर ज़ोन',
+          placement: [
+            '⛺ वुडन पेर्गोला व आउटडोर सिटिंग: शाम के परिवारिक समय के लिए छांव वाला सिट-आउट।',
+            '🌿 आर्टिफिशियल ग्रास व प्लांटर बॉर्डर: चारों तरफ़ हरे गमले और हल्की वॉटरप्रूफिंग।',
+            '☀️ सोलर पैनल व वाटर टैंक: दक्षिण-पश्चिम ऊँचे हिस्से में टंकी और सोलर पैनल।'
+          ],
+          essentials: ['वुडन पेर्गोला शेड', 'आउटडोर सोफा सेट', 'आर्टिफिशियल टर्फ ग्रास', 'स्ट्रिंग फेयरी लाइट्स', 'वाटरप्रूफिंग कोटिंग', 'सोलर पैनल ज़ोन'],
+          promptFn: (r, plan, style) => `Photorealistic architectural photography of a luxury ${style} Indian rooftop terrace garden (${r.w}x${r.h} ft), wooden pergola gazebo with cozy outdoor sofa seating, lush potted plants and green turf grass, warm hanging string lights at twilight, modern parapet wall, ultra detailed 8k photography, no text, no watermark`
+        },
         'Staircase': {
           icon: '🪜',
           tagline: 'वास्तु अनुकूल क्लॉकवाइज़ सीढ़ियाँ — सुरक्षित रेलिंग और अंडर-स्टेयर स्टोरेज',
@@ -12458,12 +12641,332 @@
         });
       }
 
+
+      let hdBoqTier = 'standard';
+
+      window.setHdBoqTier = function(tier) {
+        hdBoqTier = tier || 'standard';
+        document.querySelectorAll('.hd-boq-tier').forEach((b) => {
+          const active = b.dataset.tier === hdBoqTier;
+          b.className = active
+            ? 'hd-boq-tier px-2.5 py-1 rounded-lg font-bold bg-amber-400 text-black'
+            : 'hd-boq-tier px-2.5 py-1 rounded-lg font-bold bg-black/60 border border-amber-400/35 text-amber-200';
+        });
+        if (hdCurrentPlan) renderHdBoq(hdCurrentPlan);
+      };
+
+      function renderHdBoq(plan) {
+        const box = el('hdBoqContent');
+        if (!box || !plan) return;
+        const rateMap = { standard: 1450, premium: 1850, luxury: 2400 };
+        const labelMap = { standard: 'स्टैंडर्ड क्वालिटी', premium: 'प्रीमियम क्वालिटी', luxury: 'लग्ज़री फिनिश' };
+        const rate = rateMap[hdBoqTier] || 1450;
+        const area = plan.builtUpArea;
+        const totalRs = area * rate;
+        const totalLakh = (totalRs / 100000).toFixed(2);
+
+        const cementBags = Math.round(area * 0.42);
+        const steelKg = Math.round(area * 3.8);
+        const steelTons = (steelKg / 1000).toFixed(2);
+        const bricks = Math.round(area * 8.5);
+        const sandCft = Math.round(area * 1.8);
+        const aggCft = Math.round(area * 1.35);
+        const tilesSqft = Math.round(area * 1.15);
+        const paintLtr = Math.round(area * 0.18);
+
+        const cStructure = ((totalRs * 0.44) / 100000).toFixed(2);
+        const cFinishing = ((totalRs * 0.24) / 100000).toFixed(2);
+        const cPlumbElec = ((totalRs * 0.14) / 100000).toFixed(2);
+        const cLabour = ((totalRs * 0.18) / 100000).toFixed(2);
+
+        box.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-black/50 border border-cyan-400/30"><div class="text-[10px] text-cyan-200">🧱 सीमेंट (Cement)</div><div class="text-base font-extrabold text-amber-200">${cementBags.toLocaleString('en-IN')} बोरियाँ</div><div class="text-[10px] text-purple-200/75">50 kg प्रति बोरी</div></div>
+            <div class="p-3 rounded-xl bg-black/50 border border-cyan-400/30"><div class="text-[10px] text-cyan-200">🔩 सरिया (TMT Steel)</div><div class="text-base font-extrabold text-amber-200">${steelTons} टन</div><div class="text-[10px] text-purple-200/75">${steelKg.toLocaleString('en-IN')} किग्रा</div></div>
+            <div class="p-3 rounded-xl bg-black/50 border border-cyan-400/30"><div class="text-[10px] text-cyan-200">🧱 ईंटें (Red/AAC Bricks)</div><div class="text-base font-extrabold text-amber-200">${bricks.toLocaleString('en-IN')} नग</div><div class="text-[10px] text-purple-200/75">9" बाहरी + 4.5" अंदर</div></div>
+            <div class="p-3 rounded-xl bg-black/50 border border-cyan-400/30"><div class="text-[10px] text-cyan-200">⏳ रेत व गिट्टी</div><div class="text-sm font-extrabold text-amber-200">${sandCft.toLocaleString('en-IN')} / ${aggCft.toLocaleString('en-IN')}</div><div class="text-[10px] text-purple-200/75">रेत / गिट्टी (CFT)</div></div>
+            <div class="p-3 rounded-xl bg-black/50 border border-purple-400/25"><div class="text-[10px] text-purple-200">⬜ टाइल्स व मार्बल</div><div class="text-base font-extrabold text-sky-200">${tilesSqft.toLocaleString('en-IN')} Sq.ft</div></div>
+            <div class="p-3 rounded-xl bg-black/50 border border-purple-400/25"><div class="text-[10px] text-purple-200">🎨 पेंट व पुट्टी</div><div class="text-base font-extrabold text-sky-200">${paintLtr.toLocaleString('en-IN')} लीटर</div></div>
+            <div class="p-3 rounded-xl bg-emerald-950/55 border border-emerald-400/45 col-span-2 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-emerald-200">💰 कुल अनुमानित बजट (${labelMap[hdBoqTier]})</div>
+                <div class="text-lg sm:text-xl font-extrabold text-emerald-300">₹${totalLakh} लाख</div>
+              </div>
+              <div class="text-right text-[10px] text-purple-100/90 space-y-0.5">
+                <div>स्ट्रक्चर: ₹${cStructure}L • मज़दूरी: ₹${cLabour}L</div>
+                <div>फिनिशिंग: ₹${cFinishing}L • प्लंबिंग/बिजली: ₹${cPlumbElec}L</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      window.switchHomeDesignFloor = function(floorIdx) {
+        if (!hdCurrentPlan || !Array.isArray(hdCurrentPlan.floorPlans)) return;
+        const fp = hdCurrentPlan.floorPlans[floorIdx] || hdCurrentPlan.floorPlans[0];
+        hdCurrentPlan.activeFloor = fp.index;
+        hdCurrentPlan.rooms = fp.rooms;
+
+        // Update tab styles
+        document.querySelectorAll('.hd-floor-tab').forEach((btn) => {
+          const active = Number(btn.dataset.fidx) === fp.index;
+          btn.className = active
+            ? 'hd-floor-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-black shadow'
+            : 'hd-floor-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-black/60 border border-sky-400/35 text-sky-200';
+        });
+
+        if (el('hd2dDimsBadge')) el('hd2dDimsBadge').textContent = `${fp.shortLabel} • ${hdCurrentPlan.W}' × ${hdCurrentPlan.L}' (${hdCurrentPlan.facing})`;
+        render2DBlueprintSvg(hdCurrentPlan);
+        render3DHouseCanvas();
+        renderHdRoomScheduleTable(hdCurrentPlan, fp.label);
+        renderHomeRoomsDecorAndPhotos(hdCurrentPlan);
+      };
+
+      function renderHdRoomScheduleTable(plan, floorTitle) {
+        if (!el('hdRoomScheduleTable')) return;
+        el('hdRoomScheduleTable').innerHTML = `
+          <div class="text-[11px] font-bold text-cyan-200 mb-2">🏢 वर्तमान नक्शा: ${escapeHtml(floorTitle || 'ग्राउंड फ्लोर')}</div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-amber-400/30 text-amber-300">
+                <th class="py-2 pr-3">कमरा / हिस्सा</th>
+                <th class="py-2 pr-3">जेनुइन साइज (फीट)</th>
+                <th class="py-2 pr-3">क्षेत्रफल (Sq.ft)</th>
+                <th class="py-2">वास्तु दिशा</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-purple-400/15 text-purple-100">
+              ${plan.rooms.map((r) => `
+                <tr>
+                  <td class="py-2 pr-3 font-bold text-amber-200">${escapeHtml(r.hi)}</td>
+                  <td class="py-2 pr-3 font-mono text-cyan-200">${r.w}' × ${r.h}'</td>
+                  <td class="py-2 pr-3">${Math.round(r.w * r.h)} Sq.ft</td>
+                  <td class="py-2 text-emerald-200">${escapeHtml(r.dir)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <p class="text-[11px] text-sky-200/90 pt-2">📌 ${escapeHtml(plan.firstFloorNote)}</p>
+        `;
+      }
+
+      // --- Branded WhatsApp & UPI Lead Booking for Home Design ---
+      window.bookHomeDesignWhatsApp = function() {
+        const p = hdCurrentPlan;
+        const msg = p
+          ? `नमस्ते Ankit Sharma जी (MAHAJYOTISH), मैंने ऐप में अपना ${p.W}'×${p.L}' (${p.totalPlotArea} Sq.ft, ${p.facing} मुखी, ${p.floors} मंजिल, ${p.beds} BHK) मकान का 2D/3D वास्तु नक्शा बनाया है। अनुमानित बजट ₹${p.estCostMinLakh}–₹${p.estCostMaxLakh} लाख है। मुझे इसका फाइनल वर्किंग नक्शा व पर्सनल वास्तु सलाह चाहिए।`
+          : 'नमस्ते Ankit Sharma जी (MAHAJYOTISH), मुझे अपने मकान का वास्तु व 3D होम डिजाइन बनवाना है।';
+        window.open(`https://wa.me/917500343487?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      };
+
+      window.bookHomeDesignUpi = function() {
+        const upiUrl = 'upi://pay?pa=7500343487@ybl&pn=MAHAJYOTISH%20Ankit%20Sharma&am=499&cu=INR&tn=MAHAJYOTISH%20Home%20Vastu%20Consult';
+        const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent || '');
+        if (isMobile) {
+          window.location.href = upiUrl;
+          setTimeout(() => window.bookHomeDesignWhatsApp(), 1800);
+        } else {
+          window.bookHomeDesignWhatsApp();
+        }
+      };
+
+      // --- Before -> After Real Room Photo AI Redesign ---
+      let hdRedesignResultUrl = '';
+      window.downloadRedesignPhoto = function() {
+        if (!hdRedesignResultUrl) return;
+        const a = document.createElement('a');
+        a.href = hdRedesignResultUrl;
+        a.target = '_blank';
+        a.download = 'MAHAJYOTISH_AI_Room_Redesign.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+
+      window.runRealRoomRedesign = async function() {
+        const fileInput = el('hdRedesignFile');
+        const statusEl = el('hdRedesignStatus');
+        const btn = el('hdRunRedesignBtn');
+        const resBox = el('hdRedesignResultBox');
+        const beforeImg = el('hdRedesignBeforeImg');
+        const afterFrame = el('hdRedesignAfterFrame');
+        const tipsBox = el('hdRedesignTipsBox');
+        const afterLabel = el('hdRedesignAfterLabel');
+
+        const file = fileInput?.files?.[0];
+        if (!file) {
+          if (statusEl) statusEl.textContent = '⚠️ कृपया पहले अपने कमरे की एक फोटो चुनें।';
+          return;
+        }
+
+        const roomType = el('hdRedesignRoomType')?.value || 'Living Room';
+        const style = el('hdRedesignStyle')?.value || 'Modern Indian Luxury';
+        const instructions = (el('hdRedesignNote')?.value || '').trim();
+
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ AI कमरे को सजा रहा है...'; }
+        if (statusEl) statusEl.textContent = 'फोटो स्कैन की जा रही है...';
+
+        // Compress uploaded photo to max 1024px JPEG so upload is fast on mobile
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 1024;
+              const sc = Math.min(1, maxSide / Math.max(img.width, img.height));
+              const c = document.createElement('canvas');
+              c.width = Math.round(img.width * sc);
+              c.height = Math.round(img.height * sc);
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL('image/jpeg', 0.84));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        if (beforeImg) beforeImg.src = dataUrl;
+        if (resBox) resBox.classList.remove('hidden');
+        if (afterFrame) {
+          afterFrame.innerHTML = `<div class="flex flex-col items-center gap-2 p-4 text-center"><span class="w-7 h-7 border-2 border-fuchsia-400/30 border-t-amber-300 rounded-full animate-spin inline-block"></span><div class="text-xs font-bold text-amber-200">✨ Nano Banana AI आपके ${escapeHtml(roomType)} का नया इंटीरियर बना रहा है...</div></div>`;
+        }
+        if (tipsBox) tipsBox.textContent = '⏳ वास्तु व इंटीरियर सजावट के सुझाव तैयार हो रहे हैं...';
+
+        const seed = Math.floor(Math.random() * 899999 + 100000);
+        let finalImgUrl = '';
+        let engineLabel = '✨ AFTER (AI द्वारा सजाया गया कमरा)';
+        let fallbackPrompt = `Photorealistic interior architectural makeover of a ${style} Indian ${roomType}, ${instructions || 'warm cove lighting, luxury furniture, curtains, wooden accents'}, 8k architectural photography, no text`;
+
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const resp = await fetch(`${base}/api/room-redesign`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              imageBase64: dataUrl,
+              mimeType: 'image/jpeg',
+              roomType,
+              style,
+              instructions,
+              seed
+            })
+          });
+          if (resp.ok) {
+            const j = await resp.json();
+            if (j.designNotesHi && tipsBox) tipsBox.textContent = `🎨 आपके ${roomType} के लिए AI सजावट व वास्तु गाइड:\n\n${j.designNotesHi}`;
+            if (j.fallbackPrompt) fallbackPrompt = j.fallbackPrompt;
+            if (j.imageDataUrl) {
+              finalImgUrl = j.imageDataUrl;
+              engineLabel = `✨ AFTER (${j.engine || 'AI Redesign'})`;
+            }
+          }
+        } catch (_) {}
+
+        if (!finalImgUrl) {
+          const directUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackPrompt)}?width=768&height=512&nologo=true&model=flux&seed=${seed}`;
+          finalImgUrl = directUrl;
+          engineLabel = '✨ AFTER (Real AI Interior Redesign)';
+        }
+
+        hdRedesignResultUrl = finalImgUrl;
+        if (afterLabel) afterLabel.textContent = engineLabel;
+        if (afterFrame) {
+          afterFrame.innerHTML = `<img src="${finalImgUrl}" alt="After AI Redesign" class="w-full h-full object-cover" />`;
+        }
+        if (statusEl) statusEl.textContent = '✅ आपका AI री-डिजाइन तैयार है!';
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 फिर से नया AI डिजाइन बनाएं'; }
+      };
+
+      // --- Global AI Hindi Voice Reader (Web Speech API) ---
+      let mjSpeakingActive = false;
+
+      function updateVoiceUiState(isSpeaking) {
+        mjSpeakingActive = isSpeaking;
+        const gIcon = el('mjVoiceIcon');
+        const gLbl = el('mjVoiceLabel');
+        const hdBtn = el('hdSpeakReportBtn');
+        if (gIcon) gIcon.textContent = isSpeaking ? '⏹️' : '🔊';
+        if (gLbl) gLbl.textContent = isSpeaking ? 'आवाज़ रोकें' : 'रिपोर्ट सुनें';
+        if (hdBtn) hdBtn.textContent = isSpeaking ? '⏹️ ऑडियो रोकें' : '🔊 हिंदी में सुनें';
+      }
+
+      function speakHindiText(text) {
+        if (!('speechSynthesis' in window)) {
+          alert('आपके ब्राउज़र में वॉइस रीडर सपोर्ट उपलब्ध नहीं है।');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const clean = String(text || '').replace(/[#*_`~<>|•]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 2200);
+        if (!clean) return;
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'hi-IN';
+        utter.rate = 0.96;
+        utter.pitch = 1.0;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const hiVoice = voices.find((v) => /hi[-_]?IN/i.test(v.lang)) || voices.find((v) => /en[-_]?IN/i.test(v.lang));
+        if (hiVoice) utter.voice = hiVoice;
+        utter.onstart = () => updateVoiceUiState(true);
+        utter.onend = () => updateVoiceUiState(false);
+        utter.onerror = () => updateVoiceUiState(false);
+        updateVoiceUiState(true);
+        window.speechSynthesis.speak(utter);
+      }
+
+      window.toggleHomeDesignVoice = function() {
+        if (mjSpeakingActive) {
+          window.speechSynthesis && window.speechSynthesis.cancel();
+          updateVoiceUiState(false);
+          return;
+        }
+        const p = hdCurrentPlan;
+        if (!p) return;
+        const roomsLine = p.rooms.map((r) => `${r.hi} ${r.w} बाय ${r.h} फीट ${r.dir} दिशा में`).join(', ');
+        const speech = `नमस्ते, महाज्योतिष वास्तु आर्किटेक्ट में आपका स्वागत है। आपका प्लॉट ${p.W} बाय ${p.L} फीट यानी ${p.totalPlotArea} वर्ग फीट का है, जो ${p.facing} मुखी है। ${p.floors} मंजिल के लिए कुल निर्माण क्षेत्र ${p.builtUpArea} वर्ग फीट और अनुमानित बजट ${p.estCostMinLakh} से ${p.estCostMaxLakh} लाख रुपये है। प्रमुख कमरे इस प्रकार हैं: ${roomsLine}। ${p.firstFloorNote}`;
+        speakHindiText(speech);
+      };
+
+      window.toggleGlobalHindiVoice = function() {
+        if (mjSpeakingActive) {
+          window.speechSynthesis && window.speechSynthesis.cancel();
+          updateVoiceUiState(false);
+          return;
+        }
+        // If Home Design is visible and has a plan, read Home Design nicely
+        const hdView = el('homeDesignView');
+        if (hdView && !hdView.classList.contains('hidden') && hdCurrentPlan) {
+          window.toggleHomeDesignVoice();
+          return;
+        }
+        // Otherwise find the currently visible main <section> and read its readable report text
+        const visibleSec = Array.from(document.querySelectorAll('main > section')).find((s) => !s.classList.contains('hidden'));
+        const rawText = visibleSec ? visibleSec.innerText : document.body.innerText;
+        speakHindiText(rawText || 'नमस्ते, महाज्योतिष ऐप में आपका स्वागत है। कृपया पहले कोई रिपोर्ट या नक्शा तैयार करें।');
+      };
+
       async function generateHomeDesign() {
         const plan = buildVastuFloorplanData();
         hdCurrentPlan = plan;
         el('homeDesignResultWrap')?.classList.remove('hidden');
         el('printHomeDesignPdfBtn')?.classList.remove('hidden');
-        if (el('hd2dDimsBadge')) el('hd2dDimsBadge').textContent = `${plan.W}' × ${plan.L}' (${plan.totalPlotArea.toLocaleString('en-IN')} Sq.ft • ${plan.facing})`;
+        el('hdSpeakReportBtn')?.classList.remove('hidden');
+        if (el('hd2dDimsBadge')) el('hd2dDimsBadge').textContent = `ग्राउंड फ्लोर • ${plan.W}' × ${plan.L}' (${plan.totalPlotArea.toLocaleString('en-IN')} Sq.ft • ${plan.facing})`;
+
+        // Render Multi-Floor Switcher Tabs
+        const fWrap = el('hdFloorTabsWrap');
+        const fBar = el('hdFloorTabsBar');
+        if (fWrap && fBar) {
+          if (plan.floorPlans && plan.floorPlans.length > 1) {
+            fWrap.classList.remove('hidden');
+            fBar.innerHTML = plan.floorPlans.map((fp) => `
+              <button type="button" data-fidx="${fp.index}" onclick="window.switchHomeDesignFloor(${fp.index})" class="hd-floor-tab px-3 py-1.5 rounded-xl text-xs font-bold ${fp.index === 0 ? 'bg-amber-400 text-black shadow' : 'bg-black/60 border border-sky-400/35 text-sky-200'}">${escapeHtml(fp.label)}</button>
+            `).join('');
+          } else {
+            fWrap.classList.add('hidden');
+          }
+        }
+        renderHdBoq(plan);
 
         if (el('hdSummaryKpis')) {
           el('hdSummaryKpis').innerHTML = `
@@ -13384,7 +13887,15 @@
             setTimeout(() => URL.revokeObjectURL(url), 5000);
             showToast(`✓ ${currentPdfFilename} डाउनलोड हो गया!`);
           } else if (currentPdfSourceEl) {
-            const txtHtml = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${escapeHtml(currentPdfFilename)}</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h2>MAHAJYOTISH Report</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(currentPdfSourceEl.innerText)}</pre></body></html>`;
+            const txtHtml = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${escapeHtml(currentPdfFilename)}</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h2>MAHAJYOTISH Report</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(currentPdfSourceEl.innerText)}</pre>
+  <!-- Floating Global AI Hindi Voice Reader (Works on Kundli, Palm, Vastu, Home Design & All Reports) -->
+  <div id="mjGlobalVoiceDock" class="no-print fixed bottom-4 right-4 z-[65] flex items-center gap-2">
+    <button id="mjGlobalVoiceBtn" type="button" onclick="window.toggleGlobalHindiVoice && window.toggleGlobalHindiVoice()" class="px-3.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-900 via-purple-900 to-amber-700 border border-amber-400/65 text-amber-100 text-xs font-bold shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform">
+      <span id="mjVoiceIcon">🔊</span>
+      <span id="mjVoiceLabel">रिपोर्ट सुनें</span>
+    </button>
+  </div>
+</body></html>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
