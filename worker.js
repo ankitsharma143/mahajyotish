@@ -390,6 +390,14 @@ Return ONLY valid JSON with keys:
 - potential_friction (2-3 sentences on where misunderstandings can happen and how to avoid them)
 - marriage_future (3 sentences on long-term stability & marriage potential)
 - couple_tips (array of 3 specific practical tips/remedies for this exact pair)`;
+        } else if (mode === 'home_design') {
+          prompt = `You are a Senior Indian Vastu Architect & Civil Engineer. Based strictly on this plot size, facing, family size, and selected rooms, write a practical, genuine Hindi/English architectural recommendation in ${targetLang}:
+${JSON.stringify(data).slice(0, 4500)}
+Return ONLY valid JSON with keys:
+- layout_summary (3-4 sentences explaining why each room is placed in its exact Vastu direction for this facing & family count)
+- room_size_advice (3 sentences verifying whether the plot fits all rooms on Ground Floor or if a 1st Floor/Duplex is smarter, with ventilation & sunlight tips)
+- vastu_highlights (array of 4 concise Vastu placement points for Kitchen, Puja, Master Bedroom, Guest Room/Hall)
+- construction_budget_tip (2-3 sentences giving realistic Indian construction cost estimate range per sq.ft. and smart material/pillar tips)`;
         } else {
           return jsonRes({ error: 'INVALID_MODE', message: 'Unsupported mode.' }, 400);
         }
@@ -610,6 +618,73 @@ Return ONLY valid JSON with keys:
         return jsonRes(parsed);
       } catch (err) {
         return jsonRes({ error: 'VASTU_MAP_FAILED', message: err?.message || 'Vastu map scan failed.' }, 500);
+      }
+    }
+
+    // 6d. Real AI Photorealistic Home Room Interior & 3D Exterior Image Generator
+    if (path === '/api/home-room-image' && request.method === 'POST') {
+      try {
+        const body = await request.json().catch(() => ({}));
+        const promptEn = String(body.promptEn || '').trim() || 'Photorealistic modern luxury Indian home living room interior design, warm ambient lighting, sofa, dining area, architectural photography 8k';
+        const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
+        const fullPrompt = `${promptEn}, photorealistic architectural interior photography, ultra detailed modern Indian home decor, natural daylight and warm cove lighting, realistic furniture placement, magazine quality, no text, no watermark`;
+
+        // Tier 1: Gemini Native Image Generation (if available on user's API key)
+        if (apiKey) {
+          const imgModels = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
+          for (const im of imgModels) {
+            try {
+              const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const res = await fetch(ep, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
+                  generationConfig: { responseModalities: ['IMAGE'] }
+                }),
+                signal: AbortSignal.timeout(9000)
+              });
+              if (res.ok) {
+                const j = await res.json();
+                const parts = j?.candidates?.[0]?.content?.parts || [];
+                const imgPart = parts.find((p) => p?.inlineData?.data);
+                if (imgPart) {
+                  const mime = imgPart.inlineData.mimeType || 'image/png';
+                  return jsonRes({
+                    imageDataUrl: `data:${mime};base64,${imgPart.inlineData.data}`,
+                    engine: 'Gemini AI Image ✓'
+                  });
+                }
+              }
+            } catch (_) {}
+          }
+        }
+
+        // Tier 2: Fast Photorealistic Flux Diffusion Render
+        try {
+          const shortPrompt = promptEn.slice(0, 210) + ', photorealistic Indian home interior design, warm lighting, architectural photography, no text';
+          const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(shortPrompt)}?model=flux&width=768&height=512&nologo=true&seed=${seed}`;
+          const pRes = await fetch(pollUrl, {
+            headers: { 'User-Agent': 'Mozilla/5.0' },
+            signal: AbortSignal.timeout(14000)
+          });
+          if (pRes.ok) {
+            const ctype = pRes.headers.get('content-type') || 'image/jpeg';
+            if (ctype.startsWith('image/')) {
+              const buf = await pRes.arrayBuffer();
+              if (buf.byteLength > 2500) {
+                return jsonRes({
+                  imageDataUrl: `data:${ctype.split(';')[0]};base64,${arrayBufferToBase64(buf)}`,
+                  engine: 'Real AI 3D Render ✓'
+                });
+              }
+            }
+          }
+        } catch (_) {}
+
+        return jsonRes({ error: 'ROOM_IMAGE_BUSY', message: 'Image server busy, client fallback will load directly.' }, 503);
+      } catch (err) {
+        return jsonRes({ error: 'ROOM_IMAGE_FAILED', message: err?.message || 'Room image failed.' }, 500);
       }
     }
 

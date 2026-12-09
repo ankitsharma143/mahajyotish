@@ -2225,6 +2225,14 @@
               <option value="3">3 मंजिल (G+2)</option>
             </select>
           </div>
+          <div>
+            <label for="hdInteriorStyle" class="block font-semibold text-amber-200 mb-1">इंटीरियर स्टाइल (Decoration)</label>
+            <select id="hdInteriorStyle" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="Modern Indian Luxury" selected>मॉडर्न इंडियन लग्ज़री (Luxury)</option>
+              <option value="Royal Traditional Indian">रॉयल पारंपरिक भारतीय (Royal)</option>
+              <option value="Minimalist Contemporary">मिनिमलिस्ट मॉडर्न (Clean & Simple)</option>
+            </select>
+          </div>
         </div>
 
         <div id="hdFamilyAutoHint" class="p-2.5 rounded-xl bg-sky-950/40 border border-sky-400/30 text-xs text-sky-100"></div>
@@ -2247,7 +2255,7 @@
         </div>
 
         <div class="flex flex-wrap gap-3 pt-1">
-          <button id="generateHomeDesignBtn" type="button" class="btn-gold px-6 py-3 rounded-xl text-sm font-bold">🏗️ 2D नक्शा और 3D मकान तैयार करें</button>
+          <button id="generateHomeDesignBtn" type="button" class="btn-gold px-6 py-3 rounded-xl text-sm font-bold">🏗️ 2D/3D नक्शा, सजावट और रियल AI फोटो बनाएं</button>
           <button id="printHomeDesignPdfBtn" type="button" class="hidden btn-outline-gold px-4 py-3 rounded-xl text-xs font-bold">📄 नक्शा PDF डाउनलोड</button>
         </div>
       </div>
@@ -2296,6 +2304,18 @@
         <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-amber-400/35">
           <h3 class="text-sm sm:text-base font-bold text-amber-200">📋 हर कमरे का जेनुइन साइज, वास्तु दिशा और निर्माण विवरण</h3>
           <div id="hdRoomScheduleTable" class="overflow-x-auto text-xs"></div>
+        </div>
+
+        <!-- Room-by-Room Interior Decoration, Essential Items & Real AI Photorealistic Room Gallery -->
+        <div id="hdRoomsDecorSection" class="gold-card rounded-2xl p-4 sm:p-5 space-y-4 border border-pink-400/40 bg-gradient-to-br from-purple-950/35 via-indigo-950/30 to-black/60">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-amber-200">🖼️ सभी कमरों की रियल AI फोटो, अंदरूनी सजावट व ज़रूरी सामान</h3>
+              <p class="text-[11px] sm:text-xs text-purple-200/85 mt-0.5">हर कमरे में कौन-सी चीज़ कहाँ रखनी है (वास्तु सहित), कौन-सा सामान ज़रूरी है और कमरा अंदर से असली में कैसा दिखेगा — नीचे देखें:</p>
+            </div>
+            <button id="hdGenerateAllRoomImgsBtn" type="button" onclick="window.generateAllHomeRoomImages && window.generateAllHomeRoomImages()" class="no-print btn-gold px-4 py-2 rounded-xl text-xs font-bold shrink-0">✨ सभी कमरों की रियल AI फोटो बनाएं</button>
+          </div>
+          <div id="hdRoomsDecorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
         <!-- Real Gemini AI Architect & Budget Suggestion -->
@@ -12021,6 +12041,423 @@
         }
       }
 
+
+      const ROOM_DECOR_GUIDE = {
+        'Exterior Front': {
+          icon: '🏡',
+          tagline: 'आधुनिक भारतीय घर का बाहरी 3D लुक, फ्रंट एलिवेशन व मुख्य द्वार',
+          placement: [
+            '🚪 मुख्य द्वार (Main Gate): वास्तु अनुसार चुनी हुई दिशा में मजबूत वुडन/मेटल गेट और नेम-प्लेट।',
+            '🌿 फ्रंट बालकनी व ग्लास रेलिंग: ऊपरी मंजिल पर टफन्ड ग्लास रेलिंग और इनडोर/आउटडोर प्लांटर्स।',
+            '💡 वार्म फसाड लाइटिंग: पिलर और छज्जे पर वार्म LED स्पॉटलाइट्स से रात में शाही लुक।',
+            '🪵 टेक्सचर व वुडन क्लैडिंग: सामने की दीवार पर क्रीम/बेज पेंट के साथ वुडन स्ट्रिप्स व स्टोन क्लैडिंग।'
+          ],
+          essentials: ['मजबूत मुख्य गेट', 'ग्लास बालकनी रेलिंग', 'LED फसाड लाइट्स', 'नेम प्लेट व घंटी', 'पार्किंग टाइल्स', 'लॉन प्लांटर्स'],
+          promptFn: (r, plan, style) => `Photorealistic exterior architectural photography of a ${style} ${plan.floors}-story Indian house front elevation on a ${plan.W}x${plan.L} ft ${plan.facing}-facing plot, wooden cladding accents, glass balcony railings, warm facade LED lighting, lush small front garden, car porch, blue sky golden hour, ultra detailed 8k architectural render, no text, no watermark`
+        },
+        'Vastu Kitchen': {
+          icon: '🔥',
+          tagline: 'आग्नेय कोण (SE) मॉड्यूलर रसोई — गैस, सिंक, फ्रिज और चिमनी का सटीक स्थान',
+          placement: [
+            '🔥 गैस चूल्हा / हॉब: आग्नेय कोण (दक्षिण-पूर्व) के ग्रेनाइट स्लैब पर रखें ताकि खाना बनाते समय मुख पूर्व दिशा की ओर रहे।',
+            '🚰 सिंक व RO वॉटर प्यूरीफायर: ईशान कोण (उत्तर-पूर्व) में, गैस चूल्हे से कम से कम 3–4 फीट दूर रखें।',
+            '❄️ फ्रिज (Refrigerator): पश्चिम या दक्षिण-पश्चिम कोने में, दीवार से 4 इंच जगह छोड़कर रखें।',
+            '💨 इलेक्ट्रिक चिमनी व एग्जॉस्ट: गैस चूल्हे के ठीक ऊपर (2.5 फीट ऊँचाई पर) ऑटो-क्लीन चिमनी लगाएं।',
+            '🗄️ मॉड्यूलर कैबिनेट व राशन स्टोरेज: दक्षिण और पश्चिम दीवारों पर भारी अलमारी, मसाला पुल-आउट व क्रॉकरी यूनिट।'
+          ],
+          essentials: ['4-बर्नर गैस हॉब', 'ऑटो-क्लीन चिमनी', 'स्टेनलेस स्टील सिंक', 'RO वॉटर प्यूरीफायर', 'डबल-डोर फ्रिज', 'मॉड्यूलर दराज़ व मसाला रैक', 'माइक्रोवेव/मिक्सर पॉइंट'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a ${style} Indian modular kitchen (${r.w}x${r.h} ft, Vastu South-East layout), sleek L-shaped granite countertop, built-in 4-burner gas hob with modern chimney, separate stainless steel sink corner, double-door refrigerator on opposite wall, upper and lower glossy wood-and-cream cabinets, warm under-cabinet LED strip lighting, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Guest Room': {
+          icon: '🛏️',
+          tagline: 'मेहमानों के लिए आरामदायक व शानदार गेस्ट रूम — अंदर का पूरा लेआउट',
+          placement: [
+            '🛏️ क्वीन साइज़ बेड: दक्षिण या पश्चिम दीवार से सटाकर रखें ताकि मेहमान का सिरहाना दक्षिण या पूर्व दिशा में रहे।',
+            '🪑 2 आरामदायक चेयर व कॉफी टेबल: खिड़की के पास प्राकृतिक रोशनी वाले कोने में बैठने की व्यवस्था।',
+            '🚪 स्लाइडिंग वार्डरोब व लगेज रैक: दक्षिण-पश्चिम दीवार पर ताकि मेहमान का सूटकेस व कपड़े व्यवस्थित रहें।',
+            '📺 स्मार्ट TV व साइड टेबल: बेड के सामने की दीवार पर 43-इंच TV और बेड के दोनों तरफ़ लैंप व चार्जिंग पॉइंट।',
+            '🪟 डबल-लेयर पर्दे व वॉल आर्ट: हल्के पेस्टल/क्रीम रंग की दीवारें, इंडोर प्लांट और उत्तर/पूर्व दीवार पर शीशा।'
+          ],
+          essentials: ['क्वीन साइज़ बेड + ऑर्थो गद्दा', '2 बेडसाइड टेबल व लैंप', 'वार्डरोब व लगेज स्टैंड', '2 एक्सेंट चेयर + कॉफी टेबल', '43" स्मार्ट TV', 'स्प्लिट AC व डबल पर्दे'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a welcoming ${style} Indian guest bedroom (${r.w}x${r.h} ft), upholstered queen size bed with soft cream and gold bedding, two bedside tables with warm lamps, sleek sliding wardrobe, cozy window seating with two accent chairs and a small coffee table, sheer and blackout curtains, subtle wall art, warm ceiling cove lighting, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Drawing Room': {
+          icon: '🛋️',
+          tagline: 'शाही ड्राइंग रूम — सोफा, सेंटर टेबल, TV यूनिट और झूमर की सटीक सजावट',
+          placement: [
+            '🛋️ L-शेप या 3+2 सोफा सेट: दक्षिण और पश्चिम दीवार के साथ रखें ताकि बैठने वालों का मुख पूर्व या उत्तर की ओर हो।',
+            '📺 फ्लोटिंग TV यूनिट व शोकेस: उत्तर या पूर्व दीवार पर सोफे के ठीक सामने वुडन पैनलिंग के साथ।',
+            '☕ मार्बल सेंटर टेबल व कालीन (Rug): सोफे के बीचों-बीच मुलायम कारपेट और कॉफी टेबल।',
+            '✨ फॉल्स सीलिंग, कोव लाइट व झूमर: छत के केंद्र में वार्म LED स्ट्रिप लाइट और आधुनिक झूमर।'
+          ],
+          essentials: ['L-शेप / 5-सीटर सोफा सेट', 'सेंटर टेबल व साइड स्टूल', 'TV कैबिनेट व 55" स्मार्ट TV', 'कालीन (Area Rug)', 'झूमर व कोव लाइट्स', 'इनडोर प्लांट्स व शोपीस'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a spacious ${style} Indian drawing room (${r.w}x${r.h} ft), plush L-shaped sofa with textured cushions, marble center table on a woven rug, wooden slatted TV feature wall with floating console, elegant chandelier and warm false ceiling cove lighting, sheer floor-to-ceiling curtains, indoor potted plants, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Living & Dining': {
+          icon: '🍽️',
+          tagline: 'फैमिली हॉल व डाइनिंग एरिया — डाइनिंग टेबल, क्रॉकरी यूनिट व खुला ब्रह्मस्थान',
+          placement: [
+            '🍽️ 6-सीटर डाइनिंग टेबल: रसोई के पास पश्चिम या उत्तर-पश्चिम हिस्से में रखें ताकि खाना परोसना आसान हो।',
+            '🏺 क्रॉकरी यूनिट व वॉश बेसिन: डाइनिंग के पास उत्तर या पूर्व दीवार पर ग्लास क्रॉकरी कैबिनेट व हैंड-वॉश काउंटर।',
+            '🛋️ फैमिली सिटिंग कॉर्नर: मध्य ब्रह्मस्थान को खुला व हवादार रखते हुए किनारे पर आरामदायक फैमिली सोफा।',
+            '🪞 बड़ा वॉल मिरर व पेंडेंट लाइट्स: डाइनिंग टेबल के ऊपर वार्म हैंगिंग लाइट्स और सामने की दीवार पर सजावटी शीशा।'
+          ],
+          essentials: ['6-सीटर डाइनिंग टेबल व कुर्सियाँ', 'ग्लास क्रॉकरी कैबिनेट', 'हैंड-वॉश बेसिन व मिरर', 'हैंगिंग पेंडेंट लाइट्स', 'फैमिली सोफा / दीवान', 'सीलिंग फैन व AC'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of an open ${style} Indian living and dining hall (${r.w}x${r.h} ft), elegant 6-seater marble-top dining table with cushioned chairs under warm pendant lights, glass-front crockery cabinet, decorative wall mirror, cozy family seating area, polished vitrified tile flooring, airy bright lighting, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Master Bedroom': {
+          icon: '👑',
+          tagline: 'नैऋत्य कोण (SW) मास्टर बेडरूम — किंग बेड, वार्डरोब, ड्रेसिंग व लाउंज एरिया',
+          placement: [
+            '🛏️ किंग साइज़ स्टोरेज बेड: दक्षिण-पश्चिम दीवार पर रखें, सिरहाना दक्षिण की ओर (बेहतर नींद व स्थिरता के लिए)।',
+            '🚪 फुल-हाइट वार्डरोब व ड्रेसिंग टेबल: पश्चिम या दक्षिण दीवार पर (ध्यान रहे शीशा बेड के ठीक सामने न हो)।',
+            '💻 वर्क/स्टडी कॉर्नर व लाउंज चेयर: उत्तर-पूर्व या खिड़की के पास रोशनी वाले कोने में।',
+            '❄️ स्प्लिट AC व फॉल्स सीलिंग: उत्तर/पश्चिम दीवार पर AC और डिमेबल वार्म बेडरूम लाइटिंग।'
+          ],
+          essentials: ['किंग साइज़ हाइड्रोलिक बेड', 'फुल-हाइट वार्डरोब', 'ड्रेसिंग टेबल व मिरर', 'बेडसाइड टेबल्स व लैंप्स', 'स्प्लिट AC व फैन', 'ब्लैकआउट पर्दे व TV'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a luxury ${style} Indian master bedroom (${r.w}x${r.h} ft), king size upholstered bed with wooden accent headboard wall, warm cove lighting, floor-to-ceiling wardrobe with dressing mirror, cozy reading chair by window, soft curtains, wooden flooring, serene luxurious atmosphere, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Bedroom 2': {
+          icon: '🛌',
+          tagline: 'फैमिली / किड्स बेडरूम — बेड, स्टडी डेस्क और बुकशेल्फ का स्मार्ट लेआउट',
+          placement: [
+            '🛏️ डबल / क्वीन बेड: दक्षिण या पश्चिम दीवार पर सिरहाना रखते हुए व्यवस्थित करें।',
+            '📚 स्टडी टेबल व बुकशेल्फ: पूर्व या उत्तर दिशा की ओर मुख करके रखें ताकि एकाग्रता बढ़े।',
+            '🚪 वार्डरोब व स्टोरेज कैबिनेट: दक्षिण-पश्चिम कोने में कपड़ों व किताबों की पूरी जगह।',
+            '💡 स्टडी लैंप व सॉफ्ट वॉल कलर: हल्का नीला, मिंट ग्रीन या क्रीम रंग और पर्याप्त प्राकृतिक रोशनी।'
+          ],
+          essentials: ['डबल/क्वीन बेड', 'स्टडी डेस्क व एर्गोनॉमिक चेयर', 'बुकशेल्फ', 'वार्डरोब', 'टेबल लैंप व पंखा', 'हल्के पर्दे'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a bright ${style} Indian family bedroom (${r.w}x${r.h} ft), comfortable double bed, modern wooden study desk with ergonomic chair and wall bookshelf, built-in wardrobe, pastel cream and soft blue accent wall, natural daylight through window, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Bedroom 3': {
+          icon: '📖',
+          tagline: 'बेडरूम 3 / स्टडी व होम ऑफिस — मल्टी-पर्पज़ आरामदायक कमरा',
+          placement: [
+            '🛏️ सोफा-कम-बेड या सिंगल/डबल बेड: दक्षिण दीवार के साथ ताकि कमरा खुला और हवादार रहे।',
+            '💻 होम-ऑफिस डेस्क: पूर्व या उत्तर की ओर मुख करके लैपटॉप व डॉक्यूमेंट स्टोरेज के साथ।',
+            '🗄️ वॉल-माउंटेड कैबिनेट व शेल्फ: किताबों, फाइलों और सजावटी सामान के लिए।',
+            '🌿 वेंटिलेशन व इंडोर ग्रीनरी: खिड़की के पास छोटा पौधा और अच्छी LED टास्क लाइटिंग।'
+          ],
+          essentials: ['बेड या सोफा-कम-बेड', 'कंप्यूटर/स्टडी डेस्क', 'बुक रैक', 'वार्डरोब', 'LED टास्क लाइट', 'पर्दे व फैन'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a smart ${style} Indian bedroom and home study (${r.w}x${r.h} ft), neat single-or-double bed, compact wooden work desk with chair and bookshelves, warm minimalist decor, bright window light, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Puja Mandir': {
+          icon: '🕉️',
+          tagline: 'ईशान कोण (NE) पवित्र पूजा घर — संगमरमर मंदिर, दीपक और आध्यात्मिक शांति',
+          placement: [
+            '🛕 मुख्य संगमरमर या सागौन मंदिर: ईशान कोण (उत्तर-पूर्व) में स्थापित करें, मूर्तियों का मुख पश्चिम या पूर्व की ओर हो।',
+            '🪔 अखंड दीपक व धूप स्थान: मंदिर के दाईं ओर (आग्नेय/दक्षिण-पूर्व कोने में) पीतल का दीया रखें।',
+            '🗄️ पूजा सामग्री दराज़: मंदिर के निचले कैबिनेट में धार्मिक ग्रंथ, घी, बाती, धूप और कलश रखें।',
+            '🔔 पीतल की घंटी व जालीदार दरवाज़ा: मंदिर के ऊपर हल्का पीला/वार्म फोकस लाइट और शुभ ॐ/स्वस्तिक जाली।'
+          ],
+          essentials: ['संगमरमर/सागौन मंदिर यूनिट', 'पीतल का दीपक व आरती थाली', 'घंटी व तांबे का कलश', 'पूजा आसन (चटाई)', 'वार्म स्पॉटलाइट', 'धार्मिक ग्रंथ दराज़'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a serene ${style} Indian home puja mandir room (${r.w}x${r.h} ft, Vastu North-East), carved white marble and teakwood temple unit with CNC jaali backdrop, warm golden backlit Om aura, brass diya lamps and hanging bells, peaceful sacred ambiance, clean marble flooring, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Attached Bath': {
+          icon: '🚿',
+          tagline: 'मॉडर्न अटैच्ड बाथरूम — गीले और सूखे एरिया का स्मार्ट विभाजन',
+          placement: [
+            '🚿 शावर एरिया व ग्लास पार्टीशन: उत्तर या पूर्व हिस्से में रेन शावर, मिक्सर और गीज़र (दक्षिण-पूर्व में)।',
+            '🪞 वैनिटी वॉश बेसिन व LED मिरर: दरवाज़े के पास सूखे हिस्से में स्टोरेज कैबिनेट के साथ।',
+            '🚽 वॉल-हंग WC सीट: पश्चिम या उत्तर-पश्चिम दिशा में (सीट का मुख उत्तर या दक्षिण रहे)।',
+            '🌬️ एग्जॉस्ट फैन व एंटी-स्किड टाइल्स: वेंटिलेशन के लिए हाई एग्जॉस्ट फैन और फिसलन-रहित मैट टाइल्स।'
+          ],
+          essentials: ['रेन शावर व मिक्सर', 'ग्लास पार्टीशन', 'वॉल-हंग WC', 'वैनिटी बेसिन + LED मिरर', 'गीज़र व एग्जॉस्ट फैन', 'एंटी-स्किड फ्लोर टाइल्स'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a ${style} modern Indian attached bathroom (${r.w}x${r.h} ft), glass-enclosed rain shower area, floating vanity washbasin with backlit LED mirror, wall-hung WC, beige and grey marble-finish matte anti-skid tiles, warm recessed ceiling lights, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Common Bath': {
+          icon: '🛁',
+          tagline: 'कॉमन बाथरूम — स्वच्छ, हवादार और परिवार व मेहमानों के लिए सुविधाजनक',
+          placement: [
+            '🪞 वॉश बेसिन व मिरर: एंट्री के पास सूखे ज़ोन में टॉवल रिंग व सोप डिस्पेंसर के साथ।',
+            '🚿 शावर व गीज़र: अंदरूनी हिस्से में गीला ज़ोन अलग रखते हुए पानी की ढाल उत्तर/पूर्व की ओर।',
+            '🌬️ वेंटिलेशन व स्टोरेज निश: दीवार में शैम्पू/साबुन रखने के लिए इन-बिल्ट निश और एग्जॉस्ट फैन।'
+          ],
+          essentials: ['वॉश बेसिन व मिरर', 'शावर सेट व गीज़र', 'WC सीट व हेल्थ फॉसेट', 'टॉवल रॉड व हुक्स', 'एग्जॉस्ट फैन', 'एंटी-स्किड टाइल्स'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a clean ${style} Indian common bathroom (${r.w}x${r.h} ft), sleek vanity sink with LED mirror, chrome shower fittings, wall-hung toilet, light travertine tiles, recessed wall niche, bright ventilation, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Store / Dress': {
+          icon: '📦',
+          tagline: 'स्टोर व ड्रेसिंग रूम — अधिकतम स्टोरेज और व्यवस्थित अलमारियाँ',
+          placement: [
+            '🗄️ भारी रैक व अलमारियाँ: दक्षिण और पश्चिम दीवारों पर फर्श से छत तक मजबूत रैक।',
+            '👗 ड्रेसिंग मिरर व हैंगिंग रॉड: कपड़ों, सूटकेस और सीज़नल सामान के लिए अलग सेक्शन।',
+            '💡 ऑटो LED लाइट व वेंटिलेशन: दरवाज़ा खोलते ही जलने वाली ब्राइट LED लाइट और वेंट।'
+          ],
+          essentials: ['फुल-हाइट स्टोरेज रैक', 'एयरटाइट कंटेनर्स', 'फुल-लेंथ मिरर', 'LED ट्यूब/सेंसर लाइट', 'लगेज शेल्फ'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a neat ${style} Indian walk-in dressing and store room (${r.w}x${r.h} ft), organized floor-to-ceiling wooden shelves and wardrobes, full-length mirror, bright warm LED strip lighting, clean vitrified floor, ultra detailed 8k interior design, no text, no watermark`
+        },
+        'Parking & Porch': {
+          icon: '🚗',
+          tagline: 'कार पार्किंग, पोर्च व हरा बरामदा — सुरक्षित एंट्री और शू-रैक ज़ोन',
+          placement: [
+            '🚗 कार व टू-व्हीलर पार्किंग: मुख्य गेट से सीधी एंट्री, एंटी-स्किड हैवी-ड्यूटी पार्किंग टाइल्स।',
+            '⚡ EV चार्जिंग व वॉटर टैप: साइड दीवार पर 16A EV चार्जिंग सॉकेट और कार वॉश के लिए नल।',
+            '👟 शू-रैक व गार्डन प्लांट्स: मुख्य दरवाज़े के बगल में बंद शू-कैबिनेट और गमले/लॉन।'
+          ],
+          essentials: ['हैवी-ड्यूटी पार्किंग टाइल्स', 'EV चार्जिंग पॉइंट', 'बंद शू-रैक', 'वाटरप्रूफ सीलिंग लाइट्स', 'गार्डन प्लांटर व नल', 'CCTV कैमरा पॉइंट'],
+          promptFn: (r, plan, style) => `Photorealistic architectural photography of a ${style} Indian house covered car parking porch and small front lawn (${r.w}x${r.h} ft), parked SUV, textured anti-skid stone tiles, sleek wooden shoe cabinet near main entrance door, potted green plants, warm outdoor ceiling lights, ultra detailed 8k architectural photography, no text, no watermark`
+        },
+        'Staircase': {
+          icon: '🪜',
+          tagline: 'वास्तु अनुकूल क्लॉकवाइज़ सीढ़ियाँ — सुरक्षित रेलिंग और अंडर-स्टेयर स्टोरेज',
+          placement: [
+            '🌀 क्लॉकवाइज़ (दक्षिणावर्त) चढ़ाव: ऊपर जाते समय दाईं ओर मुड़ने वाली विषम संख्या (17, 19 या 21) की सीढ़ियाँ।',
+            '🛡️ टफन्ड ग्लास / स्टील रेलिंग: मज़बूत हैंडरेल और हर स्टेप पर सॉफ्ट LED स्टेप लाइट।',
+            '🗄️ सीढ़ियों के नीचे स्टोरेज: नीचे की खाली जगह में इनवर्टर/बैटरी या स्टोरेज कैबिनेट (पूजा घर न बनाएं)।'
+          ],
+          essentials: ['ग्रेनाइट/मार्बल स्टेप्स', 'SS या ग्लास रेलिंग', 'LED स्टेप लाइट्स', 'अंडर-स्टेयर कैबिनेट', 'एंटी-स्किड नोज़िंग ग्रूव'],
+          promptFn: (r, plan, style) => `Photorealistic interior architectural photography of a ${style} Indian residential staircase (${r.w}x${r.h} ft), polished beige marble and teakwood steps with warm under-step LED strip lights, sleek glass and stainless steel handrail, neat storage cabinets under stairs, bright modern lobby, ultra detailed 8k interior design, no text, no watermark`
+        }
+      };
+
+      let hdRoomCardsMeta = [];
+
+      function getRoomDecorInfo(room) {
+        if (ROOM_DECOR_GUIDE[room.name]) return ROOM_DECOR_GUIDE[room.name];
+        if (room.kind === 'kitchen') return ROOM_DECOR_GUIDE['Vastu Kitchen'];
+        if (room.kind === 'puja') return ROOM_DECOR_GUIDE['Puja Mandir'];
+        if (room.kind === 'bath') return ROOM_DECOR_GUIDE['Attached Bath'];
+        if (room.kind === 'dining') return ROOM_DECOR_GUIDE['Living & Dining'];
+        if (room.kind === 'sofa') return ROOM_DECOR_GUIDE['Drawing Room'];
+        if (room.kind === 'parking') return ROOM_DECOR_GUIDE['Parking & Porch'];
+        if (room.kind === 'stairs') return ROOM_DECOR_GUIDE['Staircase'];
+        return ROOM_DECOR_GUIDE['Bedroom 2'];
+      }
+
+      window.downloadHomeRoomPhoto = function(uid, title) {
+        const img = document.getElementById(`hdRoomImgEl_${uid}`);
+        if (!img || !img.src) return;
+        const a = document.createElement('a');
+        a.href = img.src;
+        a.target = '_blank';
+        a.download = `MAHAJYOTISH_${(title || uid).replace(/[^a-zA-Z0-9_-]+/g, '_')}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+
+      window.generateHomeRoomImage = async function(uid, forceRegen = false) {
+        const meta = hdRoomCardsMeta.find((m) => m.uid === uid);
+        if (!meta) return;
+        const box = document.getElementById(`hdRoomImgBox_${uid}`);
+        const btn = document.getElementById(`hdRoomGenBtn_${uid}`);
+        const dlBtn = document.getElementById(`hdRoomDlBtn_${uid}`);
+        if (!box) return;
+
+        if (meta.loading) return;
+        meta.loading = true;
+        if (forceRegen) meta.seed = Math.floor(Math.random() * 899999 + 100000);
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ बन रही है...'; }
+
+        box.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center bg-gradient-to-br from-indigo-950/90 to-black/90">
+            <span class="w-7 h-7 border-2 border-amber-400/30 border-t-amber-300 rounded-full animate-spin inline-block"></span>
+            <div class="text-xs font-bold text-amber-200">✨ ${escapeHtml(meta.titleHi)} की रियल AI फोटो बन रही है...</div>
+            <div class="text-[10px] text-purple-200/75">Nano Banana / Gemini AI + 3D Interior Render</div>
+          </div>
+        `;
+
+        const showLoadedImg = (src, badgeText) => {
+          box.innerHTML = `
+            <img id="hdRoomImgEl_${uid}" src="${src}" alt="${escapeHtml(meta.titleHi)}" class="w-full h-full object-cover transition-opacity duration-300" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/75 border border-amber-400/45 text-amber-200">${escapeHtml(badgeText)}</span>
+            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/75 text-cyan-200">${escapeHtml(meta.sizeLabel)}</span>
+          `;
+          meta.loaded = true;
+          meta.loading = false;
+          if (btn) { btn.disabled = false; btn.textContent = '🔄 नया डिजाइन'; }
+          if (dlBtn) dlBtn.classList.remove('hidden');
+        };
+
+        // Tier 1: Try Cloudflare Worker /api/home-room-image (Gemini Native Image + Flux server)
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const ctrl = new AbortController();
+          const tId = setTimeout(() => ctrl.abort(), 16000);
+          const resp = await fetch(`${base}/api/home-room-image`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              prompt: meta.promptEn,
+              roomName: meta.titleEn,
+              style: meta.style,
+              seed: meta.seed
+            })
+          });
+          clearTimeout(tId);
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && data.imageDataUrl) {
+              const badge = data.engine && data.engine.includes('gemini') ? '✨ Nano Banana / Gemini AI' : '✨ AI 3D Interior Render';
+              showLoadedImg(data.imageDataUrl, badge);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        // Tier 2: Direct Browser Pollinations Flux Render (uses user's own device IP for guaranteed reliability)
+        const directUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(meta.promptEn)}?width=768&height=512&nologo=true&model=flux&seed=${meta.seed}`;
+        const loaded = await new Promise((resolve) => {
+          const probe = new Image();
+          probe.crossOrigin = 'anonymous';
+          let done = false;
+          const finish = (ok) => { if (!done) { done = true; resolve(ok); } };
+          const timer = setTimeout(() => finish(false), 22000);
+          probe.onload = () => { clearTimeout(timer); finish(true); };
+          probe.onerror = () => { clearTimeout(timer); finish(false); };
+          probe.src = directUrl;
+        });
+
+        if (loaded) {
+          showLoadedImg(directUrl, '✨ Real AI Interior Photo');
+          return;
+        }
+
+        // Graceful Retry UI if offline or busy
+        meta.loading = false;
+        if (btn) { btn.disabled = false; btn.textContent = '📸 फिर से प्रयास करें'; }
+        box.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center bg-black/75">
+            <div class="text-2xl">${meta.icon}</div>
+            <div class="text-xs text-amber-200 font-semibold">AI इमेज सर्वर अभी व्यस्त है</div>
+            <button type="button" onclick="window.generateHomeRoomImage('${uid}', true)" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">🔄 अभी दोबारा बनाएं</button>
+          </div>
+        `;
+      };
+
+      window.generateAllHomeRoomImages = async function() {
+        const allBtn = el('hdGenerateAllRoomImgsBtn');
+        const pending = hdRoomCardsMeta.filter((m) => !m.loaded && !m.loading);
+        if (!pending.length) {
+          // If all already loaded, regenerate next batch or notify
+          if (allBtn) {
+            const orig = allBtn.textContent;
+            allBtn.textContent = '✅ सभी कमरों की फोटो तैयार हैं!';
+            setTimeout(() => { allBtn.textContent = orig; }, 2200);
+          }
+          return;
+        }
+        if (allBtn) { allBtn.disabled = true; allBtn.textContent = `⏳ ${pending.length} कमरों की फोटो बन रही हैं...`; }
+        // Run 2 at a time so mobile stays smooth and fast
+        for (let i = 0; i < pending.length; i += 2) {
+          const batch = pending.slice(i, i + 2);
+          await Promise.all(batch.map((m) => window.generateHomeRoomImage(m.uid, false)));
+        }
+        if (allBtn) { allBtn.disabled = false; allBtn.textContent = '✨ सभी कमरों की रियल AI फोटो बनाएं'; }
+      };
+
+      function renderHomeRoomsDecorAndPhotos(plan) {
+        const grid = el('hdRoomsDecorGrid');
+        if (!grid) return;
+        const style = el('hdInteriorStyle')?.value || 'Modern Indian Luxury';
+        hdRoomCardsMeta = [];
+
+        // Card 0: 3D House Exterior Front Elevation + all generated rooms
+        const items = [
+          {
+            name: 'Exterior Front',
+            hi: 'मकान का 3D बाहरी लुक (Front Elevation)',
+            w: plan.W,
+            h: plan.L,
+            dir: `${plan.facing} मुखी • ${plan.floors} मंजिल`,
+            kind: 'exterior',
+            sizeLabel: `${plan.W}' × ${plan.L}' प्लॉट`
+          },
+          ...plan.rooms.map((r) => ({
+            ...r,
+            sizeLabel: `${r.w}' × ${r.h}' (${Math.round(r.w * r.h)} Sq.ft)`
+          }))
+        ];
+
+        const baseSeed = (plan.W * 131 + plan.L * 37 + plan.beds * 17) % 800000 + 10000;
+
+        grid.innerHTML = items.map((item, idx) => {
+          const uid = `rm_${idx}_${Date.now().toString(36).slice(-4)}`;
+          const guide = getRoomDecorInfo(item);
+          const promptEn = guide.promptFn(item, plan, style);
+          const seed = baseSeed + idx * 97;
+
+          hdRoomCardsMeta.push({
+            uid,
+            titleHi: item.hi,
+            titleEn: item.name,
+            icon: guide.icon,
+            style,
+            sizeLabel: item.sizeLabel,
+            promptEn,
+            seed,
+            loaded: false,
+            loading: false
+          });
+
+          return `
+            <div class="rounded-2xl overflow-hidden bg-black/55 border border-amber-400/30 flex flex-col justify-between shadow-lg">
+              <div>
+                <!-- Real AI Photo Frame (16:10) -->
+                <div id="hdRoomImgBox_${uid}" class="relative w-full aspect-[16/10] bg-gradient-to-br from-[#12162b] to-[#080a16] border-b border-amber-400/25 overflow-hidden flex items-center justify-center">
+                  <div class="flex flex-col items-center justify-center gap-2 p-4 text-center">
+                    <div class="text-3xl">${guide.icon}</div>
+                    <div class="text-xs font-bold text-amber-200">${escapeHtml(item.hi)}</div>
+                    <button type="button" onclick="window.generateHomeRoomImage('${uid}', false)" class="no-print btn-gold px-3.5 py-1.5 rounded-lg text-[11px] font-bold">📸 रियल AI फोटो बनाएं</button>
+                  </div>
+                </div>
+
+                <!-- Room Header & Controls -->
+                <div class="p-3.5 sm:p-4 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h4 class="text-sm font-extrabold text-amber-200">${guide.icon} ${escapeHtml(item.hi)}</h4>
+                      <div class="text-[11px] text-cyan-200/90 mt-0.5">📏 ${escapeHtml(item.sizeLabel)} • 🧭 ${escapeHtml(item.dir)}</div>
+                    </div>
+                    <div class="no-print flex items-center gap-1.5 shrink-0">
+                      <button id="hdRoomGenBtn_${uid}" type="button" onclick="window.generateHomeRoomImage('${uid}', true)" class="btn-outline-gold px-2.5 py-1 rounded-lg text-[10px] font-bold">📸 AI फोटो</button>
+                      <button id="hdRoomDlBtn_${uid}" type="button" onclick="window.downloadHomeRoomPhoto('${uid}', '${escapeHtml(item.name)}')" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600/30 border border-emerald-400/45 text-emerald-200">⬇️</button>
+                    </div>
+                  </div>
+
+                  <p class="text-[11px] text-purple-200/85 italic">${escapeHtml(guide.tagline)}</p>
+
+                  <!-- Exact Item-by-Item Placement Guide -->
+                  <div class="p-2.5 rounded-xl bg-indigo-950/45 border border-purple-400/25 space-y-1.5">
+                    <div class="text-[11px] font-bold text-amber-300">📍 सजावट व वास्तु प्लेसमेंट (कहाँ क्या रखें):</div>
+                    <ul class="space-y-1 text-[11px] text-purple-100/95 leading-relaxed">
+                      ${guide.placement.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- Essential Items Checklist Chips -->
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold text-emerald-300">✅ इस कमरे का ज़रूरी सामान:</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${guide.essentials.map((es) => `<span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-950/60 border border-emerald-400/35 text-emerald-100">${escapeHtml(es)}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Auto-generate Real AI photos for the top 3 flagship views (Front Exterior, Vastu Kitchen, Guest/Drawing Room) immediately!
+        const flagshipIdx = [0];
+        const kitIdx = hdRoomCardsMeta.findIndex((m, i) => i > 0 && m.titleEn === 'Vastu Kitchen');
+        const guestOrDrawIdx = hdRoomCardsMeta.findIndex((m, i) => i > 0 && (m.titleEn === 'Guest Room' || m.titleEn === 'Drawing Room'));
+        if (kitIdx > 0) flagshipIdx.push(kitIdx);
+        if (guestOrDrawIdx > 0 && !flagshipIdx.includes(guestOrDrawIdx)) flagshipIdx.push(guestOrDrawIdx);
+        if (flagshipIdx.length < 3 && hdRoomCardsMeta.length > 1) {
+          for (let i = 1; i < hdRoomCardsMeta.length && flagshipIdx.length < 3; i++) {
+            if (!flagshipIdx.includes(i)) flagshipIdx.push(i);
+          }
+        }
+        flagshipIdx.forEach((idx, order) => {
+          setTimeout(() => {
+            if (hdRoomCardsMeta[idx]) window.generateHomeRoomImage(hdRoomCardsMeta[idx].uid, false);
+          }, order * 450);
+        });
+      }
+
       async function generateHomeDesign() {
         const plan = buildVastuFloorplanData();
         hdCurrentPlan = plan;
@@ -12065,6 +12502,8 @@
             <p class="text-[11px] text-sky-200/90 pt-2">📌 ${escapeHtml(plan.firstFloorNote)}</p>
           `;
         }
+
+        renderHomeRoomsDecorAndPhotos(plan);
 
         const aiCard = el('hdAiArchitectCard');
         if (aiCard) {
