@@ -86,6 +86,99 @@ async function callGemini(apiKey, preferredModel, payload) {
   return { ok: false, status: lastStatus, errTxt: lastErr };
 }
 
+
+async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', mimeType = 'image/jpeg') {
+  if (!apiKey) {
+    return { imageDataUrl: '', engine: '', errorDetail: 'GEMINI_API_KEY Cloudflare में सेट नहीं है।' };
+  }
+  const cleanB64 = String(imageBase64 || '').replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').trim();
+  const parts = [];
+  if (cleanB64) {
+    parts.push({ inlineData: { mimeType: mimeType || 'image/jpeg', data: cleanB64 } });
+  }
+  parts.push({ text: promptText });
+
+  const imgModels = [
+    'gemini-2.5-flash-image',
+    'gemini-2.5-flash-image-preview',
+    'gemini-2.0-flash-preview-image-generation',
+    'gemini-2.0-flash-exp-image-generation',
+    'gemini-3.1-flash-image-preview'
+  ];
+
+  let lastErr = '';
+  for (const im of imgModels) {
+    try {
+      const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            responseModalities: ['TEXT', 'IMAGE']
+          }
+        }),
+        signal: AbortSignal.timeout(26000)
+      });
+      if (res.ok) {
+        const j = await res.json();
+        const outParts = j?.candidates?.[0]?.content?.parts || [];
+        const imgPart = outParts.find((p) => p?.inlineData?.data);
+        if (imgPart) {
+          const outMime = imgPart.inlineData.mimeType || 'image/png';
+          return {
+            imageDataUrl: `data:${outMime};base64,${imgPart.inlineData.data}`,
+            engine: `Gemini AI (${im.includes('3.1') ? 'Nano Banana 3' : im.includes('2.5') ? 'Nano Banana 2.5' : 'Gemini 2.0'}) ✓`,
+            errorDetail: ''
+          };
+        }
+        lastErr = `${im}: no image returned`;
+      } else {
+        const errTxt = await res.text().catch(() => '');
+        let shortMsg = `HTTP ${res.status}`;
+        try {
+          const ej = JSON.parse(errTxt);
+          if (ej?.error?.message) shortMsg = `${res.status}: ${ej.error.message.slice(0, 140)}`;
+        } catch (_) {}
+        lastErr = `${im} -> ${shortMsg}`;
+      }
+    } catch (e) {
+      lastErr = `${im} -> ${e?.message || 'timeout'}`;
+    }
+  }
+
+  // Backup Google Imagen 3 endpoint for text-to-image requests (uses same Gemini API key)
+  if (!cleanB64) {
+    try {
+      const imEp = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`;
+      const iRes = await fetch(imEp, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instances: [{ prompt: promptText }],
+          parameters: { sampleCount: 1 }
+        }),
+        signal: AbortSignal.timeout(22000)
+      });
+      if (iRes.ok) {
+        const ij = await iRes.json();
+        const b64 = ij?.predictions?.[0]?.bytesBase64Encoded;
+        if (b64) {
+          const outMime = ij?.predictions?.[0]?.mimeType || 'image/png';
+          return {
+            imageDataUrl: `data:${outMime};base64,${b64}`,
+            engine: 'Google Imagen 3 ✓',
+            errorDetail: ''
+          };
+        }
+      }
+    } catch (_) {}
+  }
+
+  return { imageDataUrl: '', engine: '', errorDetail: lastErr || 'Gemini Image API अभी उपलब्ध नहीं है।' };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -427,27 +520,16 @@ Return ONLY valid JSON with keys:
         const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
         const spouseGender = String(body.spouseGender || (promptEn.toLowerCase().includes('man') && !promptEn.toLowerCase().includes('woman') ? 'male' : 'female'));
 
-        // Tier 1: Fast Real AI Diffusion Sketch (Pollinations Flux, 7s timeout)
-        try {
-          const shortPrompt = promptEn.slice(0, 180) + ', graphite pencil portrait sketch on ivory paper, fine charcoal shading, no text';
-          const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(shortPrompt)}?model=flux&width=512&height=640&nologo=true&seed=${seed}`;
-          const pRes = await fetch(pollUrl, {
-            headers: { 'User-Agent': 'Mozilla/5.0' },
-            signal: AbortSignal.timeout(7000)
-          });
-          if (pRes.ok) {
-            const ctype = pRes.headers.get('content-type') || 'image/jpeg';
-            if (ctype.startsWith('image/')) {
-              const buf = await pRes.arrayBuffer();
-              if (buf.byteLength > 2500) {
-                return jsonRes({
-                  imageDataUrl: `data:${ctype.split(';')[0]};base64,${arrayBufferToBase64(buf)}`,
-                  engine: 'Real AI Flux Sketch'
-                });
-              }
-            }
+        // Tier 1: Pure Gemini Native Image Sketch (Zero third-party limits)
+        if (apiKey) {
+          const gSketch = await generateGeminiNativeImage(
+            apiKey,
+            `${promptEn}, hand-drawn graphite pencil portrait sketch on ivory sketchbook paper, fine charcoal shading, no text, no watermark`
+          );
+          if (gSketch.imageDataUrl) {
+            return jsonRes({ imageDataUrl: gSketch.imageDataUrl, engine: gSketch.engine });
           }
-        } catch (_) {}
+        }
 
         // Tier 2: Gemini AI Portrait Illustrator SVG (using working Gemini key, 14s timeout)
         if (apiKey) {
@@ -626,63 +708,16 @@ Return ONLY valid JSON with keys:
       try {
         const body = await request.json().catch(() => ({}));
         const promptEn = String(body.promptEn || body.prompt || '').trim() || 'Photorealistic modern luxury Indian home living room interior design, warm ambient lighting, sofa, dining area, architectural photography 8k';
-        const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
         const fullPrompt = `${promptEn}, photorealistic architectural interior photography, ultra detailed modern Indian home decor, natural daylight and warm cove lighting, realistic furniture placement, magazine quality, no text, no watermark`;
 
-        // Tier 1: Gemini Native Image Generation (if available on user's API key)
-        if (apiKey) {
-          const imgModels = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
-          for (const im of imgModels) {
-            try {
-              const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-              const res = await fetch(ep, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
-                  generationConfig: { responseModalities: ['IMAGE'] }
-                }),
-                signal: AbortSignal.timeout(9000)
-              });
-              if (res.ok) {
-                const j = await res.json();
-                const parts = j?.candidates?.[0]?.content?.parts || [];
-                const imgPart = parts.find((p) => p?.inlineData?.data);
-                if (imgPart) {
-                  const mime = imgPart.inlineData.mimeType || 'image/png';
-                  return jsonRes({
-                    imageDataUrl: `data:${mime};base64,${imgPart.inlineData.data}`,
-                    engine: 'Gemini AI Image ✓'
-                  });
-                }
-              }
-            } catch (_) {}
-          }
+        const gRes = await generateGeminiNativeImage(apiKey, fullPrompt);
+        if (gRes.imageDataUrl) {
+          return jsonRes({ imageDataUrl: gRes.imageDataUrl, engine: gRes.engine });
         }
-
-        // Tier 2: Fast Photorealistic Flux Diffusion Render
-        try {
-          const shortPrompt = promptEn.slice(0, 210) + ', photorealistic Indian home interior design, warm lighting, architectural photography, no text';
-          const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(shortPrompt)}?model=flux&width=768&height=512&nologo=true&seed=${seed}`;
-          const pRes = await fetch(pollUrl, {
-            headers: { 'User-Agent': 'Mozilla/5.0' },
-            signal: AbortSignal.timeout(14000)
-          });
-          if (pRes.ok) {
-            const ctype = pRes.headers.get('content-type') || 'image/jpeg';
-            if (ctype.startsWith('image/')) {
-              const buf = await pRes.arrayBuffer();
-              if (buf.byteLength > 2500) {
-                return jsonRes({
-                  imageDataUrl: `data:${ctype.split(';')[0]};base64,${arrayBufferToBase64(buf)}`,
-                  engine: 'Real AI 3D Render ✓'
-                });
-              }
-            }
-          }
-        } catch (_) {}
-
-        return jsonRes({ error: 'ROOM_IMAGE_BUSY', message: 'Image server busy, client fallback will load directly.' }, 503);
+        return jsonRes({
+          error: 'GEMINI_IMAGE_UNAVAILABLE',
+          message: gRes.errorDetail || 'Gemini Image मॉडल से फोटो नहीं बन सकी।'
+        }, 503);
       } catch (err) {
         return jsonRes({ error: 'ROOM_IMAGE_FAILED', message: err?.message || 'Room image failed.' }, 500);
       }
@@ -739,68 +774,22 @@ Return ONLY valid JSON with keys:
           } catch (_) {}
         }
 
-        // Step B: Tier 1 — Gemini Native Image-to-Image Redesign (Nano Banana / Gemini Image)
+        // Step B: Pure Gemini Native Image-to-Image Redesign (Zero third-party limits)
+        let errorDetail = '';
         if (apiKey && imageBase64) {
-          const imgModels = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
-          for (const im of imgModels) {
-            try {
-              const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-              const res = await fetch(ep, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{
-                    role: 'user',
-                    parts: [
-                      { inlineData: { mimeType, data: imageBase64 } },
-                      { text: editPrompt }
-                    ]
-                  }],
-                  generationConfig: { responseModalities: ['IMAGE'] }
-                }),
-                signal: AbortSignal.timeout(11000)
-              });
-              if (res.ok) {
-                const j = await res.json();
-                const parts = j?.candidates?.[0]?.content?.parts || [];
-                const imgPart = parts.find((p) => p?.inlineData?.data);
-                if (imgPart) {
-                  const outMime = imgPart.inlineData.mimeType || 'image/png';
-                  imageDataUrl = `data:${outMime};base64,${imgPart.inlineData.data}`;
-                  engine = 'Nano Banana / Gemini AI Redesign ✓';
-                  break;
-                }
-              }
-            } catch (_) {}
+          const gOut = await generateGeminiNativeImage(apiKey, editPrompt, imageBase64, mimeType);
+          if (gOut.imageDataUrl) {
+            imageDataUrl = gOut.imageDataUrl;
+            engine = gOut.engine;
+          } else {
+            errorDetail = gOut.errorDetail;
           }
-        }
-
-        // Step C: Tier 2 — Vision-guided Photorealistic Flux Render
-        const fallbackPrompt = (body._visionPrompt || `Photorealistic interior architectural makeover of a ${style} Indian ${roomType}, ${instructions || 'warm cove lighting, luxury furniture, curtains, wooden accents'}, 8k architectural photography, no text`).slice(0, 260);
-        if (!imageDataUrl) {
-          try {
-            const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackPrompt)}?model=flux&width=768&height=512&nologo=true&seed=${seed}`;
-            const pRes = await fetch(pollUrl, {
-              headers: { 'User-Agent': 'Mozilla/5.0' },
-              signal: AbortSignal.timeout(14000)
-            });
-            if (pRes.ok) {
-              const ctype = pRes.headers.get('content-type') || 'image/jpeg';
-              if (ctype.startsWith('image/')) {
-                const buf = await pRes.arrayBuffer();
-                if (buf.byteLength > 2500) {
-                  imageDataUrl = `data:${ctype.split(';')[0]};base64,${arrayBufferToBase64(buf)}`;
-                  engine = 'AI Vision + 3D Redesign ✓';
-                }
-              }
-            }
-          } catch (_) {}
         }
 
         return jsonRes({
           imageDataUrl,
-          engine: engine || 'Client Fallback',
-          fallbackPrompt,
+          engine: engine || '',
+          errorDetail,
           designNotesHi: designNotesHi || `• ${roomType} की दीवारों पर हल्का क्रीम/वार्म न्यूट्रल पेंट और फॉल्स सीलिंग कोव लाइटिंग लगाएं।\n• ${style} लुक के लिए मुख्य फर्नीचर को दक्षिण/पश्चिम दीवार के साथ व्यवस्थित करें।\n• खिड़की पर डबल-लेयर पर्दे और कोने में एक इंडोर प्लांट व वार्म लैंप रखें।\n• फर्श पर एंटी-स्किड मैट टाइल्स या सॉफ्ट कालीन से कमरा बड़ा और शाही दिखेगा।`
         });
       } catch (err) {
@@ -940,71 +929,20 @@ Provide exactly 4 distinct flattering colors in best_colors.`;
         const outfitDesc = String(body.outfitDesc || 'stylish Indian designer outfit').trim();
         const hairstyle = String(body.hairstyle || 'modern flattering hairstyle').trim();
         const personDesc = String(body.personDesc || (/girl|female|woman/i.test(gender) ? 'stylish young Indian woman' : 'stylish young Indian man')).trim();
-        const seed = Math.abs(Number(body.seed) || Math.floor(Math.random() * 999999));
 
-        const editPrompt = `Transform this exact person from the uploaded photo into a stunning, photorealistic ${occasion} fashion portrait. STRICTLY preserve the person's exact face, facial features, skin tone, and identity from the input image. Dress them in a perfectly fitted ${outfitColor} ${outfitDesc}, style their hair into a flattering ${hairstyle}, add natural radiant skin finish and confident smile, magazine-quality studio/event background lighting, upper-body fashion portrait, ultra detailed 8k photography, no text, no watermark.`;
+        const editPrompt = imageBase64
+          ? `Transform this exact person from the uploaded photo into a stunning, photorealistic ${occasion} fashion portrait. STRICTLY preserve the person's exact face, facial features, skin tone, and identity from the input image. Dress them in a perfectly fitted ${outfitColor} ${outfitDesc}, style their hair into a flattering ${hairstyle}, add natural radiant skin finish and confident smile, magazine-quality studio/event background lighting, upper-body fashion portrait, ultra detailed 8k photography, no text, no watermark.`
+          : `Photorealistic 8k Indian fashion portrait of a ${personDesc}, wearing a tailored ${outfitColor} ${outfitDesc} for ${occasion}, ${hairstyle}, glowing healthy skin, confident smile, soft cinematic bokeh lighting, editorial fashion portrait, no text, no watermark.`;
 
-        // Tier 1: Gemini Native Image-to-Image Makeover (Preserves User's Real Face!)
-        if (apiKey && imageBase64) {
-          const imgModels = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
-          for (const im of imgModels) {
-            try {
-              const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-              const res = await fetch(ep, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{
-                    role: 'user',
-                    parts: [
-                      { inlineData: { mimeType, data: imageBase64 } },
-                      { text: editPrompt }
-                    ]
-                  }],
-                  generationConfig: { responseModalities: ['IMAGE'] }
-                }),
-                signal: AbortSignal.timeout(11000)
-              });
-              if (res.ok) {
-                const j = await res.json();
-                const parts = j?.candidates?.[0]?.content?.parts || [];
-                const imgPart = parts.find((p) => p?.inlineData?.data);
-                if (imgPart) {
-                  const outMime = imgPart.inlineData.mimeType || 'image/png';
-                  return jsonRes({
-                    imageDataUrl: `data:${outMime};base64,${imgPart.inlineData.data}`,
-                    engine: 'Nano Banana / Gemini AI Look ✓'
-                  });
-                }
-              }
-            } catch (_) {}
-          }
+        const gLook = await generateGeminiNativeImage(apiKey, editPrompt, imageBase64, mimeType);
+        if (gLook.imageDataUrl) {
+          return jsonRes({ imageDataUrl: gLook.imageDataUrl, engine: gLook.engine });
         }
 
-        // Tier 2: Photorealistic Flux Fashion Portrait Fallback
-        const fluxPrompt = `Photorealistic 8k Indian fashion portrait of a ${personDesc}, wearing a tailored ${outfitColor} ${outfitDesc} for ${occasion}, ${hairstyle}, glowing healthy skin, confident smile, soft cinematic bokeh lighting, Vogue India editorial style, no text, no watermark`;
-        try {
-          const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fluxPrompt.slice(0, 260))}?model=flux&width=640&height=800&nologo=true&seed=${seed}`;
-          const pRes = await fetch(pollUrl, {
-            headers: { 'User-Agent': 'Mozilla/5.0' },
-            signal: AbortSignal.timeout(14000)
-          });
-          if (pRes.ok) {
-            const ctype = pRes.headers.get('content-type') || 'image/jpeg';
-            if (ctype.startsWith('image/')) {
-              const buf = await pRes.arrayBuffer();
-              if (buf.byteLength > 2500) {
-                return jsonRes({
-                  imageDataUrl: `data:${ctype.split(';')[0]};base64,${arrayBufferToBase64(buf)}`,
-                  engine: 'AI Fashion Studio ✓',
-                  fallbackPrompt: fluxPrompt
-                });
-              }
-            }
-          }
-        } catch (_) {}
-
-        return jsonRes({ error: 'LOOK_BUSY', fallbackPrompt: fluxPrompt }, 503);
+        return jsonRes({
+          error: 'GEMINI_IMAGE_UNAVAILABLE',
+          message: gLook.errorDetail || 'Gemini Image API अभी उपलब्ध नहीं है।'
+        }, 503);
       } catch (err) {
         return jsonRes({ error: 'LOOK_FAILED', message: err?.message || 'Look generation failed' }, 500);
       }
