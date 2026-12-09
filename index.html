@@ -11494,22 +11494,7 @@
           }
         } catch (_) {}
 
-        // Tier 2: Direct Browser Real AI Image (Pollinations Flux directly from user's device IP)
-        try {
-          const shortP = String(promptEn || '').slice(0, 170) + ', realistic graphite pencil portrait sketch on cream paper, fine charcoal shading, no text';
-          const directUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(shortP)}?model=flux&width=512&height=640&nologo=true&seed=${finalSeed}`;
-          const loaded = await new Promise((resolve) => {
-            const testImg = new Image();
-            const timer = setTimeout(() => resolve(false), 18000);
-            testImg.onload = () => { clearTimeout(timer); resolve(true); };
-            testImg.onerror = () => { clearTimeout(timer); resolve(false); };
-            testImg.src = directUrl;
-          });
-          if (loaded) {
-            showFinalImg(directUrl, 'Real AI Flux ✓');
-            return;
-          }
-        } catch (_) {}
+
 
         // Tier 3: Instant Guaranteed Local Seed-Unique Graphite Portrait Sketch (Never fails)
         showFinalImg(buildLocalSoulmateSketchDataUrl(finalGender, finalSeed), 'Astro-Art Sketch ✓');
@@ -12562,59 +12547,44 @@
           if (dlBtn) dlBtn.classList.remove('hidden');
         };
 
-        // Tier 1: Try Cloudflare Worker /api/home-room-image (Gemini Native Image + Flux server)
+        // 100% Pure Gemini Native Image Generation (Zero third-party watermarks)
+        let errReason = '';
         try {
           const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
           const ctrl = new AbortController();
-          const tId = setTimeout(() => ctrl.abort(), 16000);
+          const tId = setTimeout(() => ctrl.abort(), 32000);
           const resp = await fetch(`${base}/api/home-room-image`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             signal: ctrl.signal,
             body: JSON.stringify({
               prompt: meta.promptEn,
+              promptEn: meta.promptEn,
               roomName: meta.titleEn,
               style: meta.style,
               seed: meta.seed
             })
           });
           clearTimeout(tId);
-          if (resp.ok) {
-            const data = await resp.json();
-            if (data && data.imageDataUrl) {
-              const badge = data.engine && data.engine.includes('gemini') ? '✨ Nano Banana / Gemini AI' : '✨ AI 3D Interior Render';
-              showLoadedImg(data.imageDataUrl, badge);
-              return;
-            }
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data && data.imageDataUrl) {
+            showLoadedImg(data.imageDataUrl, data.engine || '✨ Gemini AI');
+            return;
           }
-        } catch (_) {}
-
-        // Tier 2: Direct Browser Pollinations Flux Render (uses user's own device IP for guaranteed reliability)
-        const directUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(meta.promptEn)}?width=768&height=512&nologo=true&model=flux&seed=${meta.seed}`;
-        const loaded = await new Promise((resolve) => {
-          const probe = new Image();
-          probe.crossOrigin = 'anonymous';
-          let done = false;
-          const finish = (ok) => { if (!done) { done = true; resolve(ok); } };
-          const timer = setTimeout(() => finish(false), 22000);
-          probe.onload = () => { clearTimeout(timer); finish(true); };
-          probe.onerror = () => { clearTimeout(timer); finish(false); };
-          probe.src = directUrl;
-        });
-
-        if (loaded) {
-          showLoadedImg(directUrl, '✨ Real AI Interior Photo');
-          return;
+          if (data && data.message) errReason = data.message;
+        } catch (e) {
+          errReason = e?.name === 'AbortError' ? 'कनेक्शन टाइमआउट' : (e?.message || '');
         }
 
-        // Graceful Retry UI if offline or busy
+        // Graceful Retry UI (Pure Gemini — never shows third-party ads)
         meta.loading = false;
-        if (btn) { btn.disabled = false; btn.textContent = '📸 फिर से प्रयास करें'; }
+        if (btn) { btn.disabled = false; btn.textContent = '📸 फिर से बनाएं'; }
         box.innerHTML = `
           <div class="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center bg-black/75">
             <div class="text-2xl">${meta.icon}</div>
-            <div class="text-xs text-amber-200 font-semibold">AI इमेज सर्वर अभी व्यस्त है</div>
-            <button type="button" onclick="window.generateHomeRoomImage('${uid}', true)" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">🔄 अभी दोबारा बनाएं</button>
+            <div class="text-xs text-amber-200 font-semibold">Gemini AI इमेज अभी व्यस्त है</div>
+            ${errReason ? `<div class="text-[10px] text-purple-200/75 max-w-[260px] line-clamp-2">${escapeHtml(errReason)}</div>` : ''}
+            <button type="button" onclick="window.generateHomeRoomImage('${uid}', true)" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">🔄 Gemini से दोबारा बनाएं</button>
           </div>
         `;
       };
@@ -12974,9 +12944,13 @@
         } catch (_) {}
 
         if (!finalImgUrl) {
-          const directUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackPrompt)}?width=768&height=512&nologo=true&model=flux&seed=${seed}`;
-          finalImgUrl = directUrl;
-          engineLabel = '✨ AFTER (Real AI Interior Redesign)';
+          if (afterLabel) afterLabel.textContent = '⏳ Gemini AI इमेज व्यस्त है';
+          if (afterFrame) {
+            afterFrame.innerHTML = `<div class="flex flex-col items-center justify-center gap-2 p-4 text-center"><div class="text-xs text-amber-200 font-semibold">Gemini AI इमेज सर्वर से अभी फोटो नहीं आ सकी।</div><button type="button" onclick="window.runRealRoomRedesign()" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">🔄 फिर से प्रयास करें</button></div>`;
+          }
+          if (statusEl) statusEl.textContent = '💡 सजावट के सुझाव तैयार हैं — फोटो के लिए एक बार फिर प्रयास करें।';
+          if (btn) { btn.disabled = false; btn.textContent = '🔄 फिर से AI डिजाइन बनाएं'; }
+          return;
         }
 
         hdRedesignResultUrl = finalImgUrl;
@@ -12984,7 +12958,7 @@
         if (afterFrame) {
           afterFrame.innerHTML = `<img src="${finalImgUrl}" alt="After AI Redesign" class="w-full h-full object-cover" />`;
         }
-        if (statusEl) statusEl.textContent = '✅ आपका AI री-डिजाइन तैयार है!';
+        if (statusEl) statusEl.textContent = '✅ आपका Gemini AI री-डिजाइन तैयार है!';
         if (btn) { btn.disabled = false; btn.textContent = '🔄 फिर से नया AI डिजाइन बनाएं'; }
       };
 
@@ -13196,13 +13170,13 @@
         validBoxes.forEach((b) => { b.innerHTML = loadingHtml; });
 
         let finalUrl = '';
-        let badge = '✨ AI Style Look';
-        let fallbackPrompt = `Photorealistic 8k Indian fashion portrait of a ${an.english_person_desc || (/girl/i.test(pdSession.gender) ? 'stylish young Indian woman' : 'stylish young Indian man')}, wearing a tailored ${col.color_en} ${col.outfit_en || 'designer outfit'} for ${pdSession.occasion}, ${an.best_hairstyle_en || 'modern flattering hairstyle'}, radiant skin, confident smile, editorial lighting, no text`;
+        let badge = '✨ Gemini AI Look';
+        let errReason = '';
 
         try {
           const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
           const ctrl = new AbortController();
-          const tId = setTimeout(() => ctrl.abort(), 18000);
+          const tId = setTimeout(() => ctrl.abort(), 32000);
           const resp = await fetch(`${base}/api/personality-look`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -13220,19 +13194,27 @@
             })
           });
           clearTimeout(tId);
-          if (resp.ok) {
-            const j = await resp.json();
-            if (j.fallbackPrompt) fallbackPrompt = j.fallbackPrompt;
-            if (j.imageDataUrl) {
-              finalUrl = j.imageDataUrl;
-              badge = j.engine || '✨ Nano Banana AI Look';
-            }
+          const j = await resp.json().catch(() => ({}));
+          if (resp.ok && j && j.imageDataUrl) {
+            finalUrl = j.imageDataUrl;
+            badge = j.engine || '✨ Gemini AI Look';
+          } else if (j && j.message) {
+            errReason = j.message;
           }
-        } catch (_) {}
+        } catch (e) {
+          errReason = e?.name === 'AbortError' ? 'टाइमआउट' : (e?.message || '');
+        }
 
         if (!finalUrl) {
-          finalUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fallbackPrompt.slice(0, 260))}?width=640&height=800&nologo=true&model=flux&seed=${seed}`;
-          badge = '✨ AI Fashion Look';
+          validBoxes.forEach((b) => {
+            b.innerHTML = `
+              <div class="w-full min-h-[260px] flex flex-col items-center justify-center gap-2 p-4 text-center bg-black/80">
+                <div class="text-xs font-bold text-amber-200">Gemini AI इमेज अभी व्यस्त है</div>
+                ${errReason ? `<div class="text-[10px] text-purple-200/75 max-w-[260px] line-clamp-2">${escapeHtml(errReason)}</div>` : ''}
+                <button type="button" onclick="window.generatePersonalityLookPhoto(${idx}, true)" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">🔄 Gemini से दोबारा बनाएं</button>
+              </div>`;
+          });
+          return;
         }
 
         pdSession.lookUrls[idx] = finalUrl;
@@ -13391,9 +13373,8 @@
         if (statusEl) statusEl.textContent = '✅ आपका विश्लेषण तैयार है! अब आपके बेस्ट कलर लुक्स की रियल AI फोटो बन रही हैं...';
         if (btn) { btn.disabled = false; btn.textContent = '🔄 फिर से नया AI मेकओवर बनाएं'; }
 
-        // Auto-generate Real AI photos for the top 2 colors immediately!
+        // Auto-generate Best AI Look first via Gemini (sequential to avoid rate burst)
         window.generatePersonalityLookPhoto(0, false);
-        setTimeout(() => window.generatePersonalityLookPhoto(1, false), 500);
       };
 
       function init() {
