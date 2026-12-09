@@ -87,96 +87,104 @@ async function callGemini(apiKey, preferredModel, payload) {
 }
 
 
-async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', mimeType = 'image/jpeg') {
-  if (!apiKey) {
-    return { imageDataUrl: '', engine: '', errorDetail: 'GEMINI_API_KEY Cloudflare में सेट नहीं है।' };
-  }
+async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', mimeType = 'image/jpeg', env = null) {
   const cleanB64 = String(imageBase64 || '').replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').trim();
-  const parts = [];
-  if (cleanB64) {
-    parts.push({ inlineData: { mimeType: mimeType || 'image/jpeg', data: cleanB64 } });
-  }
-  parts.push({ text: promptText });
-
-  const imgModels = [
-    'gemini-2.5-flash-image',
-    'gemini-2.5-flash-image-preview',
-    'gemini-2.0-flash-preview-image-generation',
-    'gemini-2.0-flash-exp-image-generation',
-    'gemini-3.1-flash-image-preview'
-  ];
-
   let lastErr = '';
-  for (const im of imgModels) {
-    try {
-      const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(ep, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts }],
-          generationConfig: {
-            responseModalities: ['TEXT', 'IMAGE']
+
+  // Priority 1: Gemini Native Image (runs instantly if API key has image quota / billing enabled)
+  if (apiKey) {
+    const parts = [];
+    if (cleanB64) {
+      parts.push({ inlineData: { mimeType: mimeType || 'image/jpeg', data: cleanB64 } });
+    }
+    parts.push({ text: promptText });
+
+    const imgModels = [
+      'gemini-2.5-flash-image',
+      'gemini-2.0-flash-preview-image-generation',
+      'gemini-3.1-flash-image-preview'
+    ];
+
+    for (const im of imgModels) {
+      try {
+        const ep = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(im)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(ep, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts }],
+            generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+          }),
+          signal: AbortSignal.timeout(18000)
+        });
+        if (res.ok) {
+          const j = await res.json();
+          const outParts = j?.candidates?.[0]?.content?.parts || [];
+          const imgPart = outParts.find((p) => p?.inlineData?.data);
+          if (imgPart) {
+            const outMime = imgPart.inlineData.mimeType || 'image/png';
+            return {
+              imageDataUrl: `data:${outMime};base64,${imgPart.inlineData.data}`,
+              engine: 'Gemini AI Image ✓',
+              errorDetail: ''
+            };
           }
-        }),
-        signal: AbortSignal.timeout(26000)
-      });
-      if (res.ok) {
-        const j = await res.json();
-        const outParts = j?.candidates?.[0]?.content?.parts || [];
-        const imgPart = outParts.find((p) => p?.inlineData?.data);
-        if (imgPart) {
-          const outMime = imgPart.inlineData.mimeType || 'image/png';
-          return {
-            imageDataUrl: `data:${outMime};base64,${imgPart.inlineData.data}`,
-            engine: `Gemini AI (${im.includes('3.1') ? 'Nano Banana 3' : im.includes('2.5') ? 'Nano Banana 2.5' : 'Gemini 2.0'}) ✓`,
-            errorDetail: ''
-          };
+        } else {
+          const status = res.status;
+          const errTxt = await res.text().catch(() => '');
+          lastErr = `${im} -> HTTP ${status}`;
+          // Fast-break on 429 quota exceeded so Cloudflare Workers AI runs immediately!
+          if (status === 429 || errTxt.includes('RESOURCE_EXHAUSTED') || errTxt.includes('quota')) {
+            break;
+          }
         }
-        lastErr = `${im}: no image returned`;
-      } else {
-        const errTxt = await res.text().catch(() => '');
-        let shortMsg = `HTTP ${res.status}`;
-        try {
-          const ej = JSON.parse(errTxt);
-          if (ej?.error?.message) shortMsg = `${res.status}: ${ej.error.message.slice(0, 140)}`;
-        } catch (_) {}
-        lastErr = `${im} -> ${shortMsg}`;
+      } catch (e) {
+        lastErr = `${im} -> ${e?.message || 'timeout'}`;
       }
-    } catch (e) {
-      lastErr = `${im} -> ${e?.message || 'timeout'}`;
     }
   }
 
-  // Backup Google Imagen 3 endpoint for text-to-image requests (uses same Gemini API key)
-  if (!cleanB64) {
+  // Priority 2: Cloudflare Workers AI (FREE 10,000 neurons/day, Flux-1-Schnell photorealistic, ZERO watermarks, ZERO ads!)
+  if (env && env.AI) {
     try {
-      const imEp = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`;
-      const iRes = await fetch(imEp, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          instances: [{ prompt: promptText }],
-          parameters: { sampleCount: 1 }
-        }),
-        signal: AbortSignal.timeout(22000)
+      const fluxRes = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', {
+        prompt: String(promptText || '').slice(0, 1200),
+        num_steps: 4
       });
-      if (iRes.ok) {
-        const ij = await iRes.json();
-        const b64 = ij?.predictions?.[0]?.bytesBase64Encoded;
-        if (b64) {
-          const outMime = ij?.predictions?.[0]?.mimeType || 'image/png';
+      if (fluxRes && typeof fluxRes.image === 'string' && fluxRes.image.length > 200) {
+        return {
+          imageDataUrl: `data:image/jpeg;base64,${fluxRes.image}`,
+          engine: 'MAHAJYOTISH AI Studio ✓',
+          errorDetail: ''
+        };
+      }
+    } catch (e) {
+      lastErr = `CF-Flux -> ${e?.message || 'err'}`;
+    }
+
+    // Backup Cloudflare Workers AI SDXL model
+    try {
+      const sdxlRes = await env.AI.run('@cf/stabilityai/stable-diffusion-xl-base-1.0', {
+        prompt: String(promptText || '').slice(0, 1000)
+      });
+      if (sdxlRes) {
+        const buf = await new Response(sdxlRes).arrayBuffer();
+        if (buf.byteLength > 2000) {
           return {
-            imageDataUrl: `data:${outMime};base64,${b64}`,
-            engine: 'Google Imagen 3 ✓',
+            imageDataUrl: `data:image/png;base64,${arrayBufferToBase64(buf)}`,
+            engine: 'MAHAJYOTISH AI Studio ✓',
             errorDetail: ''
           };
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      lastErr = `CF-SDXL -> ${e?.message || 'err'}`;
+    }
+  } else {
+    lastErr = 'wrangler.jsonc को GitHub पर अपलोड करें ताकि फ्री Cloudflare AI इमेज चालू हो जाए।';
   }
 
-  return { imageDataUrl: '', engine: '', errorDetail: lastErr || 'Gemini Image API अभी उपलब्ध नहीं है।' };
+  return { imageDataUrl: '', engine: '', errorDetail: lastErr || 'AI इमेज अभी उपलब्ध नहीं है।' };
 }
 
 export default {
@@ -524,7 +532,8 @@ Return ONLY valid JSON with keys:
         if (apiKey) {
           const gSketch = await generateGeminiNativeImage(
             apiKey,
-            `${promptEn}, hand-drawn graphite pencil portrait sketch on ivory sketchbook paper, fine charcoal shading, no text, no watermark`
+            `${promptEn}, hand-drawn graphite pencil portrait sketch on ivory sketchbook paper, fine charcoal shading, no text, no watermark`,
+            '', 'image/jpeg', env
           );
           if (gSketch.imageDataUrl) {
             return jsonRes({ imageDataUrl: gSketch.imageDataUrl, engine: gSketch.engine });
@@ -710,7 +719,7 @@ Return ONLY valid JSON with keys:
         const promptEn = String(body.promptEn || body.prompt || '').trim() || 'Photorealistic modern luxury Indian home living room interior design, warm ambient lighting, sofa, dining area, architectural photography 8k';
         const fullPrompt = `${promptEn}, photorealistic architectural interior photography, ultra detailed modern Indian home decor, natural daylight and warm cove lighting, realistic furniture placement, magazine quality, no text, no watermark`;
 
-        const gRes = await generateGeminiNativeImage(apiKey, fullPrompt);
+        const gRes = await generateGeminiNativeImage(apiKey, fullPrompt, '', 'image/jpeg', env);
         if (gRes.imageDataUrl) {
           return jsonRes({ imageDataUrl: gRes.imageDataUrl, engine: gRes.engine });
         }
@@ -777,7 +786,7 @@ Return ONLY valid JSON with keys:
         // Step B: Pure Gemini Native Image-to-Image Redesign (Zero third-party limits)
         let errorDetail = '';
         if (apiKey && imageBase64) {
-          const gOut = await generateGeminiNativeImage(apiKey, editPrompt, imageBase64, mimeType);
+          const gOut = await generateGeminiNativeImage(apiKey, editPrompt, imageBase64, mimeType, env);
           if (gOut.imageDataUrl) {
             imageDataUrl = gOut.imageDataUrl;
             engine = gOut.engine;
@@ -934,7 +943,7 @@ Provide exactly 4 distinct flattering colors in best_colors.`;
           ? `Transform this exact person from the uploaded photo into a stunning, photorealistic ${occasion} fashion portrait. STRICTLY preserve the person's exact face, facial features, skin tone, and identity from the input image. Dress them in a perfectly fitted ${outfitColor} ${outfitDesc}, style their hair into a flattering ${hairstyle}, add natural radiant skin finish and confident smile, magazine-quality studio/event background lighting, upper-body fashion portrait, ultra detailed 8k photography, no text, no watermark.`
           : `Photorealistic 8k Indian fashion portrait of a ${personDesc}, wearing a tailored ${outfitColor} ${outfitDesc} for ${occasion}, ${hairstyle}, glowing healthy skin, confident smile, soft cinematic bokeh lighting, editorial fashion portrait, no text, no watermark.`;
 
-        const gLook = await generateGeminiNativeImage(apiKey, editPrompt, imageBase64, mimeType);
+        const gLook = await generateGeminiNativeImage(apiKey, editPrompt, imageBase64, mimeType, env);
         if (gLook.imageDataUrl) {
           return jsonRes({ imageDataUrl: gLook.imageDataUrl, engine: gLook.engine });
         }
