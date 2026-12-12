@@ -223,6 +223,85 @@ export default {
     const model = String((env && env.GEMINI_MODEL) || 'gemini-3.5-flash-lite').trim();
 
     // 1. Health Check
+    
+    // Public Privacy Policy URL for Indus Appstore & Google Play Store Compliance
+    if ((path === '/privacy-policy' || path === '/privacy' || path === '/privacy-policy.html') && request.method === 'GET') {
+      const ppHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MAHAJYOTISH (Mahaindustries)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0c081a; color: #f3e8ff; margin: 0; padding: 24px 16px; line-height: 1.65; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #16102b; border: 1px solid rgba(251,191,36,0.35); border-radius: 16px; padding: 28px 24px; box-shadow: 0 12px 35px rgba(0,0,0,0.45); }
+    h1 { color: #fde68a; margin-top: 0; font-size: 1.7rem; }
+    h2 { color: #fcd34d; font-size: 1.15rem; margin-top: 22px; border-bottom: 1px solid rgba(251,191,36,0.2); padding-bottom: 6px; }
+    p, li { color: #e9d5ff; font-size: 0.95rem; }
+    a { color: #7dd3fc; }
+    .box { background: rgba(0,0,0,0.38); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+    .badge { display: inline-block; background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">OFFICIAL PRIVACY POLICY • INDUS APPSTORE &amp; PLAY STORE COMPLIANT</span>
+    <h1>Privacy Policy — MAHAJYOTISH</h1>
+    <p><strong>App Name:</strong> MAHAJYOTISH – By Mahaindustries<br/>
+    <strong>Developer:</strong> Mahaindustries (Pro. Ankit Sharma)<br/>
+    <strong>Last Updated:</strong> December 2026</p>
+
+    <h2>1. Information We Collect &amp; How It Is Used</h2>
+    <p>MAHAJYOTISH provides Vedic astrology (Kundli, Panchang, Shadi Milan, Numerology, Tarot), Vastu, 2D/3D Home Design, and AI Personality/Style guidance. Any birth details, family profiles, saved reports, or preferences you enter are stored locally on your own device (browser/app <code>localStorage</code>).</p>
+    <ul>
+      <li><strong>Photos (Palm, Face, Vastu Map, Room/Style Photos):</strong> Photos you voluntarily capture or upload are transmitted over encrypted HTTPS solely to generate your real-time AI analysis or makeover preview. We do <strong>not</strong> permanently store your personal photos on our servers.</li>
+      <li><strong>Permissions:</strong> Camera permission is used only when you choose to scan your palm, face, Vastu compass, or room; Microphone permission is used only for optional Hindi voice queries.</li>
+    </ul>
+
+    <h2>2. Third-Party Services, Ads &amp; Payments</h2>
+    <p>The app may use trusted third-party infrastructure such as Cloudflare Workers AI, Google Gemini API, and advertising/payment partners (such as Google AdMob, Google Play Billing, or PhonePe/UPI) strictly to deliver app features, advertisements, or optional premium subscriptions. These providers process technical device data in accordance with their respective privacy policies.</p>
+
+    <h2>3. Data Retention &amp; Deletion</h2>
+    <p>Because your saved profiles and reports remain on your device, you can delete all local app data at any time by clearing app storage/cache or uninstalling the app. For any data-related inquiry or deletion request, email us at <a href="mailto:ankitbhartiya143@mail.com">ankitbhartiya143@mail.com</a>.</p>
+
+    <h2>4. Children&apos;s Privacy</h2>
+    <p>MAHAJYOTISH is intended for general audiences and is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13.</p>
+
+    <h2>5. Disclaimer</h2>
+    <p>Astrology, palmistry, tarot, Vastu, and lifestyle suggestions offered in MAHAJYOTISH are based on traditional cultural knowledge and AI guidance for informational and personal reflection purposes only, and do not substitute professional medical, legal, or financial advice.</p>
+
+    <h2>6. Developer Contact Information</h2>
+    <div class="box">
+      <p style="margin:0;">
+        <strong>Developer / Organization:</strong> Mahaindustries (Pro. Ankit Sharma)<br/>
+        <strong>Developer Email ID:</strong> <a href="mailto:ankitbhartiya143@mail.com">ankitbhartiya143@mail.com</a><br/>
+        <strong>Phone / WhatsApp Support:</strong> +91 7500343487<br/>
+        <strong>Website:</strong> <a href="https://mahajyotish.ankitbhartiya143.workers.dev/">https://mahajyotish.ankitbhartiya143.workers.dev/</a><br/>
+        <strong>Location:</strong> Uttar Pradesh, India
+      </p>
+    </div>
+
+    <h2>7. Grievance Officer Details (IT Rules, 2021 &amp; DPDP Compliance)</h2>
+    <div class="box">
+      <p style="margin:0;">
+        In accordance with the Information Technology Act, 2000 and applicable Indian data protection rules, the contact details of the designated Grievance Officer are:<br/><br/>
+        <strong>Grievance Officer Name:</strong> Ankit Sharma<br/>
+        <strong>Designation:</strong> Proprietor &amp; Grievance Officer, Mahaindustries<br/>
+        <strong>Grievance Officer Email ID:</strong> <a href="mailto:ankitbhartiya143@mail.com">ankitbhartiya143@mail.com</a><br/>
+        <strong>Contact Number:</strong> +91 7500343487<br/>
+        <strong>Address:</strong> Mahaindustries, Uttar Pradesh, India<br/>
+        <strong>Response Timeline:</strong> Grievances are acknowledged within 24 hours and resolved within 15 days.
+      </p>
+    </div>
+  </div>
+</body>
+</html>`;
+      return new Response(ppHtml, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
+      });
+    }
+
     if (path === '/api/health' && request.method === 'GET') {
       return jsonRes({
         status: 'ok',
