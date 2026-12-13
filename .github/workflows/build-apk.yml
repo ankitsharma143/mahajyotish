@@ -26,267 +26,282 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Generate Complete Android Project (Signed Config + Android 15 Fix)
+      - name: Generate Clean Android Project (Zero XML Indent Bugs + Signed Release Config)
         run: |
-          mkdir -p android-app/app/src/main/java/com/mahaindustries/mahajyotish
-          mkdir -p android-app/app/src/main/res/layout
-          mkdir -p android-app/app/src/main/res/values
-          mkdir -p android-app/app/src/main/res/mipmap-xxxhdpi
+          python3 - << 'PYEOF'
+          import os, shutil, base64, textwrap
 
-          # Copy real MAHAJYOTISH icon if available in repo root
-          if [ -f "icon-512.png" ]; then
-            cp icon-512.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            cp icon-512.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-          elif [ -f "icon-192.png" ]; then
-            cp icon-192.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            cp icon-192.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-          else
-            python3 -c "import base64; d=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='); open('android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png','wb').write(d); open('android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png','wb').write(d)"
-          fi
+          def write_clean(path, content):
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              with open(path, 'w', encoding='utf-8') as f:
+                  f.write(textwrap.dedent(content).lstrip())
 
-          cat << 'EOF' > android-app/settings.gradle
-          pluginManagement {
-              repositories {
-                  google()
-                  mavenCentral()
-                  gradlePluginPortal()
+          # Copy real MAHAJYOTISH icon if available in repo root, else generate valid PNG
+          os.makedirs('android-app/app/src/main/res/mipmap-xxxhdpi', exist_ok=True)
+          if os.path.exists('icon-512.png'):
+              shutil.copyfile('icon-512.png', 'android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png')
+              shutil.copyfile('icon-512.png', 'android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png')
+          elif os.path.exists('icon-192.png'):
+              shutil.copyfile('icon-192.png', 'android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png')
+              shutil.copyfile('icon-192.png', 'android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png')
+          else:
+              fallback_png = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')
+              for fn in ('ic_launcher.png', 'ic_launcher_round.png'):
+                  with open(f'android-app/app/src/main/res/mipmap-xxxhdpi/{fn}', 'wb') as f:
+                      f.write(fallback_png)
+
+          write_clean('android-app/settings.gradle', """
+              pluginManagement {
+                  repositories {
+                      google()
+                      mavenCentral()
+                      gradlePluginPortal()
+                  }
               }
-          }
-          dependencyResolutionManagement {
-              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-              repositories {
-                  google()
-                  mavenCentral()
+              dependencyResolutionManagement {
+                  repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+                  repositories {
+                      google()
+                      mavenCentral()
+                  }
               }
-          }
-          rootProject.name = "MAHAJYOTISH"
-          include ':app'
-          EOF
+              rootProject.name = "MAHAJYOTISH"
+              include ':app'
+          """)
 
-          cat << 'EOF' > android-app/gradle.properties
-          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
-          android.useAndroidX=true
-          android.nonTransitiveRClass=true
-          EOF
+          write_clean('android-app/gradle.properties', """
+              org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+              android.useAndroidX=true
+              android.nonTransitiveRClass=true
+          """)
 
-          cat << 'EOF' > android-app/build.gradle
-          plugins {
-              id 'com.android.application' version '8.5.2' apply false
-          }
-          EOF
+          write_clean('android-app/build.gradle', """
+              plugins {
+                  id 'com.android.application' version '8.5.2' apply false
+              }
+          """)
 
-          cat << 'EOF' > android-app/app/build.gradle
-          plugins {
-              id 'com.android.application'
-          }
-
-          android {
-              namespace 'com.mahaindustries.mahajyotish'
-              compileSdk 35
-
-              defaultConfig {
-                  applicationId "com.mahaindustries.mahajyotish"
-                  minSdk 24
-                  targetSdk 35
-                  versionCode 2
-                  versionName "2.0.0"
+          write_clean('android-app/app/build.gradle', """
+              plugins {
+                  id 'com.android.application'
               }
 
-              signingConfigs {
-                  release {
-                      storeFile file("../release-key.jks")
-                      storePassword System.getenv("KEYSTORE_PASSWORD") ?: "mahajyotish123"
-                      keyAlias System.getenv("KEY_ALIAS") ?: "mahajyotish"
-                      keyPassword System.getenv("KEY_PASSWORD") ?: "mahajyotish123"
-                      enableV1Signing true
-                      enableV2Signing true
-                      enableV3Signing true
+              android {
+                  namespace 'com.mahaindustries.mahajyotish'
+                  compileSdk 35
+
+                  defaultConfig {
+                      applicationId "com.mahaindustries.mahajyotish"
+                      minSdk 24
+                      targetSdk 35
+                      versionCode 2
+                      versionName "2.0.0"
+                  }
+
+                  signingConfigs {
+                      release {
+                          storeFile file("../release-key.jks")
+                          storePassword System.getenv("KEYSTORE_PASSWORD") ?: "mahajyotish123"
+                          keyAlias System.getenv("KEY_ALIAS") ?: "mahajyotish"
+                          keyPassword System.getenv("KEY_PASSWORD") ?: "mahajyotish123"
+                          v1SigningEnabled true
+                          v2SigningEnabled true
+                      }
+                  }
+
+                  buildTypes {
+                      release {
+                          signingConfig signingConfigs.release
+                          minifyEnabled false
+                          shrinkResources false
+                      }
+                  }
+
+                  compileOptions {
+                      sourceCompatibility JavaVersion.VERSION_17
+                      targetCompatibility JavaVersion.VERSION_17
                   }
               }
 
-              buildTypes {
-                  release {
-                      signingConfig signingConfigs.release
-                      minifyEnabled false
-                      shrinkResources false
-                  }
+              dependencies {
+                  implementation 'androidx.appcompat:appcompat:1.7.0'
+                  implementation 'androidx.webkit:webkit:1.11.0'
               }
+          """)
 
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }
-          }
+          write_clean('android-app/app/src/main/AndroidManifest.xml', """
+              <?xml version="1.0" encoding="utf-8"?>
+              <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+                  <uses-permission android:name="android.permission.INTERNET" />
+                  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+                  <uses-permission android:name="android.permission.CAMERA" />
+                  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+                  <uses-feature android:name="android.hardware.camera" android:required="false" />
 
-          dependencies {
-              implementation 'androidx.appcompat:appcompat:1.7.0'
-              implementation 'androidx.webkit:webkit:1.11.0'
-          }
-          EOF
+                  <application
+                      android:allowBackup="true"
+                      android:label="MAHAJYOTISH"
+                      android:icon="@mipmap/ic_launcher"
+                      android:roundIcon="@mipmap/ic_launcher_round"
+                      android:supportsRtl="true"
+                      android:usesCleartextTraffic="false"
+                      android:theme="@style/Theme.Mahajyotish">
+                      <activity
+                          android:name=".MainActivity"
+                          android:exported="true"
+                          android:configChanges="orientation|screenSize|keyboardHidden">
+                          <intent-filter>
+                              <action android:name="android.intent.action.MAIN" />
+                              <category android:name="android.intent.category.LAUNCHER" />
+                          </intent-filter>
+                      </activity>
+                  </application>
+              </manifest>
+          """)
 
-          cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-              <uses-permission android:name="android.permission.CAMERA" />
-              <uses-permission android:name="android.permission.RECORD_AUDIO" />
-              <uses-feature android:name="android.hardware.camera" android:required="false" />
+          write_clean('android-app/app/src/main/res/values/styles.xml', """
+              <?xml version="1.0" encoding="utf-8"?>
+              <resources>
+                  <style name="Theme.Mahajyotish" parent="Theme.AppCompat.NoActionBar">
+                      <item name="android:windowBackground">#0B0718</item>
+                      <item name="android:statusBarColor">#0B0718</item>
+                      <item name="android:navigationBarColor">#0B0718</item>
+                  </style>
+              </resources>
+          """)
 
-              <application
-                  android:allowBackup="true"
-                  android:label="MAHAJYOTISH"
-                  android:icon="@mipmap/ic_launcher"
-                  android:roundIcon="@mipmap/ic_launcher_round"
-                  android:supportsRtl="true"
-                  android:usesCleartextTraffic="false"
-                  android:theme="@style/Theme.Mahajyotish">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:configChanges="orientation|screenSize|keyboardHidden">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          EOF
-
-          cat << 'EOF' > android-app/app/src/main/res/values/styles.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <style name="Theme.Mahajyotish" parent="Theme.AppCompat.NoActionBar">
-                  <item name="android:windowBackground">#0B0718</item>
-                  <item name="android:statusBarColor">#0B0718</item>
-                  <item name="android:navigationBarColor">#0B0718</item>
-                  <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
-              </style>
-          </resources>
-          EOF
-
-          cat << 'EOF' > android-app/app/src/main/res/layout/activity_main.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:orientation="vertical"
-              android:background="#0B0718"
-              android:fitsSystemWindows="true">
-
-              <WebView
-                  android:id="@+id/webView"
+          write_clean('android-app/app/src/main/res/layout/activity_main.xml', """
+              <?xml version="1.0" encoding="utf-8"?>
+              <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
                   android:layout_width="match_parent"
-                  android:layout_height="match_parent" />
-          </LinearLayout>
-          EOF
+                  android:layout_height="match_parent"
+                  android:orientation="vertical"
+                  android:background="#0B0718"
+                  android:fitsSystemWindows="true">
 
-          cat << 'EOF' > android-app/app/src/main/java/com/mahaindustries/mahajyotish/MainActivity.java
-          package com.mahaindustries.mahajyotish;
+                  <WebView
+                      android:id="@+id/webView"
+                      android:layout_width="match_parent"
+                      android:layout_height="match_parent" />
+              </LinearLayout>
+          """)
 
-          import android.Manifest;
-          import android.annotation.SuppressLint;
-          import android.content.Intent;
-          import android.content.pm.PackageManager;
-          import android.net.Uri;
-          import android.os.Bundle;
-          import android.webkit.PermissionRequest;
-          import android.webkit.ValueCallback;
-          import android.webkit.WebChromeClient;
-          import android.webkit.WebResourceRequest;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-          import androidx.annotation.Nullable;
-          import androidx.appcompat.app.AppCompatActivity;
-          import androidx.core.app.ActivityCompat;
-          import androidx.core.content.ContextCompat;
+          write_clean('android-app/app/src/main/java/com/mahaindustries/mahajyotish/MainActivity.java', """
+              package com.mahaindustries.mahajyotish;
 
-          public class MainActivity extends AppCompatActivity {
-              private static final String LIVE_APP_URL = "https://mahajyotish.ankitbhartiya143.workers.dev/";
-              private static final int FILE_CHOOSER_REQ = 1001;
-              private WebView webView;
-              private ValueCallback<Uri[]> filePathCallback;
+              import android.Manifest;
+              import android.annotation.SuppressLint;
+              import android.content.Intent;
+              import android.content.pm.PackageManager;
+              import android.net.Uri;
+              import android.os.Bundle;
+              import android.webkit.PermissionRequest;
+              import android.webkit.ValueCallback;
+              import android.webkit.WebChromeClient;
+              import android.webkit.WebResourceRequest;
+              import android.webkit.WebSettings;
+              import android.webkit.WebView;
+              import android.webkit.WebViewClient;
+              import androidx.annotation.Nullable;
+              import androidx.appcompat.app.AppCompatActivity;
+              import androidx.core.app.ActivityCompat;
+              import androidx.core.content.ContextCompat;
+              import androidx.core.graphics.Insets;
+              import androidx.core.view.ViewCompat;
+              import androidx.core.view.WindowInsetsCompat;
 
-              @SuppressLint("SetJavaScriptEnabled")
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  setContentView(R.layout.activity_main);
+              public class MainActivity extends AppCompatActivity {
+                  private static final String LIVE_APP_URL = "https://mahajyotish.ankitbhartiya143.workers.dev/";
+                  private static final int FILE_CHOOSER_REQ = 1001;
+                  private WebView webView;
+                  private ValueCallback<Uri[]> filePathCallback;
 
-                  if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-                      ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO}, 101);
-                  }
+                  @SuppressLint("SetJavaScriptEnabled")
+                  @Override
+                  protected void onCreate(Bundle savedInstanceState) {
+                      super.onCreate(savedInstanceState);
+                      setContentView(R.layout.activity_main);
 
-                  webView = findViewById(R.id.webView);
-                  WebSettings ws = webView.getSettings();
-                  ws.setJavaScriptEnabled(true);
-                  ws.setDomStorageEnabled(true);
-                  ws.setAllowFileAccess(true);
-                  ws.setMediaPlaybackRequiresUserGesture(false);
-                  ws.setCacheMode(WebSettings.LOAD_DEFAULT);
-
-                  webView.setWebViewClient(new WebViewClient() {
-                      @Override
-                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                          String url = request.getUrl().toString();
-                          if (url.startsWith("https://wa.me/") || url.startsWith("upi://") || url.startsWith("mailto:") || url.startsWith("tel:")) {
-                              try {
-                                  startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                              } catch (Exception ignored) {}
-                              return true;
-                          }
-                          return false;
-                      }
-                  });
-
-                  webView.setWebChromeClient(new WebChromeClient() {
-                      @Override
-                      public void onPermissionRequest(final PermissionRequest request) {
-                          runOnUiThread(() -> request.grant(request.getResources()));
+                      if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                          ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO}, 101);
                       }
 
-                      @Override
-                      public boolean onShowFileChooser(WebView webView, ValueCallback<Uri[]> filePathCallback, FileChooserParams fileChooserParams) {
-                          if (MainActivity.this.filePathCallback != null) {
-                              MainActivity.this.filePathCallback.onReceiveValue(null);
-                          }
-                          MainActivity.this.filePathCallback = filePathCallback;
-                          try {
-                              Intent intent = fileChooserParams.createIntent();
-                              startActivityForResult(intent, FILE_CHOOSER_REQ);
-                          } catch (Exception e) {
-                              MainActivity.this.filePathCallback = null;
+                      webView = findViewById(R.id.webView);
+                      ViewCompat.setOnApplyWindowInsetsListener(webView, (v, windowInsets) -> {
+                          Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+                          v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+                          return WindowInsetsCompat.CONSUMED;
+                      });
+
+                      WebSettings ws = webView.getSettings();
+                      ws.setJavaScriptEnabled(true);
+                      ws.setDomStorageEnabled(true);
+                      ws.setAllowFileAccess(true);
+                      ws.setMediaPlaybackRequiresUserGesture(false);
+                      ws.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+                      webView.setWebViewClient(new WebViewClient() {
+                          @Override
+                          public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                              String url = request.getUrl().toString();
+                              if (url.startsWith("https://wa.me/") || url.startsWith("upi://") || url.startsWith("mailto:") || url.startsWith("tel:")) {
+                                  try {
+                                      startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                                  } catch (Exception ignored) {}
+                                  return true;
+                              }
                               return false;
                           }
-                          return true;
+                      });
+
+                      webView.setWebChromeClient(new WebChromeClient() {
+                          @Override
+                          public void onPermissionRequest(final PermissionRequest request) {
+                              runOnUiThread(() -> request.grant(request.getResources()));
+                          }
+
+                          @Override
+                          public boolean onShowFileChooser(WebView webView, ValueCallback<Uri[]> filePathCallback, FileChooserParams fileChooserParams) {
+                              if (MainActivity.this.filePathCallback != null) {
+                                  MainActivity.this.filePathCallback.onReceiveValue(null);
+                              }
+                              MainActivity.this.filePathCallback = filePathCallback;
+                              try {
+                                  Intent intent = fileChooserParams.createIntent();
+                                  startActivityForResult(intent, FILE_CHOOSER_REQ);
+                              } catch (Exception e) {
+                                  MainActivity.this.filePathCallback = null;
+                                  return false;
+                              }
+                              return true;
+                          }
+                      });
+
+                      webView.loadUrl(LIVE_APP_URL);
+                  }
+
+                  @Override
+                  protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+                      super.onActivityResult(requestCode, resultCode, data);
+                      if (requestCode == FILE_CHOOSER_REQ && filePathCallback != null) {
+                          Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+                          filePathCallback.onReceiveValue(results);
+                          filePathCallback = null;
                       }
-                  });
+                  }
 
-                  webView.loadUrl(LIVE_APP_URL);
-              }
-
-              @Override
-              protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-                  super.onActivityResult(requestCode, resultCode, data);
-                  if (requestCode == FILE_CHOOSER_REQ && filePathCallback != null) {
-                      Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
-                      filePathCallback.onReceiveValue(results);
-                      filePathCallback = null;
+                  @Override
+                  public void onBackPressed() {
+                      if (webView != null && webView.canGoBack()) {
+                          webView.goBack();
+                      } else {
+                          super.onBackPressed();
+                      }
                   }
               }
-
-              @Override
-              public void onBackPressed() {
-                  if (webView != null && webView.canGoBack()) {
-                      webView.goBack();
-                  } else {
-                      super.onBackPressed();
-                  }
-              }
-          }
-          EOF
+          """)
+          print("ANDROID_PROJECT_GENERATED_CLEANLY")
+          PYEOF
 
       - name: Generate or Load Release Keystore (release-key.jks)
         working-directory: android-app
@@ -297,6 +312,7 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 --decode > release-key.jks
             echo "Loaded saved release-key.jks from GitHub Secrets"
           else
+            rm -f release-key.jks
             keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 \
               -alias mahajyotish -storepass mahajyotish123 -keypass mahajyotish123 \
               -dname "CN=MAHAJYOTISH, OU=Mahaindustries, O=Mahaindustries, L=India, S=UP, C=IN"
@@ -310,7 +326,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/MAHAJYOTISH-v2.0.0-SIGNED.apk
           cp app/build/outputs/bundle/release/app-release.aab app/build/outputs/bundle/release/MAHAJYOTISH-v2.0.0-SIGNED.aab
 
-      - name: Verify APK Signature (v1 + v2 + v3)
+      - name: Verify APK Signature (v1 + v2)
         working-directory: android-app
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
