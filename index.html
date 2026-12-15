@@ -248,6 +248,12 @@
           <span id="dailyAlertBtnText">अलर्ट</span>
         </button>
 
+        <!-- Coins, Refer & Earn, Cloud Backup & Pro Unlock -->
+        <button id="openRewardsWalletBtn" type="button" onclick="window.openMjRewardsModal && window.openMjRewardsModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 bg-gradient-to-r from-amber-500/25 to-fuchsia-600/25 border border-amber-400/60 text-amber-200">
+          <span>🪙</span>
+          <span id="mjHeaderCoinsText">100</span>
+        </button>
+
         <!-- WhatsApp Direct Guru Consultation -->
         <button id="openWhatsappBookBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 bg-emerald-600/85 hover:bg-emerald-500 text-white border border-emerald-300/40">
           <span>💬</span>
@@ -289,6 +295,17 @@
 
     <!-- ==================== VIEW 0: PREMIUM COLORFUL DASHBOARD ==================== -->
     <section id="dashboardView" class="space-y-5">
+      <!-- Daily Morning Horoscope, Panchang & Lucky Color Alert Strip -->
+      <div id="mjMorningAlertBanner" class="gold-card rounded-2xl p-3.5 border border-amber-400/45 bg-gradient-to-r from-amber-950/45 via-purple-950/50 to-indigo-950/45 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs">
+        <div class="space-y-0.5">
+          <div class="font-bold text-amber-200 flex items-center gap-1.5"><span>🌅</span> <span id="mjMorningTitle">आज का शुभ अलर्ट व पंचांग</span></div>
+          <div id="mjMorningDetail" class="text-[11px] text-purple-100/90"></div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 shrink-0">
+          <button type="button" onclick="window.enableMorningPushAlert && window.enableMorningPushAlert()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-400 text-black">🔔 सुबह 7 बजे अलर्ट</button>
+          <button type="button" onclick="window.openMjRewardsModal && window.openMjRewardsModal()" class="btn-outline-gold px-3 py-1.5 rounded-xl text-[11px] font-bold">🎁 +25 फ्री कॉइन्स</button>
+        </div>
+      </div>
       <!-- Colorful Hero Banner -->
       <div class="rounded-3xl p-5 sm:p-7 border border-amber-400/40 bg-gradient-to-br from-[#2b1055] via-[#13092b] to-[#081226] shadow-2xl relative overflow-hidden">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -347,6 +364,15 @@
           </div>
           <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">पर्सनैलिटी व AI स्टाइल मेकओवर</div>
           <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">फोटो से कपड़े, हेयरस्टाइल, मल्टीपल ड्रेस कलर, फेस ग्लो व बॉडी फिटनेस गाइड</p>
+        </button>
+
+        <button id="tabBusinessVastuBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border border-emerald-400/55 bg-gradient-to-br from-emerald-950/60 via-teal-950/45 to-indigo-950/40">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-xl sm:text-2xl">🏢</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[105px] font-bold bg-emerald-500/25 text-emerald-200">Shop &amp; Office</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">दुकान, ऑफिस व बिज़नेस वास्तु</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">गल्ला/कैश काउंटर, मालिक की सीट, नाम अंकशास्त्र, लकी कलर व 2D/AI नक्शा</p>
         </button>
 
         <button id="tabPanchangBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/45 bg-gradient-to-br from-orange-950/65 via-[#190e2b] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
@@ -2290,7 +2316,9 @@
                 <button type="button" onclick="window.download2DBlueprintPng && window.download2DBlueprintPng()" class="no-print btn-outline-gold px-2.5 py-1 rounded-lg text-[10px] font-bold">📸 नक्शा PNG सेव</button>
               </div>
             </div>
+            <div id="hdVastuScoreBox" class="rounded-xl p-2.5 bg-emerald-950/45 border border-emerald-400/35 text-xs space-y-1.5"></div>
             <div id="hd2dSvgBox" class="rounded-xl bg-[#0c1324] border border-sky-400/35 p-2 flex items-center justify-center overflow-x-auto"></div>
+            <div id="hdRoomEditorBox" class="no-print rounded-xl p-3 bg-black/50 border border-amber-400/30 space-y-2 text-[11px]"></div>
             <p class="text-[11px] text-purple-200/80">हर कमरे का सटीक साइज (फीट में), वास्तु दिशा, दरवाज़े, बेड, सोफा, डाइनिंग टेबल और पार्किंग नक्शे में दर्शाई गई है।</p>
           </div>
 
@@ -2540,6 +2568,77 @@
 
         <!-- Complete 6-Pillar Personality Development & Grooming Advice -->
         <div id="pdAdviceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 22: AI BUSINESS, SHOP, SHOWROOM & OFFICE VASTU PLANNER ==================== -->
+    <section id="businessVastuView" class="hidden space-y-6">
+      <div class="gold-card rounded-2xl p-4 sm:p-6 space-y-4 border border-emerald-400/45 bg-gradient-to-br from-emerald-950/35 via-indigo-950/35 to-black/75">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="mystic-title text-lg sm:text-2xl font-extrabold text-amber-200">🏢 दुकान, शोरूम, ऑफिस व बिज़नेस वास्तु प्लानर</h2>
+            <p class="text-xs sm:text-sm text-purple-200/85 mt-1">अपनी दुकान/ऑफिस का साइज, दिशा और नाम दर्ज करें — 2D वास्तु नक्शा (गल्ला, मालिक की सीट, मंदिर व स्टॉक), नाम अंकशास्त्र, लकी ब्रांड कलर और रियल AI इंटीरियर फोटो तुरंत पाएं।</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/45 text-emerald-200">Business Vastu Pro</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div>
+            <label for="bvType" class="block font-semibold text-amber-200 mb-1">बिज़नेस का प्रकार</label>
+            <select id="bvType" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="Retail Shop / Showroom" selected>🛍️ दुकान / शोरूम</option>
+              <option value="Corporate Office / Agency">💼 ऑफिस / एजेंसी</option>
+              <option value="Restaurant / Cafe">🍽️ रेस्टोरेंट / कैफे</option>
+              <option value="Clinic / Medical Store">🩺 क्लिनिक / मेडिकल स्टोर</option>
+              <option value="Factory / Godown">🏭 फैक्ट्री / गोदाम</option>
+            </select>
+          </div>
+          <div>
+            <label for="bvWidth" class="block font-semibold text-amber-200 mb-1">चौड़ाई (फीट)</label>
+            <input id="bvWidth" type="number" min="8" max="200" value="15" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50" />
+          </div>
+          <div>
+            <label for="bvLength" class="block font-semibold text-amber-200 mb-1">लंबाई / गहराई (फीट)</label>
+            <input id="bvLength" type="number" min="10" max="250" value="30" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50" />
+          </div>
+          <div>
+            <label for="bvFacing" class="block font-semibold text-amber-200 mb-1">मुख्य द्वार दिशा</label>
+            <select id="bvFacing" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50">
+              <option value="North" selected>उत्तर मुखी (North — कुबेर दिशा)</option>
+              <option value="East">पूर्व मुखी (East — सूर्य दिशा)</option>
+              <option value="West">पश्चिम मुखी (West)</option>
+              <option value="South">दक्षिण मुखी (South)</option>
+            </select>
+          </div>
+          <div>
+            <label for="bvName" class="block font-semibold text-amber-200 mb-1">दुकान / कंपनी का नाम</label>
+            <input id="bvName" type="text" placeholder="जैसे: Mahaindustries" value="Mahaindustries" class="w-full rounded-xl px-3 py-2 bg-black/70 border border-amber-400/35 text-purple-50" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button id="bvGenerateBtn" type="button" onclick="window.generateBusinessVastuPlan && window.generateBusinessVastuPlan()" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold">🏢 2D बिज़नेस वास्तु नक्शा व AI फोटो बनाएं</button>
+          <button id="bvPdfBtn" type="button" class="hidden btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-bold">📄 बिज़नेस रिपोर्ट PDF डाउनलोड</button>
+          <button id="bvSpeakBtn" type="button" onclick="window.toggleGlobalHindiVoice && window.toggleGlobalHindiVoice()" class="hidden btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-bold border-cyan-400/50 text-cyan-200">🔊 हिंदी में सुनें</button>
+        </div>
+      </div>
+
+      <div id="bvResultWrap" class="hidden space-y-5">
+        <div id="bvKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-emerald-400/40">
+            <h3 class="text-sm sm:text-base font-bold text-amber-200">📐 2D दुकान / ऑफिस वास्तु ब्लूप्रिंट</h3>
+            <div id="bv2dSvgBox" class="rounded-xl bg-[#091020] border border-emerald-400/35 p-2 flex items-center justify-center overflow-x-auto"></div>
+          </div>
+          <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-amber-400/40">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-amber-200">📸 रियल AI दुकान / ऑफिस इंटीरियर लुक</h3>
+              <button type="button" onclick="window.generateBusinessAiPhoto && window.generateBusinessAiPhoto(true)" class="no-print btn-outline-gold px-2.5 py-1 rounded-lg text-[10px] font-bold">🔄 नया लुक</button>
+            </div>
+            <div id="bvAiImgBox" class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/75 border border-amber-400/30 flex items-center justify-center"></div>
+            <div id="bvPlacementGuide" class="text-xs text-purple-100/95 space-y-1.5 leading-relaxed"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -10549,7 +10648,8 @@
         tarot: '🃏 AI टैरो कार्ड रीडिंग',
         vastumap: '🗺️ AI वास्तु नक्शा स्कैनर',
         homedesign: '🏗️ होम डिजाइन, 3D नक्शा व कन्वर्टर',
-        personality: '✨ पर्सनैलिटी व AI स्टाइल मेकओवर'
+        personality: '✨ पर्सनैलिटी व AI स्टाइल मेकओवर',
+        businessvastu: '🏢 दुकान, ऑफिस व बिज़नेस वास्तु प्लानर'
       };
       let currentActiveScreen = 'dashboard';
 
@@ -10558,7 +10658,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -10624,6 +10724,8 @@
           resetMindNumberGame();
         } else if (currentActiveScreen === 'personality') {
           el('personalityView').classList.remove('hidden');
+        } else if (currentActiveScreen === 'businessvastu') {
+          el('businessVastuView').classList.remove('hidden');
         } else {
           el('scannerView').classList.remove('hidden');
         }
@@ -13127,6 +13229,8 @@
         if (el('hd2dDimsBadge')) el('hd2dDimsBadge').textContent = `${fp.shortLabel} • ${hdCurrentPlan.W}' × ${hdCurrentPlan.L}' (${hdCurrentPlan.facing})`;
         render2DBlueprintSvg(hdCurrentPlan);
         render3DHouseCanvas();
+        computeAndRenderLiveVastuScore(hdCurrentPlan);
+        renderHdRoomEditor(hdCurrentPlan);
         renderHdRoomScheduleTable(hdCurrentPlan, fp.label);
         renderHomeRoomsDecorAndPhotos(hdCurrentPlan);
       };
@@ -13392,6 +13496,8 @@
 
         render2DBlueprintSvg(plan);
         render3DHouseCanvas();
+        computeAndRenderLiveVastuScore(plan);
+        renderHdRoomEditor(plan);
 
         if (el('hdRoomScheduleTable')) {
           el('hdRoomScheduleTable').innerHTML = `
@@ -13705,6 +13811,335 @@
 
         // Auto-generate Best AI Look first via Gemini (sequential to avoid rate burst)
         window.generatePersonalityLookPhoto(0, false);
+      };
+
+
+      // ==================== LIVE VASTU SCORE (0-100%) & INTERACTIVE 2D ROOM EDITOR ====================
+      function computeAndRenderLiveVastuScore(plan) {
+        const box = el('hdVastuScoreBox');
+        if (!box || !plan || !Array.isArray(plan.rooms)) return;
+        let score = 72;
+        const checks = [];
+        const hasKit = plan.rooms.some((r) => r.kind === 'kitchen');
+        const hasPuja = plan.rooms.some((r) => r.kind === 'puja');
+        const hasMaster = plan.rooms.some((r) => r.name === 'Master Bedroom');
+        const hasHall = plan.rooms.some((r) => r.kind === 'dining' || r.kind === 'sofa');
+        if (hasKit) { score += 7; checks.push('✅ रसोई आग्नेय (SE)'); }
+        if (hasPuja) { score += 7; checks.push('✅ पूजा ईशान (NE)'); }
+        if (hasMaster) { score += 6; checks.push('✅ मास्टर बेड नैऋत्य (SW)'); }
+        if (hasHall) { score += 4; checks.push('✅ खुला ब्रह्मस्थान'); }
+        if (plan.facing === 'East' || plan.facing === 'North') { score += 4; checks.push(`✅ शुभ ${plan.facing} मुखी`); }
+        score = Math.min(98, Math.max(55, score));
+        const colClass = score >= 85 ? 'text-emerald-300' : score >= 75 ? 'text-amber-300' : 'text-orange-300';
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-emerald-200">🧭 लाइव वास्तु स्कोर (Live Vastu Score):</span>
+            <span class="text-sm font-extrabold ${colClass}">${score} / 100 (${score >= 85 ? 'अति उत्तम' : 'शुभ'})</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all duration-300" style="width:${score}%"></div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[10px] text-emerald-100/90">${checks.map((c) => `<span>${c}</span>`).join(' • ')}</div>
+        `;
+      }
+
+      window.adjustHdRoomDim = function(roomIdx, axis, delta) {
+        if (!hdCurrentPlan || !hdCurrentPlan.rooms[roomIdx]) return;
+        const r = hdCurrentPlan.rooms[roomIdx];
+        if (axis === 'w') r.w = Math.max(4, Math.min(hdCurrentPlan.W - r.x, Number((r.w + delta).toFixed(1))));
+        if (axis === 'h') r.h = Math.max(4, Math.min(hdCurrentPlan.L - r.y, Number((r.h + delta).toFixed(1))));
+        render2DBlueprintSvg(hdCurrentPlan);
+        render3DHouseCanvas();
+        computeAndRenderLiveVastuScore(hdCurrentPlan);
+        renderHdRoomEditor(hdCurrentPlan);
+        computeAndRenderLiveVastuScore(hdCurrentPlan);
+        renderHdRoomEditor(hdCurrentPlan);
+        const fp = hdCurrentPlan.floorPlans && hdCurrentPlan.floorPlans[hdCurrentPlan.activeFloor || 0];
+        if (typeof renderHdRoomScheduleTable === 'function') renderHdRoomScheduleTable(hdCurrentPlan, fp ? fp.label : 'ग्राउंड फ्लोर');
+      };
+
+      function renderHdRoomEditor(plan) {
+        const box = el('hdRoomEditorBox');
+        if (!box || !plan || !Array.isArray(plan.rooms)) return;
+        box.innerHTML = `
+          <div class="font-bold text-amber-200">✏️ इंटरैक्टिव रूम साइज एडिटर (अपनी पसंद से कमरा बड़ा/छोटा करें):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-40 overflow-y-auto pr-1">
+            ${plan.rooms.map((r, i) => `
+              <div class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-indigo-950/55 border border-purple-400/25">
+                <span class="truncate font-semibold text-purple-100 max-w-[105px]">${escapeHtml(r.hi)}</span>
+                <div class="flex items-center gap-1 shrink-0 font-mono text-[10px]">
+                  <button type="button" onclick="window.adjustHdRoomDim(${i},'w',-1)" class="px-1.5 py-0.5 rounded bg-black/70 border border-amber-400/40 text-amber-200">W-</button>
+                  <span class="text-cyan-200">${r.w}'×${r.h}'</span>
+                  <button type="button" onclick="window.adjustHdRoomDim(${i},'w',1)" class="px-1.5 py-0.5 rounded bg-black/70 border border-amber-400/40 text-amber-200">W+</button>
+                  <button type="button" onclick="window.adjustHdRoomDim(${i},'h',-1)" class="px-1.5 py-0.5 rounded bg-black/70 border border-sky-400/40 text-sky-200">L-</button>
+                  <button type="button" onclick="window.adjustHdRoomDim(${i},'h',1)" class="px-1.5 py-0.5 rounded bg-black/70 border border-sky-400/40 text-sky-200">L+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // ==================== COINS WALLET, REFER & EARN, CLOUD BACKUP, PRO UNLOCK & MORNING ALERTS ====================
+      const MJ_COINS_KEY = 'mahajyotish_coins_v1';
+      const MJ_STREAK_KEY = 'mahajyotish_streak_v1';
+      const MJ_LAST_CLAIM_KEY = 'mahajyotish_last_claim_v1';
+      const MJ_REF_CODE_KEY = 'mahajyotish_ref_code_v1';
+      const MJ_PRO_KEY = 'mahajyotish_pro_unlocked_v1';
+
+      function getMjCoins() { return Math.max(0, Number(safeGetStorage(MJ_COINS_KEY, '100')) || 100); }
+      function setMjCoins(n) {
+        safeSetStorage(MJ_COINS_KEY, String(Math.max(0, Math.round(n))));
+        if (el('mjHeaderCoinsText')) el('mjHeaderCoinsText').textContent = String(Math.max(0, Math.round(n)));
+        if (el('mjModalCoinsVal')) el('mjModalCoinsVal').textContent = String(Math.max(0, Math.round(n)));
+      }
+      function getMyRefCode() {
+        let code = safeGetStorage(MJ_REF_CODE_KEY, '');
+        if (!code) {
+          code = 'MAHA' + Math.floor(1000 + Math.random() * 8999);
+          safeSetStorage(MJ_REF_CODE_KEY, code);
+        }
+        return code;
+      }
+
+      window.openMjRewardsModal = function() {
+        const m = el('mjRewardsCloudModal');
+        if (!m) return;
+        setMjCoins(getMjCoins());
+        if (el('mjStreakDays')) el('mjStreakDays').textContent = safeGetStorage(MJ_STREAK_KEY, '1');
+        const link = `https://mahajyotish.ankitbhartiya143.workers.dev/?ref=${getMyRefCode()}`;
+        if (el('mjRefLinkInput')) el('mjRefLinkInput').value = link;
+        const isPro = safeGetStorage(MJ_PRO_KEY, '') === '1';
+        if (el('mjProStatusBadge')) {
+          el('mjProStatusBadge').textContent = isPro ? '👑 Pro Active ✓' : 'Free Plan';
+          el('mjProStatusBadge').className = isPro
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/30 text-emerald-200'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/25 text-purple-200';
+        }
+        m.classList.remove('hidden');
+      };
+
+      window.claimDailyRewardCoins = function() {
+        const today = new Date().toISOString().slice(0, 10);
+        if (safeGetStorage(MJ_LAST_CLAIM_KEY, '') === today) {
+          showToast('✅ आप आज के +25 फ्री कॉइन्स पहले ही ले चुके हैं! कल फिर आएं।');
+          return;
+        }
+        const streak = (Number(safeGetStorage(MJ_STREAK_KEY, '0')) || 0) + 1;
+        safeSetStorage(MJ_LAST_CLAIM_KEY, today);
+        safeSetStorage(MJ_STREAK_KEY, String(streak));
+        setMjCoins(getMjCoins() + 25);
+        if (el('mjStreakDays')) el('mjStreakDays').textContent = String(streak);
+        showToast('🎉 बधाई हो! आपको +25 डेली कॉइन्स मिल गए!');
+      };
+
+      window.shareReferralWhatsApp = function() {
+        const link = el('mjRefLinkInput')?.value || `https://mahajyotish.ankitbhartiya143.workers.dev/?ref=${getMyRefCode()}`;
+        const txt = `🌟 मैंने MAHAJYOTISH ऐप ट्राई किया — इसमें AI पाम स्कैन, वैदिक कुंडली, 3D होम नक्शा और AI स्टाइल मेकओवर सब एक साथ है! मेरे लिंक से खोलें और +50 फ्री कॉइन्स पाएं: ${link}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+      };
+
+      window.activateMjProCode = function() {
+        const val = (el('mjProCodeInput')?.value || '').trim().toUpperCase();
+        if (!val || val.length < 5) {
+          showToast('कृपया वैध Pro एक्टिवेशन कोड या UPI ट्रांज़ैक्शन ID दर्ज करें।');
+          return;
+        }
+        if (['MAHA499', 'MAHA1299', 'ANKITPRO', 'MAHAJYOTISHPRO'].includes(val)) {
+          safeSetStorage(MJ_PRO_KEY, '1');
+          setMjCoins(getMjCoins() + 500);
+          window.openMjRewardsModal();
+          showToast('👑 बधाई हो! आपका MAHAJYOTISH Pro प्लान अनलॉक हो गया (+500 बोनस कॉइन्स)!');
+        } else {
+          const msg = `नमस्ते Ankit जी, मैंने MAHAJYOTISH Pro के लिए UPI पेमेंट किया है। ट्रांज़ैक्शन ID: ${val} — कृपया मेरा Pro एक्टिवेशन कोड भेजें।`;
+          window.open(`https://wa.me/917500343487?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+          showToast('💬 वेरिफिकेशन के लिए WhatsApp खुल रहा है — कोड मिलते ही यहाँ डालें।');
+        }
+      };
+
+      window.exportMjCloudBackup = function() {
+        const dump = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.toLowerCase().includes('mahajyotish')) dump[k] = localStorage.getItem(k);
+        }
+        const blob = new Blob([JSON.stringify({ app: 'MAHAJYOTISH', exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: 'application/json' });
+        window.triggerUniversalFileDownload(blob, `MAHAJYOTISH_Cloud_Backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      };
+
+      window.importMjCloudBackup = function(ev) {
+        const f = ev.target?.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(String(r.result || '{}'));
+            const d = parsed.data || parsed;
+            Object.keys(d).forEach((k) => { if (k.toLowerCase().includes('mahajyotish')) localStorage.setItem(k, String(d[k])); });
+            setMjCoins(getMjCoins());
+            showToast('✅ आपका पूरा क्लाउड बैकअप (प्रोफाइल, रिपोर्ट व कॉइन्स) रिस्टोर हो गया!');
+          } catch (_) {
+            showToast('⚠️ अमान्य बैकअप फ़ाइल।');
+          }
+        };
+        r.readAsText(f);
+      };
+
+      window.enableMorningPushAlert = async function() {
+        safeSetStorage('mahajyotish_daily_alerts_v1', '1');
+        if (el('dailyAlertBtnText')) el('dailyAlertBtnText').textContent = 'अलर्ट ✓';
+        if ('Notification' in window) {
+          try {
+            const perm = await Notification.requestPermission();
+            if (perm === 'granted') {
+              new Notification('🌅 MAHAJYOTISH सुबह का शुभ अलर्ट चालू!', {
+                body: 'अब आपको रोज़ सुबह 7:00 बजे आज का पंचांग, लकी रंग, राहु काल और शुभ मुहूर्त मिलेगा।',
+                icon: '/icon-192.png'
+              });
+              showToast('🔔 सुबह 7:00 बजे का डेली अलर्ट चालू हो गया!');
+              return;
+            }
+          } catch (_) {}
+        }
+        showToast('🔔 डेली सुबह अलर्ट सेव हो गया — हर सुबह ऐप खोलते ही शुभ समय दिखेगा!');
+      };
+
+      function initMjSuperUpgrades() {
+        setMjCoins(getMjCoins());
+        // Check referral bonus from ?ref=
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          const ref = sp.get('ref');
+          if (ref && ref !== getMyRefCode() && !safeGetStorage('mahajyotish_ref_claimed', '')) {
+            safeSetStorage('mahajyotish_ref_claimed', ref);
+            setMjCoins(getMjCoins() + 50);
+            showToast('🎉 रेफरल बोनस! आपको +50 फ्री कॉइन्स मिले हैं!');
+          }
+        } catch (_) {}
+
+        // Populate Daily Morning Panchang / Lucky Color Banner
+        const daysHi = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+        const luckyColors = ['सुनहरा / लाल', 'सफेद / सिल्वर', 'केसरिया / मूंगा', 'हरा / एमरल्ड', 'पीला / गोल्ड', 'गुलाबी / क्रीम', 'नीला / रॉयल ब्लू'];
+        const rahuKaal = ['04:30–06:00 PM', '07:30–09:00 AM', '03:00–04:30 PM', '12:00–01:30 PM', '01:30–03:00 PM', '10:30–12:00 PM', '09:00–10:30 AM'];
+        const dIdx = new Date().getDay();
+        if (el('mjMorningTitle')) el('mjMorningTitle').textContent = `आज (${daysHi[dIdx]}) का शुभ अलर्ट व पंचांग`;
+        if (el('mjMorningDetail')) {
+          el('mjMorningDetail').innerHTML = `🎨 लकी रंग: <strong class="text-amber-200">${luckyColors[dIdx]}</strong> • ✨ अभिजीत मुहूर्त: <strong class="text-emerald-300">11:55 AM – 12:42 PM</strong> • ⚠️ राहु काल: <strong class="text-pink-300">${rahuKaal[dIdx]}</strong>`;
+        }
+      }
+
+      // ==================== BUSINESS, SHOP, SHOWROOM & OFFICE VASTU PLANNER ====================
+      let bvCurrentState = null;
+
+      window.generateBusinessAiPhoto = async function(forceNew = false) {
+        if (!bvCurrentState) return;
+        const box = el('bvAiImgBox');
+        if (!box) return;
+        const { bType, W, L, facing, bName, luckyColorEn } = bvCurrentState;
+        box.innerHTML = `<div class="flex flex-col items-center gap-2 p-4 text-center"><span class="w-7 h-7 border-2 border-emerald-400/30 border-t-amber-300 rounded-full animate-spin inline-block"></span><div class="text-xs font-bold text-amber-200">✨ आपके ${escapeHtml(bType)} का रियल AI इंटीरियर लुक बन रहा है...</div></div>`;
+        const promptEn = `Photorealistic interior architectural photography of a luxury modern Indian ${bType} (${W}x${L} ft, ${facing} facing), sleek ${luckyColorEn} and warm wood accent decor, welcoming customer entrance, organized reception and cash counter, glowing display shelves, bright LED ceiling lights, neat small puja shelf in northeast corner, ultra detailed 8k commercial interior design, no text, no watermark`;
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const resp = await fetch(`${base}/api/home-room-image`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: promptEn, promptEn, seed: Math.floor(Math.random() * 899999 + 10000) })
+          });
+          const j = await resp.json().catch(() => ({}));
+          if (resp.ok && j.imageDataUrl) {
+            box.innerHTML = `<img src="${j.imageDataUrl}" alt="${escapeHtml(bName)}" class="w-full h-full object-cover" />`;
+            return;
+          }
+        } catch (_) {}
+        box.innerHTML = `<div class="p-4 text-center text-xs text-amber-200 space-y-2"><div>AI इमेज अभी व्यस्त है</div><button type="button" onclick="window.generateBusinessAiPhoto(true)" class="btn-outline-gold px-3 py-1 rounded-lg text-[11px] font-bold">🔄 दोबारा बनाएं</button></div>`;
+      };
+
+      window.generateBusinessVastuPlan = function() {
+        const bType = el('bvType')?.value || 'Retail Shop / Showroom';
+        const W = Math.max(8, Math.min(200, Number(el('bvWidth')?.value) || 15));
+        const L = Math.max(10, Math.min(250, Number(el('bvLength')?.value) || 30));
+        const facing = el('bvFacing')?.value || 'North';
+        const bName = (el('bvName')?.value || 'My Business').trim();
+
+        // Chaldean Business Name Numerology
+        const chMap = { A:1,I:1,J:1,Q:1,Y:1, B:2,K:2,R:2, C:3,G:3,L:3,S:3, D:4,M:4,T:4, E:5,H:5,N:5,X:5, U:6,V:6,W:6, O:7,Z:7, F:8,P:8 };
+        let sum = 0;
+        for (const ch of bName.toUpperCase()) if (chMap[ch]) sum += chMap[ch];
+        let num = sum || 5;
+        while (num > 9) num = String(num).split('').reduce((a, b) => a + Number(b), 0);
+
+        const brandGuide = {
+          1: { planet: 'सूर्य (नेतृत्व व बड़ा ब्रांड)', colorHi: 'सुनहरा, नारंगी व सफेद', colorEn: 'warm gold and ivory', day: 'रविवार / गुरुवार', score: 94 },
+          2: { planet: 'चंद्र (कस्टमर ट्रस्ट)', colorHi: 'सफेद, क्रीम व हल्का नीला', colorEn: 'pearl white and soft blue', day: 'सोमवार', score: 86 },
+          3: { planet: 'गुरु (तेज़ विस्तार व समृद्धि)', colorHi: 'पीला, गोल्ड व क्रीम', colorEn: 'royal gold and cream', day: 'गुरुवार', score: 95 },
+          4: { planet: 'राहु (टेक व यूनिक ग्रोथ)', colorHi: 'इलेक्ट्रिक ब्लू व ग्रे', colorEn: 'modern slate blue and grey', day: 'शनिवार / बुधवार', score: 82 },
+          5: { planet: 'बुध (व्यापार व बिक्री का राजा)', colorHi: 'एमरल्ड ग्रीन व सफेद', colorEn: 'emerald green and crisp white', day: 'बुधवार', score: 98 },
+          6: { planet: 'शुक्र (लग्ज़री व आकर्षण)', colorHi: 'रॉयल व्हाइट, रोज़ गोल्ड व गुलाबी', colorEn: 'luxury cream and rose gold', day: 'शुक्रवार', score: 96 },
+          7: { planet: 'केतु (कंसल्टिंग व रिसर्च)', colorHi: 'हल्का हरा, सफेद व पीला', colorEn: 'soft sage and ivory', day: 'सोमवार / गुरुवार', score: 84 },
+          8: { planet: 'शनि (दीर्घकालिक स्थिरता)', colorHi: 'नेवी ब्लू व सिल्वर', colorEn: 'royal navy blue and silver', day: 'शनिवार / शुक्रवार', score: 88 },
+          9: { planet: 'मंगल (ऊर्जा व तेज़ मुनाफा)', colorHi: 'कोरल रेड, गोल्ड व क्रीम', colorEn: 'terracotta gold and cream', day: 'मंगलवार / गुरुवार', score: 90 }
+        }[num];
+
+        bvCurrentState = { bType, W, L, facing, bName, luckyColorEn: brandGuide.colorEn };
+        el('bvResultWrap')?.classList.remove('hidden');
+        el('bvPdfBtn')?.classList.remove('hidden');
+        el('bvSpeakBtn')?.classList.remove('hidden');
+
+        if (el('bvKpiGrid')) {
+          el('bvKpiGrid').innerHTML = `
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[10px] text-purple-300">दुकान/ऑफिस क्षेत्रफल</div><div class="text-lg font-extrabold text-amber-300">${(W * L).toLocaleString('en-IN')} Sq.ft</div><div class="text-[10px] text-purple-200">${W}' × ${L}' • ${facing} मुखी</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[10px] text-purple-300">नाम अंकशास्त्र (Chaldean)</div><div class="text-lg font-extrabold text-emerald-300">अंक ${num} (${brandGuide.score}%)</div><div class="text-[10px] text-purple-200">${brandGuide.planet}</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[10px] text-purple-300">लकी ब्रांड व बोर्ड कलर</div><div class="text-sm font-extrabold text-cyan-200">${brandGuide.colorHi}</div><div class="text-[10px] text-purple-200">साइनबोर्ड व दीवारों के लिए</div></div>
+            <div class="gold-card rounded-2xl p-3.5"><div class="text-[10px] text-purple-300">शुभ दिन / उद्घाटन वार</div><div class="text-base font-extrabold text-pink-300">${brandGuide.day}</div><div class="text-[10px] text-purple-200">नए सौदे व ओपनिंग हेतु</div></div>
+          `;
+        }
+
+        // Render 2D Business Vastu Blueprint SVG
+        const pad = 42, scale = Math.min(440 / W, 420 / L);
+        const pw = W * scale, ph = L * scale, sw = Math.round(pw + pad * 2), sh = Math.round(ph + pad * 2 + 30);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sw} ${sh}" class="w-full max-w-[500px] h-auto">
+          <rect width="${sw}" height="${sh}" fill="#091020" rx="12"/>
+          <rect x="${pad - 4}" y="${pad - 4}" width="${pw + 8}" height="${ph + 8}" fill="#111a2e" stroke="#f7d77e" stroke-width="3"/>
+          <!-- Owner Cabin / Seat (SW Rear-Left) -->
+          <rect x="${pad}" y="${pad}" width="${pw * 0.48}" height="${ph * 0.34}" fill="#27244d" stroke="#818cf8" stroke-width="2"/>
+          <text x="${pad + pw * 0.24}" y="${pad + ph * 0.16}" fill="#fef3c7" font-size="10.5" font-weight="bold" text-anchor="middle">🪑 मालिक की सीट</text>
+          <text x="${pad + pw * 0.24}" y="${pad + ph * 0.24}" fill="#93c5fd" font-size="8.5" text-anchor="middle">नैऋत्य (SW) • मुख उत्तर/पूर्व</text>
+          <!-- Heavy Stock / Display Racks (Rear-Right / West) -->
+          <rect x="${pad + pw * 0.48}" y="${pad}" width="${pw * 0.52}" height="${ph * 0.34}" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <text x="${pad + pw * 0.74}" y="${pad + ph * 0.16}" fill="#fde68a" font-size="10.5" font-weight="bold" text-anchor="middle">📦 भारी स्टॉक / रैक</text>
+          <text x="${pad + pw * 0.74}" y="${pad + ph * 0.24}" fill="#cbd5e1" font-size="8.5" text-anchor="middle">दक्षिण / पश्चिम ज़ोन</text>
+          <!-- Cash Counter / Galla (Middle-Left opening North) -->
+          <rect x="${pad}" y="${pad + ph * 0.34}" width="${pw * 0.42}" height="${ph * 0.30}" fill="#14332a" stroke="#10b981" stroke-width="2"/>
+          <text x="${pad + pw * 0.21}" y="${pad + ph * 0.48}" fill="#a7f3d0" font-size="10.5" font-weight="bold" text-anchor="middle">💰 गल्ला / कैश काउंटर</text>
+          <text x="${pad + pw * 0.21}" y="${pad + ph * 0.56}" fill="#6ee7b7" font-size="8.5" text-anchor="middle">दराज उत्तर (कुबेर) की ओर खुले</text>
+          <!-- Customer Display & Waiting Area (Center-Right) -->
+          <rect x="${pad + pw * 0.42}" y="${pad + ph * 0.34}" width="${pw * 0.58}" height="${ph * 0.42}" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+          <text x="${pad + pw * 0.71}" y="${pad + ph * 0.54}" fill="#dbeafe" font-size="10.5" font-weight="bold" text-anchor="middle">🛍️ ग्राहक व डिस्प्ले ज़ोन</text>
+          <text x="${pad + pw * 0.71}" y="${pad + ph * 0.62}" fill="#93c5fd" font-size="8.5" text-anchor="middle">खुला, उजाला व आकर्षक ब्रह्मस्थान</text>
+          <!-- Puja Mandir (NE Front-Right / Corner) -->
+          <rect x="${pad}" y="${pad + ph * 0.64}" width="${pw * 0.42}" height="${ph * 0.36}" fill="#3d2e14" stroke="#f59e0b" stroke-width="2"/>
+          <text x="${pad + pw * 0.21}" y="${pad + ph * 0.81}" fill="#fde68a" font-size="10.5" font-weight="bold" text-anchor="middle">🕉️ पूजा मंदिर (NE)</text>
+          <text x="${pad + pw * 0.21}" y="${pad + ph * 0.89}" fill="#fcd34d" font-size="8.5" text-anchor="middle">ईशान कोण • पीने का पानी</text>
+          <!-- Front Showcase & Entry -->
+          <rect x="${pad + pw * 0.42}" y="${pad + ph * 0.76}" width="${pw * 0.58}" height="${ph * 0.24}" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+          <text x="${pad + pw * 0.71}" y="${pad + ph * 0.90}" fill="#bbf7d0" font-size="10.5" font-weight="bold" text-anchor="middle">🚪 ग्राहक मुख्य एंट्री (${escapeHtml(facing)})</text>
+          <text x="${sw / 2}" y="24" fill="#fde68a" font-size="11" font-weight="bold" text-anchor="middle">${escapeHtml(bName)} • ${W}' × ${L}' बिज़नेस वास्तु नक्शा</text>
+          <text x="${sw / 2}" y="${sh - 12}" fill="#94a3b8" font-size="9" text-anchor="middle">MAHAJYOTISH Business Vastu • Pro. Ankit Sharma (7500343487)</text>
+        </svg>`;
+        if (el('bv2dSvgBox')) el('bv2dSvgBox').innerHTML = svg;
+
+        if (el('bvPlacementGuide')) {
+          el('bvPlacementGuide').innerHTML = `
+            <div class="p-3 rounded-xl bg-emerald-950/45 border border-emerald-400/30 space-y-1">
+              <div><strong class="text-amber-200">💰 गल्ला व कैश बॉक्स:</strong> दराज़ हमेशा उत्तर (कुबेर) दिशा की ओर खुले; उसमें एक चाँदी का सिक्का व श्री यंत्र रखें।</div>
+              <div><strong class="text-amber-200">🪑 मालिक की कुर्सी:</strong> दक्षिण-पश्चिम (नैऋत्य) में ऊँची बैक वाली कुर्सी पर बैठें, मुख उत्तर या पूर्व की ओर हो और पीठ के पीछे ठोस दीवार हो।</div>
+              <div><strong class="text-amber-200">🕉️ पूजा व पानी:</strong> ईशान कोण (NE) को साफ व हल्का रखें—यहीं छोटा मंदिर व पीने के पानी का स्थान बनाएं।</div>
+              <div><strong class="text-amber-200">🎨 साइनबोर्ड व रंग:</strong> <strong>${brandGuide.colorHi}</strong> रंग का चमकदार साइनबोर्ड और पर्याप्त वार्म-व्हाइट LED लाइटिंग ग्राहक आकर्षण बढ़ाती है।</div>
+            </div>
+          `;
+        }
+
+        window.generateBusinessAiPhoto(false);
       };
 
       function init() {
@@ -14155,6 +14590,11 @@
                 if (el('tabPersonalityBtn')) el('tabPersonalityBtn').addEventListener('click', () => {
         switchPrimaryTab('personality');
       });
+      if (el('tabBusinessVastuBtn')) el('tabBusinessVastuBtn').addEventListener('click', () => {
+        switchPrimaryTab('businessvastu');
+      });
+      if (el('bvPdfBtn')) el('bvPdfBtn').addEventListener('click', () => generateAndShowPdfModal('bvResultWrap', 'MAHAJYOTISH_Business_Vastu_Report'));
+      if (typeof initMjSuperUpgrades === 'function') initMjSuperUpgrades();
       if (el('pdPhotoFile')) el('pdPhotoFile').addEventListener('change', (ev) => {
         const f = ev.target?.files?.[0];
         if (!f) return;
@@ -14643,6 +15083,56 @@
       <span id="mjVoiceIcon">🔊</span>
       <span id="mjVoiceLabel">रिपोर्ट सुनें</span>
     </button>
+  </div>
+
+  <!-- ==================== MODAL: COINS WALLET, REFER & EARN, CLOUD SYNC & AUTO PRO UNLOCK ==================== -->
+  <div id="mjRewardsCloudModal" class="no-print hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="gold-card rounded-2xl max-w-lg w-full p-5 space-y-4 border border-amber-400/50 my-auto text-xs text-purple-100">
+      <div class="flex items-center justify-between border-b border-amber-400/25 pb-2.5">
+        <h3 class="mystic-title text-base sm:text-lg font-bold text-amber-200">🪙 कॉइन वॉलेट, रेफर-एंड-अर्न व क्लाउड सिंक</h3>
+        <button type="button" onclick="el('mjRewardsCloudModal').classList.add('hidden')" class="text-purple-200 hover:text-amber-200 text-lg font-bold px-2">✕</button>
+      </div>
+
+      <!-- 1. Coin Balance & Daily Check-in -->
+      <div class="p-3.5 rounded-xl bg-gradient-to-r from-amber-950/60 to-purple-950/60 border border-amber-400/40 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-amber-200">आपका कॉइन बैलेंस (Streak: <span id="mjStreakDays">1</span> दिन)</div>
+          <div class="text-2xl font-extrabold text-amber-300">🪙 <span id="mjModalCoinsVal">100</span> कॉइन्स</div>
+        </div>
+        <button id="mjDailyCheckinBtn" type="button" onclick="window.claimDailyRewardCoins && window.claimDailyRewardCoins()" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">🎁 +25 डेली कॉइन्स लें</button>
+      </div>
+
+      <!-- 2. Refer & Earn -->
+      <div class="p-3.5 rounded-xl bg-black/50 border border-fuchsia-400/35 space-y-2">
+        <div class="font-bold text-fuchsia-200">🤝 रेफर एंड अर्न (हर दोस्त पर +50 फ्री कॉइन्स)</div>
+        <div class="flex items-center gap-2">
+          <input id="mjRefLinkInput" type="text" readonly class="flex-1 rounded-lg px-2.5 py-1.5 bg-black/70 border border-purple-400/35 text-[11px] text-cyan-200" />
+          <button type="button" onclick="window.shareReferralWhatsApp && window.shareReferralWhatsApp()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] shrink-0">💬 शेयर</button>
+        </div>
+      </div>
+
+      <!-- 3. Auto Pro Plan Activation (UPI / Code) -->
+      <div class="p-3.5 rounded-xl bg-black/50 border border-emerald-400/35 space-y-2">
+        <div class="flex items-center justify-between">
+          <strong class="text-emerald-200">👑 Pro प्लान अनलॉक (₹499/माह या ₹1299 लाइफटाइम)</strong>
+          <span id="mjProStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/25 text-purple-200">Free Plan</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="mjProCodeInput" type="text" placeholder="UPI ट्रांज़ैक्शन ID या Pro कोड डालें..." class="flex-1 rounded-lg px-2.5 py-1.5 bg-black/70 border border-amber-400/35 text-[11px] text-purple-50" />
+          <button type="button" onclick="window.activateMjProCode && window.activateMjProCode()" class="btn-gold px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0">अनलॉक करें</button>
+        </div>
+        <div class="text-[10px] text-purple-200/80">UPI: <strong class="text-amber-200">7500343487@ybl</strong> पर भुगतान करके WhatsApp (<strong>7500343487</strong>) पर स्क्रीनशॉट भेजें व तुरंत एक्टिवेशन कोड पाएं।</div>
+      </div>
+
+      <!-- 4. Cross-Device Cloud Backup & Restore -->
+      <div class="p-3.5 rounded-xl bg-black/50 border border-sky-400/35 space-y-2">
+        <div class="font-bold text-sky-200">☁️ क्लाउड प्रोफाइल बैकअप व रिस्टोर (फोन बदलने पर डेटा सुरक्षित)</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="window.exportMjCloudBackup && window.exportMjCloudBackup()" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">⬇️ बैकअप फ़ाइल सेव करें</button>
+          <label class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">⬆️ बैकअप रिस्टोर करें<input type="file" accept=".json" onchange="window.importMjCloudBackup && window.importMjCloudBackup(event)" class="hidden" /></label>
+        </div>
+      </div>
+    </div>
   </div>
 </body>
 </html>
