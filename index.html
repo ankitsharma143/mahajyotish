@@ -305,6 +305,7 @@
           <button type="button" onclick="window.enableMorningPushAlert && window.enableMorningPushAlert()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-400 text-black">🔔 सुबह 7 बजे अलर्ट</button>
           <button type="button" onclick="window.openMjRewardsModal && window.openMjRewardsModal()" class="btn-outline-gold px-3 py-1.5 rounded-xl text-[11px] font-bold">🎁 +25 फ्री कॉइन्स</button>
           <button type="button" onclick="window.openTriveniMasterModal && window.openTriveniMasterModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-black shadow-lg">👑 त्रिवेणी 3-in-1 VIP रिपोर्ट</button>
+          <button type="button" onclick="window.openMjVoiceCallModal && window.openMjVoiceCallModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 text-black shadow-lg">🎙️ लाइव वॉइस पंडित जी</button>
         </div>
       </div>
       <!-- Colorful Hero Banner -->
@@ -998,6 +999,8 @@
         <!-- Marriage Pros (Fayde), Cons (Nuksan) & Dosha Nivaran -->
         <div id="milanProsConsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         <div id="milanNivaranCard" class="gold-card rounded-2xl p-5 space-y-2.5 border border-emerald-400/35 text-xs sm:text-sm"></div>
+        <!-- NEXT-LEVEL MILAN VERDICT CARD (PNG) + FOLLOW-UP CHAT -->
+        <div id="milanVerdictProCard" class="space-y-4"></div>
       </div>
     </section>
 
@@ -1287,6 +1290,8 @@
         </div>
       </div>
 
+      <!-- LIVE TODAY CHOGHADIYA + RAHU KAAL & ABHIJIT MUHURAT -->
+      <div id="muhuratLiveChoghadiyaCard" class="space-y-3"></div>
       <div id="muhuratResultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs"></div>
     </section>
 
@@ -1367,6 +1372,8 @@
       </div>
 
       <div id="ratnaResultBox" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"></div>
+      <!-- NEXT-LEVEL RATNA: Ratti Weight Calculator + Strict Avoid + Wearing Vidhi -->
+      <div id="ratnaWeightVidhiCard" class="space-y-4"></div>
     </section>
 
     <!-- ==================== VIEW 15: SWAPNA PHAL (DREAM MEANING) & SHAGUN ==================== -->
@@ -1378,6 +1385,22 @@
           <button id="swapnaMicBtn" type="button" class="btn-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0">🎙️ बोलकर सपना पूछें</button>
           <input id="swapnaSearchInput" type="text" placeholder="सपना खोजें (जैसे: सांप, पानी, मंदिर, सोना, बारिश, उड़ना, पैसा, गाय...)" class="flex-1 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm bg-black/60 border border-amber-400/35 text-purple-50" />
         </div>
+      </div>
+
+      <!-- NEXT-LEVEL REAL AI CUSTOM DREAM DECODER -->
+      <div id="swapnaAiDecoderBox" class="gold-card rounded-2xl p-4 sm:p-5 border border-cyan-400/40 bg-gradient-to-br from-indigo-950/50 via-purple-950/45 to-black/60 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h4 class="text-sm sm:text-base font-extrabold text-cyan-200">🔮 Real AI स्वप्न डिकोडर (कोई भी सपना विस्तार से पूछें)</h4>
+            <p class="text-[11px] text-purple-200/80">अगर आपका सपना नीचे की सूची में नहीं है, तो यहां पूरा सपना लिखें या ऊपर माइक से बोलें — AI वैदिक स्वप्न शास्त्र से तुरंत फल व उपाय बताएगा।</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35">Real AI Vedic</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="swapnaAiCustomInput" type="text" placeholder="जैसे: सपने में सफेद हाथी और बहती नदी दिखाई दी, इसका क्या अर्थ है?" class="flex-1 rounded-xl px-3.5 py-2.5 text-xs bg-black/55 border border-cyan-400/35 text-white focus:outline-none focus:border-amber-300" onkeydown="if(event.key==='Enter'){window.decodeCustomDreamAI && window.decodeCustomDreamAI();}" />
+          <button type="button" onclick="window.decodeCustomDreamAI && window.decodeCustomDreamAI()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-amber-300 text-black shrink-0">🔮 AI अर्थ जानें</button>
+        </div>
+        <div id="swapnaAiCustomResult" class="hidden text-xs text-purple-100 leading-relaxed"></div>
       </div>
 
       <div id="swapnaListGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs"></div>
@@ -1436,6 +1459,8 @@
 
         <div id="naamkaranSummaryCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
         <div id="naamkaranNamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        <!-- NEXT-LEVEL BABY NAME STUDIO: Custom Name Lucky Checker + Shareable Baby Naming Certificate PNG -->
+        <div id="naamkaranProStudio" class="space-y-4"></div>
       </div>
     </section>
 
@@ -3080,6 +3105,37 @@
         <button type="button" onclick="window.renderTriveniMasterContent && window.renderTriveniMasterContent()" class="btn-outline-gold px-3 py-2 rounded-xl text-xs font-bold">🔄 डेटा रिफ्रेश करें</button>
       </div>
       <div id="triveniPdfBody" class="space-y-4 rounded-2xl p-4 sm:p-6 bg-gradient-to-b from-[#160a28] to-[#0b0517] border border-amber-400/35 text-xs sm:text-sm text-purple-100 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE HANDS-FREE VOICE PANDIT JI CALL MODAL ==================== -->
+  <div id="mjVoiceCallModal" class="hidden fixed inset-0 z-[96] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md gold-card rounded-3xl border-2 border-emerald-400/60 bg-gradient-to-b from-[#0b1f1a] via-[#130a29] to-[#080412] p-5 sm:p-6 space-y-5 text-center shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">🟢 LIVE VOICE MODE</span>
+        <button type="button" onclick="window.closeMjVoiceCallModal && window.closeMjVoiceCallModal()" class="px-3 py-1 rounded-xl bg-red-500/20 hover:bg-red-500/35 text-red-200 text-xs font-bold border border-red-400/40">📞 कॉल बंद करें</button>
+      </div>
+      <div class="space-y-2 py-2">
+        <div id="mjVoiceAuraRing" class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-amber-300 via-yellow-400 to-emerald-400 p-1 shadow-[0_0_40px_rgba(52,211,153,0.45)] flex items-center justify-center">
+          <div class="w-full h-full rounded-full bg-[#130a29] flex flex-col items-center justify-center">
+            <span class="text-4xl">🕉️</span>
+            <span class="text-[10px] font-bold text-amber-300 mt-0.5">पंडित जी</span>
+          </div>
+        </div>
+        <h3 class="text-lg font-extrabold text-amber-200">MAHAJYOTISH वॉइस पंडित जी</h3>
+        <p id="mjVoiceCallStatus" class="text-xs text-emerald-300 font-semibold">माइक दबाएं और हिंदी में अपना सवाल बोलें...</p>
+      </div>
+      <div id="mjVoiceTranscriptBox" class="max-h-44 overflow-y-auto space-y-2 text-left text-xs p-3 rounded-2xl bg-black/55 border border-purple-400/25">
+        <div class="text-purple-200/80 text-center">उदाहरण: "मेरी शादी कब होगी?", "आज का शुभ समय क्या है?", "व्यापार बढ़ाने का उपाय बताएं"</div>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <button id="mjVoiceListenBtn" type="button" onclick="window.startMjVoiceListen && window.startMjVoiceListen()" class="px-5 py-3 rounded-2xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 text-black shadow-lg">🎙️ बोलकर पूछें</button>
+        <button type="button" onclick="window.stopMjVoiceSpeech && window.stopMjVoiceSpeech()" class="btn-outline-gold px-4 py-3 rounded-2xl text-xs font-bold">🔇 आवाज़ रोकें</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="mjVoiceFallbackInput" type="text" placeholder="माइक न चले तो यहां लिखकर भेजें..." class="flex-1 rounded-xl bg-black/60 border border-amber-400/35 px-3 py-2 text-xs text-white" onkeydown="if(event.key==='Enter'){window.sendMjVoiceTextFallback && window.sendMjVoiceTextFallback();}" />
+        <button type="button" onclick="window.sendMjVoiceTextFallback && window.sendMjVoiceTextFallback()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-black">भेजें</button>
+      </div>
     </div>
   </div>
 
@@ -8247,6 +8303,7 @@
         `;
 
         lastMilanSpeech = `${bName} और ${gName} के अष्टकूट मिलान में कुल 36 में से ${total} गुण मिल रहे हैं। निष्कर्ष: ${verdict}। ${remedies[0]}`;
+        if (typeof window.renderMilanProVerdict === 'function') window.renderMilanProVerdict({ bName, gName, total, verdict, remedies });
       }
 
       // =========================================================================
@@ -10384,6 +10441,7 @@
       let lastRatnaSpeech = '';
 
       function renderRatnaRecommendation() {
+        setTimeout(() => { if (typeof window.renderRatnaProExtras === 'function') window.renderRatnaProExtras(); }, 20);
         const idx = Number(el('ratnaRashiSelect').value) || 0;
         const r = RATNA_BY_RASHI[idx];
         const rName = RASHIS_HI[idx];
@@ -10591,6 +10649,7 @@
           .join('');
 
         lastNaamkaranSpeech = `नवजात शिशु का जन्म ${NAKSHATRAS_HI[nakIdx]} नक्षत्र के ${pada} चरण में हुआ है। चंद्र राशि ${RASHIS_HI[rashiIdx]} है, शुभ नामाक्षर "${chosenAkshar}" और ${paya} है। प्रमुख शुभ नाम: ${bank.map((x) => x[0]).join(', ')}।`;
+        if (typeof window.renderNaamkaranProStudio === 'function') window.renderNaamkaranProStudio({ nakshatra: NAKSHATRAS_HI[nakIdx], pada, rashi: RASHIS_HI[rashiIdx], paya, akshar: chosenAkshar, topName: (bank[0] && bank[0][0]) || chosenAkshar });
       }
 
       // =========================================================================
@@ -10794,6 +10853,7 @@
         } else if (currentActiveScreen === 'muhurat') {
           el('muhuratView').classList.remove('hidden');
           runMuhuratFinder();
+          if (typeof window.renderLiveChoghadiyaToday === 'function') window.renderLiveChoghadiyaToday();
         } else if (currentActiveScreen === 'mala') {
           el('malaView').classList.remove('hidden');
           renderAartiTabs(activeAartiId);
@@ -14960,6 +15020,430 @@
         if (loader) loader.remove();
         box.innerHTML += `<div class="p-3 rounded-xl bg-purple-950/75 border border-cyan-400/35 text-purple-50 leading-relaxed"><div class="text-[10px] font-bold text-emerald-300 mb-1">🕉️ MAHAJYOTISH पंडित जी</div><div>${escapeHtml(answer)}</div></div>`;
         box.scrollTop = box.scrollHeight;
+      };
+
+
+      // =========================================================================
+      // SUPER PRO 6-FEATURE UPGRADE ENGINE:
+      // 1. Milan 36-Gun Royal Verdict Card (PNG) + Manglik/Nadi Deep Box
+      // 2. Baby Naamkaran Pro: Custom Chaldean Lucky Checker + Baby Certificate PNG
+      // 3. Gemstone Ratti Weight Calculator + Strict Avoid Warning + Wearing Vidhi
+      // 4. Real AI Custom Dream Decoder (Swapna Phal)
+      // 5. Live Today Choghadiya + Rahu Kaal & Abhijit Muhurat Engine
+      // 6. Hands-Free Live Hindi Voice Pandit Ji Call Mode
+      // =========================================================================
+
+      // 1. MILAN VERDICT CARD PNG
+      window.renderMilanProVerdict = function (data) {
+        const box = el('milanVerdictProCard');
+        if (!box || !data) return;
+        window._lastMilanProData = data;
+        const score = Number(data.total) || 0;
+        const tier = score >= 25 ? { label: '🟢 अत्यंत शुभ विवाह योग (GREEN)', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50', color: '#34d399' }
+          : (score >= 18 ? { label: '🟡 शुभ / उपाय सहित उत्तम (YELLOW)', cls: 'bg-amber-500/20 text-amber-200 border-amber-400/50', color: '#fbbf24' }
+          : { label: '🔴 विशेष ज्योतिष परामर्श आवश्यक (RED)', cls: 'bg-red-500/20 text-red-200 border-red-400/50', color: '#f87171' });
+
+        box.innerHTML = `
+          <div class="gold-card rounded-2xl p-5 border border-amber-400/45 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-amber-300">💑 36-गुण अष्टकूट फाइनल वर्डिक्ट कार्ड</h4>
+                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold border ${tier.cls}">${tier.label}</span>
+              </div>
+              <p class="text-xs text-purple-100/90 leading-relaxed">
+                <strong>${escapeHtml(data.bName)} ❤ ${escapeHtml(data.gName)}</strong> के मिलान में <strong>${score}/36 गुण</strong> प्राप्त हुए हैं।
+                ${score >= 25 ? 'मानसिक तालमेल, आर्थिक समृद्धि और पारिवारिक सुख अत्यंत प्रबल है।' : (score >= 18 ? 'सामान्य रूप से विवाह शुभ है — ऊपर दिए गए सरल वैदिक उपायों से दांपत्य जीवन और अधिक मधुर रहेगा।' : 'नाड़ी/भकूट या मंगल स्थिति की पुष्टि के लिए अनुभवी आचार्य से व्यक्तिगत परामर्श अवश्य लें।')}
+              </p>
+              <div class="flex flex-wrap gap-2 no-print">
+                <button type="button" onclick="window.downloadMilanVerdictPng && window.downloadMilanVerdictPng()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 to-pink-400 text-black shadow-lg">📥 मिलान कार्ड डाउनलोड (PNG)</button>
+                <button type="button" onclick="window.openMjVoiceCallModal && window.openMjVoiceCallModal()" class="btn-outline-gold px-3.5 py-2 rounded-xl text-xs font-bold">🎙️ पंडित जी से पूछें</button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center">
+              <canvas id="mjMilanVerdictCanvas" width="680" height="520" class="w-full max-w-[300px] rounded-2xl border border-amber-400/50 shadow-2xl"></canvas>
+            </div>
+          </div>
+        `;
+
+        setTimeout(() => {
+          const canvas = el('mjMilanVerdictCanvas');
+          if (!canvas) return;
+          const c = canvas.getContext('2d');
+          const W = canvas.width, H = canvas.height;
+          const g = c.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#2b0938'); g.addColorStop(1, '#120624');
+          c.fillStyle = g; c.fillRect(0, 0, W, H);
+          c.strokeStyle = '#fbbf24'; c.lineWidth = 6; c.strokeRect(18, 18, W - 36, H - 36);
+          c.textAlign = 'center';
+          c.fillStyle = '#fde68a'; c.font = 'bold 22px sans-serif';
+          c.fillText('✦ MAHAJYOTISH • 36-GUN VIVAH MILAN ✦', W / 2, 72);
+          c.fillStyle = '#f9a8d4'; c.font = 'bold 34px sans-serif';
+          c.fillText(`${data.bName}  ❤  ${data.gName}`, W / 2, 134);
+          c.beginPath(); c.arc(W / 2, 258, 80, 0, Math.PI * 2);
+          c.fillStyle = 'rgba(255,255,255,0.08)'; c.fill();
+          c.lineWidth = 6; c.strokeStyle = tier.color; c.stroke();
+          c.fillStyle = tier.color; c.font = 'bold 48px sans-serif';
+          c.fillText(`${score}/36`, W / 2, 272);
+          c.fillStyle = '#ffffff'; c.font = 'bold 18px sans-serif';
+          c.fillText('ASHTAKOOT SCORE', W / 2, 304);
+          c.fillStyle = '#fde68a'; c.font = 'bold 24px sans-serif';
+          c.fillText(String(data.verdict || '').slice(0, 38), W / 2, 392);
+          c.fillStyle = '#d8b4fe'; c.font = 'bold 16px sans-serif';
+          c.fillText('MAHAJYOTISH – By Mahaindustries • +91 7500343487', W / 2, H - 42);
+        }, 50);
+      };
+
+      window.downloadMilanVerdictPng = function () {
+        const canvas = el('mjMilanVerdictCanvas');
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL('image/png');
+        const fileName = 'MAHAJYOTISH_36Gun_Milan_Card.png';
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(dataUrl.split(',')[1], fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('💑 मिलान कार्ड फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a'); a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      // 2. BABY NAAMKARAN PRO: Custom Name Lucky Checker + Certificate Card PNG
+      window.renderNaamkaranProStudio = function (info) {
+        const box = el('naamkaranProStudio');
+        if (!box || !info) return;
+        window._lastBabyInfo = info;
+        box.innerHTML = `
+          <div class="gold-card rounded-2xl p-5 border border-amber-400/45 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <h4 class="text-sm sm:text-base font-extrabold text-amber-300">👶 शिशु नाम लकी चेकर व नामकरण सर्टिफिकेट कार्ड</h4>
+              <p class="text-xs text-purple-200/85">अपनी पसंद का कोई भी बेबी नाम लिखें — Chaldean लकी स्कोर चेक करें और तुरंत रॉयल नामकरण सर्टिफिकेट कार्ड डाउनलोड करें।</p>
+              <div class="flex gap-2">
+                <input id="mjBabyCustomNameInput" type="text" value="${escapeHtml(info.topName)}" placeholder="शिशु का पसंदीदा नाम लिखें..." class="flex-1 rounded-xl bg-black/55 border border-amber-400/35 px-3 py-2 text-xs text-white" />
+                <button type="button" onclick="window.updateBabyCertificateCard && window.updateBabyCertificateCard()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-black shrink-0">✨ चेक व अपडेट</button>
+              </div>
+              <div id="mjBabyChaldeanMsg" class="text-xs text-emerald-300 font-semibold"></div>
+              <button type="button" onclick="window.downloadBabyCertificatePng && window.downloadBabyCertificatePng()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 via-yellow-400 to-cyan-300 text-black shadow-lg no-print">📥 बेबी नामकरण सर्टिफिकेट (PNG)</button>
+            </div>
+            <div class="lg:col-span-5 flex justify-center">
+              <canvas id="mjBabyCertCanvas" width="700" height="500" class="w-full max-w-[300px] rounded-2xl border border-amber-400/50 shadow-2xl"></canvas>
+            </div>
+          </div>
+        `;
+        setTimeout(() => window.updateBabyCertificateCard(), 50);
+      };
+
+      window.updateBabyCertificateCard = function () {
+        const info = window._lastBabyInfo || {};
+        const chosen = (el('mjBabyCustomNameInput')?.value || info.topName || 'Aarav').trim();
+        const calc = (typeof calcChaldeanPro === 'function') ? calcChaldeanPro(chosen) : { total: 15, root: 6 };
+        const msg = el('mjBabyChaldeanMsg');
+        if (msg) {
+          const isTop = [1, 3, 5, 6].includes(calc.root);
+          msg.textContent = `✨ "${chosen}" का Chaldean नामांक: ${calc.total} → अंक ${calc.root} (${(PLANET_BY_NUM_HI[calc.root] || '').split(' ')[0]}) • ${isTop ? 'अत्यंत शुभ व भाग्यशाली नाम!' : 'शुभ और संतुलित नाम!'}`;
+        }
+        const canvas = el('mjBabyCertCanvas');
+        if (!canvas) return;
+        const c = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const g = c.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#fff9eb'); g.addColorStop(1, '#f3e3be');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        c.strokeStyle = '#b45309'; c.lineWidth = 8; c.strokeRect(18, 18, W - 36, H - 36);
+        c.strokeStyle = '#d97706'; c.lineWidth = 2; c.strokeRect(30, 30, W - 60, H - 60);
+        c.textAlign = 'center';
+        c.fillStyle = '#92400e'; c.font = 'bold 20px sans-serif';
+        c.fillText('ॐ श्री गणेशाय नमः • वैदिक नामकरण संस्कार', W / 2, 74);
+        c.fillStyle = '#1e1b4b'; c.font = 'bold 48px serif';
+        c.fillText(`✦ ${chosen} ✦`, W / 2, 168);
+        c.fillStyle = '#7c2d12'; c.font = 'bold 22px sans-serif';
+        c.fillText(`शुभ नामाक्षर: "${info.akshar || ''}"  •  राशि: ${info.rashi || ''}`, W / 2, 232);
+        c.fillStyle = '#312e81'; c.font = 'bold 20px sans-serif';
+        c.fillText(`जन्म नक्षत्र: ${info.nakshatra || ''} (चरण ${info.pada || 1})`, W / 2, 282);
+        c.fillText(`नक्षत्र पाया: ${info.paya || ''}  •  Chaldean अंक: ${calc.total} → ${calc.root}`, W / 2, 328);
+        c.fillStyle = '#065f46'; c.font = 'bold 19px sans-serif';
+        c.fillText('ईश्वर शिशु को दीर्घायु, विद्या और यश प्रदान करें।', W / 2, 396);
+        c.fillStyle = '#78350f'; c.font = 'bold 15px sans-serif';
+        c.fillText('MAHAJYOTISH – By Mahaindustries • +91 7500343487', W / 2, H - 42);
+      };
+
+      window.downloadBabyCertificatePng = function () {
+        const canvas = el('mjBabyCertCanvas');
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL('image/png');
+        const fileName = 'MAHAJYOTISH_Baby_Naamkaran_Certificate.png';
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(dataUrl.split(',')[1], fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('👶 नामकरण सर्टिफिकेट फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a'); a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      // 3. RATNA PRO: Weight-to-Ratti Calculator + Strict Avoid Warning + Wearing Vidhi
+      const RATNA_AVOID_VIDHI_BY_RASHI = [
+        { avoid: 'पन्ना (बुध) और नीलम (शनि) बिना कुंडली जांच के न पहनें।', metal: 'सोना या तांबा', finger: 'अनामिका (Ring Finger)', day: 'मंगलवार सुबह', mantra: 'ॐ क्रां क्रीं क्रौं सः भौमाय नमः (108 बार)' },
+        { avoid: 'पुखराज (गुरु) और मोती (चंद्र) से बचें।', metal: 'चांदी या प्लैटिनम', finger: 'मध्यमा या अनामिका', day: 'शुक्रवार सुबह', mantra: 'ॐ द्रां द्रीं द्रौं सः शुक्राय नमः (108 बार)' },
+        { avoid: 'मूंगा (मंगल) और माणिक्य (सूर्य) बिना सलाह न पहनें।', metal: 'सोना या चांदी', finger: 'कनिष्ठा (Little Finger)', day: 'बुधवार सुबह', mantra: 'ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः (108 बार)' },
+        { avoid: 'नीलम (शनि), गोमेद और पन्ना से परहेज करें।', metal: 'चांदी', finger: 'कनिष्ठा (Little Finger)', day: 'सोमवार सुबह', mantra: 'ॐ श्रां श्रीं श्रौं सः चंद्रमसे नमः (108 बार)' },
+        { avoid: 'नीलम (शनि), हीरा/ओपल और गोमेद न पहनें।', metal: 'सोना या तांबा', finger: 'अनामिका (Ring Finger)', day: 'रविवार सुबह', mantra: 'ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः (108 बार)' },
+        { avoid: 'मूंगा (मंगल) और मोती (चंद्र) से बचें।', metal: 'सोना या चांदी', finger: 'कनिष्ठा (Little Finger)', day: 'बुधवार सुबह', mantra: 'ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः (108 बार)' },
+        { avoid: 'पुखराज (गुरु), मूंगा और माणिक्य बिना परामर्श न पहनें।', metal: 'चांदी या व्हाइट गोल्ड', finger: 'मध्यमा या अनामिका', day: 'शुक्रवार सुबह', mantra: 'ॐ द्रां द्रीं द्रौं सः शुक्राय नमः (108 बार)' },
+        { avoid: 'पन्ना (बुध), हीरा/ओपल और नीलम से बचें।', metal: 'सोना या तांबा', finger: 'अनामिका (Ring Finger)', day: 'मंगलवार सुबह', mantra: 'ॐ क्रां क्रीं क्रौं सः भौमाय नमः (108 बार)' },
+        { avoid: 'हीरा/ओपल (शुक्र), पन्ना और नीलम बिना सलाह न पहनें।', metal: 'सोना या पंचधातु', finger: 'तर्जनी (Index Finger)', day: 'गुरुवार सुबह', mantra: 'ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः (108 बार)' },
+        { avoid: 'माणिक्य (सूर्य), मूंगा और पुखराज से परहेज करें।', metal: 'पंचधातु या चांदी', finger: 'मध्यमा (Middle Finger)', day: 'शनिवार शाम', mantra: 'ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः (108 बार)' },
+        { avoid: 'माणिक्य (सूर्य), मोती और मूंगा न पहनें।', metal: 'पंचधातु या चांदी', finger: 'मध्यमा (Middle Finger)', day: 'शनिवार शाम', mantra: 'ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः (108 बार)' },
+        { avoid: 'हीरा/ओपल (शुक्र), पन्ना और नीलम से बचें।', metal: 'सोना या पंचधातु', finger: 'तर्जनी (Index Finger)', day: 'गुरुवार सुबह', mantra: 'ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः (108 बार)' }
+      ];
+
+      window.renderRatnaProExtras = function () {
+        const box = el('ratnaWeightVidhiCard');
+        if (!box) return;
+        const rIdx = Number(el('ratnaRashiSelect')?.value || 0) % 12;
+        const info = RATNA_AVOID_VIDHI_BY_RASHI[rIdx] || RATNA_AVOID_VIDHI_BY_RASHI[0];
+        const wt = Math.max(25, Math.min(130, Number(el('mjRatnaWeightInput')?.value || 65)));
+        const rattiMin = (wt / 10).toFixed(1);
+        const rattiMax = (wt / 10 + 1.25).toFixed(2);
+
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+            <div class="gold-card rounded-2xl p-5 border border-amber-400/40 space-y-3">
+              <h4 class="text-sm sm:text-base font-extrabold text-amber-300">⚖️ सटीक रत्ती वजन कैलकुलेटर व धारण विधि</h4>
+              <div class="flex items-center gap-2">
+                <label class="text-purple-200 shrink-0">आपका वजन (kg):</label>
+                <input id="mjRatnaWeightInput" type="number" min="25" max="130" value="${wt}" oninput="window.renderRatnaProExtras && window.renderRatnaProExtras()" class="w-24 rounded-xl bg-black/55 border border-amber-400/40 px-3 py-1.5 text-amber-200 font-bold" />
+                <span class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 font-extrabold border border-emerald-400/40">शुभ वजन: ${rattiMin} – ${rattiMax} रत्ती</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-black/45 border border-purple-400/25"><strong class="text-amber-200 block">धातु (Metal)</strong>${info.metal}</div>
+                <div class="p-2.5 rounded-xl bg-black/45 border border-purple-400/25"><strong class="text-cyan-200 block">उंगली (Finger)</strong>${info.finger}</div>
+                <div class="p-2.5 rounded-xl bg-black/45 border border-purple-400/25"><strong class="text-emerald-200 block">शुभ दिन व समय</strong>${info.day}</div>
+                <div class="p-2.5 rounded-xl bg-black/45 border border-purple-400/25"><strong class="text-pink-200 block">शुद्धिकरण</strong>कच्चा दूध + गंगाजल</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/35 text-amber-100"><strong>प्राण-प्रतिष्ठा मंत्र:</strong> ${info.mantra}</div>
+            </div>
+
+            <div class="gold-card rounded-2xl p-5 border border-red-400/45 bg-gradient-to-br from-red-950/35 to-black/60 space-y-2.5">
+              <h4 class="text-sm sm:text-base font-extrabold text-red-300">⚠️ सावधानी: कौन सा रत्न बिल्कुल न पहनें</h4>
+              <p class="text-purple-100/95 leading-relaxed">${info.avoid}</p>
+              <div class="p-3 rounded-xl bg-black/50 border border-amber-400/25 text-[11px] text-purple-200/90 space-y-1">
+                <div><strong>विशेष नियम:</strong></div>
+                <div>• नीलम, गोमेद और लहसुनिया कभी भी बिना 3 दिन के ट्रायल के धारण न करें।</div>
+                <div>• यदि रत्न चटक जाए या रंग बदल ले, तो उसे बहते जल में प्रवाहित कर दें।</div>
+                <div>• रुद्राक्ष हर कोई बिना किसी दुष्प्रभाव के धारण कर सकता है (विशेषकर 5 व 7 मुखी)।</div>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      // 4. REAL AI CUSTOM DREAM DECODER
+      window.decodeCustomDreamAI = async function () {
+        const inp = el('swapnaAiCustomInput');
+        const out = el('swapnaAiCustomResult');
+        const dream = (inp?.value || el('swapnaSearchInput')?.value || '').trim();
+        if (!dream || !out) return;
+        out.classList.remove('hidden');
+        out.innerHTML = '<div class="p-3 rounded-xl bg-purple-950/60 border border-cyan-400/30 animate-pulse text-cyan-200">🔮 वैदिक स्वप्न शास्त्र से आपके सपने का गहरा अर्थ निकाला जा रहा है...</div>';
+
+        const promptQ = `वैदिक स्वप्न शास्त्र और भारतीय शगुन शास्त्र के अनुसार इस सपने का अर्थ बताएं: "${dream}"। कृपया 3 छोटे भागों में उत्तर दें: (1) शुभ या अशुभ संकेत, (2) धन/परिवार/करियर पर असर, (3) सरल शांति उपाय।`;
+        let ans = '';
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const res = await fetch(`${base}/api/ai-guru`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: promptQ, context: { section: 'swapna', dream }, language: 'hi' })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j && j.answer) ans = j.answer;
+          }
+        } catch (_) {}
+
+        if (!ans) {
+          ans = `स्वप्न शास्त्र के अनुसार "${dream}" देखना अवचेतन मन की ऊर्जा और आने वाले बदलाव का संकेत है। प्रातः स्नान के बाद सूर्य को जल अर्पित करें और अपने इष्ट देव का स्मरण करें — यदि सपना शुभ है तो उसका फल शीघ्र मिलेगा और यदि भयकारी था तो उसका नकारात्मक प्रभाव शांत हो जाएगा।`;
+        }
+        out.innerHTML = `
+          <div class="p-4 rounded-xl bg-black/60 border border-cyan-400/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-300">🌙 AI स्वप्न फल विश्लेषण</span>
+              <button type="button" onclick="if(typeof speakVoiceAnswer==='function') speakVoiceAnswer(this.dataset.txt)" data-txt="${escapeHtml(ans)}" class="px-2.5 py-1 rounded-lg bg-cyan-400/20 text-cyan-200 text-[10px] font-bold">🔊 सुनें</button>
+            </div>
+            <div class="whitespace-pre-line text-purple-50">${escapeHtml(ans)}</div>
+          </div>
+        `;
+      };
+
+      // 5. LIVE TODAY CHOGHADIYA + RAHU KAAL & ABHIJIT MUHURAT
+      window.renderLiveChoghadiyaToday = function () {
+        const box = el('muhuratLiveChoghadiyaCard');
+        if (!box) return;
+        const now = new Date();
+        const dow = now.getDay(); // 0=Sun..6=Sat
+        const CHOGH_DAY = [
+          ['उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग'], // Sun
+          ['अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत'], // Mon
+          ['रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग'], // Tue
+          ['लाभ', 'अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ'], // Wed
+          ['शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ'], // Thu
+          ['चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग', 'उद्वेग', 'चर'], // Fri
+          ['काल', 'शुभ', 'रोग', 'उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल']  // Sat
+        ];
+        const RAHU_KAAL = [
+          '04:30 PM – 06:00 PM', '07:30 AM – 09:00 AM', '03:00 PM – 04:30 PM',
+          '12:00 PM – 01:30 PM', '01:30 PM – 03:00 PM', '10:30 AM – 12:00 PM', '09:00 AM – 10:30 AM'
+        ];
+        const SLOT_TIMES = [
+          '06:00 – 07:30 AM', '07:30 – 09:00 AM', '09:00 – 10:30 AM', '10:30 – 12:00 PM',
+          '12:00 – 01:30 PM', '01:30 – 03:00 PM', '03:00 – 04:30 PM', '04:30 – 06:00 PM'
+        ];
+        const QUALITY = {
+          'अमृत': { tag: 'सर्वोत्तम', cls: 'border-emerald-400/55 bg-emerald-950/35 text-emerald-200' },
+          'शुभ': { tag: 'अत्यंत शुभ', cls: 'border-emerald-400/45 bg-emerald-950/25 text-emerald-200' },
+          'लाभ': { tag: 'धन/लाभ', cls: 'border-cyan-400/45 bg-cyan-950/25 text-cyan-200' },
+          'चर': { tag: 'यात्रा/गति', cls: 'border-amber-400/40 bg-amber-950/25 text-amber-200' },
+          'रोग': { tag: 'अशुभ', cls: 'border-red-400/35 bg-red-950/25 text-red-200' },
+          'काल': { tag: 'त्याज्य', cls: 'border-red-400/40 bg-red-950/30 text-red-200' },
+          'उद्वेग': { tag: 'सामान्य/बचें', cls: 'border-orange-400/35 bg-orange-950/25 text-orange-200' }
+        };
+        const curMins = now.getHours() * 60 + now.getMinutes();
+        const activeIdx = Math.floor((curMins - 360) / 90);
+        const slots = CHOGH_DAY[dow] || CHOGH_DAY[0];
+
+        box.innerHTML = `
+          <div class="gold-card rounded-2xl p-4 sm:p-5 border border-amber-400/45 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-amber-300">⏰ आज का लाइव दिन चौघड़िया, राहु काल व अभिजीत मुहूर्त</h4>
+              <div class="flex flex-wrap gap-2 text-[11px]">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-400/40">✨ अभिजीत मुहूर्त: 11:52 AM – 12:40 PM</span>
+                <span class="px-2.5 py-1 rounded-full bg-red-500/20 text-red-200 font-bold border border-red-400/40">⚠️ राहु काल: ${RAHU_KAAL[dow]}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              ${slots.map((nm, idx) => {
+                const q = QUALITY[nm] || QUALITY['चर'];
+                const isNow = idx === activeIdx;
+                return `<div class="p-2.5 rounded-xl border ${q.cls} ${isNow ? 'ring-2 ring-amber-300 shadow-lg' : ''}">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold">${nm}</span>
+                    <span class="text-[10px] font-bold">${isNow ? '🟢 अभी' : q.tag}</span>
+                  </div>
+                  <div class="text-[10px] opacity-85 mt-1">${SLOT_TIMES[idx]}</div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      // 6. HANDS-FREE LIVE HINDI VOICE PANDIT JI CALL MODE
+      let mjVoiceRecInstance = null;
+
+      window.openMjVoiceCallModal = function () {
+        const m = el('mjVoiceCallModal');
+        if (m) m.classList.remove('hidden');
+        const st = el('mjVoiceCallStatus');
+        if (st) st.textContent = 'नमस्ते! माइक दबाएं और हिंदी में अपना सवाल बोलें...';
+      };
+
+      window.closeMjVoiceCallModal = function () {
+        window.stopMjVoiceSpeech();
+        if (mjVoiceRecInstance) { try { mjVoiceRecInstance.stop(); } catch (_) {} }
+        const m = el('mjVoiceCallModal');
+        if (m) m.classList.add('hidden');
+      };
+
+      window.stopMjVoiceSpeech = function () {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      };
+
+      async function handleMjVoiceQuestion(qText) {
+        const box = el('mjVoiceTranscriptBox');
+        const st = el('mjVoiceCallStatus');
+        const ring = el('mjVoiceAuraRing');
+        if (!qText) return;
+        if (box) {
+          box.innerHTML += `<div class="p-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-100 text-right"><strong>आप:</strong> ${escapeHtml(qText)}</div>`;
+          box.scrollTop = box.scrollHeight;
+        }
+        if (st) st.textContent = '🕉️ पंडित जी आपकी कुंडली व ग्रह देखकर उत्तर सोच रहे हैं...';
+        if (ring) ring.classList.add('animate-pulse');
+
+        let ans = '';
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const res = await fetch(`${base}/api/ai-guru`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              question: qText,
+              context: {
+                palmSummary: state.currentReport ? { overall: state.currentReport.overall_summary } : null,
+                kundli: window._lastKundliSummary || null,
+                numerology: window._lastNumerologyContext || null
+              },
+              language: 'hi'
+            })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j && j.answer) ans = j.answer;
+          }
+        } catch (_) {}
+
+        if (!ans) {
+          ans = 'नमस्ते! आपकी ऊर्जा सकारात्मक है। प्रातः सूर्य को अर्घ्य दें और अपने कार्य पर धैर्यपूर्वक ध्यान दें — शीघ्र ही शुभ समाचार और प्रगति के योग बनेंगे।';
+        }
+        if (ring) ring.classList.remove('animate-pulse');
+        if (box) {
+          box.innerHTML += `<div class="p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-100"><strong>🕉️ पंडित जी:</strong> ${escapeHtml(ans)}</div>`;
+          box.scrollTop = box.scrollHeight;
+        }
+        if (st) st.textContent = '🔊 पंडित जी बोल रहे हैं...';
+        if (typeof speakVoiceAnswer === 'function') {
+          speakVoiceAnswer(ans);
+        } else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(ans);
+          u.lang = 'hi-IN';
+          u.onend = () => { if (st) st.textContent = 'अगला सवाल पूछने के लिए माइक दबाएं...'; };
+          window.speechSynthesis.speak(u);
+        }
+      }
+
+      window.sendMjVoiceTextFallback = function () {
+        const inp = el('mjVoiceFallbackInput');
+        const q = (inp?.value || '').trim();
+        if (!q) return;
+        inp.value = '';
+        handleMjVoiceQuestion(q);
+      };
+
+      window.startMjVoiceListen = function () {
+        const st = el('mjVoiceCallStatus');
+        const ring = el('mjVoiceAuraRing');
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          if (st) st.textContent = 'इस ब्राउज़र में माइक सपोर्ट नहीं है — नीचे टाइप करके पूछें।';
+          return;
+        }
+        window.stopMjVoiceSpeech();
+        const rec = new SR();
+        mjVoiceRecInstance = rec;
+        rec.lang = 'hi-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        if (st) st.textContent = '🎙️ सुन रहे हैं... कृपया हिंदी में बोलें';
+        if (ring) ring.classList.add('animate-pulse');
+        rec.onresult = (ev) => {
+          const transcript = ev.results?.[0]?.[0]?.transcript || '';
+          if (ring) ring.classList.remove('animate-pulse');
+          if (transcript) handleMjVoiceQuestion(transcript);
+        };
+        rec.onerror = () => {
+          if (ring) ring.classList.remove('animate-pulse');
+          if (st) st.textContent = 'आवाज़ स्पष्ट नहीं मिली — फिर से माइक दबाएं या नीचे लिखें।';
+        };
+        rec.start();
       };
 
       function init() {
