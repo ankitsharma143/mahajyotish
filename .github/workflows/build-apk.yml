@@ -94,8 +94,8 @@ jobs:
                       applicationId "com.mahaindustries.mahajyotish"
                       minSdk 24
                       targetSdk 35
-                      versionCode 3
-                      versionName "2.1.0"
+                      versionCode 4
+                      versionName "2.2.0"
                   }
 
                   signingConfigs {
@@ -137,6 +137,7 @@ jobs:
                   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
                   <uses-permission android:name="android.permission.CAMERA" />
                   <uses-permission android:name="android.permission.RECORD_AUDIO" />
+                  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
                   <uses-feature android:name="android.hardware.camera" android:required="false" />
 
                   <application
@@ -378,21 +379,21 @@ jobs:
         working-directory: android-app
         run: |
           gradle assembleRelease bundleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/MAHAJYOTISH-v2.1.0-SIGNED.apk
-          cp app/build/outputs/bundle/release/app-release.aab app/build/outputs/bundle/release/MAHAJYOTISH-v2.1.0-SIGNED.aab
+          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/MAHAJYOTISH-v2.2.0-SIGNED.apk
+          cp app/build/outputs/bundle/release/app-release.aab app/build/outputs/bundle/release/MAHAJYOTISH-v2.2.0-SIGNED.aab
 
       - name: Verify APK Signature (v1 + v2)
         working-directory: android-app
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
-          "$APKSIGNER" verify --verbose app/build/outputs/apk/release/MAHAJYOTISH-v2.1.0-SIGNED.apk
+          "$APKSIGNER" verify --verbose app/build/outputs/apk/release/MAHAJYOTISH-v2.2.0-SIGNED.apk
 
       - name: Upload Signed Release APK, AAB & Keystore
         uses: actions/upload-artifact@v4
         with:
           name: MAHAJYOTISH-Signed-Release-APK-AAB
           path: |
-            android-app/app/build/outputs/apk/release/MAHAJYOTISH-v2.1.0-SIGNED.apk
-            android-app/app/build/outputs/bundle/release/MAHAJYOTISH-v2.1.0-SIGNED.aab
+            android-app/app/build/outputs/apk/release/MAHAJYOTISH-v2.2.0-SIGNED.apk
+            android-app/app/build/outputs/bundle/release/MAHAJYOTISH-v2.2.0-SIGNED.aab
             android-app/release-key.jks
           if-no-files-found: error
