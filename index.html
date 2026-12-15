@@ -11794,7 +11794,7 @@
 
               // Collect exact pixel-accurate atomic block ranges BEFORE capture (whole cards first, then rows/headings)
               const rawBlocks = [];
-              targetEl.querySelectorAll('.gold-card, .gold-card-subtle, .accordion-item, tr, h3, h4, li, .grid > div').forEach((node) => {
+              targetEl.querySelectorAll('.gold-card, .gold-card-subtle, .accordion-item, tr, h3, h4, li, img, .grid > div').forEach((node) => {
                 if (node.classList.contains('hidden')) return;
                 const nr = node.getBoundingClientRect();
                 if (nr.height < 12 || nr.width < 20) return;
@@ -11806,19 +11806,41 @@
                 });
               });
 
-              // Pre-snapshot live <canvas> elements (e.g. 3D House Model) into data URLs so html2canvas renders them crisply
+              // Wait for all visible <img> elements to decode so every photo/diagram renders crisply in PDF
+              await Promise.all(Array.from(targetEl.querySelectorAll('img')).map((im) => {
+                if (!im.src || im.classList.contains('hidden')) return Promise.resolve();
+                if (im.complete && im.naturalWidth > 0) return (im.decode ? im.decode().catch(() => {}) : Promise.resolve());
+                return new Promise((res) => { im.onload = res; im.onerror = res; setTimeout(res, 2500); });
+              }));
+
+              // Pre-snapshot live <canvas> elements (e.g. 3D House Model, Charts, Cards) into data URLs
               const liveCanvasSnapshots = [];
               targetEl.querySelectorAll('canvas').forEach((cNode, idx) => {
                 try {
-                  if (cNode.width > 0 && cNode.height > 0) {
+                  if (cNode.width > 0 && cNode.height > 0 && !cNode.classList.contains('hidden')) {
                     cNode.dataset.pdfCanvasIdx = String(idx);
                     liveCanvasSnapshots[idx] = cNode.toDataURL('image/png');
                   }
                 } catch (_) {}
               });
 
+              // Pre-snapshot inline <svg> diagrams (2D Blueprints, Kundli Charts, Lucky Signature) into crisp data URLs
+              const liveSvgSnapshots = [];
+              targetEl.querySelectorAll('svg').forEach((svgNode, idx) => {
+                try {
+                  const r = svgNode.getBoundingClientRect();
+                  if (r.width >= 40 && r.height >= 40) {
+                    svgNode.dataset.pdfSvgIdx = String(idx);
+                    const cloneSvg = svgNode.cloneNode(true);
+                    if (!cloneSvg.getAttribute('xmlns')) cloneSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                    const xmlStr = new XMLSerializer().serializeToString(cloneSvg);
+                    liveSvgSnapshots[idx] = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xmlStr)));
+                  }
+                } catch (_) {}
+              });
+
               const fullCanvas = await window.html2canvas(targetEl, {
-                scale: 1.45,
+                scale: 1.6,
                 backgroundColor: '#0e081c',
                 useCORS: true,
                 allowTaint: false,
@@ -11835,6 +11857,18 @@
                       im.style.height = 'auto';
                       im.style.display = 'block';
                       cn.parentNode && cn.parentNode.replaceChild(im, cn);
+                    }
+                  });
+                  // Swap inline SVG snapshots so 2D Blueprints, Kundli & Signatures render 100% sharply in PDF
+                  doc.querySelectorAll('svg[data-pdf-svg-idx]').forEach((sv) => {
+                    const snap = liveSvgSnapshots[Number(sv.dataset.pdfSvgIdx)];
+                    if (snap) {
+                      const im = doc.createElement('img');
+                      im.src = snap;
+                      im.style.width = '100%';
+                      im.style.height = 'auto';
+                      im.style.display = 'block';
+                      sv.parentNode && sv.parentNode.replaceChild(im, sv);
                     }
                   });
                   // Prevent any external non-CORS remote image from tainting the PDF canvas while keeping all data: & same-origin images!
@@ -11939,9 +11973,16 @@
           currentPdfBlob = pdf.output('blob');
           try { currentPdfBase64 = pdf.output('datauristring').split(',')[1] || ''; } catch (_) { currentPdfBase64 = ''; }
           el('pdfReadyFileName').textContent = currentPdfFilename;
-          el('pdfReadyMetaInfo').textContent = `${totalPagesCount} पेज • ${Math.max(1, Math.round(currentPdfBlob.size / 1024))} KB • डाउनलोड, शेयर या प्रिंट के लिए तैयार`;
+          el('pdfReadyMetaInfo').textContent = `${totalPagesCount} पेज • ${Math.max(1, Math.round(currentPdfBlob.size / 1024))} KB • सभी इमेजेज़ सहित तैयार`;
           spinner.classList.add('hidden');
           actions.classList.remove('hidden');
+          // Auto-save into Phone Local Storage (Downloads) & Open in PDF Viewer inside Android APK
+          if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function' && currentPdfBase64) {
+            try {
+              window.AndroidPdfBridge.saveBase64File(currentPdfBase64, currentPdfFilename, 'application/pdf');
+              el('pdfReadyMetaInfo').textContent = `✅ फोन के Downloads फोल्डर में सेव होकर PDF खुल रही है (${totalPagesCount} पेज)`;
+            } catch (_) {}
+          }
         } catch (err) {
           spinner.classList.add('hidden');
           actions.classList.remove('hidden');
