@@ -388,6 +388,15 @@
           <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">बुरे समय से बचाव, सचित्र योग-पूजा आसन, 60s ब्रीदिंग रीसेट, कपूर-नमक शुद्धि व महा-उपाय</p>
         </button>
 
+        <button id="tabTotkeVaultBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border border-red-400/65 bg-gradient-to-br from-red-950/60 via-amber-950/45 to-purple-950/50 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-red-500/20 border border-amber-300/60 flex items-center justify-center text-xl sm:text-2xl">📕</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[115px] font-bold bg-amber-400/25 text-amber-200">Lal Kitab Vault</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">सिद्ध टोटके एवं महा-उपाय कोष</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">पढ़ाई-नौकरी, धन-कर्ज मुक्ति, व्यापार, शीघ्र विवाह, नज़र दोष व 21-दिन संकल्प ट्रैकर</p>
+        </button>
+
         <button id="tabPanchangBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/45 bg-gradient-to-br from-orange-950/65 via-[#190e2b] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
             <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-xl sm:text-2xl">📅</span>
@@ -3088,6 +3097,79 @@
           <div class="flex gap-2">
             <input id="mjPosCoachInput" type="text" placeholder="अपनी परेशानी लिखें..." class="flex-1 rounded-xl bg-black/55 border border-emerald-400/35 px-3 py-2 text-xs text-white" onkeydown="if(event.key==='Enter'){window.askPositivityCoach && window.askPositivityCoach();}" />
             <button type="button" onclick="window.askPositivityCoach && window.askPositivityCoach()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-amber-300 text-black shrink-0">उपाय पाएं</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 24: SIDDHA TOTKE & MAHA-UPAY VAULT (LAL KITAB + VEDIC) ==================== -->
+    <section id="totkeVaultView" class="hidden space-y-6">
+      <div class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-amber-400/55 bg-gradient-to-br from-red-950/55 via-amber-950/40 to-purple-950/55 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/45">📕 Lal Kitab &amp; Vedic Siddha Remedies • समस्या-वार अचूक उपाय</span>
+            <h2 class="mystic-title text-xl sm:text-2xl font-extrabold text-amber-200">सिद्ध टोटके एवं महा-उपाय कोष (All-in-1 Remedies Vault)</h2>
+            <p class="text-xs sm:text-sm text-purple-100/90">पढ़ाई, सरकारी नौकरी, धन वृद्धि, कर्ज मुक्ति, दुकान-व्यापार, शीघ्र विवाह और नज़र दोष के सबसे सरल, सुरक्षित और प्रभावशाली वैदिक व लाल किताब उपाय।</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" onclick="window.speakActiveTotkeCategory && window.speakActiveTotkeCategory()" class="btn-outline-gold px-3.5 py-2 rounded-xl text-xs font-bold">🔊 उपाय सुनें</button>
+            <button type="button" onclick="generateAndShowPdfModal('totkeVaultView', 'MAHAJYOTISH_Siddha_Totke_Maha_Upay')" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-extrabold">📄 महा-उपाय PDF</button>
+          </div>
+        </div>
+
+        <!-- 6 Problem Category Tabs -->
+        <div id="mjTotkeCatTabs" class="flex flex-wrap gap-2 pt-1 text-xs no-print">
+          <button type="button" data-cat="study" onclick="window.renderTotkeCategory && window.renderTotkeCategory('study')" class="mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-amber-400 text-black">📚 पढ़ाई व नौकरी</button>
+          <button type="button" data-cat="wealth" onclick="window.renderTotkeCategory && window.renderTotkeCategory('wealth')" class="mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-amber-400/35">💰 धन व कर्ज मुक्ति</button>
+          <button type="button" data-cat="business" onclick="window.renderTotkeCategory && window.renderTotkeCategory('business')" class="mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-amber-400/35">🏪 दुकान व व्यापार</button>
+          <button type="button" data-cat="marriage" onclick="window.renderTotkeCategory && window.renderTotkeCategory('marriage')" class="mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-amber-400/35">💍 शीघ्र विवाह व प्रेम</button>
+          <button type="button" data-cat="nazar" onclick="window.renderTotkeCategory && window.renderTotkeCategory('nazar')" class="mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-amber-400/35">🧿 नज़र व शत्रु बाधा</button>
+          <button type="button" data-cat="health" onclick="window.renderTotkeCategory && window.renderTotkeCategory('health')" class="mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-amber-400/35">🏥 स्वास्थ्य व शांति</button>
+        </div>
+      </div>
+
+      <!-- Active Category Remedies Grid -->
+      <div id="mjTotkeContentWrap" class="space-y-4"></div>
+
+      <!-- Day-Wise (Mon–Sun) Quick Lucky Remedies Strip -->
+      <div class="gold-card rounded-2xl p-5 border border-cyan-400/40 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="mystic-title text-base sm:text-lg font-extrabold text-cyan-200">📅 दिन-वार (सोमवार से रविवार) 1-मिनट भाग्यवर्धक उपाय</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">आज का दिन हाइलाइट</span>
+        </div>
+        <div id="mjDayWiseTotkeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 text-xs"></div>
+      </div>
+
+      <!-- Interactive 21-Day Siddhi Sankalp Tracker + Custom AI Remedy Finder -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 gold-card rounded-2xl p-5 border border-amber-400/45 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-amber-300">✅ 21-दिन सिद्धि संकल्प ट्रैकर (नियमित उपाय डायरी)</h3>
+              <p class="text-[11px] text-purple-200/80">कोई भी एक संकल्प चुनें और रोज़ उपाय करने के बाद उस दिन पर टिक करें — 21 दिन की निरंतरता चमत्कारी परिणाम देती है।</p>
+            </div>
+            <span id="mjSankalpPctBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">0 / 21 दिन</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+            <select id="mjSankalpGoalSel" onchange="window.saveSankalpGoal && window.saveSankalpGoal()" class="rounded-xl bg-black/70 border border-amber-400/40 px-3 py-2 text-amber-100 font-bold">
+              <option value="धन वृद्धि व कर्ज मुक्ति संकल्प">💰 धन वृद्धि व कर्ज मुक्ति संकल्प</option>
+              <option value="पढ़ाई, याददाश्त व सरकारी नौकरी संकल्प">📚 पढ़ाई, याददाश्त व सरकारी नौकरी संकल्प</option>
+              <option value="व्यापार व ग्राहक वृद्धि संकल्प">🏪 व्यापार व ग्राहक वृद्धि संकल्प</option>
+              <option value="शीघ्र विवाह व पारिवारिक सुख संकल्प">💍 शीघ्र विवाह व पारिवारिक सुख संकल्प</option>
+              <option value="नकारात्मकता मुक्ति व रक्षा कवच संकल्प">🛡️ नकारात्मकता मुक्ति व रक्षा कवच संकल्प</option>
+            </select>
+            <button type="button" onclick="window.resetSankalpTracker && window.resetSankalpTracker()" class="btn-outline-gold px-3 py-2 rounded-xl text-[11px] font-bold">↺ रीसेट</button>
+          </div>
+          <div id="mjSankalp21Grid" class="grid grid-cols-7 gap-2 text-center text-xs"></div>
+        </div>
+
+        <div class="lg:col-span-5 gold-card rounded-2xl p-5 border border-emerald-400/45 bg-gradient-to-br from-emerald-950/35 via-purple-950/40 to-black/65 space-y-3 no-print">
+          <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">🙏 अपनी खास समस्या का सटीक टोटका पूछें (Real AI)</h3>
+          <p class="text-[11px] text-purple-200/85">कोई भी विशेष समस्या लिखें — लाल किताब व वैदिक ज्योतिष से तुरंत सुरक्षित और सरल उपाय पाएं:</p>
+          <div id="mjTotkeAiMessages" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+          <div class="flex gap-2">
+            <input id="mjTotkeAiInput" type="text" placeholder="जैसे: पैसा हाथ में नहीं टिकता / परीक्षा में डर लगता है..." class="flex-1 rounded-xl bg-black/55 border border-emerald-400/35 px-3 py-2 text-xs text-white" onkeydown="if(event.key==='Enter'){window.askCustomTotkaAI && window.askCustomTotkaAI();}" />
+            <button type="button" onclick="window.askCustomTotkaAI && window.askCustomTotkaAI()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 to-emerald-400 text-black shrink-0">उपाय पाएं</button>
           </div>
         </div>
       </div>
@@ -11229,7 +11311,8 @@
         homedesign: '🏗️ होम डिजाइन, 3D नक्शा व कन्वर्टर',
         personality: '✨ पर्सनैलिटी व AI स्टाइल मेकओवर',
         businessvastu: '🏢 दुकान, ऑफिस व बिज़नेस वास्तु प्लानर',
-        positiveenergy: '🛡️ नकारात्मकता से सकारात्मक ऊर्जा महा-कवच'
+        positiveenergy: '🛡️ नकारात्मकता से सकारात्मक ऊर्जा महा-कवच',
+        totkevault: '📕 सिद्ध टोटके एवं महा-उपाय कोष'
       };
       let currentActiveScreen = 'dashboard';
 
@@ -11238,7 +11321,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -11312,6 +11395,9 @@
           el('businessVastuView').classList.remove('hidden');
         } else if (currentActiveScreen === 'positiveenergy') {
           el('positiveEnergyView').classList.remove('hidden');
+        } else if (currentActiveScreen === 'totkevault') {
+          el('totkeVaultView').classList.remove('hidden');
+          if (typeof window.initTotkeVaultPro === 'function') window.initTotkeVaultPro();
         } else {
           el('scannerView').classList.remove('hidden');
         }
@@ -16837,6 +16923,261 @@
         box.scrollTop = box.scrollHeight;
       };
 
+
+      // =========================================================================
+      // SIDDHA TOTKE & MAHA-UPAY VAULT ENGINE (6 Categories + Day-Wise + 21-Day Tracker)
+      // =========================================================================
+      const MJ_TOTKE_DB = {
+        study: {
+          title: '📚 पढ़ाई, तेज़ याददाश्त व सरकारी नौकरी के अचूक उपाय',
+          mantra: 'ॐ ऐं सरस्वत्यै नमः (रोज़ सुबह 21 बार)',
+          items: [
+            { title: '1. स्टडी टेबल की सही दिशा व मोरपंख', day: 'बुधवार / गुरुवार', desc: 'पढ़ाई करते समय मुख पूर्व या उत्तर दिशा में रखें। स्टडी टेबल पर 1 मोरपंख, माँ सरस्वती का छोटा चित्र और किताबों में थोड़ी हल्दी से स्वस्तिक बनाकर रखें — एकाग्रता दोगुनी होती है।' },
+            { title: '2. ज्ञान मुद्रा व 5-मिनट त्राटक अभ्यास', day: 'प्रतिदिन सुबह', desc: 'पढ़ने से पहले अंगूठे और तर्जनी उंगली के सिरे मिलाकर (ज्ञान मुद्रा) 5 मिनट गहरी सांस लें — याद किया हुआ पाठ परीक्षा में तुरंत याद आता है।' },
+            { title: '3. परीक्षा के दिन का अचूक सफलता टोटका', day: 'परीक्षा की सुबह', desc: 'घर से निकलते समय दही और थोड़ी शक्कर खाकर दायां पैर पहले बाहर निकालें, और जेब में 1 हरी इलायची या पीला रुमाल रखें।' },
+            { title: '4. सरकारी नौकरी व इंटरव्यू विजय उपाय', day: 'रविवार / गुरुवार', desc: 'तांबे के लोटे में जल, थोड़ा गुड़ व रोली मिलाकर उगते सूर्य को अर्घ्य दें। इंटरव्यू से पहले गाय को आटे की लोई में गुड़ व चने की दाल खिलाएं।' },
+            { title: '5. कमज़ोर याददाश्त व आलस्य दूर करने का उपाय', day: 'बुधवार', desc: 'बुधवार को भगवान गणेश को दूर्वा (हरी घास) अर्पित करें और 4 भीगे बादाम + मिश्री सुबह खाएं। कमरा व स्टडी टेबल हमेशा साफ रखें।' },
+            { title: '6. कठिन विषय में सफलता का लाल किताब उपाय', day: 'गुरुवार', desc: 'माथे और नाभि पर केसर या हल्दी का हल्का तिलक लगाकर पढ़ाई शुरू करें और अपने गुरु या माता-पिता के चरण स्पर्श करें।' }
+          ]
+        },
+        wealth: {
+          title: '💰 धन वृद्धि, रुका पैसा व कर्ज मुक्ति के सिद्ध टोटके',
+          mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद श्रीं ह्रीं श्रीं ॐ महालक्ष्म्यै नमः',
+          items: [
+            { title: '1. पर्स व तिजोरी का लाल किताब महा-उपाय', day: 'शुक्रवार', desc: 'लाल रेशमी कपड़े में 5 पीली कौड़ी, 5 गोमती चक्र, 1 चुटकी केसर और 1 चांदी का सिक्का बांधकर तिजोरी में उत्तर दिशा की ओर मुंह करके रखें।' },
+            { title: '2. पर्स में हमेशा धन टिकने का नियम', day: 'प्रतिदिन', desc: 'पर्स में कभी पुराने बिल, फटे नोट या कबाड़ न रखें। एक चौकोर चांदी का टुकड़ा या केसर रंगा 1 पीपल का पत्ता रखने से धन का प्रवाह बना रहता है।' },
+            { title: '3. कर्ज मुक्ति का अचूक मंगलवार-बुधवार उपाय', day: 'मंगलवार / बुधवार', desc: 'कर्ज की पहली किस्त हमेशा मंगलवार को चुकाएं। बुधवार को ऋणमोचक मंगल स्तोत्र या गणेश अथर्वशीर्ष का पाठ करें और मूंग की दाल दान करें।' },
+            { title: '4. अटका या फंसा हुआ पैसा वापस पाने का उपाय', day: 'रविवार / शुक्रवार', desc: 'शुक्रवार को शाम के समय एक कपूर जलाकर उसमें 2 लौंग डालें और माता लक्ष्मी से रुके धन की प्रार्थना करें; सुबह तांबे के लोटे में 11 लाल मिर्च के बीज डालकर सूर्य को अर्घ्य दें।' },
+            { title: '5. शाम का मुख्य द्वार लक्ष्मी दीपक', day: 'प्रतिदिन संध्या', desc: 'सूर्यास्त के समय मुख्य द्वार के दाईं ओर शुद्ध घी का दीपक (बाती लाल कलावे की) जलाएं और उसमें 2 दाने चावल डालें।' },
+            { title: '6. बरकत बढ़ाने का रसोई नियम', day: 'प्रतिदिन', desc: 'रात को रसोई में जूठे बर्तन कभी न छोड़ें और पानी का बर्तन भरकर ढकें — इससे घर में अन्न-धन की कभी कमी नहीं होती।' }
+          ]
+        },
+        business: {
+          title: '🏪 दुकान, शोरूम व व्यापार में ग्राहक बढ़ाने के टोटके',
+          mantra: 'ॐ नमो भगवते वासुदेवाय • ॐ गं गणपतये नमः',
+          items: [
+            { title: '1. सुबह दुकान खोलने की 2-मिनट सिद्धि विधि', day: 'प्रतिदिन सुबह', desc: 'दुकान खोलते ही पहले स्वच्छ जल का छिड़काव करें, फिर लोबान/कपूर की धूनी पूरे काउंटर पर दिखाएं और पहले ग्राहक को सम्मानपूर्वक मुस्कान से विदा करें।' },
+            { title: '2. गल्ले (Cash Counter) का चमत्कारी उपाय', day: 'शुक्रवार / बुधवार', desc: 'गल्ले के अंदर 7 गोमती चक्र, 1 हल्दी की गांठ और 1 छोटा श्री यंत्र लाल कपड़े पर रखें। गल्ले का मुंह उत्तर (कुबेर दिशा) की ओर खुलना सर्वोत्तम है।' },
+            { title: '3. ग्राहक व बिक्री बढ़ाने का शनिवार उपाय', day: 'शनिवार', desc: 'दुकान के मुख्य द्वार पर 1 नींबू व 7 हरी मिर्च (ताज़ा) टांगें और हर शनिवार बदलकर किसी स्वच्छ पेड़ के नीचे रख दें।' },
+            { title: '4. ऑफिस व दुकान में धन आकर्षण पौधा', day: 'बुधवार', desc: 'दुकान के उत्तर या पूर्व कोने में कांच के बर्तन में मनी प्लांट या क्रैसुला (Jade Plant) रखें — इससे सकारात्मक ग्राहक ऊर्जा खिंचती है।' },
+            { title: '5. रुके हुए ऑर्डर और पेमेंट खोलने का उपाय', day: 'गुरुवार', desc: 'गुरुवार को 11 पीले फूल भगवान विष्णु को अर्पित करें और अपने बिज़नेस लेजर/डायरी के पहले पन्ने पर हल्दी से "श्रीं" लिखें।' },
+            { title: '6. दुकान की नज़र व मंदी दूर करने का उपाय', day: 'अमावस्या / शनिवार', desc: 'शाम को पीतल की कटोरी में कपूर, 2 लौंग और तेजपत्ता जलाकर दुकान के चारों कोनों में घुमाएं।' }
+          ]
+        },
+        marriage: {
+          title: '💍 शीघ्र विवाह, मनचाहा पार्टनर व दांपत्य सुख के उपाय',
+          mantra: 'ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः (कन्या) • ॐ द्रां द्रीं द्रौं सः शुक्राय नमः (वर)',
+          items: [
+            { title: '1. विवाह में देरी दूर करने का गुरुवार महा-उपाय', day: 'गुरुवार', desc: 'नहाने के पानी में 1 चुटकी हल्दी डालकर स्नान करें, केले के पेड़ पर जल व चने की दाल अर्पित करें और पीले वस्त्र धारण करें।' },
+            { title: '2. सुयोग्य जीवनसाथी के लिए सोमवार शिव-पार्वती उपाय', day: 'सोमवार', desc: 'शिवलिंग पर कच्चा दूध, गंगाजल और बेलपत्र चढ़ाएं तथा माता पार्वती को लाल चुनरी/सिंदूर अर्पित कर शीघ्र सुयोग्य विवाह की प्रार्थना करें।' },
+            { title: '3. रिश्ता पक्का होने की अड़चन दूर करने का उपाय', day: 'शुक्रवार', desc: 'जब भी विवाह की बात करने जाएं, जेब में थोड़ा गुड़ और 2 इलायची रखें तथा सुगंधित इत्र लगाकर निकलें।' },
+            { title: '4. पति-पत्नी में अनबन खत्म करने का बेडरूम उपाय', day: 'शुक्रवार', desc: 'बेडरूम के दक्षिण-पश्चिम कोने में युगल का मुस्कुराता हुआ फोटो लगाएं, कमरे में 2 गुलाबी मोमबत्ती या कपूर की खुशबू रखें और बेड के नीचे कबाड़ न रखें।' },
+            { title: '5. प्रेम विवाह में परिवार की सहमति का उपाय', day: 'बुधवार / शुक्रवार', desc: 'शुक्रवार को राधा-कृष्ण के मंदिर में बांसुरी व मिश्री अर्पित करें और "ॐ क्लीं कृष्णाय नमः" का 108 बार शांत जप करें।' },
+            { title: '6. मांगलिक दोष शांति का सरल उपाय', day: 'मंगलवार', desc: 'मंगलवार को हनुमान जी को चोला या मीठा पान अर्पित करें और लाल मसूर की दाल जरूरतमंद को दान करें।' }
+          ]
+        },
+        nazar: {
+          title: '🧿 नज़र दोष, बुरी दृष्टि, शत्रु व कोर्ट बाधा मुक्ति उपाय',
+          mantra: 'ॐ हं हनुमते रुद्रात्मकाय हुं फट् (11 बार)',
+          items: [
+            { title: '1. बच्चों व बड़ों की नज़र उतारने की सटीक विधि', day: 'रविवार / मंगलवार / शनिवार', desc: '1 मुट्ठी खड़ा सेंधा नमक, 7 लाल साबुत मिर्च और थोड़ी राई लेकर सिर से पैर तक 7 बार घड़ी की उल्टी दिशा में घुमाएं और जलते अंगारे/गैस पर जला दें या बहते पानी में बहा दें।' },
+            { title: '2. फिटकरी (Alum) से तुरंत भारीपन व नज़र काटना', day: 'किसी भी शाम', desc: '1 टुकड़ा सफेद फिटकरी लेकर प्रभावित व्यक्ति पर से 7 बार वारें और तवे पर रखकर जला दें — तुरंत सिर का भारीपन व बेचैनी उतरती है।' },
+            { title: '3. गुप्त शत्रु व ईर्ष्या से सुरक्षा का कवच', day: 'मंगलवार / शनिवार', desc: 'प्रतिदिन सुबह-शाम 1 बार बजरंग बाण या हनुमान चालीसा का पाठ करें और माथे पर हनुमान जी के चरणों का सिंदूर लगाएं।' },
+            { title: '4. कोर्ट-कचहरी व कानूनी अड़चन में विजय उपाय', day: 'सुनवाई की सुबह', desc: 'घर से निकलने से पहले 11 बार "ॐ नमो भगवते रुद्राय" जपें, जेब में 5 दाने काली मिर्च रखें और कोर्ट के बाहर 4 दाने चारों दिशाओं में छोड़कर आगे बढ़ें।' },
+            { title: '5. घर को बुरी नज़र से बचाने का प्रवेश द्वार उपाय', day: 'शनिवार', desc: 'मुख्य द्वार के ऊपर काले धागे में एक टुकड़ा फिटकरी या पंचमुखी हनुमान जी का चित्र लगाने से घर में नकारात्मक ऊर्जा प्रवेश नहीं करती।' },
+            { title: '6. रात के बुरे सपनों से रक्षा का उपाय', day: 'प्रतिदिन रात', desc: 'तकिए के नीचे 1 छोटी इलायची या मोरपंख रखें और सोने से पहले पैर धोकर पोंछकर बिस्तर पर जाएं।' }
+          ]
+        },
+        health: {
+          title: '🏥 स्वास्थ्य रक्षा, दीर्घायु व मानसिक शांति के आध्यात्मिक उपाय',
+          mantra: 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्',
+          items: [
+            { title: '1. महामृत्युंजय मंत्र सुरक्षा कवच', day: 'सोमवार / प्रतिदिन', desc: 'प्रतिदिन सुबह 11 या 21 बार महामृत्युंजय मंत्र का शांत जप करें — यह रोग भय कम करता है और भीतर से आत्मबल व रिकवरी ऊर्जा बढ़ाता है।' },
+            { title: '2. तांबे के बर्तन का अभिमंत्रित जल', day: 'प्रतिदिन सुबह', desc: 'रात को तांबे के लोटे में पानी भरकर रखें और सुबह खाली पेट भगवान धन्वंतरि का स्मरण कर पिएं।' },
+            { title: '3. सोने की सही दिशा (वास्तु स्वास्थ्य नियम)', day: 'प्रतिदिन रात', desc: 'हमेशा दक्षिण (South) या पूर्व (East) दिशा में सिर रखकर सोएं। उत्तर दिशा में सिर रखकर सोने से नींद व रक्तचाप प्रभावित होता है।' },
+            { title: '4. रोगी के कमरे की ऊर्जा शुद्धि', day: 'प्रतिदिन शाम', desc: 'कमरे में ताज़ी हवा आने दें, शाम को 2 मिनट भीमसेनी कपूर की हल्की सुगंध करें और सिरहाने कांच के गिलास में स्वच्छ जल रखकर सुबह पौधों में डालें।' },
+            { title: '5. शनिवार छाया दान व सेवा', day: 'शनिवार', desc: 'किसी जरूरतमंद या अस्पताल में फल/दवा/भोजन की यथाशक्ति सेवा करने से कठिन स्वास्थ्य बाधाएं शांत होती हैं।' },
+            { title: '6. आवश्यक चिकित्सा नोट', day: 'सदैव ध्यान रखें', desc: 'ये सभी उपाय मानसिक शांति व आध्यात्मिक सहयोग के लिए हैं — किसी भी शारीरिक या मानसिक रोग में योग्य डॉक्टर का परामर्श व दवा समय पर अवश्य लें।' }
+          ]
+        }
+      };
+
+      const MJ_DAYWISE_TOTKE = [
+        { d: 1, name: 'सोमवार', lord: 'चंद्र देव', col: 'सफेद', tip: 'शिवलिंग पर जल चढ़ाएं और माथे पर सफेद चंदन लगाएं — मन शांत व निर्णय सटीक होंगे।' },
+        { d: 2, name: 'मंगलवार', lord: 'हनुमान जी', col: 'लाल/केसरिया', tip: '1 बार हनुमान चालीसा पढ़ें और गुड़ खाकर घर से निकलें — साहस व विजय मिलेगी।' },
+        { d: 3, name: 'बुधवार', lord: 'गणेश जी', col: 'हरा', tip: 'गणेश जी को दूर्वा अर्पित करें व हरी इलायची खाएं — व्यापार व वाणी में चमत्कार होगा।' },
+        { d: 4, name: 'गुरुवार', lord: 'विष्णु/गुरु', col: 'पीला', tip: 'केसर/हल्दी का तिलक लगाएं और केले के पेड़ को जल दें — भाग्य व धन खुलेगा।' },
+        { d: 5, name: 'शुक्रवार', lord: 'माँ लक्ष्मी', col: 'गुलाबी/क्रीम', tip: 'दही-मिश्री खाकर निकलें व हल्का इत्र लगाएं — आकर्षण व लक्ष्मी कृपा बढ़ेगी।' },
+        { d: 6, name: 'शनिवार', lord: 'शनि देव', col: 'नीला/काला', tip: 'शाम को पीपल के नीचे सरसों तेल का दीपक जलाएं — रुके काम व बाधाएं दूर होंगी।' },
+        { d: 0, name: 'रविवार', lord: 'सूर्य देव', col: 'सुनहरा/नारंगी', tip: 'तांबे के लोटे से उगते सूर्य को जल दें — मान-सम्मान, तेज व सरकारी सफलता मिलेगी।' }
+      ];
+
+      let mjActiveTotkeCat = 'study';
+
+      window.renderTotkeCategory = function (cat) {
+        mjActiveTotkeCat = cat || 'study';
+        document.querySelectorAll('.mjTotkeTabBtn').forEach((b) => {
+          const active = b.dataset.cat === mjActiveTotkeCat;
+          b.className = active
+            ? 'mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-amber-400 text-black shadow-lg'
+            : 'mjTotkeTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-amber-400/35';
+        });
+        const data = MJ_TOTKE_DB[mjActiveTotkeCat] || MJ_TOTKE_DB.study;
+        const wrap = el('mjTotkeContentWrap');
+        if (!wrap) return;
+        wrap.innerHTML = `
+          <div class="gold-card rounded-2xl p-4 sm:p-5 border border-amber-400/45 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/25 pb-2.5">
+              <h3 class="text-base sm:text-lg font-extrabold text-amber-300">${data.title}</h3>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-200 border border-amber-400/35">🕉️ सिद्ध मंत्र: ${data.mantra}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              ${data.items.map((it) => `
+                <div class="p-4 rounded-2xl bg-black/50 border border-purple-400/30 hover:border-amber-400/50 transition space-y-2 flex flex-col justify-between">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-amber-200 text-xs sm:text-sm">${it.title}</span>
+                    </div>
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">📅 ${it.day}</span>
+                    <p class="text-purple-100/90 leading-relaxed pt-1">${it.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      window.speakActiveTotkeCategory = function () {
+        const data = MJ_TOTKE_DB[mjActiveTotkeCat] || MJ_TOTKE_DB.study;
+        const txt = `${data.title}। सिद्ध मंत्र: ${data.mantra}। ` + data.items.slice(0, 3).map((x) => `${x.title}: ${x.desc}`).join(' ');
+        if (typeof speakVoiceAnswer === 'function') speakVoiceAnswer(txt.slice(0, 950));
+        else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt.slice(0, 950));
+          u.lang = 'hi-IN'; window.speechSynthesis.speak(u);
+        }
+      };
+
+      function renderDayWiseTotke() {
+        const grid = el('mjDayWiseTotkeGrid');
+        if (!grid) return;
+        const today = new Date().getDay();
+        grid.innerHTML = MJ_DAYWISE_TOTKE.map((item) => {
+          const isToday = item.d === today;
+          return `
+            <div class="p-3 rounded-xl border ${isToday ? 'bg-emerald-950/45 border-emerald-400 ring-2 ring-amber-300/80 shadow-lg' : 'bg-black/45 border-purple-400/25'} space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold ${isToday ? 'text-amber-300' : 'text-amber-200'}">${item.name}</span>
+                ${isToday ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-400 text-black">आज</span>' : `<span class="text-[10px] text-cyan-200">${item.col}</span>`}
+              </div>
+              <div class="text-[10px] text-emerald-300 font-semibold">${item.lord}</div>
+              <p class="text-[11px] text-purple-100/85 leading-snug">${item.tip}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 21-Day Sankalp Tracker (localStorage persisted)
+      function getSankalpState() {
+        try {
+          const raw = localStorage.getItem('mj_sankalp_21_v1');
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { goal: 'धन वृद्धि व कर्ज मुक्ति संकल्प', days: [] };
+      }
+
+      function saveSankalpState(st) {
+        try { localStorage.setItem('mj_sankalp_21_v1', JSON.stringify(st)); } catch (_) {}
+      }
+
+      function renderSankalpTracker() {
+        const st = getSankalpState();
+        const sel = el('mjSankalpGoalSel');
+        if (sel) sel.value = st.goal;
+        const badge = el('mjSankalpPctBadge');
+        if (badge) badge.textContent = `${st.days.length} / 21 दिन (${Math.round((st.days.length / 21) * 100)}%)`;
+        const grid = el('mjSankalp21Grid');
+        if (!grid) return;
+        grid.innerHTML = Array.from({ length: 21 }, (_, i) => {
+          const dayNum = i + 1;
+          const done = st.days.includes(dayNum);
+          return `
+            <button type="button" onclick="window.toggleSankalpDay && window.toggleSankalpDay(${dayNum})"
+              class="py-2 rounded-xl font-extrabold border transition ${done
+                ? 'bg-gradient-to-br from-emerald-400 to-amber-300 text-black border-amber-200 shadow'
+                : 'bg-black/50 text-purple-200 border-purple-400/30 hover:border-amber-300'}">
+              ${done ? '✓ ' + dayNum : 'दिन ' + dayNum}
+            </button>
+          `;
+        }).join('');
+      }
+
+      window.toggleSankalpDay = function (dayNum) {
+        const st = getSankalpState();
+        if (st.days.includes(dayNum)) st.days = st.days.filter((x) => x !== dayNum);
+        else st.days.push(dayNum);
+        saveSankalpState(st);
+        renderSankalpTracker();
+        if (st.days.length === 21 && typeof showToast === 'function') {
+          showToast('🎉 बधाई हो! आपका 21-दिन का सिद्धि संकल्प पूर्ण हुआ!');
+        }
+      };
+
+      window.saveSankalpGoal = function () {
+        const st = getSankalpState();
+        st.goal = el('mjSankalpGoalSel')?.value || st.goal;
+        saveSankalpState(st);
+      };
+
+      window.resetSankalpTracker = function () {
+        saveSankalpState({ goal: el('mjSankalpGoalSel')?.value || 'धन वृद्धि व कर्ज मुक्ति संकल्प', days: [] });
+        renderSankalpTracker();
+      };
+
+      window.askCustomTotkaAI = async function () {
+        const inp = el('mjTotkeAiInput');
+        const box = el('mjTotkeAiMessages');
+        const q = (inp?.value || '').trim();
+        if (!q || !box) return;
+        inp.value = '';
+        box.innerHTML += `<div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-100 text-right"><strong>समस्या:</strong> ${escapeHtml(q)}</div>`;
+        const lid = 'tk_' + Date.now();
+        box.innerHTML += `<div id="${lid}" class="p-2.5 rounded-xl bg-purple-950/60 border border-amber-400/30 text-amber-200 animate-pulse">📕 लाल किताब व वैदिक शास्त्र से सटीक उपाय खोज रहे हैं...</div>`;
+        box.scrollTop = box.scrollHeight;
+
+        let ans = '';
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const res = await fetch(`${base}/api/ai-guru`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              question: `इस समस्या के लिए 3 सरल, सुरक्षित, सात्विक वैदिक व लाल किताब उपाय और 1 सिद्ध मंत्र बताएं: "${q}"`,
+              context: { section: 'totke_vault', activeCategory: mjActiveTotkeCat },
+              language: 'hi'
+            })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j && j.answer) ans = j.answer;
+          }
+        } catch (_) {}
+
+        if (!ans) {
+          ans = '1) प्रातः तांबे के लोटे से सूर्य को जल दें और अपने इष्ट देव का स्मरण करें। 2) गुरुवार को हल्दी/केसर का तिलक लगाएं और शाम को घर में भीमसेनी कपूर + 2 लौंग जलाएं। 3) 21 दिन तक नियमित "ॐ गं गणपतये नमः" की 1 माला जपने से कार्य की सभी बाधाएं धीरे-धीरे समाप्त होती हैं।';
+        }
+        el(lid)?.remove();
+        box.innerHTML += `<div class="p-3 rounded-xl bg-purple-950/75 border border-emerald-400/35 text-purple-50 leading-relaxed"><div class="text-[10px] font-bold text-emerald-300 mb-1">📕 MAHAJYOTISH सिद्ध उपाय</div><div class="whitespace-pre-line">${escapeHtml(ans)}</div></div>`;
+        box.scrollTop = box.scrollHeight;
+      };
+
+      window.initTotkeVaultPro = function () {
+        window.renderTotkeCategory(mjActiveTotkeCat);
+        renderDayWiseTotke();
+        renderSankalpTracker();
+      };
+
       function init() {
         state.lang = safeGetStorage(STORAGE_KEYS.LANG, 'hi') === 'en' ? 'en' : 'hi';
         state.backendUrl = safeGetStorage(STORAGE_KEYS.BACKEND_URL, '');
@@ -17290,6 +17631,9 @@
       });
       if (el('tabPositiveEnergyBtn')) el('tabPositiveEnergyBtn').addEventListener('click', () => {
         switchPrimaryTab('positiveenergy');
+      });
+      if (el('tabTotkeVaultBtn')) el('tabTotkeVaultBtn').addEventListener('click', () => {
+        switchPrimaryTab('totkevault');
       });
       if (el('bvPdfBtn')) el('bvPdfBtn').addEventListener('click', () => generateAndShowPdfModal('bvResultWrap', 'MAHAJYOTISH_Business_Vastu_Report'));
       if (typeof initMjSuperUpgrades === 'function') initMjSuperUpgrades();
