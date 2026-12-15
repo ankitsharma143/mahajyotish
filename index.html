@@ -2284,8 +2284,11 @@
           <!-- 2D Architectural Vastu Blueprint -->
           <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-3 border border-amber-400/40">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="text-sm sm:text-base font-bold text-amber-200">📐 2D वास्तु आर्किटेक्चर नक्शा (Floorplan)</h3>
-              <span id="hd2dDimsBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200"></span>
+              <h3 class="text-sm sm:text-base font-bold text-amber-200">📐 2D वास्तु आर्किटेक्चर नक्शा (Pro AutoCAD Blueprint)</h3>
+              <div class="flex items-center gap-2">
+                <span id="hd2dDimsBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200"></span>
+                <button type="button" onclick="window.download2DBlueprintPng && window.download2DBlueprintPng()" class="no-print btn-outline-gold px-2.5 py-1 rounded-lg text-[10px] font-bold">📸 नक्शा PNG सेव</button>
+              </div>
             </div>
             <div id="hd2dSvgBox" class="rounded-xl bg-[#0c1324] border border-sky-400/35 p-2 flex items-center justify-center overflow-x-auto"></div>
             <p class="text-[11px] text-purple-200/80">हर कमरे का सटीक साइज (फीट में), वास्तु दिशा, दरवाज़े, बेड, सोफा, डाइनिंग टेबल और पार्किंग नक्शे में दर्शाई गई है।</p>
@@ -2366,7 +2369,7 @@
             </div>
           </div>
           <div class="shrink-0 flex flex-col items-center gap-1.5 bg-white p-2.5 rounded-xl border-2 border-amber-400 shadow-lg">
-            <img id="hdLeadQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https%3A%2F%2Fwa.me%2F917500343487%3Ftext%3DNamaste%2520Ankit%2520Ji%2C%2520mujhe%2520MAHAJYOTISH%2520se%2520Home%2520Design%2520Vastu%2520consult%2520karwana%2520hai" alt="WhatsApp QR" class="w-24 h-24 rounded" />
+            <img id="hdLeadQrImg" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https%3A%2F%2Fwa.me%2F917500343487%3Ftext%3DNamaste%2520Ankit%2520Ji%2C%2520mujhe%2520MAHAJYOTISH%2520se%2520Home%2520Design%2520Vastu%2520consult%2520karwana%2520hai" alt="WhatsApp QR" class="w-24 h-24 rounded" />
             <span class="text-[9px] font-extrabold text-slate-900">स्कैन करें • 7500343487</span>
           </div>
         </div>
@@ -10792,6 +10795,64 @@
       }
 
       let currentPdfBlob = null;
+      let currentPdfBase64 = '';
+
+      window.triggerUniversalFileDownload = async function(blobOrDataUrl, filename, mimeType = 'application/pdf') {
+        try {
+          let base64Str = '';
+          let blobObj = null;
+
+          if (blobOrDataUrl instanceof Blob) {
+            blobObj = blobOrDataUrl;
+            base64Str = await new Promise((resolve) => {
+              const r = new FileReader();
+              r.onload = () => resolve(String(r.result || '').split(',')[1] || '');
+              r.onerror = () => resolve('');
+              r.readAsDataURL(blobObj);
+            });
+          } else if (typeof blobOrDataUrl === 'string' && blobOrDataUrl.startsWith('data:')) {
+            base64Str = blobOrDataUrl.split(',')[1] || '';
+            const bin = atob(base64Str);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            blobObj = new Blob([arr], { type: mimeType });
+          }
+
+          // 1. Native Android APK WebView Bridge (Saves directly to Phone Downloads folder!)
+          if (base64Str && window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+            window.AndroidPdfBridge.saveBase64File(base64Str, filename, mimeType);
+            showToast(`✅ फोन के Downloads फ़ोल्डर में सेव हो गई: ${filename}`);
+            return true;
+          }
+
+          // 2. Standard PC & Mobile Browser Direct File Download
+          if (blobObj) {
+            const url = URL.createObjectURL(blobObj);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.rel = 'noopener';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 12000);
+            showToast(`✅ ${filename} डाउनलोड हो गई!`);
+            return true;
+          }
+        } catch (err) {
+          // Fallback: Mobile Web Share API if download blocked
+          try {
+            if (blobOrDataUrl instanceof Blob && navigator.canShare) {
+              const file = new File([blobOrDataUrl], filename, { type: mimeType });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: filename });
+                return true;
+              }
+            }
+          } catch (_) {}
+        }
+        return false;
+      };
       let currentPdfFilename = 'MAHAJYOTISH_Report.pdf';
       let currentPdfSourceEl = null;
 
@@ -10966,13 +11027,49 @@
                 });
               });
 
+              // Pre-snapshot live <canvas> elements (e.g. 3D House Model) into data URLs so html2canvas renders them crisply
+              const liveCanvasSnapshots = [];
+              targetEl.querySelectorAll('canvas').forEach((cNode, idx) => {
+                try {
+                  if (cNode.width > 0 && cNode.height > 0) {
+                    cNode.dataset.pdfCanvasIdx = String(idx);
+                    liveCanvasSnapshots[idx] = cNode.toDataURL('image/png');
+                  }
+                } catch (_) {}
+              });
+
               const fullCanvas = await window.html2canvas(targetEl, {
-                scale: 1.3,
+                scale: 1.45,
                 backgroundColor: '#0e081c',
                 useCORS: true,
+                allowTaint: false,
+                imageTimeout: 8000,
                 logging: false,
                 onclone: (doc) => {
-                  // Only neutralize oklch colors without changing any element height/lineHeight (keeps 0px drift!)
+                  // Swap live canvas snapshots into cloned DOM so 3D models & charts always appear in PDF
+                  doc.querySelectorAll('canvas[data-pdf-canvas-idx]').forEach((cn) => {
+                    const snap = liveCanvasSnapshots[Number(cn.dataset.pdfCanvasIdx)];
+                    if (snap) {
+                      const im = doc.createElement('img');
+                      im.src = snap;
+                      im.style.width = '100%';
+                      im.style.height = 'auto';
+                      im.style.display = 'block';
+                      cn.parentNode && cn.parentNode.replaceChild(im, cn);
+                    }
+                  });
+                  // Prevent any external non-CORS remote image from tainting the PDF canvas while keeping all data: & same-origin images!
+                  doc.querySelectorAll('img').forEach((im) => {
+                    const s = im.getAttribute('src') || '';
+                    if (s && !s.startsWith('data:') && !s.startsWith('blob:') && !s.startsWith(window.location.origin) && !s.startsWith('/')) {
+                      im.setAttribute('crossorigin', 'anonymous');
+                      if (s.includes('qrserver.com')) {
+                        // Replace external QR with clean inline badge in PDF if CORS blocked
+                        im.style.display = 'none';
+                      }
+                    }
+                  });
+                  // Neutralize oklch colors without changing layout geometry
                   doc.querySelectorAll('*').forEach((elNode) => {
                     const cs = doc.defaultView.getComputedStyle(elNode);
                     if (cs && cs.backgroundImage && cs.backgroundImage.includes('oklch')) elNode.style.backgroundImage = 'none';
@@ -11061,6 +11158,7 @@
           }
 
           currentPdfBlob = pdf.output('blob');
+          try { currentPdfBase64 = pdf.output('datauristring').split(',')[1] || ''; } catch (_) { currentPdfBase64 = ''; }
           el('pdfReadyFileName').textContent = currentPdfFilename;
           el('pdfReadyMetaInfo').textContent = `${totalPagesCount} पेज • ${Math.max(1, Math.round(currentPdfBlob.size / 1024))} KB • डाउनलोड, शेयर या प्रिंट के लिए तैयार`;
           spinner.classList.add('hidden');
@@ -12087,59 +12185,204 @@
         return { W, L, facing, family, beds, floors, opts, rooms, floorPlans, activeFloor: 0, totalPlotArea, builtUpArea, estCostMinLakh, estCostMaxLakh, firstFloorNote };
       }
 
+      window.download2DBlueprintPng = function() {
+        const svgEl = document.querySelector('#hd2dSvgBox svg');
+        if (!svgEl) return;
+        const xml = new XMLSerializer().serializeToString(svgEl);
+        const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 1400;
+          c.height = Math.round((img.height / Math.max(1, img.width)) * 1400);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#091020';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const pngData = c.toDataURL('image/png');
+          const fname = `MAHAJYOTISH_2D_Naksha_${hdCurrentPlan ? hdCurrentPlan.W + 'x' + hdCurrentPlan.L : 'Vastu'}.png`;
+          window.triggerUniversalFileDownload(pngData, fname, 'image/png');
+        };
+        img.src = svgUrl;
+      };
+
       function render2DBlueprintSvg(plan) {
-        const pad = 42;
-        const maxSvgW = 500;
-        const scale = Math.min((maxSvgW - pad * 2) / plan.W, 480 / plan.L);
-        const sw = Math.round(plan.W * scale + pad * 2);
-        const sh = Math.round(plan.L * scale + pad * 2);
+        const pad = 54;
+        const bottomStampH = 44;
+        const maxSvgW = 580;
+        const scale = Math.min((maxSvgW - pad * 2) / plan.W, 500 / plan.L);
+        const plotPxW = plan.W * scale;
+        const plotPxH = plan.L * scale;
+        const sw = Math.round(plotPxW + pad * 2);
+        const sh = Math.round(plotPxH + pad * 2 + bottomStampH);
+
+        // Subtle AutoCAD architectural grid lines
+        let gridLines = '';
+        const stepPx = Math.max(14, scale * 2);
+        for (let gx = pad; gx <= pad + plotPxW; gx += stepPx) {
+          gridLines += `<line x1="${gx.toFixed(1)}" y1="${pad}" x2="${gx.toFixed(1)}" y2="${(pad + plotPxH).toFixed(1)}" stroke="#1e293b" stroke-width="0.6" opacity="0.65"/>`;
+        }
+        for (let gy = pad; gy <= pad + plotPxH; gy += stepPx) {
+          gridLines += `<line x1="${pad}" y1="${gy.toFixed(1)}" x2="${(pad + plotPxW).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="#1e293b" stroke-width="0.6" opacity="0.65"/>`;
+        }
 
         let roomsSvg = '';
+        let pillarsSvg = '';
+        const pillarSet = new Set();
+        const addPillar = (px, py) => {
+          const key = `${Math.round(px / 4)}_${Math.round(py / 4)}`;
+          if (pillarSet.has(key)) return;
+          pillarSet.add(key);
+          pillarsSvg += `<rect x="${(px - 3.5).toFixed(1)}" y="${(py - 3.5).toFixed(1)}" width="7" height="7" fill="#f7d77e" stroke="#0b1222" stroke-width="1"/>`;
+        };
+
         plan.rooms.forEach((r) => {
           const rx = pad + r.x * scale;
           const ry = pad + r.y * scale;
           const rw = r.w * scale;
           const rh = r.h * scale;
-          // Subtle furniture icon inside 2D blueprint
+
+          // Structural RCC Columns at room corners
+          addPillar(rx, ry);
+          addPillar(rx + rw, ry);
+          addPillar(rx, ry + rh);
+          addPillar(rx + rw, ry + rh);
+
+          // Detailed Architectural Furniture Symbols per room type
           let furn = '';
-          if (r.kind === 'bed' && rw > 45 && rh > 45) {
-            furn = `<rect x="${rx + rw * 0.25}" y="${ry + 8}" width="${rw * 0.5}" height="${Math.min(34, rh * 0.35)}" rx="3" fill="none" stroke="${r.color}" stroke-width="1" opacity="0.55"/>`;
-          } else if (r.kind === 'dining' && rw > 55 && rh > 45) {
-            furn = `<rect x="${rx + rw * 0.3}" y="${ry + rh * 0.58}" width="${rw * 0.4}" height="${Math.min(24, rh * 0.24)}" rx="4" fill="none" stroke="#34d399" stroke-width="1.1" opacity="0.65"/>`;
-          } else if (r.kind === 'parking' && rw > 50 && rh > 50) {
-            furn = `<rect x="${rx + rw * 0.28}" y="${ry + rh * 0.22}" width="${rw * 0.44}" height="${rh * 0.55}" rx="8" fill="none" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6"/>`;
+          if (r.kind === 'bed' && rw > 42 && rh > 42) {
+            const bw = Math.min(rw * 0.48, 56), bh = Math.min(rh * 0.42, 48);
+            const bx = rx + (rw - bw) / 2, by = ry + 10;
+            // Bed + 2 Pillows + Side Tables + Wardrobe
+            furn = `
+              <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="rgba(99,102,241,0.18)" stroke="${r.color}" stroke-width="1.1"/>
+              <rect x="${bx + 4}" y="${by + 3}" width="${bw * 0.4}" height="8" rx="2" fill="rgba(254,243,199,0.28)" stroke="${r.color}" stroke-width="0.7"/>
+              <rect x="${bx + bw * 0.56 - 4}" y="${by + 3}" width="${bw * 0.4}" height="8" rx="2" fill="rgba(254,243,199,0.28)" stroke="${r.color}" stroke-width="0.7"/>
+              <line x1="${bx}" y1="${by + bh * 0.55}" x2="${bx + bw}" y2="${by + bh * 0.55}" stroke="${r.color}" stroke-width="0.7" stroke-dasharray="3 2" opacity="0.7"/>
+              <rect x="${rx + 5}" y="${ry + rh - 13}" width="${Math.min(rw * 0.55, 62)}" height="8" rx="1.5" fill="rgba(148,163,184,0.22)" stroke="#94a3b8" stroke-width="0.8"/>
+            `;
+          } else if (r.kind === 'kitchen' && rw > 36 && rh > 36) {
+            // L-shaped granite counter + 4-burner gas hob + stainless steel sink
+            const cw = Math.min(16, rw * 0.24);
+            furn = `
+              <path d="M ${rx + 4} ${ry + 4} H ${rx + rw - 4} V ${ry + cw + 4} H ${rx + cw + 4} V ${ry + rh - 6} H ${rx + 4} Z" fill="rgba(249,115,22,0.22)" stroke="#fb923c" stroke-width="1"/>
+              <circle cx="${rx + rw - 16}" cy="${ry + 9}" r="2.2" fill="#fde047"/>
+              <circle cx="${rx + rw - 10}" cy="${ry + 9}" r="2.2" fill="#fde047"/>
+              <circle cx="${rx + rw - 16}" cy="${ry + 15}" r="2.2" fill="#fde047"/>
+              <circle cx="${rx + rw - 10}" cy="${ry + 15}" r="2.2" fill="#fde047"/>
+              <rect x="${rx + 7}" y="${ry + rh - 22}" width="${Math.max(8, cw - 5)}" height="12" rx="2" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="0.9"/>
+            `;
+          } else if (r.kind === 'dining' && rw > 50 && rh > 44) {
+            // 6-seater Dining Table + 6 Chairs
+            const tw = Math.min(rw * 0.44, 60), th = Math.min(rh * 0.26, 28);
+            const tx = rx + (rw - tw) / 2, ty = ry + rh * 0.58;
+            furn = `
+              <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="4" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="1.1"/>
+              <rect x="${tx + 6}" y="${ty - 5}" width="9" height="4" rx="1" fill="#34d399" opacity="0.6"/>
+              <rect x="${tx + tw / 2 - 4.5}" y="${ty - 5}" width="9" height="4" rx="1" fill="#34d399" opacity="0.6"/>
+              <rect x="${tx + tw - 15}" y="${ty - 5}" width="9" height="4" rx="1" fill="#34d399" opacity="0.6"/>
+              <rect x="${tx + 6}" y="${ty + th + 1}" width="9" height="4" rx="1" fill="#34d399" opacity="0.6"/>
+              <rect x="${tx + tw / 2 - 4.5}" y="${ty + th + 1}" width="9" height="4" rx="1" fill="#34d399" opacity="0.6"/>
+              <rect x="${tx + tw - 15}" y="${ty + th + 1}" width="9" height="4" rx="1" fill="#34d399" opacity="0.6"/>
+            `;
+          } else if (r.kind === 'sofa' && rw > 45 && rh > 42) {
+            // L-Shaped Sofa + Center Coffee Table + TV Unit
+            furn = `
+              <path d="M ${rx + 8} ${ry + 10} H ${rx + Math.min(rw - 12, 62)} V ${ry + 22} H ${rx + 20} V ${ry + Math.min(rh - 12, 48)} H ${rx + 8} Z" fill="rgba(59,130,246,0.24)" stroke="#60a5fa" stroke-width="1"/>
+              <rect x="${rx + 26}" y="${ry + 28}" width="${Math.min(26, rw * 0.3)}" height="12" rx="2" fill="rgba(253,230,138,0.2)" stroke="#fde68a" stroke-width="0.9"/>
+            `;
+          } else if (r.kind === 'bath' && rw > 28 && rh > 28) {
+            // WC + Basin + Shower Corner
+            furn = `
+              <ellipse cx="${rx + rw - 11}" cy="${ry + 12}" rx="5" ry="7" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+              <rect x="${rx + 6}" y="${ry + rh - 14}" width="12" height="8" rx="3" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+            `;
+          } else if (r.kind === 'puja' && rw > 28 && rh > 28) {
+            // Sacred Mandir Altar + Star
+            furn = `
+              <rect x="${rx + rw / 2 - 12}" y="${ry + 6}" width="24" height="10" rx="2" fill="rgba(245,158,11,0.28)" stroke="#fbbf24" stroke-width="1"/>
+              <circle cx="${rx + rw / 2}" cy="${ry + 11}" r="2.5" fill="#fde047"/>
+            `;
+          } else if (r.kind === 'parking' && rw > 46 && rh > 46) {
+            // Clean Car Outline + Entry Arrows
+            const cw = Math.min(rw * 0.44, 44), ch = Math.min(rh * 0.56, 74);
+            const cx = rx + (rw - cw) / 2, cy = ry + (rh - ch) / 2;
+            furn = `
+              <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="9" fill="rgba(34,197,94,0.16)" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="4 2"/>
+              <rect x="${cx + 4}" y="${cy + 10}" width="${cw - 8}" height="${ch * 0.22}" rx="3" fill="rgba(187,247,208,0.22)"/>
+              <rect x="${cx + 4}" y="${cy + ch - ch * 0.26 - 6}" width="${cw - 8}" height="${ch * 0.18}" rx="2" fill="rgba(187,247,208,0.18)"/>
+            `;
+          } else if (r.kind === 'balcony' || r.kind === 'terrace') {
+            furn = `
+              <circle cx="${rx + 12}" cy="${ry + rh - 12}" r="6" fill="rgba(34,197,94,0.35)" stroke="#4ade80" stroke-width="0.9"/>
+              <circle cx="${rx + rw - 12}" cy="${ry + rh - 12}" r="6" fill="rgba(34,197,94,0.35)" stroke="#4ade80" stroke-width="0.9"/>
+            `;
           } else if (r.kind === 'stairs') {
             let lines = '';
-            for (let s = 1; s <= 6; s++) {
-              const sy = ry + (rh / 7) * s;
-              lines += `<line x1="${rx + 4}" y1="${sy}" x2="${rx + rw - 4}" y2="${sy}" stroke="#cbd5e1" stroke-width="0.8" opacity="0.45"/>`;
+            for (let s = 1; s <= 8; s++) {
+              const sy = ry + (rh / 9) * s;
+              lines += `<line x1="${rx + 4}" y1="${sy}" x2="${rx + rw - 4}" y2="${sy}" stroke="#cbd5e1" stroke-width="0.9" opacity="0.55"/>`;
             }
+            lines += `<path d="M ${rx + rw / 2} ${ry + rh - 8} V ${ry + 10} M ${rx + rw / 2 - 4} ${ry + 15} L ${rx + rw / 2} ${ry + 10} L ${rx + rw / 2 + 4} ${ry + 15}" fill="none" stroke="#f7d77e" stroke-width="1.1"/>`;
             furn = lines;
           }
-          const fontSize = rw < 65 ? 8.5 : 10.5;
+
+          // Real 90° Architectural Door Swing Arc at room bottom/side
+          const dSize = Math.min(16, rw * 0.22, rh * 0.22);
+          const doorSvg = r.kind !== 'parking' && r.kind !== 'terrace' && dSize >= 8
+            ? `<path d="M ${rx + 8} ${ry + rh} A ${dSize} ${dSize} 0 0 1 ${rx + 8 + dSize} ${ry + rh - dSize} L ${rx + 8} ${ry + rh - dSize}" fill="none" stroke="#fde68a" stroke-width="0.95" stroke-dasharray="2 1.5" opacity="0.8"/>`
+            : '';
+
+          // Exterior Window Highlight on Top/Left/Right outer walls
+          let winSvg = '';
+          if (r.y === 0 && rw > 30) {
+            winSvg += `<line x1="${rx + rw * 0.3}" y1="${ry}" x2="${rx + rw * 0.7}" y2="${ry}" stroke="#38bdf8" stroke-width="3.5"/>`;
+          }
+          if (r.x === 0 && rh > 30) {
+            winSvg += `<line x1="${rx}" y1="${ry + rh * 0.3}" x2="${rx}" y2="${ry + rh * 0.7}" stroke="#38bdf8" stroke-width="3.5"/>`;
+          }
+
+          const fontSize = rw < 62 ? 8.2 : rw < 90 ? 9.5 : 10.8;
           roomsSvg += `
-            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${r.floorCol}" stroke="${r.color}" stroke-width="2"/>
+            <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${r.floorCol}" stroke="${r.color}" stroke-width="2.2"/>
             ${furn}
-            <text x="${rx + rw / 2}" y="${ry + rh / 2 - 4}" fill="#fef3c7" font-size="${fontSize}" font-weight="bold" text-anchor="middle">${escapeHtml(r.hi)}</text>
-            <text x="${rx + rw / 2}" y="${ry + rh / 2 + 10}" fill="#93c5fd" font-size="${Math.max(8, fontSize - 1.2)}" text-anchor="middle">${r.w}' × ${r.h}'</text>
+            ${doorSvg}
+            ${winSvg}
+            <rect x="${rx + rw / 2 - Math.min(rw * 0.45, 48)}" y="${ry + rh / 2 - 13}" width="${Math.min(rw * 0.9, 96)}" height="25" rx="4" fill="rgba(9,13,26,0.72)"/>
+            <text x="${rx + rw / 2}" y="${ry + rh / 2 - 2}" fill="#fef3c7" font-size="${fontSize}" font-weight="bold" text-anchor="middle">${escapeHtml(r.hi)}</text>
+            <text x="${rx + rw / 2}" y="${ry + rh / 2 + 9.5}" fill="#7dd3fc" font-size="${Math.max(7.6, fontSize - 1.4)}" font-weight="bold" text-anchor="middle">${r.w}' × ${r.h}'</text>
           `;
         });
 
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sw} ${sh}" class="w-full max-w-[520px] h-auto">
-          <rect width="${sw}" height="${sh}" fill="#0b1222" rx="10"/>
-          <!-- Outer Architectural Plot Boundary -->
-          <rect x="${pad - 3}" y="${pad - 3}" width="${plan.W * scale + 6}" height="${plan.L * scale + 6}" fill="none" stroke="#f7d77e" stroke-width="3.5"/>
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sw} ${sh}" class="w-full max-w-[560px] h-auto">
+          <rect width="${sw}" height="${sh}" fill="#091020" rx="12"/>
+          ${gridLines}
+          <!-- Double-Line 9-inch Outer Architectural Masonry Wall -->
+          <rect x="${pad - 5}" y="${pad - 5}" width="${plotPxW + 10}" height="${plotPxH + 10}" fill="none" stroke="#f7d77e" stroke-width="2.5"/>
+          <rect x="${pad - 1.5}" y="${pad - 1.5}" width="${plotPxW + 3}" height="${plotPxH + 3}" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
           ${roomsSvg}
-          <!-- Width Dimension Top -->
-          <text x="${sw / 2}" y="22" fill="#f7d77e" font-size="11.5" font-weight="bold" text-anchor="middle">← चौड़ाई: ${plan.W} फीट →</text>
-          <!-- Length Dimension Left -->
-          <text x="16" y="${sh / 2}" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle" transform="rotate(-90 16 ${sh / 2})">← लंबाई: ${plan.L} फीट →</text>
-          <!-- Main Entrance Road Label Bottom -->
-          <rect x="${sw / 2 - 78}" y="${sh - 28}" width="156" height="20" rx="5" fill="#14532d" stroke="#4ade80" stroke-width="1.2"/>
-          <text x="${sw / 2}" y="${sh - 14}" fill="#bbf7d0" font-size="10.5" font-weight="bold" text-anchor="middle">🚪 मुख्य द्वार (${escapeHtml(plan.facing)})</text>
-          <!-- Compass Badge -->
-          <circle cx="${sw - 22}" cy="22" r="14" fill="#1e1b4b" stroke="#f7d77e" stroke-width="1.2"/>
-          <text x="${sw - 22}" y="26" fill="#fde68a" font-size="11" font-weight="bold" text-anchor="middle">N↑</text>
+          ${pillarsSvg}
+          <!-- Top Width Dimension Line -->
+          <line x1="${pad}" y1="26" x2="${pad + plotPxW}" y2="26" stroke="#f7d77e" stroke-width="1"/>
+          <rect x="${sw / 2 - 66}" y="15" width="132" height="19" rx="4" fill="#091020" stroke="#f7d77e" stroke-width="0.8"/>
+          <text x="${sw / 2}" y="28" fill="#fde68a" font-size="10.5" font-weight="bold" text-anchor="middle">चौड़ाई: ${plan.W} फीट</text>
+          <!-- Left Length Dimension Line -->
+          <line x1="22" y1="${pad}" x2="22" y2="${pad + plotPxH}" stroke="#7dd3fc" stroke-width="1"/>
+          <text x="16" y="${pad + plotPxH / 2}" fill="#7dd3fc" font-size="10.5" font-weight="bold" text-anchor="middle" transform="rotate(-90 16 ${pad + plotPxH / 2})">लंबाई: ${plan.L} फीट</text>
+          <!-- 8-Direction Vastu Corner Labels -->
+          <text x="${pad + 6}" y="${pad - 10}" fill="#a5b4fc" font-size="8.5" font-weight="bold">SW नैऋत्य</text>
+          <text x="${pad + plotPxW - 6}" y="${pad - 10}" fill="#c4b5fd" font-size="8.5" font-weight="bold" text-anchor="end">NW वायव्य</text>
+          <text x="${pad + 6}" y="${pad + plotPxH + 18}" fill="#fdba74" font-size="8.5" font-weight="bold">SE आग्नेय</text>
+          <text x="${pad + plotPxW - 6}" y="${pad + plotPxH + 18}" fill="#86efac" font-size="8.5" font-weight="bold" text-anchor="end">NE ईशान</text>
+          <!-- Main Entrance Gate Badge -->
+          <rect x="${sw / 2 - 82}" y="${pad + plotPxH + 8}" width="164" height="21" rx="5" fill="#14532d" stroke="#4ade80" stroke-width="1.3"/>
+          <text x="${sw / 2}" y="${pad + plotPxH + 22}" fill="#bbf7d0" font-size="10.2" font-weight="bold" text-anchor="middle">🚪 मुख्य द्वार (${escapeHtml(plan.facing)})</text>
+          <!-- Vastu Compass Badge -->
+          <circle cx="${sw - 24}" cy="24" r="15" fill="#1e1b4b" stroke="#f7d77e" stroke-width="1.3"/>
+          <text x="${sw - 24}" y="28" fill="#fde68a" font-size="10.5" font-weight="bold" text-anchor="middle">N↑</text>
+          <!-- Architectural Title Stamp Footer -->
+          <rect x="12" y="${sh - 34}" width="${sw - 24}" height="24" rx="5" fill="#131b31" stroke="#334155" stroke-width="1"/>
+          <text x="${sw / 2}" y="${sh - 19}" fill="#e2e8f0" font-size="9.2" font-weight="bold" text-anchor="middle">MAHAJYOTISH 2D VASTU BLUEPRINT • ${plan.W}'×${plan.L}' (${plan.totalPlotArea} Sq.ft) • Pro. Ankit Sharma (7500343487)</text>
         </svg>`;
         if (el('hd2dSvgBox')) el('hd2dSvgBox').innerHTML = svg;
       }
@@ -12507,13 +12750,12 @@
       window.downloadHomeRoomPhoto = function(uid, title) {
         const img = document.getElementById(`hdRoomImgEl_${uid}`);
         if (!img || !img.src) return;
-        const a = document.createElement('a');
-        a.href = img.src;
-        a.target = '_blank';
-        a.download = `MAHAJYOTISH_${(title || uid).replace(/[^a-zA-Z0-9_-]+/g, '_')}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        const fname = `MAHAJYOTISH_${(title || uid).replace(/[^a-zA-Z0-9_-]+/g, '_')}.png`;
+        if (img.src.startsWith('data:')) {
+          window.triggerUniversalFileDownload(img.src, fname, 'image/png');
+        } else {
+          window.open(img.src, '_blank', 'noopener');
+        }
       };
 
       window.generateHomeRoomImage = async function(uid, forceRegen = false) {
@@ -14221,26 +14463,16 @@
         el('grantAllPermsOnceBtn').addEventListener('click', requestOneTimeAllPermissions);
 
         el('closePdfReadyBtn').addEventListener('click', () => el('pdfReadyModal').classList.add('hidden'));
-        el('pdfRealDownloadBtn').addEventListener('click', () => {
+        el('pdfRealDownloadBtn').addEventListener('click', async () => {
           if (currentPdfBlob) {
-            const url = URL.createObjectURL(currentPdfBlob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = currentPdfFilename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 5000);
-            showToast(`✓ ${currentPdfFilename} डाउनलोड हो गया!`);
+            if (currentPdfBase64 && window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+              window.AndroidPdfBridge.saveBase64File(currentPdfBase64, currentPdfFilename, 'application/pdf');
+              showToast(`✅ फोन के Downloads में सेव हो गई: ${currentPdfFilename}`);
+              return;
+            }
+            await window.triggerUniversalFileDownload(currentPdfBlob, currentPdfFilename, 'application/pdf');
           } else if (currentPdfSourceEl) {
             const txtHtml = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${escapeHtml(currentPdfFilename)}</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h2>MAHAJYOTISH Report</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(currentPdfSourceEl.innerText)}</pre>
-  <!-- Floating Global AI Hindi Voice Reader (Works on Kundli, Palm, Vastu, Home Design & All Reports) -->
-  <div id="mjGlobalVoiceDock" class="no-print fixed bottom-4 right-4 z-[65] flex items-center gap-2">
-    <button id="mjGlobalVoiceBtn" type="button" onclick="window.toggleGlobalHindiVoice && window.toggleGlobalHindiVoice()" class="px-3.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-900 via-purple-900 to-amber-700 border border-amber-400/65 text-amber-100 text-xs font-bold shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform">
-      <span id="mjVoiceIcon">🔊</span>
-      <span id="mjVoiceLabel">रिपोर्ट सुनें</span>
-    </button>
-  </div>
 </body></html>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -14318,5 +14550,13 @@
       window.addEventListener('DOMContentLoaded', init);
     })();
   </script>
+
+  <!-- Floating Global AI Hindi Voice Reader (Works on Kundli, Palm, Vastu, Home Design & All Reports) -->
+  <div id="mjGlobalVoiceDock" class="no-print fixed bottom-4 right-4 z-[65] flex items-center gap-2">
+    <button id="mjGlobalVoiceBtn" type="button" onclick="window.toggleGlobalHindiVoice && window.toggleGlobalHindiVoice()" class="px-3.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-900 via-purple-900 to-amber-700 border border-amber-400/65 text-amber-100 text-xs font-bold shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform">
+      <span id="mjVoiceIcon">🔊</span>
+      <span id="mjVoiceLabel">रिपोर्ट सुनें</span>
+    </button>
+  </div>
 </body>
 </html>
