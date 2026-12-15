@@ -94,8 +94,8 @@ jobs:
                       applicationId "com.mahaindustries.mahajyotish"
                       minSdk 24
                       targetSdk 35
-                      versionCode 2
-                      versionName "2.0.0"
+                      versionCode 3
+                      versionName "2.1.0"
                   }
 
                   signingConfigs {
@@ -195,8 +195,18 @@ jobs:
               import android.content.Intent;
               import android.content.pm.PackageManager;
               import android.net.Uri;
+              import android.content.ContentValues;
+              import android.os.Build;
               import android.os.Bundle;
+              import android.os.Environment;
+              import android.provider.MediaStore;
+              import android.util.Base64;
+              import android.webkit.JavascriptInterface;
               import android.webkit.PermissionRequest;
+              import android.widget.Toast;
+              import java.io.File;
+              import java.io.FileOutputStream;
+              import java.io.OutputStream;
               import android.webkit.ValueCallback;
               import android.webkit.WebChromeClient;
               import android.webkit.WebResourceRequest;
@@ -278,6 +288,50 @@ jobs:
                           }
                       });
 
+                      webView.addJavascriptInterface(new Object() {
+                          @JavascriptInterface
+                          public void saveBase64File(final String base64Data, final String fileName, final String mimeType) {
+                              runOnUiThread(() -> {
+                                  try {
+                                      byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                                      String safeName = (fileName == null || fileName.isEmpty()) ? "MAHAJYOTISH_Report.pdf" : fileName.replaceAll("[^a-zA-Z0-9._-]", "_");
+                                      String mime = (mimeType == null || mimeType.isEmpty()) ? "application/pdf" : mimeType;
+                                      Uri savedUri = null;
+                                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                          ContentValues values = new ContentValues();
+                                          values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+                                          values.put(MediaStore.Downloads.MIME_TYPE, mime);
+                                          values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                                          savedUri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                                          if (savedUri != null) {
+                                              try (OutputStream os = getContentResolver().openOutputStream(savedUri)) {
+                                                  if (os != null) os.write(bytes);
+                                              }
+                                          }
+                                      } else {
+                                          File dlDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                                          if (!dlDir.exists()) dlDir.mkdirs();
+                                          File outFile = new File(dlDir, safeName);
+                                          try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                                              fos.write(bytes);
+                                          }
+                                      }
+                                      Toast.makeText(MainActivity.this, "✅ Downloads में सेव हो गई: " + safeName, Toast.LENGTH_LONG).show();
+                                      if (savedUri != null) {
+                                          try {
+                                              Intent openIntent = new Intent(Intent.ACTION_VIEW);
+                                              openIntent.setDataAndType(savedUri, mime);
+                                              openIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                              startActivity(openIntent);
+                                          } catch (Exception ignored) {}
+                                      }
+                                  } catch (Exception e) {
+                                      Toast.makeText(MainActivity.this, "PDF सेव करने में समस्या आई: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                  }
+                              });
+                          }
+                      }, "AndroidPdfBridge");
+
                       webView.loadUrl(LIVE_APP_URL);
                   }
 
@@ -324,21 +378,21 @@ jobs:
         working-directory: android-app
         run: |
           gradle assembleRelease bundleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/MAHAJYOTISH-v2.0.0-SIGNED.apk
-          cp app/build/outputs/bundle/release/app-release.aab app/build/outputs/bundle/release/MAHAJYOTISH-v2.0.0-SIGNED.aab
+          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/MAHAJYOTISH-v2.1.0-SIGNED.apk
+          cp app/build/outputs/bundle/release/app-release.aab app/build/outputs/bundle/release/MAHAJYOTISH-v2.1.0-SIGNED.aab
 
       - name: Verify APK Signature (v1 + v2)
         working-directory: android-app
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
-          "$APKSIGNER" verify --verbose app/build/outputs/apk/release/MAHAJYOTISH-v2.0.0-SIGNED.apk
+          "$APKSIGNER" verify --verbose app/build/outputs/apk/release/MAHAJYOTISH-v2.1.0-SIGNED.apk
 
       - name: Upload Signed Release APK, AAB & Keystore
         uses: actions/upload-artifact@v4
         with:
           name: MAHAJYOTISH-Signed-Release-APK-AAB
           path: |
-            android-app/app/build/outputs/apk/release/MAHAJYOTISH-v2.0.0-SIGNED.apk
-            android-app/app/build/outputs/bundle/release/MAHAJYOTISH-v2.0.0-SIGNED.aab
+            android-app/app/build/outputs/apk/release/MAHAJYOTISH-v2.1.0-SIGNED.apk
+            android-app/app/build/outputs/bundle/release/MAHAJYOTISH-v2.1.0-SIGNED.aab
             android-app/release-key.jks
           if-no-files-found: error
