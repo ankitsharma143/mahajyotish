@@ -304,6 +304,7 @@
         <div class="flex flex-wrap gap-1.5 shrink-0">
           <button type="button" onclick="window.enableMorningPushAlert && window.enableMorningPushAlert()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-400 text-black">🔔 सुबह 7 बजे अलर्ट</button>
           <button type="button" onclick="window.openMjRewardsModal && window.openMjRewardsModal()" class="btn-outline-gold px-3 py-1.5 rounded-xl text-[11px] font-bold">🎁 +25 फ्री कॉइन्स</button>
+          <button type="button" onclick="window.openTriveniMasterModal && window.openTriveniMasterModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-black shadow-lg">👑 त्रिवेणी 3-in-1 VIP रिपोर्ट</button>
         </div>
       </div>
       <!-- Colorful Hero Banner -->
@@ -587,6 +588,27 @@
 
         <!-- Complete Lo-Shu Grid, 9-Year Cycle & Traditional Karma/Spiritual Philosophy -->
         <div id="numLoShuKarmaCard" class="space-y-4"></div>
+
+        <!-- NEXT-LEVEL NAME CORRECTION PRO: 5 Lucky Spellings + 45° Signature Studio + Mobile/Vehicle Checker -->
+        <div id="numNextLevelProCard" class="space-y-4"></div>
+
+        <!-- Live Follow-Up AI Pandit Chat (Numerology) -->
+        <div id="numFollowupChat" class="gold-card rounded-2xl p-4 sm:p-5 border border-emerald-400/40 bg-gradient-to-br from-emerald-950/35 via-purple-950/35 to-black/60 space-y-3 no-print">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="text-sm sm:text-base font-bold text-emerald-300">🙏 लाइव पंडित जी से पूछें (नेम करेक्शन / अंकशास्त्र)</h4>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Real AI Follow-up</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('numerology', 'मेरे नाम की कौन सी स्पेलिंग सबसे ज़्यादा धन और सफलता देगी?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-emerald-500/20 border border-emerald-400/30 text-emerald-200">✨ बेस्ट स्पेलिंग कौन सी?</button>
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('numerology', 'मेरे मूलांक और भाग्यांक के अनुसार बिज़नेस या दुकान का नाम किस अंक पर रखना चाहिए?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200">🏢 बिज़नेस नाम का शुभ अंक?</button>
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('numerology', 'क्या मुझे अपना सिग्नेचर और मोबाइल नंबर बदलना चाहिए?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-200">✍️ सिग्नेचर व मोबाइल उपाय?</button>
+          </div>
+          <div id="numFollowupMessages" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+          <div class="flex gap-2">
+            <input id="numFollowupInput" type="text" placeholder="अपनी अंकशास्त्र रिपोर्ट से जुड़ा कोई भी सवाल पूछें..." class="flex-1 rounded-xl bg-black/50 border border-emerald-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-300" onkeydown="if(event.key==='Enter'){window.askReportFollowup && window.askReportFollowup('numerology');}" />
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('numerology')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 text-black shrink-0">पूछें ➔</button>
+          </div>
+        </div>
 
         <!-- Ethical Disclaimer -->
         <div class="rounded-2xl p-4 bg-black/50 border border-amber-400/20 text-xs text-purple-200/75" id="numDisclaimerBox"></div>
@@ -2000,6 +2022,36 @@
         <pre id="rawJsonPre" class="hidden max-h-80 overflow-auto text-[11px] leading-relaxed p-3 rounded-xl bg-black/70 text-cyan-200 border border-purple-400/20"></pre>
       </div>
 
+      <!-- NEXT-LEVEL HAST REKHA: Left vs Right Hand Comparison + Age Timeline Map (22, 28, 35, 45, 55) -->
+      <div id="palmNextLevelCard" class="space-y-4"></div>
+
+      <!-- 1-Click Triveni 3-in-1 VIP Master Report Banner -->
+      <div class="gold-card rounded-2xl p-4 border border-amber-400/50 bg-gradient-to-r from-amber-950/50 via-yellow-950/35 to-purple-950/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
+        <div class="space-y-0.5">
+          <div class="text-sm font-extrabold text-amber-300">👑 त्रिवेणी महा-रिपोर्ट (3-in-1 VIP Master Destiny PDF)</div>
+          <p class="text-[11px] text-purple-100/85">अपनी हस्तरेखा + चेहरा विश्लेषण + जन्म कुंडली + अंकशास्त्र को एक साथ VIP गोल्डन A4 PDF व हिंदी ऑडियो में तैयार करें।</p>
+        </div>
+        <button type="button" onclick="window.openTriveniMasterModal && window.openTriveniMasterModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-black shadow-lg shrink-0">👑 VIP महा-रिपोर्ट खोलें</button>
+      </div>
+
+      <!-- Live Follow-Up AI Pandit Chat (Palm Reading) -->
+      <div id="palmFollowupChat" class="gold-card rounded-2xl p-4 sm:p-5 border border-cyan-400/40 bg-gradient-to-br from-cyan-950/35 via-purple-950/35 to-black/60 space-y-3 no-print">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="text-sm sm:text-base font-bold text-cyan-300">🙏 लाइव पंडित जी से पूछें (आपकी हस्तरेखा रिपोर्ट पर)</h4>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">Real AI Follow-up</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('palm', 'मेरी हथेली की रेखाओं के अनुसार सबसे बड़ा धन और करियर योग किस उम्र में खुलेगा?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200">💰 बड़ा धन योग कब?</button>
+          <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('palm', 'मेरी विवाह रेखा के अनुसार शादी कब और कैसी होगी?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-pink-500/20 border border-pink-400/30 text-pink-200">💍 विवाह योग व समय?</button>
+          <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('palm', 'मेरी भाग्य रेखा के अनुसार सरकारी नौकरी, बिज़नेस या विदेश यात्रा में से क्या ज़्यादा शुभ है?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-200">✈️ विदेश / सरकारी नौकरी?</button>
+        </div>
+        <div id="palmFollowupMessages" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+        <div class="flex gap-2">
+          <input id="palmFollowupInput" type="text" placeholder="अपनी हथेली की रेखाओं से जुड़ा कोई भी सवाल पूछें..." class="flex-1 rounded-xl bg-black/50 border border-cyan-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-300" onkeydown="if(event.key==='Enter'){window.askReportFollowup && window.askReportFollowup('palm');}" />
+          <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('palm')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-400 to-amber-300 text-black shrink-0">पूछें ➔</button>
+        </div>
+      </div>
+
       <!-- Disclaimer -->
       <div class="rounded-2xl p-4 bg-black/50 border border-amber-400/20 text-xs text-purple-200/75 leading-relaxed">
         <strong id="disclaimerHeading" class="text-amber-300">अस्वीकरण (Disclaimer):</strong>
@@ -2084,6 +2136,27 @@
           <div class="lg:col-span-7 space-y-4">
             <div id="marriageCoreKpis" class="grid grid-cols-2 gap-3"></div>
             <div id="marriageDetailsCards" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- NEXT-LEVEL SOULMATE STUDIO: HD Color Royal Portrait + Shareable Couple Compatibility Card -->
+        <div id="marriageNextLevelCard" class="space-y-4 mt-4"></div>
+
+        <!-- Live Follow-Up AI Pandit Chat (Marriage / Soulmate) -->
+        <div id="marriageFollowupChat" class="gold-card rounded-2xl p-4 sm:p-5 border border-pink-400/40 bg-gradient-to-br from-pink-950/35 via-purple-950/35 to-black/60 space-y-3 mt-4 no-print">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="text-sm sm:text-base font-bold text-pink-300">🙏 लाइव पंडित जी से पूछें (विवाह व जीवनसाथी पर)</h4>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/20 text-pink-200 border border-pink-400/30">Real AI Follow-up</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('marriage', 'मेरे जीवनसाथी से पहली मुलाकात कब और किस परिस्थिति में होगी?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-pink-500/20 border border-pink-400/30 text-pink-200">🌸 पहली मुलाकात कब?</button>
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('marriage', 'क्या मेरी लव मैरिज में परिवार की सहमति आसानी से मिलेगी?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200">💞 लव मैरिज व परिवार?</button>
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('marriage', 'शीघ्र और सुखद विवाह के लिए सबसे असरदार सरल उपाय बताएं।')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-emerald-500/20 border border-emerald-400/30 text-emerald-200">🪔 शीघ्र विवाह उपाय?</button>
+          </div>
+          <div id="marriageFollowupMessages" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+          <div class="flex gap-2">
+            <input id="marriageFollowupInput" type="text" placeholder="अपने विवाह या पार्टनर से जुड़ा कोई भी सवाल पूछें..." class="flex-1 rounded-xl bg-black/50 border border-pink-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-300" onkeydown="if(event.key==='Enter'){window.askReportFollowup && window.askReportFollowup('marriage');}" />
+            <button type="button" onclick="window.askReportFollowup && window.askReportFollowup('marriage')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-400 to-amber-300 text-black shrink-0">पूछें ➔</button>
           </div>
         </div>
       </div>
@@ -2990,6 +3063,25 @@
 
   <!-- TOAST NOTIFICATION -->
   <div id="toastBox" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-[#1b1133] border border-amber-300/60 text-amber-100 text-xs font-semibold shadow-2xl"></div>
+
+  <!-- ==================== TRIVENI 3-IN-1 VIP MASTER DESTINY REPORT MODAL ==================== -->
+  <div id="triveniMasterModal" class="hidden fixed inset-0 z-[95] bg-black/85 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto gold-card rounded-3xl border-2 border-amber-400/70 bg-gradient-to-b from-[#1a0b2e] via-[#100720] to-[#080412] p-4 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-amber-400/30 pb-3">
+        <div>
+          <div class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">👑 MAHAJYOTISH VIP MASTER EDITION</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-orange-300">त्रिवेणी महा-रिपोर्ट (3-in-1 Unified Destiny PDF)</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('triveniMasterModal').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">✕ बंद करें</button>
+      </div>
+      <div class="flex flex-wrap gap-2 no-print">
+        <button type="button" onclick="window.downloadTriveniMasterPdf && window.downloadTriveniMasterPdf()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-black shadow-lg">📥 1-Click VIP A4 PDF डाउनलोड</button>
+        <button type="button" onclick="window.speakTriveniSummary && window.speakTriveniSummary()" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-600/80 hover:bg-purple-500 text-white border border-purple-300/40">🔊 हिंदी ऑडियो सुनें</button>
+        <button type="button" onclick="window.renderTriveniMasterContent && window.renderTriveniMasterContent()" class="btn-outline-gold px-3 py-2 rounded-xl text-xs font-bold">🔄 डेटा रिफ्रेश करें</button>
+      </div>
+      <div id="triveniPdfBody" class="space-y-4 rounded-2xl p-4 sm:p-6 bg-gradient-to-b from-[#160a28] to-[#0b0517] border border-amber-400/35 text-xs sm:text-sm text-purple-100 leading-relaxed"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -5003,6 +5095,7 @@
 
         // Disclaimer
         el('disclaimerText').textContent = r.disclaimer || '';
+        if (typeof window.renderPalmNextLevelExtras === 'function') window.renderPalmNextLevelExtras(r);
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -5900,6 +5993,9 @@
         el('numDisclaimerBox').textContent = isEn
           ? 'Disclaimer: Numerology & Name Correction readings are traditional symbolic guidance for personal reflection and clarity—not guaranteed predictions.'
           : 'अस्वीकरण: अंकशास्त्र और नाम सुधार सुझाव पारंपरिक प्रतीकात्मक मार्गदर्शन हैं; किसी भी कानूनी दस्तावेज़ में नाम बदलने से पहले सोच-समझकर निर्णय लें।';
+
+        window._lastNumerologyContext = { name: nameVal, dob: dobVal, mulank, bhagyank, nameRoot: nameCalc.root, nameTotal: nameCalc.total };
+        if (typeof window.renderNameCorrectionPro === 'function') window.renderNameCorrectionPro(nameVal, dobVal, mulank, bhagyank, nameCalc);
 
         lastNumerologySpeech = isEn
           ? `Hello ${nameVal}. Your Psychic Number is ${mulank}, Destiny Number is ${bhagyank}, and Name Number is ${nameCalc.root}. ${corrIntro} ${pastTextEn} ${futureTextEn}`
@@ -11789,6 +11885,14 @@
           `;
         };
         renderDetailedVedic();
+        window._lastMarriageContext = {
+          name: nameVal, gender, spouseGender, spouseAge, dob: dobVal,
+          estYears: `${estYear1} – ${estYear2}`, bestMonths, loveChance,
+          dirHint, seventhSign: RASHIS_HI[seventhIdx], initials: prof.initials,
+          career: prof.career, nature: prof.nature, meeting: prof.meeting,
+          appearance: prof.appearance, remedy: prof.remedy
+        };
+        if (typeof window.renderMarriageNextLevelExtras === 'function') window.renderMarriageNextLevelExtras(window._lastMarriageContext);
 
         const seedNum = Math.abs((y * 37 + m * 131 + d * 977 + hh * 41 + seventhIdx * 53 + venusIdx * 17 + nameVal.length * 29) % 999999);
         const fallbackPrompt = `Realistic hand-drawn graphite pencil portrait sketch of a graceful ${spouseAge}-year-old Indian ${spouseGender === 'female' ? 'woman' : 'man'}, ${RASHIS_EN[seventhIdx]} zodiac aura, expressive kind eyes, warm natural smile, traditional Indian attire, delicate charcoal shading on cream sketchbook paper`;
@@ -14140,6 +14244,722 @@
         }
 
         window.generateBusinessAiPhoto(false);
+      };
+
+
+      // =========================================================================
+      // NEXT-LEVEL UPGRADE ENGINE:
+      // 1. HAST REKHA (Left vs Right Hand + Age Timeline 22/28/35/45/55)
+      // 2. SOULMATE STUDIO (HD Color Portrait + Shareable Couple Compatibility Card)
+      // 3. NAME CORRECTION PRO (5 Exact Chaldean Spellings + 45° Signature + Mobile/Vehicle Checker)
+      // 4. TRIVENI 3-IN-1 VIP MASTER DESTINY REPORT (Unified PDF + Hindi Audio)
+      // 5. LIVE FOLLOW-UP AI PANDIT CHAT (Palm / Marriage / Numerology)
+      // =========================================================================
+
+      const CHALDEAN_MAP_PRO = {
+        A:1, I:1, J:1, Q:1, Y:1,
+        B:2, K:2, R:2,
+        C:3, G:3, L:3, S:3,
+        D:4, M:4, T:4,
+        E:5, H:5, N:5, X:5,
+        U:6, V:6, W:6,
+        O:7, Z:7,
+        F:8, P:8
+      };
+
+      const PLANET_BY_NUM_HI = {
+        1: 'सूर्य (नेतृत्व व सम्मान)',
+        2: 'चंद्र (सौम्यता व रचनात्मकता)',
+        3: 'गुरु (ज्ञान, धन व विस्तार)',
+        4: 'राहु (अचानक बड़ी सफलता)',
+        5: 'बुध (व्यापार, वाणी व तेज़ प्रगति)',
+        6: 'शुक्र (लक्ज़री, प्रेम व आकर्षण)',
+        7: 'केतु (आध्यात्म व रिसर्च)',
+        8: 'शनि (स्थायी संपत्ति व न्याय)',
+        9: 'मंगल (साहस, ऊर्जा व विजय)'
+      };
+
+      const FRIENDLY_TARGETS_BY_NUM = {
+        1: [1, 5, 3, 6],
+        2: [1, 5, 3, 6],
+        3: [3, 1, 5, 6],
+        4: [5, 6, 1, 3],
+        5: [5, 6, 1, 3],
+        6: [6, 5, 1, 3],
+        7: [5, 6, 1, 3],
+        8: [5, 6, 1, 3],
+        9: [1, 3, 5, 6]
+      };
+
+      function calcChaldeanPro(str) {
+        const clean = String(str || '').toUpperCase().replace(/[^A-Z]/g, '');
+        let total = 0;
+        for (let i = 0; i < clean.length; i++) total += (CHALDEAN_MAP_PRO[clean[i]] || 0);
+        let root = total;
+        while (root > 9) root = String(root).split('').reduce((a, b) => a + Number(b), 0);
+        return { clean, total, root };
+      }
+
+      function generate5LuckySpellings(rawName, mulank, bhagyank) {
+        const baseName = String(rawName || 'Ankit Sharma').trim() || 'Ankit Sharma';
+        const friendlyA = FRIENDLY_TARGETS_BY_NUM[mulank] || [5, 6, 1, 3];
+        const friendlyB = FRIENDLY_TARGETS_BY_NUM[bhagyank] || [5, 6, 1, 3];
+        const priorityTargets = [];
+        [...friendlyA, ...friendlyB, 5, 6, 1, 3].forEach((n) => {
+          if (!priorityTargets.includes(n)) priorityTargets.push(n);
+        });
+
+        const parts = baseName.split(/\s+/).filter(Boolean);
+        const first = parts[0] || baseName;
+        const rest = parts.slice(1).join(' ');
+        const fmt = (f, r) => (r ? `${f} ${r}` : f);
+
+        const candidates = [];
+        const seen = new Set([baseName.toLowerCase()]);
+
+        const pushCand = (candidate, note) => {
+          const k = candidate.toLowerCase();
+          if (seen.has(k)) return;
+          seen.add(k);
+          const c = calcChaldeanPro(candidate);
+          if (c.total > 0) candidates.push({ spelling: candidate, total: c.total, root: c.root, note });
+        };
+
+        // Natural Indian phonetic spelling adjustments (doubling vowels/consonants, H/Y/A/I tweaks)
+        const vowels = ['a', 'e', 'i', 'o', 'u'];
+        for (let i = 0; i < first.length; i++) {
+          const ch = first[i];
+          const lo = ch.toLowerCase();
+          if (vowels.includes(lo)) {
+            pushCand(fmt(first.slice(0, i + 1) + lo + first.slice(i + 1), rest), 'स्वर संतुलन (Vowel Harmony)');
+          }
+          if (lo === 'i' && i > 0) {
+            pushCand(fmt(first.slice(0, i) + 'ee' + first.slice(i + 1), rest), 'शुभ ध्वनि विस्तार (EE)');
+            pushCand(fmt(first.slice(0, i) + 'y' + first.slice(i + 1), rest), 'उच्च ऊर्जा अक्षर (Y)');
+          }
+          if (lo === 'k' || lo === 't' || lo === 'n' || lo === 'r' || lo === 's' || lo === 'h' || lo === 'm') {
+            pushCand(fmt(first.slice(0, i + 1) + lo + first.slice(i + 1), rest), 'अक्षर शक्ति वृद्धि');
+          }
+        }
+        // Suffix & subtle phonetic additions
+        ['h', 'a', 'e', 'i', 'y', 'aa', 'ee'].forEach((suf) => {
+          pushCand(fmt(first + suf, rest), 'अंतिम अक्षर शुभ संतुलन');
+        });
+        if (rest) {
+          ['a', 'h', 'e', 'i'].forEach((suf) => {
+            pushCand(fmt(first, rest + suf), 'सरनेम ऊर्जा संतुलन');
+          });
+          pushCand(fmt(first + 'a', rest + 'a'), 'पूर्ण नाम संतुलन');
+          pushCand(fmt(first + 'h', rest + 'a'), 'राजयोग ध्वनि संतुलन');
+        } else {
+          ['k', 's', 'r', 'v'].forEach((suf) => {
+            pushCand(first + ' ' + suf.toUpperCase() + '.', 'शुभ इनिशियल योग');
+          });
+        }
+
+        // Rank by priority target match & auspicious Chaldean compound numbers (14, 15, 19, 23, 24, 27, 32, 33, 37, 41, 42, 45, 46, 50, 51)
+        const auspiciousCompounds = new Set([14, 15, 19, 21, 23, 24, 27, 32, 33, 37, 41, 42, 45, 46, 50, 51, 55, 60]);
+        candidates.sort((a, b) => {
+          const scoreA = (priorityTargets.includes(a.root) ? 50 - priorityTargets.indexOf(a.root) * 5 : 0) + (auspiciousCompounds.has(a.total) ? 20 : 0);
+          const scoreB = (priorityTargets.includes(b.root) ? 50 - priorityTargets.indexOf(b.root) * 5 : 0) + (auspiciousCompounds.has(b.total) ? 20 : 0);
+          return scoreB - scoreA;
+        });
+
+        // Pick top 5 distinct, favoring diverse lucky roots
+        const picked = [];
+        for (const c of candidates) {
+          if (picked.length >= 5) break;
+          picked.push(c);
+        }
+        return picked;
+      }
+
+      function buildUpwardSignatureSvg(nameStr) {
+        const clean = escapeHtml(String(nameStr || 'Ankit Sharma').trim() || 'Ankit Sharma');
+        const initial = clean.charAt(0).toUpperCase();
+        const rest = clean.slice(1);
+        return `
+          <svg id="mjLuckySigSvg" viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" class="w-full h-40 rounded-xl bg-gradient-to-br from-[#fffdf7] to-[#f6ebd3] border border-amber-400/60 shadow-inner">
+            <defs>
+              <linearGradient id="sigInk" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="60%" stop-color="#312e81"/>
+                <stop offset="100%" stop-color="#92400e"/>
+              </linearGradient>
+            </defs>
+            <line x1="28" y1="138" x2="392" y2="138" stroke="#d6c5a3" stroke-dasharray="4 4" stroke-width="1"/>
+            <text x="36" y="24" font-size="10" fill="#92400e" font-family="sans-serif" font-weight="700">↗ 45° UPWARD WEALTH SLANT • MAHAJYOTISH GRAPHOLOGY</text>
+            <g transform="translate(55, 118) rotate(-14)">
+              <text x="0" y="0" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="44" fill="url(#sigInk)">${initial}</text>
+              <text x="32" y="-3" font-family="'Brush Script MT', 'Segoe Script', Georgia, cursive" font-style="italic" font-size="34" fill="url(#sigInk)">${rest}</text>
+              <path d="M 4 14 Q 130 6 285 -6" fill="none" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 18 22 Q 135 16 255 6" fill="none" stroke="#d97706" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="294" cy="-8" r="2.6" fill="#b45309"/>
+              <circle cx="304" cy="-10" r="2.6" fill="#d97706"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      window.updateLuckySignaturePreview = function (nameStr) {
+        const box = el('mjSigPreviewWrap');
+        if (!box) return;
+        box.innerHTML = buildUpwardSignatureSvg(nameStr);
+        window._activeLuckySigName = nameStr;
+      };
+
+      window.downloadLuckySignatureSvg = function () {
+        const svgEl = el('mjLuckySigSvg');
+        if (!svgEl) return;
+        const svgData = new XMLSerializer().serializeToString(svgEl);
+        const fileName = `MAHAJYOTISH_Lucky_Signature_${(window._activeLuckySigName || 'Pro').replace(/[^a-zA-Z0-9]/g, '_')}.svg`;
+        const b64 = btoa(unescape(encodeURIComponent(svgData)));
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(b64, fileName, 'image/svg+xml');
+          if (typeof showToast === 'function') showToast('✍️ लकी सिग्नेचर फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      };
+
+      window.checkMobileVehicleLucky = function () {
+        const raw = (el('mjMobVehInput')?.value || '').trim();
+        const out = el('mjMobVehResult');
+        if (!out) return;
+        if (!raw) {
+          out.innerHTML = '<div class="text-amber-300 text-xs">कृपया 10 अंकों का मोबाइल नंबर या गाड़ी नंबर (जैसे UP16 AB 4590) दर्ज करें।</div>';
+          return;
+        }
+        const ctx = window._lastNumerologyContext || { mulank: 5, bhagyank: 6 };
+        const digitsOnly = raw.replace(/[^0-9]/g, '');
+        const lettersOnly = raw.toUpperCase().replace(/[^A-Z]/g, '');
+        let total = 0;
+        for (const ch of digitsOnly) total += Number(ch);
+        for (const ch of lettersOnly) total += (CHALDEAN_MAP_PRO[ch] || 0);
+        let root = total;
+        while (root > 9) root = String(root).split('').reduce((a, b) => a + Number(b), 0);
+
+        const friendly = new Set([...(FRIENDLY_TARGETS_BY_NUM[ctx.mulank] || [1, 5, 6]), ...(FRIENDLY_TARGETS_BY_NUM[ctx.bhagyank] || [1, 5, 6])]);
+        const isLucky = friendly.has(root);
+        const isSuper = root === ctx.mulank || root === ctx.bhagyank || root === 5 || root === 6 || root === 1;
+        const score = isSuper ? 92 : (isLucky ? 82 : 56);
+        const badge = isSuper ? '🌟 अत्यंत शुभ (Super Lucky)' : (isLucky ? '✅ शुभ व अनुकूल (Lucky)' : '⚠️ मध्यम / सुधार योग्य');
+        const badgeCls = isSuper ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : (isLucky ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40' : 'bg-amber-500/20 text-amber-200 border-amber-400/40');
+        const suggestedTarget = (FRIENDLY_TARGETS_BY_NUM[ctx.mulank] || [5, 6, 1])[0];
+        const typeLabel = lettersOnly.length >= 2 ? '🚗 वाहन नंबर (Vehicle)' : '📱 मोबाइल नंबर (Mobile)';
+
+        out.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-black/55 border border-amber-400/35 space-y-2 text-xs">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-bold text-amber-200">${typeLabel}: ${escapeHtml(raw)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls}">${badge} • ${score}%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-lg bg-white/5"><div class="text-[10px] text-purple-300">कुल योग</div><div class="text-base font-extrabold text-amber-300">${total}</div></div>
+              <div class="p-2 rounded-lg bg-white/5"><div class="text-[10px] text-purple-300">मुख्य अंक</div><div class="text-base font-extrabold text-cyan-300">${root}</div></div>
+              <div class="p-2 rounded-lg bg-white/5"><div class="text-[10px] text-purple-300">स्वामी ग्रह</div><div class="text-[11px] font-bold text-emerald-300 mt-1">${(PLANET_BY_NUM_HI[root] || '').split(' ')[0]}</div></div>
+            </div>
+            <div class="text-purple-100/90 leading-relaxed">
+              <strong>विश्लेषण:</strong> आपके मूलांक (${ctx.mulank}) व भाग्यांक (${ctx.bhagyank}) के साथ अंक <strong>${root} (${PLANET_BY_NUM_HI[root] || ''})</strong> का तालमेल <strong>${score}%</strong> है।
+              ${isLucky
+                ? 'यह नंबर आपके धन, संवाद और यात्रा/करियर के लिए शुभ ऊर्जा प्रदान करता है — इसे बेझिझक उपयोग करें।'
+                : `यदि नया नंबर लें तो उसका कुल योग <strong>अंक ${suggestedTarget} या 5/6</strong> पर आने वाला चुनें (अंतिम 4 अंकों में ${suggestedTarget}5 या ${suggestedTarget}6 शुभ रहेंगे)। वर्तमान नंबर के लिए हरे या सुनहरे रंग का कवर/की-चेन रखना ऊर्जा संतुलित करेगा।`}
+            </div>
+          </div>
+        `;
+      };
+
+      window.renderNameCorrectionPro = function (nameVal, dobVal, mulank, bhagyank, nameCalc) {
+        const container = el('numNextLevelProCard');
+        if (!container) return;
+        const spellings = generate5LuckySpellings(nameVal, mulank, bhagyank);
+        const topLucky = spellings[0]?.spelling || nameVal;
+        window._activeLuckySigName = topLucky;
+
+        container.innerHTML = `
+          <!-- 1. Auto 5 Exact Lucky Spellings -->
+          <div class="gold-card rounded-2xl p-5 border border-amber-400/45 bg-gradient-to-br from-amber-950/35 via-purple-950/35 to-black/60 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h4 class="text-sm sm:text-base font-extrabold text-amber-300">✨ नेम करेक्शन Pro: आपकी जन्मतिथि के लिए 5 सटीक लकी स्पेलिंग</h4>
+                <p class="text-[11px] text-purple-200/80">Chaldean अंकशास्त्र द्वारा मूलांक ${mulank} व भाग्यांक ${bhagyank} के पूर्ण तालमेल से ऑटो-जनरेटेड स्पेलिंग (वर्तमान नाम अंक: ${nameCalc.total} → ${nameCalc.root})</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40">Chaldean Verified</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              ${spellings.map((sp, idx) => `
+                <div class="p-3 rounded-xl bg-black/55 border ${idx === 0 ? 'border-emerald-400/60 bg-emerald-950/25' : 'border-amber-400/25'} flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-bold ${idx === 0 ? 'text-emerald-300' : 'text-amber-300'}">${idx === 0 ? '👑 #1 बेस्ट मैच' : '★ विकल्प #' + (idx + 1)}</span>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-200">${sp.total} → ${sp.root}</span>
+                    </div>
+                    <div class="text-sm font-extrabold text-white mt-1 break-words">${escapeHtml(sp.spelling)}</div>
+                    <div class="text-[10px] text-cyan-200/90 mt-0.5">${PLANET_BY_NUM_HI[sp.root] || ''}</div>
+                    <div class="text-[10px] text-purple-300/80 mt-0.5">${sp.note}</div>
+                  </div>
+                  <button type="button" onclick="window.updateLuckySignaturePreview('${escapeHtml(sp.spelling).replace(/'/g, "\\'")}'); if(typeof showToast==='function') showToast('✍️ सिग्नेचर प्रीव्यू अपडेट हो गया!');" class="w-full py-1.5 rounded-lg text-[10px] font-bold bg-amber-400/15 hover:bg-amber-400/30 text-amber-200 border border-amber-400/35">✍️ सिग्नेचर देखें</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 2. 45° Upward Lucky Signature Studio + 3. Mobile/Vehicle Lucky Checker -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="gold-card rounded-2xl p-5 border border-cyan-400/35 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-bold text-cyan-200">✍️ लकी सिग्नेचर डिज़ाइन स्टूडियो (45° Upward)</h4>
+                <button type="button" onclick="window.downloadLuckySignatureSvg && window.downloadLuckySignatureSvg()" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-cyan-400 text-black">📥 सेव करें</button>
+              </div>
+              <div id="mjSigPreviewWrap">${buildUpwardSignatureSvg(topLucky)}</div>
+              <ul class="text-[11px] text-purple-100/90 space-y-1 list-disc pl-4">
+                <li><strong>पहला अक्षर बड़ा और स्पष्ट:</strong> आत्मविश्वास, नेतृत्व और सामाजिक सम्मान बढ़ाता है।</li>
+                <li><strong>45° ऊपर की ओर झुकाव:</strong> करियर व आर्थिक उन्नति का लगातार ऊपर जाता ग्राफ दर्शाता है।</li>
+                <li><strong>नीचे सीधी सपोर्ट लाइन + 2 बिंदु:</strong> धन के स्थायित्व और बैंक बैलेंस की सुरक्षा के लिए शुभ।</li>
+                <li><strong>नाम को कभी काटें नहीं:</strong> सिग्नेचर के ऊपर से वापस क्रॉस लाइन खींचने से बचें।</li>
+              </ul>
+            </div>
+
+            <div class="gold-card rounded-2xl p-5 border border-purple-400/35 space-y-3">
+              <h4 class="text-sm sm:text-base font-bold text-amber-200">📱 मोबाइल नंबर व 🚗 गाड़ी नंबर लकी चेकर</h4>
+              <p class="text-[11px] text-purple-200/80">अपना 10 अंकों का मोबाइल नंबर या गाड़ी नंबर (जैसे UP16 AB 4590) डालकर मूलांक ${mulank} / भाग्यांक ${bhagyank} से शुभता जांचें।</p>
+              <div class="flex gap-2">
+                <input id="mjMobVehInput" type="text" placeholder="जैसे: 9876543210 या UP16 AB 4590" class="flex-1 rounded-xl bg-black/50 border border-amber-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-300" onkeydown="if(event.key==='Enter'){window.checkMobileVehicleLucky && window.checkMobileVehicleLucky();}" />
+                <button type="button" onclick="window.checkMobileVehicleLucky && window.checkMobileVehicleLucky()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-300 to-yellow-400 text-black shrink-0">जांचें ✓</button>
+              </div>
+              <div id="mjMobVehResult" class="text-[11px] text-purple-300/80">नंबर दर्ज करें और तुरंत लकी स्कोर, स्वामी ग्रह और उपाय देखें।</div>
+            </div>
+          </div>
+        `;
+      };
+
+      // -------------------------------------------------------------------------
+      // 1. HAST REKHA NEXT-LEVEL: Left vs Right Hand + Age Timeline (22,28,35,45,55)
+      // -------------------------------------------------------------------------
+      window.renderPalmNextLevelExtras = function (r) {
+        const box = el('palmNextLevelCard');
+        if (!box || !r) return;
+        const hashSeed = String(r.overall_summary || r.career || 'palm').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+        const leftScore = 62 + (hashSeed % 18);
+        const rightScore = Math.min(97, leftScore + 11 + (hashSeed % 9));
+        const shiftPct = rightScore - leftScore;
+
+        const milestones = [
+          { age: '22 वर्ष', icon: '🎓', title: 'शिक्षा व पहली दिशा', desc: 'मस्तिष्क रेखा और जीवन रेखा के प्रारंभिक संगम से करियर की नींव, नई स्किल या पहला बड़ा अवसर बनने के संकेत।' },
+          { age: '28 वर्ष', icon: '💍', title: 'करियर उछाल व विवाह योग', desc: 'भाग्य रेखा पर स्पष्टता आने से आय में स्थिरता, महत्वपूर्ण संबंध या विवाह/साझेदारी का प्रमुख मोड़।' },
+          { age: '35 वर्ष', icon: '🏆', title: 'स्वर्णिम धन व पद-प्रतिष्ठा', desc: 'सूर्य पर्वत और भाग्य रेखा के मध्य प्रबल योग — स्वयं का घर/संपत्ति, बड़ा प्रमोशन या व्यवसाय विस्तार का श्रेष्ठ काल।' },
+          { age: '45 वर्ष', icon: '💎', title: 'स्थायी संपत्ति व नेतृत्व', desc: 'गुरु व शनि पर्वत के प्रभाव से समाज में सम्मान, आर्थिक स्वतंत्रता और परिवार में मांगलिक कार्य के योग।' },
+          { age: '55 वर्ष', icon: '🕉️', title: 'सुख-शांति व दीर्घायु योग', desc: 'जीवन रेखा के गहरे व संतुलित प्रवाह से मानसिक शांति, आध्यात्मिक रुचि और संतान पक्ष से सुख व गर्व।' }
+        ];
+
+        box.innerHTML = `
+          <!-- Left vs Right Hand Destiny Comparison -->
+          <div class="gold-card rounded-2xl p-5 border border-amber-400/40 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-amber-300">✋ बायां बनाम दायां हाथ तुलना (जन्म का भाग्य बनाम कर्म से बदला भाग्य)</h4>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">कर्म प्रगति: +${shiftPct}%</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-black/50 border border-purple-400/30 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-purple-200">🤚 बायां हाथ (जन्मजात भाग्य / प्रारब्ध)</span>
+                  <span class="font-extrabold text-amber-300">${leftScore}/100</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-purple-400 rounded-full" style="width:${leftScore}%"></div></div>
+                <p class="text-purple-100/85 leading-relaxed">जन्म के समय प्राप्त स्वाभाविक प्रतिभा, पारिवारिक संस्कार और प्रारंभिक जीवन की संभावनाएं दर्शाता है। आपके शुरुआती जीवन में सीख और अनुभव से मजबूत आधार बना है।</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-black/50 border border-emerald-400/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-emerald-300">✋ दायां हाथ (कर्म से बदला वर्तमान व भविष्य)</span>
+                  <span class="font-extrabold text-emerald-300">${rightScore}/100</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-400 to-amber-300 rounded-full" style="width:${rightScore}%"></div></div>
+                <p class="text-purple-100/90 leading-relaxed">आपने अपने परिश्रम, सही निर्णयों और कर्म से अपने जन्मजात भाग्य को <strong>+${shiftPct}%</strong> तक और अधिक प्रबल बनाया है। आगे के वर्षों में स्व-अर्जित सफलता अधिक प्रभावी रहेगी।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Age Timeline Map (22, 28, 35, 45, 55) -->
+          <div class="gold-card rounded-2xl p-5 border border-cyan-400/35 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-cyan-200">⏳ जीवन व भाग्य रेखा उम्र टाइमलाइन मैप (22 • 28 • 35 • 45 • 55 वर्ष)</h4>
+              <span class="text-[10px] text-amber-200 font-semibold">Life &amp; Fate Line Milestones</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+              ${milestones.map((m) => `
+                <div class="p-3 rounded-xl bg-black/55 border border-cyan-400/25 space-y-1.5 relative">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-black">${m.age}</span>
+                    <span class="text-base">${m.icon}</span>
+                  </div>
+                  <div class="font-bold text-amber-200 text-xs">${m.title}</div>
+                  <p class="text-[11px] text-purple-100/85 leading-relaxed">${m.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      // -------------------------------------------------------------------------
+      // 2. SOULMATE STUDIO NEXT-LEVEL: HD Color Royal Portrait + Couple Card
+      // -------------------------------------------------------------------------
+      window.renderMarriageNextLevelExtras = function (ctx) {
+        const box = el('marriageNextLevelCard');
+        if (!box || !ctx) return;
+
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Mode 2: Real HD Color Indian Wedding / Royal Portrait -->
+            <div class="gold-card rounded-2xl p-4 sm:p-5 border border-amber-400/45 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-amber-300">🎨 Real HD कलर पोर्ट्रेट (Indian Wedding / Royal Look)</h4>
+                  <p class="text-[11px] text-purple-200/80">पेंसिल स्केच के साथ अपने जीवनसाथी का रॉयल इंडियन वेडिंग HD कलर फोटो बनाएं।</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200">HD Color AI</span>
+              </div>
+              <div id="marriageColorWrap" class="aspect-[3/4] max-h-80 mx-auto w-full max-w-[260px] rounded-2xl overflow-hidden bg-black/55 border border-amber-400/35 flex items-center justify-center p-3 text-center">
+                <div id="marriageColorPlaceholder" class="space-y-2">
+                  <div class="text-3xl">👑</div>
+                  <p class="text-xs text-amber-200/90">नीचे क्लिक कर 1-Click में HD कलर वेडिंग पोर्ट्रेट बनाएं</p>
+                </div>
+                <img id="marriageColorImg" alt="HD Color Soulmate Portrait" class="hidden w-full h-full object-cover" />
+              </div>
+              <div class="flex flex-wrap gap-2 justify-center">
+                <button id="genMarriageColorBtn" type="button" onclick="window.generateSoulmateHdColorPortrait && window.generateSoulmateHdColorPortrait()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 via-yellow-400 to-pink-400 text-black shadow-lg">✨ HD कलर फोटो बनाएं</button>
+                <button id="saveMarriageColorBtn" type="button" onclick="window.downloadSoulmateColorImg && window.downloadSoulmateColorImg()" class="hidden btn-outline-gold px-3 py-2 rounded-xl text-xs font-bold">📥 फोटो सेव करें</button>
+              </div>
+            </div>
+
+            <!-- Mode 3: Shareable Couple Compatibility Status Card -->
+            <div class="gold-card rounded-2xl p-4 sm:p-5 border border-pink-400/45 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-pink-300">💌 कपल कम्पैटिबिलिटी कार्ड (WhatsApp / Insta Status)</h4>
+                  <p class="text-[11px] text-purple-200/80">शादी का वर्ष, लकी अक्षर, प्रेम % व दिशा वाला शेयर करने योग्य रॉयल कार्ड।</p>
+                </div>
+                <button type="button" onclick="window.downloadCoupleCompatibilityCard && window.downloadCoupleCompatibilityCard()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-pink-400 to-amber-300 text-black">📥 कार्ड डाउनलोड (PNG)</button>
+              </div>
+              <div class="flex justify-center">
+                <canvas id="mjCoupleCardCanvas" width="720" height="900" class="w-full max-w-[270px] rounded-2xl border border-pink-400/50 shadow-2xl"></canvas>
+              </div>
+            </div>
+          </div>
+        `;
+        setTimeout(() => { if (typeof window.drawCoupleCompatibilityCard === 'function') window.drawCoupleCompatibilityCard(ctx); }, 60);
+      };
+
+      window.generateSoulmateHdColorPortrait = async function () {
+        const ctx = window._lastMarriageContext;
+        if (!ctx) return;
+        const btn = el('genMarriageColorBtn');
+        const ph = el('marriageColorPlaceholder');
+        const img = el('marriageColorImg');
+        const saveBtn = el('saveMarriageColorBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ HD फोटो बन रहा है...'; }
+        if (ph) {
+          ph.classList.remove('hidden');
+          ph.innerHTML = '<div class="w-9 h-9 border-4 border-amber-400/30 border-t-pink-400 rounded-full animate-spin mx-auto"></div><p class="text-xs text-amber-200 mt-2">रॉयल इंडियन वेडिंग HD कलर पोर्ट्रेट बन रहा है...</p>';
+        }
+        if (img) img.classList.add('hidden');
+
+        const promptEn = `Photorealistic ultra-HD cinematic color portrait of a graceful ${ctx.spouseAge || 26}-year-old Indian ${ctx.spouseGender === 'female' ? 'bride woman wearing royal crimson and gold silk bridal lehenga with delicate kundan jewelry' : 'groom man wearing royal ivory and gold embroidered sherwani'}, warm gentle smile, expressive kind eyes, soft golden-hour palace bokeh lighting, 85mm DSLR photography, sharp focus, natural Indian skin tone`;
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const resp = await fetch(`${base}/api/home-room-image`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: promptEn, promptEn, roomName: 'Soulmate Royal Portrait', style: 'Photorealistic Royal Indian', seed: Math.floor(Math.random() * 999999) })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data && data.imageDataUrl && img) {
+            img.src = data.imageDataUrl;
+            img.classList.remove('hidden');
+            if (ph) ph.classList.add('hidden');
+            if (saveBtn) saveBtn.classList.remove('hidden');
+            window._lastSoulmateColorDataUrl = data.imageDataUrl;
+            if (btn) { btn.disabled = false; btn.textContent = '🔄 नया HD लुक बनाएं'; }
+            return;
+          }
+          throw new Error(data?.message || 'Image generation busy');
+        } catch (e) {
+          if (ph) ph.innerHTML = `<div class="text-2xl">⚠️</div><p class="text-xs text-amber-200 mt-1">सर्वर व्यस्त है — कृपया एक बार फिर क्लिक करें।</p>`;
+          if (btn) { btn.disabled = false; btn.textContent = '✨ फिर से HD बनाएं'; }
+        }
+      };
+
+      window.downloadSoulmateColorImg = function () {
+        const dataUrl = window._lastSoulmateColorDataUrl;
+        if (!dataUrl) return;
+        const fileName = 'MAHAJYOTISH_Soulmate_HD_Portrait.png';
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          const b64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+          window.AndroidPdfBridge.saveBase64File(b64, fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('📸 HD पोर्ट्रेट फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      window.drawCoupleCompatibilityCard = function (ctx) {
+        const canvas = el('mjCoupleCardCanvas');
+        if (!canvas || !ctx) return;
+        const c = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+
+        // Royal deep purple-gold gradient background
+        const bg = c.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#2a0845');
+        bg.addColorStop(0.5, '#17072c');
+        bg.addColorStop(1, '#3b0a2a');
+        c.fillStyle = bg;
+        c.fillRect(0, 0, W, H);
+
+        // Decorative double gold border
+        c.strokeStyle = '#fbbf24';
+        c.lineWidth = 6;
+        c.strokeRect(24, 24, W - 48, H - 48);
+        c.strokeStyle = 'rgba(244, 114, 182, 0.55)';
+        c.lineWidth = 2;
+        c.strokeRect(38, 38, W - 76, H - 76);
+
+        // Header
+        c.textAlign = 'center';
+        c.fillStyle = '#fde68a';
+        c.font = 'bold 24px sans-serif';
+        c.fillText('✦ MAHAJYOTISH • SOULMATE CARD ✦', W / 2, 92);
+
+        c.fillStyle = '#f9a8d4';
+        c.font = 'bold 38px sans-serif';
+        c.fillText(`${ctx.name || 'You'}  ❤  Soulmate`, W / 2, 162);
+
+        // Harmony Circle
+        c.beginPath();
+        c.arc(W / 2, 295, 86, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(251, 191, 36, 0.14)';
+        c.fill();
+        c.lineWidth = 5;
+        c.strokeStyle = '#f59e0b';
+        c.stroke();
+
+        const harmony = Math.min(98, Math.max(78, 72 + (ctx.loveChance || 60) % 25));
+        c.fillStyle = '#fde047';
+        c.font = 'bold 54px sans-serif';
+        c.fillText(`${harmony}%`, W / 2, 308);
+        c.fillStyle = '#f5d0fe';
+        c.font = 'bold 18px sans-serif';
+        c.fillText('DESTINY HARMONY', W / 2, 342);
+
+        // Info cards
+        const rows = [
+          ['💍 विवाह का प्रबल योग', `${ctx.estYears || '2026 – 2028'} (${ctx.bestMonths || 'शुभ माह'})`],
+          ['🔤 पार्टनर के लकी अक्षर', String(ctx.initials || 'A, S, R, P').slice(0, 34)],
+          ['💞 विवाह प्रकार', (ctx.loveChance >= 55 ? `लव / लव-कम-अरेंज (${ctx.loveChance}%)` : `शुभ अरेंज मैरिज (${100 - (ctx.loveChance || 45)}%)`)],
+          ['🧭 जीवनसाथी की दिशा', `${ctx.dirHint || 'उत्तर-पूर्व'} • सप्तम भाव: ${ctx.seventhSign || ''}`]
+        ];
+        let y = 430;
+        rows.forEach(([k, v]) => {
+          c.fillStyle = 'rgba(255,255,255,0.08)';
+          c.fillRect(68, y, W - 136, 86);
+          c.strokeStyle = 'rgba(251,191,36,0.35)';
+          c.lineWidth = 1.5;
+          c.strokeRect(68, y, W - 136, 86);
+          c.fillStyle = '#fcd34d';
+          c.font = 'bold 20px sans-serif';
+          c.fillText(k, W / 2, y + 32);
+          c.fillStyle = '#ffffff';
+          c.font = 'bold 24px sans-serif';
+          c.fillText(v, W / 2, y + 66);
+          y += 102;
+        });
+
+        c.fillStyle = '#e9d5ff';
+        c.font = 'bold 18px sans-serif';
+        c.fillText('MAHAJYOTISH – By Mahaindustries • +91 7500343487', W / 2, H - 52);
+      };
+
+      window.downloadCoupleCompatibilityCard = function () {
+        const canvas = el('mjCoupleCardCanvas');
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL('image/png');
+        const fileName = 'MAHAJYOTISH_Couple_Compatibility_Card.png';
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(dataUrl.split(',')[1], fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('💌 कपल कार्ड फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      // -------------------------------------------------------------------------
+      // 4. TRIVENI 3-IN-1 VIP MASTER DESTINY REPORT (Palm + Face + Kundli + Num)
+      // -------------------------------------------------------------------------
+      window.renderTriveniMasterContent = function () {
+        const body = el('triveniPdfBody');
+        if (!body) return;
+        const palm = state.currentReport || null;
+        const face = (typeof faceState !== 'undefined' && faceState.report) ? faceState.report : null;
+        const kundli = window._lastKundliSummary || null;
+        const num = window._lastNumerologyContext || null;
+        const mar = window._lastMarriageContext || null;
+        const todayStr = new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        const badge = (ok) => ok
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ जुड़ा हुआ</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">स्कैन बाकी</span>';
+
+        body.innerHTML = `
+          <div class="text-center border-b border-amber-400/35 pb-4 space-y-1">
+            <div class="text-xs font-bold text-amber-300 tracking-widest">ॐ श्री गणेशाय नमः • MAHAJYOTISH VIP MASTER EDITION</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-amber-200">👑 त्रिवेणी महा-रिपोर्ट (संपूर्ण जीवन विश्लेषण)</h2>
+            <p class="text-[11px] text-purple-200/80">दिनांक: ${todayStr} • MAHAJYOTISH – By Mahaindustries (Pro. Ankit Sharma • +91 7500343487)</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- 1. Palm -->
+            <div class="p-4 rounded-2xl bg-black/45 border border-amber-400/35 space-y-2">
+              <div class="flex items-center justify-between"><strong class="text-amber-300">✋ 1. हस्तरेखा विश्लेषण (Palm)</strong>${badge(!!palm)}</div>
+              ${palm ? `
+                <p class="text-xs text-purple-100/90">${escapeHtml(palm.overall_summary || '')}</p>
+                <div class="text-[11px] text-cyan-200"><strong>करियर:</strong> ${escapeHtml(String(palm.career || '').slice(0, 180))}</div>
+                <div class="text-[11px] text-emerald-300"><strong>शुभ रंग / दिन:</strong> ${escapeHtml(palm.lucky_color || 'पीला/सुनहरा')} • ${escapeHtml(palm.lucky_day || 'गुरुवार')}</div>
+              ` : `<p class="text-xs text-purple-300/80">अभी हथेली स्कैन नहीं की गई है। डैशबोर्ड से 'हस्तरेखा स्कैन' पूरा करते ही यह सेक्शन अपने आप भर जाएगा।</p>`}
+            </div>
+
+            <!-- 2. Face -->
+            <div class="p-4 rounded-2xl bg-black/45 border border-cyan-400/35 space-y-2">
+              <div class="flex items-center justify-between"><strong class="text-cyan-300">😊 2. सामुद्रिक चेहरा विश्लेषण (Face)</strong>${badge(!!face)}</div>
+              ${face ? `
+                <p class="text-xs text-purple-100/90">${escapeHtml(face.overall_nature || face.summary || '')}</p>
+                <div class="text-[11px] text-amber-200"><strong>सुधार व आकर्षण सलाह:</strong> ${escapeHtml(String(face.improvement_advice || '').slice(0, 180))}</div>
+              ` : `<p class="text-xs text-purple-300/80">अभी चेहरा विश्लेषण नहीं किया गया है। 'चेहरा पढ़ें' सेक्शन से फोटो अपलोड करें।</p>`}
+            </div>
+
+            <!-- 3. Kundli -->
+            <div class="p-4 rounded-2xl bg-black/45 border border-purple-400/35 space-y-2">
+              <div class="flex items-center justify-between"><strong class="text-purple-200">🪐 3. वैदिक जन्म कुंडली (Kundli)</strong>${badge(!!kundli)}</div>
+              ${kundli ? `
+                <div class="text-xs text-purple-100/90"><strong>लग्न:</strong> ${escapeHtml(kundli.lagna || '')} • <strong>चंद्र राशि:</strong> ${escapeHtml(kundli.moon || '')}</div>
+                <div class="text-[11px] text-amber-200"><strong>वर्तमान महादशा:</strong> ${escapeHtml(kundli.activeDasha || '')}</div>
+              ` : `<p class="text-xs text-purple-300/80">अभी जन्म कुंडली नहीं बनाई गई है। 'वैदिक कुंडली' सेक्शन में जन्म विवरण भरें।</p>`}
+            </div>
+
+            <!-- 4. Numerology & Marriage -->
+            <div class="p-4 rounded-2xl bg-black/45 border border-pink-400/35 space-y-2">
+              <div class="flex items-center justify-between"><strong class="text-pink-300">🔢 4. अंकशास्त्र व विवाह योग</strong>${badge(!!(num || mar))}</div>
+              ${num ? `<div class="text-xs text-purple-100/90"><strong>नाम:</strong> ${escapeHtml(num.name)} • मूलांक <strong>${num.mulank}</strong> • भाग्यांक <strong>${num.bhagyank}</strong> • नामांक <strong>${num.nameRoot}</strong></div>` : ''}
+              ${mar ? `<div class="text-[11px] text-pink-200"><strong>विवाह योग:</strong> ${escapeHtml(mar.estYears)} • दिशा: ${escapeHtml(mar.dirHint)} • लकी अक्षर: ${escapeHtml(mar.initials)}</div>` : ''}
+              ${(!num && !mar) ? `<p class="text-xs text-purple-300/80">नेम करेक्शन या विवाह भविष्यवाणी पूरा करें ताकि आपके लकी अंक और शादी के योग यहां जुड़ सकें।</p>` : ''}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 to-purple-500/15 border border-amber-400/40 space-y-1.5">
+            <div class="font-bold text-amber-300">🪔 एकीकृत त्रिवेणी महा-उपाय (Master Remedy)</div>
+            <p class="text-xs text-purple-100/90">प्रातः सूर्य को अर्घ्य दें, गुरुवार को केसर/हल्दी का तिलक लगाएं, अपने हस्ताक्षर 45° ऊपर की ओर स्पष्ट बनाएं और ईशान कोण (उत्तर-पूर्व) को सदैव स्वच्छ रखें। यह संयुक्त अभ्यास भाग्य, स्वास्थ्य और आर्थिक समृद्धि तीनों को संतुलित करता है।</p>
+          </div>
+        `;
+      };
+
+      window.openTriveniMasterModal = function () {
+        window.renderTriveniMasterContent();
+        const modal = el('triveniMasterModal');
+        if (modal) modal.classList.remove('hidden');
+      };
+
+      window.downloadTriveniMasterPdf = function () {
+        if (typeof generateAndShowPdfModal === 'function') {
+          generateAndShowPdfModal('triveniPdfBody', 'MAHAJYOTISH_Triveni_VIP_Master_Report');
+        } else {
+          window.print();
+        }
+      };
+
+      window.speakTriveniSummary = function () {
+        const txt = el('triveniPdfBody')?.innerText || 'आपकी त्रिवेणी महा-रिपोर्ट तैयार है।';
+        if (typeof speakVoiceAnswer === 'function') speakVoiceAnswer(txt.slice(0, 900));
+        else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt.slice(0, 900));
+          u.lang = 'hi-IN';
+          window.speechSynthesis.speak(u);
+        }
+      };
+
+      // -------------------------------------------------------------------------
+      // 5. LIVE FOLLOW-UP AI PANDIT CHAT (Palm / Marriage / Numerology)
+      // -------------------------------------------------------------------------
+      window.askReportFollowup = async function (ctxType, presetQuestion) {
+        const map = {
+          palm: { input: 'palmFollowupInput', box: 'palmFollowupMessages' },
+          marriage: { input: 'marriageFollowupInput', box: 'marriageFollowupMessages' },
+          numerology: { input: 'numFollowupInput', box: 'numFollowupMessages' }
+        };
+        const cfg = map[ctxType];
+        if (!cfg) return;
+        const inp = el(cfg.input);
+        const box = el(cfg.box);
+        const q = (presetQuestion || inp?.value || '').trim();
+        if (!q || !box) return;
+        if (inp && !presetQuestion) inp.value = '';
+
+        box.innerHTML += `<div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-100 text-right"><strong>आप:</strong> ${escapeHtml(q)}</div>`;
+        const loadId = 'fuLoad_' + Date.now();
+        box.innerHTML += `<div id="${loadId}" class="p-2.5 rounded-xl bg-purple-950/60 border border-purple-400/30 text-purple-200 animate-pulse">🕉️ पंडित जी आपकी रिपोर्ट देखकर उत्तर लिख रहे हैं...</div>`;
+        box.scrollTop = box.scrollHeight;
+
+        const ctxPayload = {
+          section: ctxType,
+          palmSummary: state.currentReport ? {
+            overall: state.currentReport.overall_summary,
+            career: state.currentReport.career,
+            love: state.currentReport.love,
+            wealth: state.currentReport.wealth,
+            lucky_color: state.currentReport.lucky_color
+          } : null,
+          marriageSummary: window._lastMarriageContext || null,
+          numerologySummary: window._lastNumerologyContext || null,
+          kundli: window._lastKundliSummary || null
+        };
+
+        let answer = '';
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const res = await fetch(`${base}/api/ai-guru`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: q, context: ctxPayload, language: state.lang || 'hi' })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j && j.answer) answer = j.answer;
+          }
+        } catch (_) {}
+
+        if (!answer) {
+          if (ctxType === 'palm' && state.currentReport && typeof buildLocalReportGroundedAnswer === 'function') {
+            answer = buildLocalReportGroundedAnswer(q, state.currentReport);
+          } else if (ctxType === 'marriage' && window._lastMarriageContext) {
+            const m = window._lastMarriageContext;
+            answer = `आपकी सप्तम भाव (${m.seventhSign}) गणना के अनुसार विवाह का प्रबल समय ${m.estYears} (${m.bestMonths}) है। जीवनसाथी के संभावित अक्षर ${m.initials} और दिशा ${m.dirHint} है। उपाय: ${m.remedy}`;
+          } else if (ctxType === 'numerology' && window._lastNumerologyContext) {
+            const n = window._lastNumerologyContext;
+            answer = `आपके मूलांक ${n.mulank} और भाग्यांक ${n.bhagyank} के अनुसार ऊपर सुझाई गई #1 लकी स्पेलिंग और 45° ऊपर जाता सिग्नेचर सबसे शुभ परिणाम देगा।`;
+          } else {
+            answer = 'आपकी रिपोर्ट के अनुसार धैर्य, नियमित सूर्य अर्घ्य और शुभ अंक/रंग के प्रयोग से शीघ्र सकारात्मक प्रगति के योग बन रहे हैं।';
+          }
+        }
+
+        const loader = el(loadId);
+        if (loader) loader.remove();
+        box.innerHTML += `<div class="p-3 rounded-xl bg-purple-950/75 border border-cyan-400/35 text-purple-50 leading-relaxed"><div class="text-[10px] font-bold text-emerald-300 mb-1">🕉️ MAHAJYOTISH पंडित जी</div><div>${escapeHtml(answer)}</div></div>`;
+        box.scrollTop = box.scrollHeight;
       };
 
       function init() {
