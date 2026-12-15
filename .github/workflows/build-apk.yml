@@ -302,28 +302,39 @@ jobs:
                                           ContentValues values = new ContentValues();
                                           values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
                                           values.put(MediaStore.Downloads.MIME_TYPE, mime);
-                                          values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                                          values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/MAHAJYOTISH");
+                                          values.put(MediaStore.Downloads.IS_PENDING, 1);
                                           savedUri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
                                           if (savedUri != null) {
                                               try (OutputStream os = getContentResolver().openOutputStream(savedUri)) {
-                                                  if (os != null) os.write(bytes);
+                                                  if (os != null) {
+                                                      os.write(bytes);
+                                                      os.flush();
+                                                  }
                                               }
+                                              ContentValues doneVals = new ContentValues();
+                                              doneVals.put(MediaStore.Downloads.IS_PENDING, 0);
+                                              getContentResolver().update(savedUri, doneVals, null, null);
                                           }
                                       } else {
-                                          File dlDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                                          File dlDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "MAHAJYOTISH");
                                           if (!dlDir.exists()) dlDir.mkdirs();
                                           File outFile = new File(dlDir, safeName);
                                           try (FileOutputStream fos = new FileOutputStream(outFile)) {
                                               fos.write(bytes);
+                                              fos.flush();
                                           }
+                                          savedUri = Uri.fromFile(outFile);
                                       }
-                                      Toast.makeText(MainActivity.this, "✅ Downloads में सेव हो गई: " + safeName, Toast.LENGTH_LONG).show();
+                                      Toast.makeText(MainActivity.this, "✅ Downloads/MAHAJYOTISH में सेव हो गई: " + safeName, Toast.LENGTH_LONG).show();
                                       if (savedUri != null) {
                                           try {
                                               Intent openIntent = new Intent(Intent.ACTION_VIEW);
                                               openIntent.setDataAndType(savedUri, mime);
                                               openIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                                              startActivity(openIntent);
+                                              Intent chooser = Intent.createChooser(openIntent, "रिपोर्ट खोलें (Open PDF)");
+                                              chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                              startActivity(chooser);
                                           } catch (Exception ignored) {}
                                       }
                                   } catch (Exception e) {
