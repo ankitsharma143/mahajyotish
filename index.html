@@ -306,6 +306,8 @@
           <button type="button" onclick="window.openMjRewardsModal && window.openMjRewardsModal()" class="btn-outline-gold px-3 py-1.5 rounded-xl text-[11px] font-bold">🎁 +25 फ्री कॉइन्स</button>
           <button type="button" onclick="window.openTriveniMasterModal && window.openTriveniMasterModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-black shadow-lg">👑 त्रिवेणी 3-in-1 VIP रिपोर्ट</button>
           <button type="button" onclick="window.openMjVoiceCallModal && window.openMjVoiceCallModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 text-black shadow-lg">🎙️ लाइव वॉइस पंडित जी</button>
+          <button type="button" onclick="window.openDailyStatusCardModal && window.openDailyStatusCardModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-pink-400 to-amber-300 text-black shadow-lg">📲 आज का लकी स्टेटस कार्ड</button>
+          <button type="button" onclick="window.openPanditBookingModal && window.openPanditBookingModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-violet-400 to-fuchsia-400 text-black shadow-lg">💼 पर्सनल कॉल बुक करें</button>
         </div>
       </div>
       <!-- Colorful Hero Banner -->
@@ -748,6 +750,8 @@
         <div id="kundliPredictionGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
         <div id="kundliDeepReadCard" class="gold-card rounded-2xl p-5 space-y-3.5"></div>
         <div id="kundliDoshaNivaranCard" class="gold-card rounded-2xl p-5 space-y-3 border border-emerald-400/35"></div>
+        <!-- LAL KITAB PRO: Sadesati / Kaalsarp / Pitra Dosha + 12-Month Varshaphal Matrix -->
+        <div id="kundliLalKitabProCard" class="space-y-4"></div>
 
         <div class="rounded-2xl p-4 bg-black/50 border border-amber-400/20 text-xs text-purple-200/75">
           <strong>ज्योतिषीय नोट:</strong> यह कुंडली वास्तविक खगोलीय सूत्रों (लहिड़ी अयनांश, स्थानीय नक्षत्र समय और विंशोत्तरी महादशा गणना) पर आधारित है। अति-सूक्ष्म आर्क-सेकंड स्तर के पंचांग मिलान या महत्वपूर्ण जीवन निर्णयों के लिए योग्य ज्योतिषाचार्य से परामर्श भी ले सकते हैं।
@@ -903,6 +907,40 @@
         <div id="faceOverallCard" class="gold-card rounded-2xl p-5 space-y-2"></div>
         <div id="faceOrgansGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         <div id="faceAdviceCard" class="gold-card-subtle rounded-2xl p-5 space-y-2 text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- FACE READING PRO: Interactive Til (Mole) Shastra + Shareable Face Aura Card PNG -->
+      <div id="faceMoleAuraProCard" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 gold-card rounded-2xl p-5 border border-amber-400/45 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-300">⚫ सामुद्रिक तिल शास्त्र (Mole Fortune &amp; Wealth Meaning)</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200">Samudrika Pro</span>
+          </div>
+          <p class="text-xs text-purple-200/85">अपने चेहरे या शरीर पर मौजूद तिल का स्थान चुनें — जानें धन, विवाह, विदेश और राजयोग का गुप्त संकेत:</p>
+          <div class="flex flex-wrap gap-1.5 text-[11px]" id="mjMoleLocationBtns">
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('forehead_right')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">माथा (दायां)</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('between_brows')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">भौंहों के बीच</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('nose')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">नाक पर</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('cheek_right')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">दायां गाल</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('lips')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">होंठ के पास</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('chin')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">ठोड़ी (Chin)</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('palm_center')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">हथेली के बीच</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('neck')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">गर्दन पर</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('shoulder')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">कंधे पर</button>
+            <button type="button" onclick="window.showMoleMeaning && window.showMoleMeaning('foot')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-amber-400/35 text-amber-100 font-semibold">पैर के तलवे</button>
+          </div>
+          <div id="mjMoleMeaningBox" class="p-3.5 rounded-xl bg-black/55 border border-amber-400/35 text-xs text-purple-100 leading-relaxed">
+            किसी भी अंग पर क्लिक करें और सामुद्रिक तिल शास्त्र का सटीक रहस्य जानें।
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 gold-card rounded-2xl p-5 border border-cyan-400/45 space-y-3 text-center">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-cyan-200">✨ Face Aura Score Card</h3>
+            <button type="button" onclick="window.downloadFaceAuraCardPng && window.downloadFaceAuraCardPng()" class="px-3 py-1 rounded-xl text-[11px] font-extrabold bg-gradient-to-r from-cyan-400 to-amber-300 text-black">📥 कार्ड PNG</button>
+          </div>
+          <canvas id="mjFaceAuraCanvas" width="640" height="520" class="w-full max-w-[290px] mx-auto rounded-2xl border border-cyan-400/50 shadow-xl"></canvas>
+        </div>
       </div>
     </section>
 
@@ -1344,6 +1382,40 @@
         </div>
       </div>
 
+      <!-- INTERACTIVE DIGITAL MANDIR & LIVE AARTI PUJA ROOM -->
+      <div id="digitalMandirProCard" class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-amber-400/55 bg-gradient-to-b from-[#2c0d1e] via-[#1a0826] to-[#0a0414] space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="mystic-title text-lg sm:text-xl font-extrabold text-amber-300">🪔 इंटरैक्टिव डिजिटल मंदिर व लाइव आरती थाली</h3>
+            <p class="text-xs text-purple-200/85">अपने इष्ट देव चुनें — लाइव आरती घुमाएं, शंख व मंदिर घंटी बजाएं और पुष्प वर्षा कर सुबह का दिव्य दर्शन करें।</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" onclick="window.selectMandirDeity && window.selectMandirDeity('ganesh')" class="px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400/45 text-amber-200 font-bold">🐘 श्री गणेश</button>
+            <button type="button" onclick="window.selectMandirDeity && window.selectMandirDeity('shiv')" class="px-2.5 py-1 rounded-xl bg-cyan-400/15 border border-cyan-400/40 text-cyan-200 font-bold">🔱 महादेव</button>
+            <button type="button" onclick="window.selectMandirDeity && window.selectMandirDeity('hanuman')" class="px-2.5 py-1 rounded-xl bg-orange-400/20 border border-orange-400/45 text-orange-200 font-bold">🚩 बजरंगबली</button>
+            <button type="button" onclick="window.selectMandirDeity && window.selectMandirDeity('lakshmi')" class="px-2.5 py-1 rounded-xl bg-pink-400/20 border border-pink-400/45 text-pink-200 font-bold">🪷 माँ लक्ष्मी</button>
+            <button type="button" onclick="window.selectMandirDeity && window.selectMandirDeity('shyam')" class="px-2.5 py-1 rounded-xl bg-yellow-400/20 border border-yellow-400/45 text-yellow-200 font-bold">🦚 खाटू श्याम</button>
+          </div>
+        </div>
+
+        <div id="mjMandirStage" class="relative h-72 sm:h-80 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-b from-amber-950/60 via-[#1f0a2e] to-black overflow-hidden flex flex-col items-center justify-center">
+          <div id="mjFlowerLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+          <div class="text-center space-y-1 z-10">
+            <div id="mjDeityEmoji" class="text-7xl drop-shadow-[0_0_25px_rgba(251,191,36,0.75)]">🐘</div>
+            <div id="mjDeityTitle" class="text-lg font-extrabold text-amber-200">श्री सिद्धिविनायक गणेश जी</div>
+            <div id="mjDeityMantra" class="text-xs text-amber-300/90 font-semibold">ॐ गं गणपतये नमः</div>
+          </div>
+          <!-- Orbiting Aarti Thali -->
+          <div id="mjAartiThali" class="absolute w-16 h-16 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-orange-600 border-2 border-yellow-200 shadow-[0_0_25px_rgba(251,191,36,0.9)] flex items-center justify-center text-3xl z-20 transition-transform" style="bottom:18px;">🪔</div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" onclick="window.toggleLiveAartiSpin && window.toggleLiveAartiSpin()" id="mjAartiSpinBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-black shadow-lg">🪔 लाइव आरती घुमाएं</button>
+          <button type="button" onclick="window.playTempleBellSound && window.playTempleBellSound()" class="btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-bold">🔔 घंटी बजाएं</button>
+          <button type="button" onclick="window.playShankhSound && window.playShankhSound()" class="btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-bold">🐚 शंखनाद करें</button>
+          <button type="button" onclick="window.showerTempleFlowers && window.showerTempleFlowers()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-pink-500/25 hover:bg-pink-500/40 text-pink-100 border border-pink-400/45">🌸 पुष्प वर्षा</button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 14: GEMSTONE & RUDRAKSHA CALCULATOR ==================== -->
@@ -1562,6 +1634,88 @@
           </div>
         </div>
         <div id="mindAuraResultBox" class="hidden p-4 rounded-2xl bg-black/45 border border-amber-400/35 space-y-2 text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- ==================== ADVANCED MIND READER PRO SUITE ==================== -->
+      <div id="mindProAdvancedWrap" class="space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Mode 4: Magic Crystal Ball Symbol Mind Reader (9-Multiple Illusion) -->
+          <div class="lg:col-span-7 gold-card rounded-2xl p-5 border border-fuchsia-400/45 bg-gradient-to-br from-fuchsia-950/35 via-purple-950/40 to-black/65 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="mystic-title text-base sm:text-lg font-extrabold text-fuchsia-200">🔮 4. जादुई क्रिस्टल बॉल सिंबल माइंड रीडर (100% सटीक)</h3>
+                <p class="text-[11px] text-purple-200/85"><strong>स्टेप 1:</strong> मन में 10 से 99 के बीच कोई भी 2-अंक की संख्या सोचें (जैसे 47)। <strong>स्टेप 2:</strong> उसके दोनों अंकों को जोड़कर मूल संख्या से घटाएं (जैसे 4+7=11 → 47-11=36)। <strong>स्टेप 3:</strong> नीचे उस उत्तर के सामने बना सिंबल मन में याद करें और क्रिस्टल बॉल दबाएं!</p>
+              </div>
+              <button type="button" onclick="window.initMagicSymbolGrid && window.initMagicSymbolGrid()" class="btn-outline-gold px-3 py-1 rounded-xl text-[11px] font-bold">🔀 नए सिंबल</button>
+            </div>
+
+            <div id="mjMagicSymbolGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 max-h-56 overflow-y-auto p-2 rounded-xl bg-black/55 border border-fuchsia-400/30 text-center text-xs"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <button type="button" onclick="window.revealMagicCrystalSymbol && window.revealMagicCrystalSymbol()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-fuchsia-400 via-purple-400 to-amber-300 text-black shadow-lg">🔮 क्रिस्टल बॉल: मेरा सिंबल पढ़ें!</button>
+              <div id="mjCrystalRevealBox" class="hidden flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500/20 to-fuchsia-500/20 border border-amber-300/60">
+                <span id="mjCrystalRevealIcon" class="text-4xl animate-bounce">✨</span>
+                <div class="text-left">
+                  <div class="text-[10px] font-bold text-amber-300">आपके मन का सिंबल यही था!</div>
+                  <div id="mjCrystalRevealName" class="text-xs font-extrabold text-white"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 5: Secret A-Z Person Letter Mind Reader -->
+          <div class="lg:col-span-5 gold-card rounded-2xl p-5 border border-cyan-400/45 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="mystic-title text-base sm:text-lg font-extrabold text-cyan-200">🔤 5. गुप्त व्यक्ति का पहला अक्षर रीडर (A–Z)</h3>
+              <button type="button" onclick="window.resetLetterMindReader && window.resetLetterMindReader()" class="btn-outline-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">↺ नया</button>
+            </div>
+            <p class="text-[11px] text-purple-200/85">अपने मन में किसी खास व्यक्ति (क्रश, पार्टनर या दोस्त) के नाम का <strong>पहला अंग्रेजी अक्षर (A से Z)</strong> सोचें — 5 कार्ड में हम वह अक्षर बता देंगे!</p>
+            <div id="mjLetterCardBox" class="p-3.5 rounded-2xl bg-black/55 border border-cyan-400/30 space-y-3">
+              <div class="flex items-center justify-between text-[11px]">
+                <span id="mjLetterStepBadge" class="font-bold text-amber-300">कार्ड 1 / 5</span>
+                <span class="text-cyan-200">क्या आपका अक्षर इसमें है?</span>
+              </div>
+              <div id="mjLetterGrid" class="grid grid-cols-5 gap-1.5 text-center text-sm font-extrabold text-amber-100"></div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="window.answerLetterMindReader && window.answerLetterMindReader(true)" class="btn-gold py-2 rounded-xl text-xs font-bold">✓ हाँ, इसमें है</button>
+                <button type="button" onclick="window.answerLetterMindReader && window.answerLetterMindReader(false)" class="btn-outline-gold py-2 rounded-xl text-xs font-bold">✕ नहीं है</button>
+              </div>
+            </div>
+            <div id="mjLetterResultBox" class="hidden p-4 rounded-2xl bg-gradient-to-br from-cyan-950/60 to-purple-950/60 border border-cyan-300/60 text-center space-y-2">
+              <div class="text-[10px] font-bold text-cyan-300 uppercase">✦ गुप्त अक्षर पहचान लिया गया ✦</div>
+              <div id="mjLetterGuessedChar" class="text-5xl font-extrabold text-amber-300">A</div>
+              <p id="mjLetterGuessedVibe" class="text-xs text-purple-100 leading-relaxed"></p>
+              <button type="button" onclick="window.resetLetterMindReader && window.resetLetterMindReader()" class="btn-gold px-4 py-1.5 rounded-xl text-xs font-bold">↺ फिर से खेलें</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 6: 3-Second Biometric Thumb Aura & Telepathy Wish Scanner -->
+        <div class="gold-card rounded-2xl p-5 border border-amber-400/45 bg-gradient-to-r from-indigo-950/50 via-purple-950/45 to-amber-950/35 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 text-center space-y-3">
+            <h3 class="mystic-title text-base sm:text-lg font-extrabold text-amber-300">⚡ 6. लाइव ऑरा व इच्छापूर्ति टेलिपैथी स्कैनर</h3>
+            <p class="text-[11px] text-purple-200/85">मन में अपनी सबसे बड़ी इच्छा सोचें और नीचे स्कैनर पैड को <strong>3 सेकंड तक दबाकर रखें</strong> (Hold):</p>
+            <button id="mjAuraHoldPad" type="button"
+              onmousedown="window.startAuraScanHold && window.startAuraScanHold()"
+              onmouseup="window.cancelAuraScanHold && window.cancelAuraScanHold()"
+              onmouseleave="window.cancelAuraScanHold && window.cancelAuraScanHold()"
+              ontouchstart="event.preventDefault(); window.startAuraScanHold && window.startAuraScanHold()"
+              ontouchend="window.cancelAuraScanHold && window.cancelAuraScanHold()"
+              class="w-36 h-36 mx-auto rounded-full border-4 border-cyan-300/80 bg-gradient-to-br from-cyan-500/25 via-purple-900/70 to-amber-500/20 shadow-[0_0_35px_rgba(34,211,238,0.4)] flex flex-col items-center justify-center select-none active:scale-95 transition">
+              <span class="text-4xl">🖐️</span>
+              <span id="mjAuraHoldLabel" class="text-[11px] font-extrabold text-amber-200 mt-1">3s दबाकर रखें</span>
+            </button>
+            <div class="w-48 mx-auto h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="mjAuraHoldBar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-300 to-emerald-400 transition-all duration-100" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <div id="mjAuraScanOutput" class="p-4 rounded-2xl bg-black/50 border border-amber-400/30 text-xs sm:text-sm text-purple-100/90 space-y-2">
+              <div class="font-bold text-amber-200">✨ ऑरा स्कैनर तैयार है</div>
+              <p class="text-xs text-purple-200/80">स्कैन पूरा होते ही आपका लाइव ऑरा रंग, ऊर्जा आवृत्ति (Hz), अवचेतन इच्छापूर्ति प्रतिशत और तुरंत सफलता का वैदिक संकेत दिखेगा।</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2217,9 +2371,60 @@
         </div>
       </div>
 
+      <!-- NEXT-LEVEL INTERACTIVE TAROT STUDIO (Spread Modes + Tap-to-Pick Face-Down 3D Deck) -->
+      <div id="tarotInteractiveDeckBox" class="gold-card rounded-2xl p-5 border border-amber-400/45 bg-gradient-to-br from-violet-950/50 via-indigo-950/45 to-black/65 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-300">✨ नेक्स्ट-लेवल इंटरैक्टिव टैरो डेक (ख़ुद अपने हाथ से कार्ड चुनें)</h3>
+            <p class="text-[11px] text-purple-200/85">स्प्रेड चुनें, डेक शफल करें और नीचे उल्टे रखे दिव्य कार्ड्स पर क्लिक कर उन्हें 3D फ्लिप करें (22 पूर्ण मेजर आर्काना • सीधा व उल्टा दोनों फल)।</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" data-spread="yesno" onclick="window.setTarotSpreadMode && window.setTarotSpreadMode('yesno')" class="mjTarotSpreadBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-violet-400/35">⚡ 1-Card हाँ/नहीं</button>
+            <button type="button" data-spread="three" onclick="window.setTarotSpreadMode && window.setTarotSpreadMode('three')" class="mjTarotSpreadBtn px-3 py-1.5 rounded-xl font-bold bg-amber-400 text-black border border-amber-300">🔮 3-Card भूत-वर्तमान-भविष्य</button>
+            <button type="button" data-spread="five" onclick="window.setTarotSpreadMode && window.setTarotSpreadMode('five')" class="mjTarotSpreadBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-violet-400/35">👑 5-Card डीप लव/करियर</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
+          <span id="mjTarotPickStatus" class="font-bold text-cyan-300">👇 नीचे से 3 कार्ड चुनें (0 / 3 चुने गए)</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="window.shuffleInteractiveTarotDeck && window.shuffleInteractiveTarotDeck()" class="btn-outline-gold px-3 py-1.5 rounded-xl text-xs font-bold">🔀 डेक शफल करें</button>
+            <button type="button" onclick="window.autoPickTarotCards && window.autoPickTarotCards()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-500/30 hover:bg-violet-500/50 text-violet-100 border border-violet-300/40">⚡ ऑटो चुनें</button>
+          </div>
+        </div>
+
+        <div id="mjTarotFaceDownDeck" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-11 gap-2"></div>
+      </div>
+
       <div id="tarotResultWrap" class="hidden space-y-5">
+        <div id="tarotYesNoBanner" class="hidden gold-card rounded-2xl p-4 border border-emerald-400/50 text-center space-y-1"></div>
         <div id="tarotCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         <div id="tarotAiSummaryBox" class="gold-card rounded-2xl p-5 space-y-3 border border-violet-400/40"></div>
+
+        <!-- Action Bar: Voice + Shareable Tarot PNG Card -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="window.speakTarotProReading && window.speakTarotProReading()" class="btn-outline-gold px-4 py-2 rounded-xl text-xs font-bold">🔊 टैरो फलादेश सुनें</button>
+          <button type="button" onclick="window.downloadTarotShareCardPng && window.downloadTarotShareCardPng()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 text-black shadow-lg">📥 टैरो स्टेटस कार्ड डाउनलोड (PNG)</button>
+        </div>
+        <canvas id="mjTarotShareCanvas" width="760" height="920" class="hidden"></canvas>
+
+        <!-- Live Follow-up AI Tarot Pandit Chat -->
+        <div id="tarotFollowupChat" class="gold-card rounded-2xl p-4 sm:p-5 border border-violet-400/45 bg-gradient-to-br from-violet-950/40 via-purple-950/35 to-black/60 space-y-3 no-print">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="text-sm sm:text-base font-bold text-violet-200">🙏 टैरो कार्ड्स पर अगला सवाल पूछें (Live AI Tarot Reader)</h4>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/25 text-violet-200 border border-violet-400/35">Card-Grounded AI</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.askTarotFollowup && window.askTarotFollowup('इन कार्ड्स के अनुसार अगले 30 दिनों में मुझे क्या करना चाहिए?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-violet-500/25 border border-violet-400/35 text-violet-200">📅 अगले 30 दिन की सलाह?</button>
+            <button type="button" onclick="window.askTarotFollowup && window.askTarotFollowup('क्या इन कार्ड्स में कोई छिपी चेतावनी या सावधानी है?')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200">⚠️ छिपी चेतावनी?</button>
+            <button type="button" onclick="window.askTarotFollowup && window.askTarotFollowup('मेरे प्रेम और धन के लिए इन कार्ड्स का सबसे शुभ उपाय बताएं।')" class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-pink-500/25 border border-pink-400/35 text-pink-200">✨ प्रेम व धन उपाय?</button>
+          </div>
+          <div id="tarotFollowupMessages" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
+          <div class="flex gap-2">
+            <input id="tarotFollowupInput" type="text" placeholder="निकले हुए टैरो कार्ड्स से जुड़ा कोई भी सवाल पूछें..." class="flex-1 rounded-xl bg-black/55 border border-violet-400/35 px-3 py-2 text-xs text-white" onkeydown="if(event.key==='Enter'){window.askTarotFollowup && window.askTarotFollowup();}" />
+            <button type="button" onclick="window.askTarotFollowup && window.askTarotFollowup()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-400 to-amber-300 text-black shrink-0">पूछें ➔</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3135,6 +3340,76 @@
       <div class="flex gap-2">
         <input id="mjVoiceFallbackInput" type="text" placeholder="माइक न चले तो यहां लिखकर भेजें..." class="flex-1 rounded-xl bg-black/60 border border-amber-400/35 px-3 py-2 text-xs text-white" onkeydown="if(event.key==='Enter'){window.sendMjVoiceTextFallback && window.sendMjVoiceTextFallback();}" />
         <button type="button" onclick="window.sendMjVoiceTextFallback && window.sendMjVoiceTextFallback()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-black">भेजें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DAILY VIRAL WHATSAPP STATUS CARD MODAL ==================== -->
+  <div id="mjDailyStatusModal" class="hidden fixed inset-0 z-[97] bg-black/88 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-2xl mx-auto gold-card rounded-3xl border-2 border-pink-400/60 bg-gradient-to-b from-[#230938] via-[#130624] to-[#080312] p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-pink-400/30 pb-3">
+        <div>
+          <div class="text-[10px] font-bold text-pink-300 uppercase">📲 Daily Viral Status Generator</div>
+          <h3 class="text-lg font-extrabold text-amber-200">आज का लकी WhatsApp / Instagram स्टेटस कार्ड</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('mjDailyStatusModal').classList.add('hidden')" class="px-3 py-1 rounded-xl bg-white/10 text-xs font-bold text-white">✕ बंद</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <input id="mjStatusNameInput" type="text" placeholder="आपका नाम लिखें..." class="rounded-xl bg-black/60 border border-amber-400/35 px-3 py-2 text-white" />
+        <select id="mjStatusRashiSel" class="rounded-xl bg-black/70 border border-amber-400/35 px-3 py-2 text-amber-100 font-bold">
+          <option value="0">मेष (Aries)</option><option value="1">वृषभ (Taurus)</option><option value="2">मिथुन (Gemini)</option>
+          <option value="3">कर्क (Cancer)</option><option value="4">सिंह (Leo)</option><option value="5">कन्या (Virgo)</option>
+          <option value="6">तुला (Libra)</option><option value="7">वृश्चिक (Scorpio)</option><option value="8">धनु (Sagittarius)</option>
+          <option value="9">मकर (Capricorn)</option><option value="10">कुंभ (Aquarius)</option><option value="11">मीन (Pisces)</option>
+        </select>
+        <button type="button" onclick="window.drawDailyViralStatusCard && window.drawDailyViralStatusCard()" class="px-4 py-2 rounded-xl font-extrabold bg-gradient-to-r from-amber-300 to-pink-400 text-black">✨ कार्ड बनाएं</button>
+      </div>
+      <div class="flex justify-center">
+        <canvas id="mjDailyStatusCanvas" width="720" height="1080" class="w-full max-w-[270px] rounded-2xl border border-amber-400/50 shadow-2xl"></canvas>
+      </div>
+      <div class="flex justify-center gap-2">
+        <button type="button" onclick="window.downloadDailyStatusPng && window.downloadDailyStatusPng()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 text-black shadow-lg">📥 स्टेटस कार्ड डाउनलोड (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PERSONAL PANDIT CONSULTATION & SLOT BOOKING MODAL ==================== -->
+  <div id="mjPanditBookingModal" class="hidden fixed inset-0 z-[97] bg-black/88 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-lg mx-auto gold-card rounded-3xl border-2 border-amber-400/65 bg-gradient-to-b from-[#1f0b33] via-[#120622] to-[#080312] p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-400/30 pb-3">
+        <div>
+          <div class="text-[10px] font-bold text-amber-300 uppercase">💼 MAHAJYOTISH VIP Consultation</div>
+          <h3 class="text-lg font-extrabold text-amber-200">पर्सनल ज्योतिषाचार्य कॉल व रिपोर्ट बुकिंग</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('mjPanditBookingModal').classList.add('hidden')" class="px-3 py-1 rounded-xl bg-white/10 text-xs font-bold text-white">✕ बंद</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block text-amber-200 font-semibold mb-1">पैकेज चुनें (Package)</label>
+          <select id="mjBookPkg" class="w-full rounded-xl bg-black/70 border border-amber-400/40 px-3 py-2.5 text-white font-bold">
+            <option value="₹299 – 1 अर्जेंट सवाल (WhatsApp वॉयस उत्तर)">⚡ ₹299 – 1 अर्जेंट सवाल (WhatsApp वॉयस उत्तर)</option>
+            <option value="₹499 – 20 मिनट पर्सनल कॉल + PDF रिपोर्ट" selected>🌟 ₹499 – 20 मिनट पर्सनल कॉल + PDF रिपोर्ट</option>
+            <option value="₹1299 – VIP संपूर्ण कुंडली + हस्तरेखा + वास्तु महा-पैक">👑 ₹1299 – VIP कुंडली + हस्तरेखा + वास्तु महा-पैक</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="mjBookName" type="text" placeholder="आपका पूरा नाम *" class="rounded-xl bg-black/60 border border-amber-400/35 px-3 py-2 text-white" />
+          <input id="mjBookDob" type="text" placeholder="जन्मतिथि व समय (जैसे 15/08/1996 10:30 AM)" class="rounded-xl bg-black/60 border border-amber-400/35 px-3 py-2 text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="mjBookDate" type="date" class="rounded-xl bg-black/60 border border-amber-400/35 px-3 py-2 text-white" />
+          <select id="mjBookSlot" class="rounded-xl bg-black/70 border border-amber-400/35 px-3 py-2 text-white">
+            <option value="सुबह 10:00 – 12:00">🌅 सुबह 10:00 – 12:00</option>
+            <option value="दोपहर 02:00 – 05:00">☀️ दोपहर 02:00 – 05:00</option>
+            <option value="शाम 06:00 – 09:00">🌙 शाम 06:00 – 09:00</option>
+          </select>
+        </div>
+        <textarea id="mjBookQuestion" rows="2" placeholder="आपकी मुख्य समस्या या प्रश्न (विवाह, करियर, बिज़नेस, वास्तु, स्वास्थ्य)..." class="w-full rounded-xl bg-black/60 border border-amber-400/35 px-3 py-2 text-white"></textarea>
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/35 text-[11px] text-amber-100 space-y-1">
+          <div><strong>UPI ID:</strong> <span class="text-amber-300 font-bold">7500343487@ybl</span> (Pro. Ankit Sharma • Mahaindustries)</div>
+          <input id="mjBookUtr" type="text" placeholder="UPI UTR / ट्रांज़ैक्शन नंबर (वैकल्पिक — पेमेंट के बाद भरें)" class="w-full rounded-lg bg-black/60 border border-amber-400/30 px-2.5 py-1.5 text-white text-[11px] mt-1" />
+        </div>
+        <button type="button" onclick="window.submitPanditWhatsAppBooking && window.submitPanditWhatsAppBooking()" class="w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-400 via-green-400 to-amber-300 text-black shadow-lg">📲 WhatsApp पर बुकिंग कन्फर्म करें (+91 7500343487)</button>
       </div>
     </div>
   </div>
@@ -7376,6 +7651,7 @@
         }
         window._lastKundliSummary = { name: nameVal, dob: dobVal, time: timeVal, lagna: RASHIS_HI[lagnaIdx], lagnaDeg: formatDegMin(lagnaLon), moon: RASHIS_HI[moonP.rIdx], nakshatra: NAKSHATRAS_HI[moonP.nakIdx], pada: moonP.pada, birthDashaBalance, activeDasha: `${activeDasha.lord} (${activeDasha.startDate} to ${activeDasha.endDate})`, activeAntardasha: activeAntardasha ? `${activeAntardasha.lord} (${activeAntardasha.from} to ${activeAntardasha.to})` : '', activePratyantardasha: activePratyantardasha ? `${activePratyantardasha.lord} (${activePratyantardasha.from} to ${activePratyantardasha.to})` : '', pastDashas: dashas.filter(d => d.status === 'past').map(d => `${d.lord} (${d.startDate}-${d.endDate})`), futureDashas: dashas.filter(d => d.status === 'future').slice(0, 3).map(d => `${d.lord} (${d.startDate}-${d.endDate})`), isManglik, hasGajakesari, hasBudhaditya, hasKaalSarp, hasPitraDosha, shaniStatus, houses12: houseLords12, planets: enriched.map(p => ({ planet: p.hi, rashi: RASHIS_HI[p.rIdx], deg: formatDegMin(p.lon), nakshatra: NAKSHATRAS_HI[p.nakIdx] + ' P' + p.pada, house: p.house, dignity: p.dignity, retro: p.retro, combust: p.combust })) };
         fetchAiKundliDeepReading(window._lastKundliSummary);
+        if (typeof window.renderKundliLalKitabPro === 'function') window.renderKundliLalKitabPro(window._lastKundliSummary);
 
         el('kundliDashaGrid').innerHTML = dashas
           .map(
@@ -10836,6 +11112,7 @@
           renderPanchangCalendar();
         } else if (currentActiveScreen === 'face') {
           el('faceView').classList.remove('hidden');
+          if (typeof window.drawFaceAuraCard === 'function') window.drawFaceAuraCard();
         } else if (currentActiveScreen === 'milan') {
           el('milanView').classList.remove('hidden');
         } else if (currentActiveScreen === 'vastu') {
@@ -10868,10 +11145,12 @@
           el('naamkaranView').classList.remove('hidden');
         } else if (currentActiveScreen === 'mind') {
           el('mindView').classList.remove('hidden');
+          if (typeof window.initMindReaderProSuite === 'function') window.initMindReaderProSuite();
         } else if (currentActiveScreen === 'marriage') {
           el('marriageView').classList.remove('hidden');
         } else if (currentActiveScreen === 'tarot') {
           el('tarotView').classList.remove('hidden');
+          if (typeof window.initTarotProStudio === 'function') window.initTarotProStudio();
         } else if (currentActiveScreen === 'vastumap') {
           el('vastuMapView').classList.remove('hidden');
         } else if (currentActiveScreen === 'homedesign') {
@@ -15444,6 +15723,839 @@
           if (st) st.textContent = 'आवाज़ स्पष्ट नहीं मिली — फिर से माइक दबाएं या नीचे लिखें।';
         };
         rec.start();
+      };
+
+
+      // =========================================================================
+      // MIND READER ADVANCED PRO (Modes 4, 5, 6) + TAROT NEXT-LEVEL PRO (22 Major Arcana)
+      // =========================================================================
+
+      // --- MIND READER MODE 4: MAGIC CRYSTAL BALL SYMBOL READER (9-MULTIPLE ILLUSION) ---
+      const MJ_MAGIC_SYMBOLS = [
+        { icon: '🕉️', name: 'दिव्य ॐ (Om)' }, { icon: '🔱', name: 'त्रिशूल (Trishul)' },
+        { icon: '🪷', name: 'कमल (Lotus)' }, { icon: '☀️', name: 'सूर्य देव (Sun)' },
+        { icon: '🌙', name: 'चंद्रमा (Moon)' }, { icon: '👑', name: 'राजमुकुट (Crown)' },
+        { icon: '💎', name: 'हीरा (Diamond)' }, { icon: '🦚', name: 'मोरपंख (Peacock)' },
+        { icon: '🐚', name: 'शंख (Conch)' }, { icon: '🔥', name: 'अग्नि (Agni)' },
+        { icon: '⭐', name: 'ध्रुव तारा (Star)' }, { icon: '🪔', name: 'दीपक (Diya)' },
+        { icon: '🐘', name: 'गजराज (Elephant)' }, { icon: '🦋', name: 'तितली (Butterfly)' },
+        { icon: '🧿', name: 'नज़र रक्षा (Evil Eye)' }, { icon: '⚖️', name: 'तुला (Balance)' }
+      ];
+      let mjCurrentMagicTarget = MJ_MAGIC_SYMBOLS[0];
+
+      window.initMagicSymbolGrid = function () {
+        const grid = el('mjMagicSymbolGrid');
+        if (!grid) return;
+        mjCurrentMagicTarget = MJ_MAGIC_SYMBOLS[Math.floor(Math.random() * MJ_MAGIC_SYMBOLS.length)];
+        const revBox = el('mjCrystalRevealBox');
+        if (revBox) revBox.classList.add('hidden');
+
+        let cells = '';
+        for (let n = 0; n <= 99; n++) {
+          const isTarget = (n > 0 && n <= 81 && n % 9 === 0);
+          const sym = isTarget ? mjCurrentMagicTarget : MJ_MAGIC_SYMBOLS[Math.floor(Math.random() * MJ_MAGIC_SYMBOLS.length)];
+          cells += `<div class="p-1.5 rounded-lg bg-white/5 border border-purple-400/20 flex items-center justify-between px-2"><span class="text-[10px] text-purple-300 font-bold">${n}</span><span class="text-base">${sym.icon}</span></div>`;
+        }
+        grid.innerHTML = cells;
+      };
+
+      window.revealMagicCrystalSymbol = function () {
+        const box = el('mjCrystalRevealBox');
+        const ic = el('mjCrystalRevealIcon');
+        const nm = el('mjCrystalRevealName');
+        if (!box || !ic || !nm) return;
+        ic.textContent = mjCurrentMagicTarget.icon;
+        nm.textContent = mjCurrentMagicTarget.name;
+        box.classList.remove('hidden');
+        if (typeof speakVoiceAnswer === 'function') {
+          speakVoiceAnswer(`आपके मन में सोचा हुआ जादुई सिंबल ${mjCurrentMagicTarget.name} है!`);
+        }
+      };
+
+      // --- MIND READER MODE 5: SECRET A-Z LETTER MIND READER (5-BIT BINARY) ---
+      const mjLetterState = { bit: 0, total: 0 };
+      const LETTER_VIBES_HI = [
+        'नेतृत्व व मजबूत इच्छाशक्ति वाले व्यक्ति — आपका रिश्ता सम्मान और विश्वास पर टिका है।',
+        'सौम्य, भावुक और भरोसेमंद स्वभाव — दिल से आपकी परवाह करते हैं।',
+        'बुद्धिमान, बातूनी और क्रिएटिव — इनके साथ आपकी बातचीत हमेशा खास रहती है।',
+        'मेहनती, प्रैक्टिकल और स्थायी सोच — जीवन में मजबूती और सुरक्षा देते हैं।',
+        'आकर्षक, तेज़ दिमाग और घूमने-फिरने के शौकीन — आपके जीवन में नई ऊर्जा लाते हैं।'
+      ];
+
+      function renderLetterMindCard() {
+        const grid = el('mjLetterGrid');
+        const badge = el('mjLetterStepBadge');
+        if (!grid || !badge) return;
+        const mask = 1 << mjLetterState.bit;
+        badge.textContent = `कार्ड ${mjLetterState.bit + 1} / 5`;
+        const letters = [];
+        for (let i = 1; i <= 26; i++) {
+          if (i & mask) letters.push(String.fromCharCode(64 + i));
+        }
+        grid.innerHTML = letters.map((ch) => `<div class="py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-400/35">${ch}</div>`).join('');
+      }
+
+      window.resetLetterMindReader = function () {
+        mjLetterState.bit = 0;
+        mjLetterState.total = 0;
+        el('mjLetterCardBox')?.classList.remove('hidden');
+        el('mjLetterResultBox')?.classList.add('hidden');
+        renderLetterMindCard();
+      };
+
+      window.answerLetterMindReader = function (isYes) {
+        if (isYes) mjLetterState.total += (1 << mjLetterState.bit);
+        mjLetterState.bit += 1;
+        if (mjLetterState.bit >= 5) {
+          el('mjLetterCardBox')?.classList.add('hidden');
+          el('mjLetterResultBox')?.classList.remove('hidden');
+          const num = mjLetterState.total;
+          const charEl = el('mjLetterGuessedChar');
+          const vibeEl = el('mjLetterGuessedVibe');
+          if (num >= 1 && num <= 26) {
+            const letter = String.fromCharCode(64 + num);
+            if (charEl) charEl.textContent = letter;
+            if (vibeEl) vibeEl.textContent = `आपने मन में अक्षर "${letter}" सोचा था! ${LETTER_VIBES_HI[num % LETTER_VIBES_HI.length]}`;
+            if (typeof speakVoiceAnswer === 'function') speakVoiceAnswer(`आपने अपने मन में अक्षर ${letter} सोचा था!`);
+          } else {
+            if (charEl) charEl.textContent = '?';
+            if (vibeEl) vibeEl.textContent = 'लगता है किसी कार्ड में गलती से गलत बटन दब गया — एक बार फिर से कोशिश करें!';
+          }
+          return;
+        }
+        renderLetterMindCard();
+      };
+
+      // --- MIND READER MODE 6: 3-SECOND BIOMETRIC THUMB AURA & TELEPATHY SCANNER ---
+      let mjAuraTimer = null;
+      let mjAuraProgress = 0;
+
+      window.startAuraScanHold = function () {
+        if (mjAuraTimer) clearInterval(mjAuraTimer);
+        mjAuraProgress = 0;
+        const bar = el('mjAuraHoldBar');
+        const lbl = el('mjAuraHoldLabel');
+        if (lbl) lbl.textContent = 'स्कैन हो रहा है...';
+        mjAuraTimer = setInterval(() => {
+          mjAuraProgress += 5;
+          if (bar) bar.style.width = `${Math.min(100, mjAuraProgress)}%`;
+          if (mjAuraProgress >= 100) {
+            clearInterval(mjAuraTimer);
+            mjAuraTimer = null;
+            if (lbl) lbl.textContent = '✓ स्कैन पूर्ण!';
+            finishAuraTelepathyScan();
+          }
+        }, 140);
+      };
+
+      window.cancelAuraScanHold = function () {
+        if (mjAuraTimer && mjAuraProgress < 100) {
+          clearInterval(mjAuraTimer);
+          mjAuraTimer = null;
+          const bar = el('mjAuraHoldBar');
+          const lbl = el('mjAuraHoldLabel');
+          if (bar) bar.style.width = '0%';
+          if (lbl) lbl.textContent = 'पूरा 3s दबाएं';
+        }
+      };
+
+      function finishAuraTelepathyScan() {
+        const out = el('mjAuraScanOutput');
+        if (!out) return;
+        const seed = Date.now() % 5;
+        const AURAS = [
+          { color: 'सुनहरा दिव्य ऑरा (Golden Aura)', hz: '528 Hz (सफलता व समृद्धि)', wish: 92, msg: 'आपकी अवचेतन ऊर्जा अत्यंत प्रबल है। जिस इच्छा को सोचकर आपने स्कैन किया है, उसके अगले 21–45 दिनों में साकार होने के प्रबल संकेत हैं।', tip: 'सुबह 5 मिनट सूर्य की रोशनी में खड़े होकर अपनी इच्छा सकारात्मक वाक्य में दोहराएं।' },
+          { color: 'नील-इंडीगो ऑरा (Indigo Intuition)', hz: '639 Hz (गहरा अंतर्ज्ञान)', wish: 87, msg: 'आपका मन अभी किसी महत्वपूर्ण निर्णय के करीब है। आपके अंदर का पहला विचार ही बिल्कुल सही दिशा दिखा रहा है।', tip: 'आज रात सोने से पहले 3 गहरी सांस लेकर मन शांत करें — उत्तर स्पष्ट दिखेगा।' },
+          { color: 'पन्ना हरा ऑरा (Emerald Healing)', hz: '432 Hz (धन व स्वास्थ्य संतुलन)', wish: 89, msg: 'आर्थिक और भावनात्मक रूप से नया सुकून व स्थिरता आपके जीवन में प्रवेश कर रही है। रुके हुए काम में गति आएगी।', tip: 'बुधवार को हरी वस्तु या पौधे के पास बैठकर 11 बार ॐ का उच्चारण करें।' },
+          { color: 'बैंगनी आध्यात्मिक ऑरा (Violet Crown)', hz: '741 Hz (उच्च चेतना)', wish: 84, msg: 'अचानक कोई शुभ समाचार या प्रभावशाली व्यक्ति का सहयोग मिलने वाला है। धैर्य बनाए रखें, समय आपके पक्ष में बदल रहा है।', tip: 'ईशान कोण में घी का दीपक जलाकर अपने इष्ट का धन्यवाद करें।' },
+          { color: 'गुलाबी प्रेम ऑरा (Rose Harmony)', hz: '528 Hz (प्रेम व आकर्षण)', wish: 90, msg: 'रिश्तों, प्रेम और पारिवारिक सम्मान में मधुरता बढ़ने वाली है। आपका आकर्षण और सकारात्मक प्रभाव लोगों को जोड़ेगा।', tip: 'शुक्रवार को मीठी वस्तु का दान या परिवार संग मधुर समय बिताएं।' }
+        ];
+        const a = AURAS[seed];
+        out.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="font-extrabold text-amber-300 text-sm">⚡ ${a.color}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">इच्छापूर्ति योग: ${a.wish}%</span>
+          </div>
+          <div class="text-[11px] text-cyan-200 font-semibold">ऊर्जा आवृत्ति: ${a.hz}</div>
+          <p class="text-xs text-purple-100/95 leading-relaxed">${a.msg}</p>
+          <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/35 text-[11px] text-amber-200"><strong>🪔 तुरंत ऊर्जा उपाय:</strong> ${a.tip}</div>
+        `;
+      }
+
+      window.initMindReaderProSuite = function () {
+        if (el('mjMagicSymbolGrid') && !el('mjMagicSymbolGrid').innerHTML.trim()) window.initMagicSymbolGrid();
+        if (el('mjLetterGrid') && !el('mjLetterGrid').innerHTML.trim()) window.resetLetterMindReader();
+      };
+
+      // =========================================================================
+      // NEXT-LEVEL TAROT STUDIO (Full 22 Major Arcana + Upright/Reversed + 3 Spreads + PNG)
+      // =========================================================================
+      const FULL_22_MAJOR_ARCANA = [
+        { num: '0', name: 'द फूल (The Fool)', icon: '🌟', el: 'वायु', yesNo: 'हाँ (YES)', up: 'नई शुरुआत, निडर कदम और अचानक शुभ अवसर।', rev: 'जल्दबाजी या बिना सोचे जोखिम लेने से बचें।' },
+        { num: 'I', name: 'द मैजिशियन (The Magician)', icon: '🪄', el: 'बुध', yesNo: 'हाँ (YES)', up: 'इच्छाशक्ति और कौशल से लक्ष्य सिद्धि का प्रबल योग।', rev: 'अपनी क्षमता पर संदेह न करें, योजना स्पष्ट करें।' },
+        { num: 'II', name: 'द हाई प्रीस्टेस (High Priestess)', icon: '🌙', el: 'चंद्र', yesNo: 'प्रतीक्षा (WAIT)', up: 'अंतर्ज्ञान की शक्ति और छिपे सत्य का उजागर होना।', rev: 'अफवाहों पर नहीं, अपने मन की आवाज़ पर भरोसा करें।' },
+        { num: 'III', name: 'द एम्प्रेस (The Empress)', icon: '👑', el: 'शुक्र', yesNo: 'अवश्य हाँ (STRONG YES)', up: 'समृद्धि, पारिवारिक सुख, रचनात्मकता और धन वृद्धि।', rev: 'खुद की सेहत और मानसिक सुकून पर भी ध्यान दें।' },
+        { num: 'IV', name: 'द एम्परर (The Emperor)', icon: '🏛️', el: 'मंगल', yesNo: 'हाँ (YES)', up: 'स्थिरता, नेतृत्व, अनुशासन और करियर में मजबूत पकड़।', rev: 'ज़्यादा कठोरता या ज़िद से रिश्ते प्रभावित हो सकते हैं।' },
+        { num: 'V', name: 'द हायरोफैंट (The Hierophant)', icon: '🕉️', el: 'गुरु', yesNo: 'हाँ (YES)', up: 'गुरु/बड़ों का आशीर्वाद, परंपरा और विवाह/शिक्षा योग।', rev: 'पुरानी सोच छोड़कर थोड़ा नया दृष्टिकोण अपनाएं।' },
+        { num: 'VI', name: 'द लवर्स (The Lovers)', icon: '💞', el: 'शुक्र', yesNo: 'अवश्य हाँ (STRONG YES)', up: 'गहरा प्रेम, सामंजस्य और जीवन का महत्वपूर्ण चुनाव।', rev: 'रिश्ते या निर्णय में स्पष्ट संवाद की आवश्यकता है।' },
+        { num: 'VII', name: 'द चैरियट (The Chariot)', icon: '🐎', el: 'सूर्य', yesNo: 'हाँ (YES)', up: 'तेज़ प्रगति, यात्रा और चुनौतियों पर निश्चित विजय।', rev: 'दिशा भटकने से बचें और गति नियंत्रित रखें।' },
+        { num: 'VIII', name: 'स्ट्रेंथ (Strength)', icon: '🦁', el: 'अग्नि', yesNo: 'हाँ (YES)', up: 'आंतरिक धैर्य, साहस और शांत आत्मविश्वास से सफलता।', rev: 'अधीर न हों — शांत मन ही आपकी सबसे बड़ी ताकत है।' },
+        { num: 'IX', name: 'द हर्मिट (The Hermit)', icon: '🏮', el: 'शनि', yesNo: 'प्रतीक्षा (WAIT)', up: 'आत्मचिंतन, सही दिशा की खोज और आध्यात्मिक स्पष्टता।', rev: 'अकेलेपन से बाहर निकलें और अपनों से सलाह लें।' },
+        { num: 'X', name: 'व्हील ऑफ फॉर्च्यून (Wheel)', icon: '☸️', el: 'गुरु', yesNo: 'अवश्य हाँ (STRONG YES)', up: 'भाग्य चक्र का सकारात्मक मोड़ और बड़ा शुभ परिवर्तन।', rev: 'अस्थायी देरी से घबराएं नहीं, चक्र शीघ्र बदलेगा।' },
+        { num: 'XI', name: 'जस्टिस (Justice)', icon: '⚖️', el: 'तुला', yesNo: 'हाँ (YES)', up: 'न्याय, सही निर्णय और कर्मों का उचित शुभ फल।', rev: 'कागज़ी कार्यवाही और तथ्यों की दो बार जांच करें।' },
+        { num: 'XII', name: 'द हैंग्ड मैन (Hanged Man)', icon: '🔮', el: 'जल', yesNo: 'प्रतीक्षा (WAIT)', up: 'नया दृष्टिकोण अपनाने से रुकी हुई राह खुलेगी।', rev: 'अनावश्यक रुकावट अब समाप्त होने वाली है।' },
+        { num: 'XIII', name: 'ट्रांसफॉर्मेशन (Death)', icon: '🦋', el: 'वृश्चिक', yesNo: 'बदलाव (CHANGE)', up: 'पुराने अध्याय का अंत और नए बेहतर जीवन का उदय।', rev: 'बीती बातों को छोड़कर आगे बढ़ना आवश्यक है।' },
+        { num: 'XIV', name: 'टेम्परेंस (Temperance)', icon: '🏺', el: 'धनु', yesNo: 'हाँ (YES)', up: 'संतुलन, धैर्य और दो क्षेत्रों में मधुर तालमेल।', rev: 'अति से बचें — मध्यम मार्ग सफलता देगा।' },
+        { num: 'XV', name: 'द डेविल (Temptation)', icon: '⛓️', el: 'मकर', yesNo: 'सावधानी (NO)', up: 'भौतिक आकर्षण व लालच से सावधान रहने का संकेत।', rev: 'गलत आदत या बंधन से आज़ादी मिलने का शुभ समय।' },
+        { num: 'XVI', name: 'द टावर (Awakening)', icon: '⚡', el: 'मंगल', yesNo: 'सावधानी (NO)', up: 'अचानक बड़े सत्य का उजागर होना और नई नींव बनना।', rev: 'आने वाले बदलाव को शांत मन से स्वीकार करें।' },
+        { num: 'XVII', name: 'द स्टार (The Star)', icon: '✨', el: 'कुंभ', yesNo: 'अवश्य हाँ (STRONG YES)', up: 'नई आशा, मानसिक उपचार और इच्छापूर्ति का आशीर्वाद।', rev: 'विश्वास न खोएं — उम्मीद की किरण बेहद करीब है।' },
+        { num: 'XVIII', name: 'द मून (The Moon)', icon: '🌕', el: 'मीन', yesNo: 'प्रतीक्षा (WAIT)', up: 'सपनों और अंतर्ज्ञान से महत्वपूर्ण संकेत मिलेंगे।', rev: 'भ्रम और संदेह के बादल अब छंटने वाले हैं।' },
+        { num: 'XIX', name: 'द सन (The Sun)', icon: '☀️', el: 'सूर्य', yesNo: '100% हाँ (YES)', up: 'प्रचंड सफलता, मान-सम्मान, प्रसन्नता और उज्ज्वल भविष्य।', rev: 'सफलता निश्चित है, बस थोड़ी देर और धैर्य रखें।' },
+        { num: 'XX', name: 'जजमेंट (Judgement)', icon: '🎺', el: 'अग्नि', yesNo: 'हाँ (YES)', up: 'बड़ा बुलावा, प्रमोशन और जीवन का नया स्तर।', rev: 'खुद को माफ़ करें और नए अवसर को स्वीकार करें।' },
+        { num: 'XXI', name: 'द वर्ल्ड (The World)', icon: '🌍', el: 'शनि', yesNo: '100% हाँ (YES)', up: 'पूर्णता, बड़ी उपलब्धि, विदेश योग और सफल समापन।', rev: 'लक्ष्य का अंतिम 10% काम पूरा करते ही बड़ी जीत।' }
+      ];
+
+      const mjTarotState = {
+        mode: 'three', // 'yesno' (1), 'three' (3), 'five' (5)
+        deck: [],
+        pickedIndices: [],
+        lastDrawn: []
+      };
+
+      function getTarotRequiredCount() {
+        return mjTarotState.mode === 'yesno' ? 1 : (mjTarotState.mode === 'five' ? 5 : 3);
+      }
+
+      function getTarotPositionLabels() {
+        if (mjTarotState.mode === 'yesno') return ['⚡ तात्कालिक हाँ/नहीं उत्तर'];
+        if (mjTarotState.mode === 'five') return ['1. वर्तमान स्थिति', '2. छिपी बाधा', '3. प्रेम / करियर ऊर्जा', '4. शुभ सलाह', '5. अंतिम परिणाम'];
+        return ['भूतकाल (Past)', 'वर्तमान (Present)', 'भविष्य (Future)'];
+      }
+
+      window.setTarotSpreadMode = function (mode) {
+        mjTarotState.mode = mode || 'three';
+        document.querySelectorAll('.mjTarotSpreadBtn').forEach((b) => {
+          const active = b.dataset.spread === mjTarotState.mode;
+          b.className = active
+            ? 'mjTarotSpreadBtn px-3 py-1.5 rounded-xl font-bold bg-amber-400 text-black border border-amber-300'
+            : 'mjTarotSpreadBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-violet-400/35';
+        });
+        window.shuffleInteractiveTarotDeck();
+      };
+
+      window.shuffleInteractiveTarotDeck = function () {
+        mjTarotState.deck = [...FULL_22_MAJOR_ARCANA]
+          .sort(() => Math.random() - 0.5)
+          .map((c) => ({ ...c, reversed: Math.random() < 0.25 }));
+        mjTarotState.pickedIndices = [];
+        renderInteractiveTarotDeck();
+      };
+
+      function renderInteractiveTarotDeck() {
+        const box = el('mjTarotFaceDownDeck');
+        const st = el('mjTarotPickStatus');
+        const req = getTarotRequiredCount();
+        if (st) st.textContent = `👇 नीचे से ${req} कार्ड चुनें (${mjTarotState.pickedIndices.length} / ${req} चुने गए)`;
+        if (!box) return;
+        box.innerHTML = mjTarotState.deck.map((c, idx) => {
+          const pickedOrder = mjTarotState.pickedIndices.indexOf(idx);
+          const isPicked = pickedOrder !== -1;
+          return `
+            <button type="button" onclick="window.pickInteractiveTarotCard && window.pickInteractiveTarotCard(${idx})"
+              class="h-20 sm:h-24 rounded-xl border transition-all duration-300 flex flex-col items-center justify-center p-1 select-none ${isPicked
+                ? 'bg-gradient-to-b from-amber-500/35 to-violet-950 border-amber-300 scale-105 shadow-[0_0_18px_rgba(251,191,36,0.45)]'
+                : 'bg-gradient-to-b from-[#2b1055] via-[#190a36] to-[#0c051c] border-violet-400/45 hover:border-amber-300 hover:-translate-y-1'}">
+              ${isPicked
+                ? `<span class="text-xl ${c.reversed ? 'rotate-180 inline-block' : ''}">${c.icon}</span><span class="text-[9px] font-extrabold text-amber-200 mt-0.5">#${pickedOrder + 1}</span>`
+                : `<span class="text-amber-300/80 text-lg">✦</span><span class="text-[9px] text-purple-300/75 font-bold">${idx + 1}</span>`}
+            </button>
+          `;
+        }).join('');
+      }
+
+      window.pickInteractiveTarotCard = function (idx) {
+        const req = getTarotRequiredCount();
+        if (mjTarotState.pickedIndices.includes(idx) || mjTarotState.pickedIndices.length >= req) return;
+        mjTarotState.pickedIndices.push(idx);
+        renderInteractiveTarotDeck();
+        if (mjTarotState.pickedIndices.length === req) {
+          finalizeProTarotReading();
+        }
+      };
+
+      window.autoPickTarotCards = function () {
+        if (!mjTarotState.deck.length) window.shuffleInteractiveTarotDeck();
+        const req = getTarotRequiredCount();
+        mjTarotState.pickedIndices = [];
+        while (mjTarotState.pickedIndices.length < req) {
+          const r = Math.floor(Math.random() * mjTarotState.deck.length);
+          if (!mjTarotState.pickedIndices.includes(r)) mjTarotState.pickedIndices.push(r);
+        }
+        renderInteractiveTarotDeck();
+        finalizeProTarotReading();
+      };
+
+      async function finalizeProTarotReading() {
+        const topic = el('tarotTopicSelect')?.value || 'सामान्य मार्गदर्शन';
+        const question = (el('tarotQuestionInput')?.value || '').trim() || topic;
+        const labels = getTarotPositionLabels();
+        const drawn = mjTarotState.pickedIndices.map((deckIdx, i) => ({
+          pos: labels[i] || `कार्ड ${i + 1}`,
+          card: mjTarotState.deck[deckIdx]
+        }));
+        mjTarotState.lastDrawn = drawn;
+
+        el('tarotResultWrap')?.classList.remove('hidden');
+        el('printTarotPdfBtn')?.classList.remove('hidden');
+
+        // Yes/No Banner for 1-Card Mode
+        const ynBanner = el('tarotYesNoBanner');
+        if (ynBanner) {
+          if (mjTarotState.mode === 'yesno' && drawn[0]) {
+            const c = drawn[0].card;
+            const verdict = c.reversed ? '⚠️ अभी प्रतीक्षा / सावधानी (WAIT)' : `✨ ${c.yesNo}`;
+            const conf = c.reversed ? 68 : 92;
+            ynBanner.classList.remove('hidden');
+            ynBanner.innerHTML = `<div class="text-[11px] font-bold text-amber-300">⚡ 1-Card तात्कालिक टैरो उत्तर</div><div class="text-xl sm:text-2xl font-extrabold text-emerald-300">${verdict}</div><div class="text-xs text-purple-200">ऊर्जा विश्वास स्तर: ${conf}% • तत्व: ${c.el}</div>`;
+          } else {
+            ynBanner.classList.add('hidden');
+          }
+        }
+
+        const grid = el('tarotCardsGrid');
+        if (grid) {
+          grid.className = drawn.length === 1 ? 'grid grid-cols-1 max-w-md mx-auto gap-4' : (drawn.length === 5 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3' : 'grid grid-cols-1 md:grid-cols-3 gap-4');
+          grid.innerHTML = drawn.map((d) => {
+            const c = d.card;
+            const orientBadge = c.reversed
+              ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-orange-500/20 text-orange-200 border border-orange-400/40">↓ उल्टा (चेतावनी)</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">↑ सीधा (शुभ)</span>';
+            return `
+              <div class="gold-card rounded-2xl p-4 text-center space-y-2 border-2 border-amber-400/50 bg-gradient-to-b from-[#2b1055] via-[#16082e] to-black shadow-xl">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="font-bold text-amber-300">${c.num}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-violet-500/25 text-violet-200 font-bold">${d.pos}</span>
+                  <span class="text-cyan-200">${c.el}</span>
+                </div>
+                <div class="py-3 text-5xl ${c.reversed ? 'rotate-180 inline-block' : ''}">${c.icon}</div>
+                <div class="font-extrabold text-sm text-amber-200">${c.name}</div>
+                <div>${orientBadge}</div>
+                <p class="text-xs text-purple-100/90 leading-relaxed">${c.reversed ? c.rev : c.up}</p>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const sumBox = el('tarotAiSummaryBox');
+        if (sumBox) {
+          sumBox.innerHTML = `<div class="flex items-center gap-2 text-xs text-violet-200"><span class="w-4 h-4 border-2 border-violet-400/30 border-t-amber-300 rounded-full animate-spin inline-block"></span> Real AI आपके चुने हुए ${drawn.length} टैरो कार्ड्स का गहरा विश्लेषण तैयार कर रहा है...</div>`;
+          try {
+            const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+            const res = await fetch(`${base}/api/ai-jyotish`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                mode: 'tarot',
+                language: state.lang || 'hi',
+                data: {
+                  topic, question,
+                  cards: drawn.map((d) => ({
+                    position: d.pos,
+                    name: `${d.card.name} (${d.card.reversed ? 'Reversed' : 'Upright'})`,
+                    meaning: d.card.reversed ? d.card.rev : d.card.up
+                  }))
+                }
+              })
+            });
+            if (!res.ok) throw new Error('busy');
+            const ai = await res.json();
+            sumBox.innerHTML = `
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold text-amber-200">✨ Real AI टैरो महा-विश्लेषण — ${escapeHtml(topic)}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">22 Major Arcana AI</span>
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm text-purple-100/90 leading-relaxed">
+                ${ai.past_card_reading ? `<div><strong class="text-amber-300">🕰️ प्रथम ऊर्जा:</strong> ${escapeHtml(ai.past_card_reading)}</div>` : ''}
+                ${ai.present_card_reading ? `<div><strong class="text-cyan-300">🔮 वर्तमान संकेत:</strong> ${escapeHtml(ai.present_card_reading)}</div>` : ''}
+                ${ai.future_card_reading ? `<div><strong class="text-pink-300">🌟 आगामी परिणाम:</strong> ${escapeHtml(ai.future_card_reading)}</div>` : ''}
+                <div><strong class="text-emerald-300">🧭 मुख्य मार्गदर्शन:</strong> ${escapeHtml(ai.final_guidance || drawn.map((x) => x.card.reversed ? x.card.rev : x.card.up).join(' '))}</div>
+                ${ai.lucky_affirmation ? `<div class="p-3 rounded-xl bg-violet-950/50 border border-amber-400/35 text-amber-200 font-semibold text-xs">🙏 शुभ संकल्प / मंत्र: ${escapeHtml(ai.lucky_affirmation)}</div>` : ''}
+              </div>
+            `;
+          } catch (_) {
+            sumBox.innerHTML = `
+              <h3 class="text-sm font-extrabold text-amber-200">✨ टैरो रीडिंग सारांश (${escapeHtml(topic)})</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs text-purple-100/90">
+                ${drawn.map((d) => `<li><strong>${d.pos} (${d.card.name}):</strong> ${d.card.reversed ? d.card.rev : d.card.up}</li>`).join('')}
+              </ul>
+            `;
+          }
+        }
+      }
+
+      window.speakTarotProReading = function () {
+        const txt = el('tarotAiSummaryBox')?.innerText || 'आपकी टैरो रीडिंग तैयार है।';
+        if (typeof speakVoiceAnswer === 'function') speakVoiceAnswer(txt.slice(0, 900));
+        else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt.slice(0, 900));
+          u.lang = 'hi-IN'; window.speechSynthesis.speak(u);
+        }
+      };
+
+      window.downloadTarotShareCardPng = function () {
+        const canvas = el('mjTarotShareCanvas');
+        const drawn = mjTarotState.lastDrawn || [];
+        if (!canvas || !drawn.length) return;
+        const c = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const g = c.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#240b4c'); g.addColorStop(0.5, '#120526'); g.addColorStop(1, '#2c0a3a');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        c.strokeStyle = '#fbbf24'; c.lineWidth = 6; c.strokeRect(22, 22, W - 44, H - 44);
+        c.textAlign = 'center';
+        c.fillStyle = '#fde68a'; c.font = 'bold 24px sans-serif';
+        c.fillText('✦ MAHAJYOTISH • AI TAROT READING ✦', W / 2, 82);
+        c.fillStyle = '#c4b5fd'; c.font = 'bold 20px sans-serif';
+        c.fillText(String(el('tarotTopicSelect')?.value || 'दिव्य मार्गदर्शन').slice(0, 40), W / 2, 124);
+
+        let y = 180;
+        drawn.slice(0, 5).forEach((d) => {
+          c.fillStyle = 'rgba(255,255,255,0.08)';
+          c.fillRect(58, y, W - 116, 118);
+          c.strokeStyle = 'rgba(251,191,36,0.4)'; c.lineWidth = 2;
+          c.strokeRect(58, y, W - 116, 118);
+          c.fillStyle = '#fde047'; c.font = 'bold 20px sans-serif';
+          c.fillText(`${d.card.icon}  ${d.pos} — ${d.card.name}`, W / 2, y + 40);
+          c.fillStyle = '#f3e8ff'; c.font = '18px sans-serif';
+          const desc = d.card.reversed ? `↓ उल्टा: ${d.card.rev}` : `↑ सीधा: ${d.card.up}`;
+          c.fillText(desc.slice(0, 58), W / 2, y + 84);
+          y += 132;
+        });
+
+        c.fillStyle = '#fde68a'; c.font = 'bold 18px sans-serif';
+        c.fillText('MAHAJYOTISH – By Mahaindustries • +91 7500343487', W / 2, H - 46);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const fileName = 'MAHAJYOTISH_Tarot_Reading_Card.png';
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(dataUrl.split(',')[1], fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('🃏 टैरो कार्ड फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a'); a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      window.askTarotFollowup = async function (presetQ) {
+        const inp = el('tarotFollowupInput');
+        const box = el('tarotFollowupMessages');
+        const q = (presetQ || inp?.value || '').trim();
+        if (!q || !box) return;
+        if (inp && !presetQ) inp.value = '';
+
+        box.innerHTML += `<div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-100 text-right"><strong>आप:</strong> ${escapeHtml(q)}</div>`;
+        const lid = 'tf_' + Date.now();
+        box.innerHTML += `<div id="${lid}" class="p-2.5 rounded-xl bg-violet-950/60 border border-violet-400/35 text-violet-200 animate-pulse">🃏 टैरो आचार्य आपके कार्ड्स से उत्तर देख रहे हैं...</div>`;
+        box.scrollTop = box.scrollHeight;
+
+        const cardsSummary = (mjTarotState.lastDrawn || []).map((d) => `${d.pos}: ${d.card.name} (${d.card.reversed ? 'Reversed' : 'Upright'})`).join(', ');
+        let ans = '';
+        try {
+          const base = (typeof getActiveBackendUrl === 'function' ? getActiveBackendUrl() : window.location.origin).replace(/\/+$/, '');
+          const res = await fetch(`${base}/api/ai-guru`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              question: `मेरी टैरो रीडिंग में ये कार्ड निकले हैं (${cardsSummary})। मेरा सवाल: ${q}`,
+              context: { section: 'tarot', cards: cardsSummary },
+              language: 'hi'
+            })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            if (j && j.answer) ans = j.answer;
+          }
+        } catch (_) {}
+
+        if (!ans) {
+          ans = `आपके निकले कार्ड्स (${cardsSummary || 'मेजर आर्काना'}) स्पष्ट संकेत दे रहे हैं कि अगले 30 दिनों में धैर्य और सही संवाद से बड़ा लाभ मिलेगा। जल्दबाजी से बचें और सकारात्मक संकल्प के साथ आगे बढ़ें।`;
+        }
+        el(lid)?.remove();
+        box.innerHTML += `<div class="p-3 rounded-xl bg-violet-950/75 border border-amber-400/35 text-purple-50 leading-relaxed"><div class="text-[10px] font-bold text-amber-300 mb-1">🃏 MAHAJYOTISH टैरो आचार्य</div><div>${escapeHtml(ans)}</div></div>`;
+        box.scrollTop = box.scrollHeight;
+      };
+
+      window.initTarotProStudio = function () {
+        if (!mjTarotState.deck.length) window.shuffleInteractiveTarotDeck();
+      };
+
+
+      // =========================================================================
+      // COMMERCIAL & VIRAL PRO 5-FEATURE ENGINE:
+      // 1. Lal Kitab Pro + Sadesati/Kaalsarp/Pitra Dosha + 12-Month Varshaphal
+      // 2. Samudrika Mole (Til) Shastra + Face Aura Score Card PNG
+      // 3. Interactive Digital Mandir (Live Aarti Spin + WebAudio Bell & Shankh + Flowers)
+      // 4. Daily Viral WhatsApp Status Card Generator PNG
+      // 5. Personal Pandit Consultation Slot Booking -> Auto WhatsApp CRM
+      // =========================================================================
+
+      // 1. LAL KITAB PRO + 12-MONTH VARSHAPHAL MATRIX
+      window.renderKundliLalKitabPro = function (k) {
+        const box = el('kundliLalKitabProCard');
+        if (!box || !k) return;
+        const seed = String(k.name || 'MJ').split('').reduce((a, c) => a + c.charCodeAt(0), 0) + (k.dob ? k.dob.length * 7 : 13);
+        const monthsHi = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
+        const curM = new Date().getMonth();
+        const yearNow = new Date().getFullYear();
+
+        const rows12 = Array.from({ length: 12 }, (_, i) => {
+          const mIdx = (curM + i) % 12;
+          const yr = yearNow + Math.floor((curM + i) / 12);
+          const sc = 64 + ((seed + i * 19) % 33);
+          const tag = sc >= 86 ? '🌟 स्वर्णिम माह' : (sc >= 74 ? '✅ शुभ प्रगति' : '⚖️ संतुलित');
+          const barCls = sc >= 86 ? 'from-emerald-400 to-amber-300' : (sc >= 74 ? 'from-cyan-400 to-amber-300' : 'from-purple-400 to-pink-400');
+          return `
+            <div class="p-2.5 rounded-xl bg-black/50 border border-amber-400/25 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span class="text-amber-200">${monthsHi[mIdx]} ${yr}</span>
+                <span class="text-emerald-300">${sc}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r ${barCls} rounded-full" style="width:${sc}%"></div></div>
+              <div class="text-[10px] text-purple-200/85">${tag}</div>
+            </div>
+          `;
+        }).join('');
+
+        const dBadge = (active, yesTxt, noTxt) => active
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/25 text-amber-200 border border-amber-400/50">⚠️ ${yesTxt}</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ ${noTxt}</span>`;
+
+        box.innerHTML = `
+          <div class="gold-card rounded-2xl p-5 border border-amber-400/45 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-amber-300">🪐 लाल किताब प्रो: साढ़ेसाती, कालसर्प व पितृ दोष महा-चेकर</h4>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-200 border border-red-400/40">Lal Kitab Verified</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-black/50 border border-purple-400/30 space-y-1.5">
+                <div class="font-bold text-amber-200">शनि साढ़ेसाती / ढैय्या</div>
+                <div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200">${escapeHtml(k.shaniStatus || 'सामान्य गोचर')}</span></div>
+                <p class="text-[11px] text-purple-200/85">शनिवार को पीपल के नीचे सरसों के तेल का दीपक जलाएं।</p>
+              </div>
+              <div class="p-3 rounded-xl bg-black/50 border border-purple-400/30 space-y-1.5">
+                <div class="font-bold text-amber-200">कालसर्प दोष</div>
+                <div>${dBadge(k.hasKaalSarp, 'संकेत मौजूद', 'दोष मुक्त')}</div>
+                <p class="text-[11px] text-purple-200/85">सोमवार को शिवलिंग पर जल व चांदी का नाग-नागिन अर्पित करें।</p>
+              </div>
+              <div class="p-3 rounded-xl bg-black/50 border border-purple-400/30 space-y-1.5">
+                <div class="font-bold text-amber-200">पितृ दोष</div>
+                <div>${dBadge(k.hasPitraDosha, 'शांति आवश्यक', 'पितृ कृपा शुभ')}</div>
+                <p class="text-[11px] text-purple-200/85">अमावस्या पर जरूरतमंद को भोजन व जल दान करें।</p>
+              </div>
+              <div class="p-3 rounded-xl bg-black/50 border border-purple-400/30 space-y-1.5">
+                <div class="font-bold text-amber-200">मांगलिक स्थिति</div>
+                <div>${dBadge(k.isManglik, 'मांगलिक योग', 'गैर-मांगलिक')}</div>
+                <p class="text-[11px] text-purple-200/85">मंगलवार को हनुमान चालीसा पाठ व गुड़-चने का प्रसाद बांटें।</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-gradient-to-r from-red-950/40 via-amber-950/35 to-black/60 border border-amber-400/35 text-xs text-amber-100 space-y-1">
+              <strong class="text-amber-300">📕 विशेष लाल किताब टोटके (${escapeHtml(k.lagna)} लग्न / ${escapeHtml(k.moon)} राशि):</strong>
+              <div>1. तांबे के लोटे से उगते सूर्य को जल दें और घर के ईशान कोण में जल भरकर रखें।</div>
+              <div>2. बुधवार को पक्षियों को हरा साबुत मूंग या बाजरा डालें — व्यापार और वाणी में चमत्कारी लाभ होगा।</div>
+              <div>3. अपने पर्स में हमेशा एक चौकोर चांदी का टुकड़ा या केसर की पुड़िया रखें।</div>
+            </div>
+          </div>
+
+          <div class="gold-card rounded-2xl p-5 border border-cyan-400/40 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-cyan-200">📈 आगामी 12 महीनों का वर्षफल ग्राफ (धन • करियर • सुख)</h4>
+              <span class="text-[10px] text-amber-200 font-bold">महादशा: ${escapeHtml(k.activeDasha || '')}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">${rows12}</div>
+          </div>
+        `;
+      };
+
+      // 2. SAMUDRIKA MOLE (TIL) SHASTRA + FACE AURA CARD PNG
+      const MOLE_SHASTRA_DB = {
+        forehead_right: { title: 'माथे का दायां भाग (Right Forehead)', luck: '95% राजयोग', text: 'अत्यंत शुभ धन व मान-सम्मान का प्रतीक! ऐसे व्यक्ति स्वयं के बल पर प्रसिद्धि, संपत्ति और उच्च पद प्राप्त करते हैं।' },
+        between_brows: { title: 'दोनों भौंहों के बीच (Third Eye)', luck: '92% आध्यात्म व नेतृत्व', text: 'तेज़ बुद्धि, प्रबल अंतर्ज्ञान और दीर्घायु का सूचक। जीवन में अचानक बड़े अवसर और विदेश यात्रा के योग बनते हैं।' },
+        nose: { title: 'नाक पर तिल (Nose Mole)', luck: '88% यात्रा व आकर्षण', text: 'व्यक्ति स्वाभिमानी, आकर्षक और लक्ष्य के प्रति समर्पित होता है। 28 वर्ष की उम्र के बाद आर्थिक उछाल आता है।' },
+        cheek_right: { title: 'दायां गाल (Right Cheek)', luck: '91% संवेदनशील व धनी', text: 'प्रेमपूर्ण और निष्ठावान जीवनसाथी मिलता है। पारिवारिक जीवन सुखी और आर्थिक रूप से संपन्न रहता है।' },
+        lips: { title: 'होंठ के पास (Near Lips)', luck: '89% मधुर वाणी व लक्ज़री', text: 'वाणी में गजब का आकर्षण होता है। कला, मीडिया, व्यापार और सुख-सुविधाओं का भरपूर आनंद मिलता है।' },
+        chin: { title: 'ठोड़ी पर तिल (Chin Mole)', luck: '90% स्थायी संपत्ति', text: 'जीवन में कभी धन की कमी नहीं होती। यात्रा और समाज में प्रतिष्ठा के साथ शांत व संतुलित स्वभाव मिलता है।' },
+        palm_center: { title: 'हथेली के बीच (Center of Palm)', luck: '98% महा-धनी योग', text: 'सामुद्रिक शास्त्र में सबसे दुर्लभ और भाग्यशाली चिह्न! मुट्ठी बंद करने पर तिल अंदर आए तो अपार धन-संपत्ति का योग बनता है।' },
+        neck: { title: 'गर्दन पर तिल (Neck Mole)', luck: '86% कला व आराम', text: 'व्यक्ति मधुर स्वभाव, धैर्यवान और जीवन में आरामदायक सुख-सुविधाएं अर्जित करने वाला होता है।' },
+        shoulder: { title: 'कंधे पर तिल (Shoulder Mole)', luck: '87% साहस व जिम्मेदारी', text: 'निडर, जिम्मेदार और कठिन परिस्थितियों में भी परिवार व करियर को ऊंचाई पर ले जाने वाला व्यक्तित्व।' },
+        foot: { title: 'पैर के तलवे (Sole of Foot)', luck: '93% विदेश व भ्रमण योग', text: 'देश-विदेश की अनेक यात्राओं, वाहन सुख और जीवन में निरंतर प्रगति का शुभ संकेत देता है।' }
+      };
+
+      window.showMoleMeaning = function (key) {
+        const d = MOLE_SHASTRA_DB[key];
+        const box = el('mjMoleMeaningBox');
+        if (!d || !box) return;
+        box.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+            <strong class="text-amber-300">⚫ ${d.title}</strong>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">${d.luck}</span>
+          </div>
+          <p class="text-purple-100/95">${d.text}</p>
+        `;
+      };
+
+      window.drawFaceAuraCard = function () {
+        const canvas = el('mjFaceAuraCanvas');
+        if (!canvas) return;
+        const c = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const g = c.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#090414');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        c.strokeStyle = '#38bdf8'; c.lineWidth = 5; c.strokeRect(16, 16, W - 32, H - 32);
+        c.textAlign = 'center';
+        c.fillStyle = '#fde68a'; c.font = 'bold 22px sans-serif';
+        c.fillText('✦ MAHAJYOTISH • FACE AURA SCORE ✦', W / 2, 64);
+
+        const metrics = [
+          ['माथा (भाग्य व बुद्धि)', 91, '#fbbf24'],
+          ['आंखें (आकर्षण व सत्य)', 89, '#38bdf8'],
+          ['नाक (धन व स्वाभिमान)', 87, '#34d399'],
+          ['होंठ (वाणी व प्रेम)', 92, '#f472b6'],
+          ['ठोड़ी (स्थायित्व व सुख)', 88, '#c084fc']
+        ];
+        let y = 122;
+        metrics.forEach(([label, pct, col]) => {
+          c.textAlign = 'left';
+          c.fillStyle = '#f3e8ff'; c.font = 'bold 18px sans-serif';
+          c.fillText(label, 52, y);
+          c.textAlign = 'right';
+          c.fillStyle = col; c.fillText(`${pct}%`, W - 52, y);
+          c.fillStyle = 'rgba(255,255,255,0.12)';
+          c.fillRect(52, y + 10, W - 104, 14);
+          c.fillStyle = col;
+          c.fillRect(52, y + 10, ((W - 104) * pct) / 100, 14);
+          y += 62;
+        });
+        c.textAlign = 'center';
+        c.fillStyle = '#fde047'; c.font = 'bold 20px sans-serif';
+        c.fillText('👑 ROYAL CHARISMA AURA • 90% OVERALL', W / 2, H - 62);
+        c.fillStyle = '#cbd5e1'; c.font = 'bold 14px sans-serif';
+        c.fillText('MAHAJYOTISH – By Mahaindustries • +91 7500343487', W / 2, H - 30);
+      };
+
+      window.downloadFaceAuraCardPng = function () {
+        window.drawFaceAuraCard();
+        const canvas = el('mjFaceAuraCanvas');
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL('image/png');
+        const fileName = 'MAHAJYOTISH_Face_Aura_Card.png';
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(dataUrl.split(',')[1], fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('📸 Face Aura कार्ड फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a'); a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      // 3. INTERACTIVE DIGITAL MANDIR & LIVE AARTI PUJA ROOM
+      const MANDIR_DEITIES = {
+        ganesh: { emoji: '🐘', title: 'श्री सिद्धिविनायक गणेश जी', mantra: 'ॐ गं गणपतये नमः' },
+        shiv: { emoji: '🔱', title: 'श्री महाकालेश्वर महादेव', mantra: 'ॐ नमः शिवाय • हर हर महादेव' },
+        hanuman: { emoji: '🚩', title: 'श्री संकटमोचन बजरंगबली', mantra: 'ॐ हं हनुमते नमः • जय श्री राम' },
+        lakshmi: { emoji: '🪷', title: 'माँ महालक्ष्मी जी', mantra: 'ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः' },
+        shyam: { emoji: '🦚', title: 'श्री खाटू श्याम बाबा', mantra: 'ॐ श्री श्याम देवाय नमः • हारे का सहारा' }
+      };
+      let mjAartiSpinning = false;
+      let mjAartiAngle = 0;
+      let mjAartiRaf = null;
+
+      window.selectMandirDeity = function (id) {
+        const d = MANDIR_DEITIES[id] || MANDIR_DEITIES.ganesh;
+        if (el('mjDeityEmoji')) el('mjDeityEmoji').textContent = d.emoji;
+        if (el('mjDeityTitle')) el('mjDeityTitle').textContent = d.title;
+        if (el('mjDeityMantra')) el('mjDeityMantra').textContent = d.mantra;
+        window.showerTempleFlowers();
+      };
+
+      window.toggleLiveAartiSpin = function () {
+        mjAartiSpinning = !mjAartiSpinning;
+        const btn = el('mjAartiSpinBtn');
+        const thali = el('mjAartiThali');
+        if (btn) btn.textContent = mjAartiSpinning ? '⏹ आरती रोकें' : '🪔 लाइव आरती घुमाएं';
+        if (!mjAartiSpinning) {
+          if (mjAartiRaf) cancelAnimationFrame(mjAartiRaf);
+          if (thali) thali.style.transform = 'translate(0px, 0px)';
+          return;
+        }
+        window.playTempleBellSound();
+        const step = () => {
+          if (!mjAartiSpinning) return;
+          mjAartiAngle += 0.055;
+          const x = Math.cos(mjAartiAngle) * 95;
+          const y = Math.sin(mjAartiAngle) * 75 - 70;
+          if (thali) thali.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          mjAartiRaf = requestAnimationFrame(step);
+        };
+        mjAartiRaf = requestAnimationFrame(step);
+      };
+
+      window.playTempleBellSound = function () {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AC();
+          const now = ctx.currentTime;
+          [880, 1320, 1760].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.18 / (i + 1), now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.2);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 2.3);
+          });
+        } catch (_) {}
+      };
+
+      window.playShankhSound = function () {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AC();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(340, now + 0.5);
+          osc.frequency.setValueAtTime(335, now + 1.8);
+          osc.frequency.linearRampToValueAtTime(250, now + 2.5);
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.4);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 2.7);
+        } catch (_) {}
+      };
+
+      window.showerTempleFlowers = function () {
+        const layer = el('mjFlowerLayer');
+        if (!layer) return;
+        const petals = ['🌸', '🌺', '🌼', '🪷', '✨'];
+        for (let i = 0; i < 16; i++) {
+          const span = document.createElement('span');
+          span.textContent = petals[i % petals.length];
+          span.style.cssText = `position:absolute; top:-24px; left:${Math.random() * 92}%; font-size:${16 + Math.random() * 14}px; transition: transform 2.4s ease-in, opacity 2.4s ease-in; opacity:1;`;
+          layer.appendChild(span);
+          setTimeout(() => {
+            span.style.transform = `translateY(330px) rotate(${Math.floor(Math.random() * 360)}deg)`;
+            span.style.opacity = '0';
+          }, 30 + i * 70);
+          setTimeout(() => span.remove(), 2900);
+        }
+      };
+
+      // 4. DAILY VIRAL WHATSAPP STATUS CARD GENERATOR
+      window.openDailyStatusCardModal = function () {
+        const m = el('mjDailyStatusModal');
+        if (m) m.classList.remove('hidden');
+        if (el('mjStatusNameInput') && !el('mjStatusNameInput').value && window._lastKundliSummary?.name) {
+          el('mjStatusNameInput').value = window._lastKundliSummary.name;
+        }
+        setTimeout(() => window.drawDailyViralStatusCard(), 40);
+      };
+
+      window.drawDailyViralStatusCard = function () {
+        const canvas = el('mjDailyStatusCanvas');
+        if (!canvas) return;
+        const c = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const name = (el('mjStatusNameInput')?.value || 'शुभ दिन').trim();
+        const rIdx = Number(el('mjStatusRashiSel')?.value || 0) % 12;
+        const rName = (typeof RASHIS_HI !== 'undefined' && RASHIS_HI[rIdx]) ? RASHIS_HI[rIdx] : 'मेष';
+        const todayStr = new Date().toLocaleDateString('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        const daySeed = new Date().getDate() + rIdx * 3;
+        const COLORS = ['सुनहरा पीला (Gold)', 'पन्ना हरा (Emerald)', 'आसमानी नीला (Sky)', 'केसरिया (Saffron)', 'गुलाबी (Rose)', 'सफेद (White)'];
+        const MANTRAS = ['ॐ गं गणपतये नमः', 'ॐ नमः शिवाय', 'ॐ सूर्याय नमः', 'ॐ नमो भगवते वासुदेवाय', 'ॐ श्रीं महालक्ष्म्यै नमः'];
+        const luckyNum = ((daySeed % 9) + 1);
+        const luckyCol = COLORS[daySeed % COLORS.length];
+        const mantra = MANTRAS[daySeed % MANTRAS.length];
+
+        const g = c.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#310a4f'); g.addColorStop(0.5, '#17072e'); g.addColorStop(1, '#3d0c24');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        c.strokeStyle = '#fbbf24'; c.lineWidth = 8; c.strokeRect(26, 26, W - 52, H - 52);
+        c.textAlign = 'center';
+        c.fillStyle = '#fde68a'; c.font = 'bold 26px sans-serif';
+        c.fillText('ॐ शुभ प्रभात • आज का दिव्य संदेश', W / 2, 108);
+        c.fillStyle = '#f9a8d4'; c.font = 'bold 22px sans-serif';
+        c.fillText(todayStr, W / 2, 154);
+
+        c.fillStyle = '#ffffff'; c.font = 'bold 46px sans-serif';
+        c.fillText(`✦ ${name} ✦`, W / 2, 248);
+        c.fillStyle = '#67e8f9'; c.font = 'bold 28px sans-serif';
+        c.fillText(`राशि: ${rName}`, W / 2, 298);
+
+        const cards = [
+          ['🔢 आज का लकी नंबर', String(luckyNum)],
+          ['🎨 आज का शुभ रंग', luckyCol],
+          ['🕉️ आज का सिद्धि मंत्र', mantra],
+          ['✨ आज का आशीर्वाद', 'आज आपके रुके काम बनेंगे और धन-सम्मान बढ़ेगा!']
+        ];
+        let y = 370;
+        cards.forEach(([k, v]) => {
+          c.fillStyle = 'rgba(255,255,255,0.08)';
+          c.fillRect(64, y, W - 128, 122);
+          c.strokeStyle = 'rgba(251,191,36,0.45)'; c.lineWidth = 2;
+          c.strokeRect(64, y, W - 128, 122);
+          c.fillStyle = '#fcd34d'; c.font = 'bold 22px sans-serif';
+          c.fillText(k, W / 2, y + 44);
+          c.fillStyle = '#ffffff'; c.font = 'bold 24px sans-serif';
+          c.fillText(v, W / 2, y + 90);
+          y += 144;
+        });
+
+        c.fillStyle = '#fde047'; c.font = 'bold 22px sans-serif';
+        c.fillText('MAHAJYOTISH – By Mahaindustries', W / 2, H - 84);
+        c.fillStyle = '#e9d5ff'; c.font = 'bold 18px sans-serif';
+        c.fillText('अपना फ्री लकी कार्ड बनाएं • WhatsApp: +91 7500343487', W / 2, H - 48);
+      };
+
+      window.downloadDailyStatusPng = function () {
+        const canvas = el('mjDailyStatusCanvas');
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL('image/png');
+        const fileName = 'MAHAJYOTISH_Daily_Lucky_Status.png';
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(dataUrl.split(',')[1], fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('📲 डेली स्टेटस कार्ड फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a'); a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      // 5. PERSONAL PANDIT CONSULTATION BOOKING -> WHATSAPP CRM
+      window.openPanditBookingModal = function () {
+        const m = el('mjPanditBookingModal');
+        if (m) m.classList.remove('hidden');
+        const dInp = el('mjBookDate');
+        if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+      };
+
+      window.submitPanditWhatsAppBooking = function () {
+        const pkg = el('mjBookPkg')?.value || '₹499 – पर्सनल कॉल';
+        const name = (el('mjBookName')?.value || '').trim();
+        const dob = (el('mjBookDob')?.value || '').trim() || 'बताएंगे';
+        const dt = el('mjBookDate')?.value || '';
+        const slot = el('mjBookSlot')?.value || '';
+        const q = (el('mjBookQuestion')?.value || '').trim() || 'संपूर्ण जीवन मार्गदर्शन';
+        const utr = (el('mjBookUtr')?.value || '').trim() || 'कॉल पर कन्फर्म करेंगे';
+        if (!name) {
+          if (typeof showToast === 'function') showToast('कृपया अपना नाम दर्ज करें।');
+          return;
+        }
+        const msg = `नमस्ते पंडित जी (MAHAJYOTISH),\nमैं पर्सनल कंसल्टेशन बुक करना चाहता/चाहती हूँ:\n\n👤 नाम: ${name}\n📦 पैकेज: ${pkg}\n🎂 जन्म विवरण: ${dob}\n📅 पसंदीदा तारीख: ${dt} (${slot})\n❓ मुख्य प्रश्न: ${q}\n💳 UPI UTR: ${utr}`;
+        const url = `https://wa.me/917500343487?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank');
       };
 
       function init() {
