@@ -2329,10 +2329,15 @@
         <div id="hdRoomsDecorSection" class="gold-card rounded-2xl p-4 sm:p-5 space-y-4 border border-pink-400/40 bg-gradient-to-br from-purple-950/35 via-indigo-950/30 to-black/60">
           <div class="flex items-center justify-between flex-wrap gap-3">
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-amber-200">🖼️ सभी कमरों की रियल AI फोटो, अंदरूनी सजावट व ज़रूरी सामान</h3>
-              <p class="text-[11px] sm:text-xs text-purple-200/85 mt-0.5">हर कमरे में कौन-सी चीज़ कहाँ रखनी है (वास्तु सहित), कौन-सा सामान ज़रूरी है और कमरा अंदर से असली में कैसा दिखेगा — नीचे देखें:</p>
+              <h3 class="text-sm sm:text-base font-bold text-amber-200">🏡 बनने के बाद असली मकान (Front • Top • Back • Side View) व हर कमरे की रियल AI फोटो</h3>
+              <p class="text-[11px] sm:text-xs text-purple-200/85 mt-0.5">मकान बनने के बाद सामने, ऊपर (Drone Top), पीछे और साइड से कैसा दिखेगा, साथ ही हर कमरा, किचन और वॉशरूम अंदर से कैसा होगा — सब नीचे देखें:</p>
             </div>
-            <button id="hdGenerateAllRoomImgsBtn" type="button" onclick="window.generateAllHomeRoomImages && window.generateAllHomeRoomImages()" class="no-print btn-gold px-4 py-2 rounded-xl text-xs font-bold shrink-0">✨ सभी कमरों की रियल AI फोटो बनाएं</button>
+            <button id="hdGenerateAllRoomImgsBtn" type="button" onclick="window.generateAllHomeRoomImages && window.generateAllHomeRoomImages()" class="no-print btn-gold px-4 py-2 rounded-xl text-xs font-bold shrink-0">✨ सभी व्यू व कमरों की AI फोटो बनाएं</button>
+          </div>
+          <div id="hdViewFilterBar" class="no-print flex flex-wrap gap-2 text-[11px]">
+            <button type="button" data-vf="all" onclick="window.filterHdRoomCards('all')" class="hd-vf-btn px-3 py-1 rounded-full font-bold bg-amber-400 text-black">🌟 सभी व्यू (All)</button>
+            <button type="button" data-vf="exterior" onclick="window.filterHdRoomCards('exterior')" class="hd-vf-btn px-3 py-1 rounded-full font-bold bg-black/60 border border-sky-400/40 text-sky-200">🏡 4 बाहरी व्यू (Front/Top/Back/Side)</button>
+            <button type="button" data-vf="interior" onclick="window.filterHdRoomCards('interior')" class="hd-vf-btn px-3 py-1 rounded-full font-bold bg-black/60 border border-pink-400/40 text-pink-200">🛋️ हर कमरा, किचन व वॉशरूम</button>
           </div>
           <div id="hdRoomsDecorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
@@ -12544,6 +12549,39 @@
           essentials: ['मजबूत मुख्य गेट', 'ग्लास बालकनी रेलिंग', 'LED फसाड लाइट्स', 'नेम प्लेट व घंटी', 'पार्किंग टाइल्स', 'लॉन प्लांटर्स'],
           promptFn: (r, plan, style) => `Photorealistic exterior architectural photography of a ${style} ${plan.floors}-story Indian house front elevation on a ${plan.W}x${plan.L} ft ${plan.facing}-facing plot, wooden cladding accents, glass balcony railings, warm facade LED lighting, lush small front garden, car porch, blue sky golden hour, ultra detailed 8k architectural render, no text, no watermark`
         },
+        'Exterior Top': {
+          icon: '🛸',
+          tagline: 'टॉप व्यू (Aerial Drone 3D View) — ऊपर से पूरा मकान, छत, टेरेस, पार्किंग व बाउंड्री',
+          placement: [
+            '☀️ सोलर पैनल व वाटर टैंक: दक्षिण-पश्चिम (SW) ऊँचे हिस्से पर ओवरहेड टैंक और सोलर पैनल सेटअप।',
+            '🪴 रूफटॉप टेरेस गार्डन व पैरापेट: चारों तरफ़ 3.5 फीट ऊँची सुरक्षित पैरापेट दीवार और हरा टेरेस सिट-आउट।',
+            '🚗 फ्रंट पोर्च व कंपाउंड वॉल: ऊपर से मुख्य गेट, कार पार्किंग और खुले वेंटिलेशन शाफ्ट का सटीक लेआउट।'
+          ],
+          essentials: ['वॉटरप्रूफ छत कोटिंग', 'पैरापेट वॉल व लाइटिंग', 'सोलर पैनल व पानी की टंकी', 'ममटी कवर', 'रेन-वॉटर हार्वेस्टिंग पाइप'],
+          promptFn: (r, plan, style) => `Photorealistic aerial drone top-down 3D bird's-eye architectural photography of a completed ${style} ${plan.floors}-story Indian house on a ${plan.W}x${plan.L} ft plot, showing rooftop terrace garden with pergola, neatly placed solar panels and water tank in southwest corner, boundary compound wall, front car porch, lush green plants, bright sunny daylight, ultra detailed 8k architectural drone view, no text, no watermark`
+        },
+        'Exterior Back': {
+          icon: '🧱',
+          tagline: 'बैक व्यू (Rear Elevation) — पीछे की दीवार, वेंटिलेशन खिड़कियाँ व यूटिलिटी एरिया',
+          placement: [
+            '🪟 क्रॉस-वेंटिलेशन खिड़कियाँ व एग्जॉस्ट: पीछे के बेडरूम, किचन और वॉशरूम के लिए बड़ी UPVC खिड़कियाँ व जाली।',
+            '🧺 यूटिलिटी / वॉशिंग एरिया: पीछे के सेटबैक में वॉशिंग मशीन पॉइंट, कपड़े सुखाने की जगह और नल।',
+            '💧 प्लंबिंग शाफ्ट व AC आउटडोर यूनिट: पीछे की दीवार पर व्यवस्थित पाइपलाइन और स्प्लिट AC कंप्रेसर स्टैंड।'
+          ],
+          essentials: ['UPVC स्लाइडिंग खिड़कियाँ', 'वेदर-प्रूफ एक्सटीरियर पेंट', 'वॉशिंग / यूटिलिटी टैप', 'AC आउटडोर ब्रैकेट', 'बैक सिक्योरिटी लाइट'],
+          promptFn: (r, plan, style) => `Photorealistic rear exterior architectural photography (back view elevation) of a completed ${style} ${plan.floors}-story Indian house on a ${plan.W}x${plan.L} ft plot, clean cream and warm grey weatherproof plastered walls, neat UPVC ventilation windows with safety grills, rear utility balcony, tidy outdoor backyard garden path, warm afternoon daylight, ultra detailed 8k architectural render, no text, no watermark`
+        },
+        'Exterior Side': {
+          icon: '📐',
+          tagline: 'साइड व्यू (Side Elevation) — दाएँ-बाएँ से पूरी लंबाई, मंजिलों की ऊँचाई और सीढ़ी टावर',
+          placement: [
+            '🏢 साइड एलिवेशन व स्टेयरकेस ग्लास विंडो: सीढ़ियों के साथ वर्टिकल फ्रॉस्टेड ग्लास खिड़की से पूरे घर में दिन की रोशनी।',
+            '🌿 साइड सेटबैक व ड्रेनेज स्लोप: बारिश के पानी की सही निकासी के लिए टाइल वॉकवे और छोटे गमले।',
+            '💡 एक्सटीरियर वॉल वॉशर लाइट्स: साइड की दीवारों पर सॉफ्ट अप-डाउन LED लाइट्स।'
+          ],
+          essentials: ['वर्टिकल सीढ़ी ग्लास विंडो', 'वेदर-शील्ड टेक्सचर पेंट', 'रेनवाटर डाउनपाइप', 'साइड सिक्योरिटी कैमरा', 'अप-डाउन LED लाइट्स'],
+          promptFn: (r, plan, style) => `Photorealistic side-angle exterior architectural photography (side elevation view) of a completed ${style} ${plan.floors}-story Indian house showing full ${plan.L} ft depth, vertical staircase frosted glass window tower, projecting balcony slabs, sleek parapet wall, warm facade lighting, neat side setback pathway with planters, crisp daylight sky, ultra detailed 8k architectural photography, no text, no watermark`
+        },
         'Vastu Kitchen': {
           icon: '🔥',
           tagline: 'आग्नेय कोण (SE) मॉड्यूलर रसोई — गैस, सिंक, फ्रिज और चिमनी का सटीक स्थान',
@@ -12833,25 +12871,39 @@
         `;
       };
 
+      window.filterHdRoomCards = function(mode) {
+        document.querySelectorAll('.hd-vf-btn').forEach((b) => {
+          const act = b.dataset.vf === mode;
+          b.className = act
+            ? 'hd-vf-btn px-3 py-1 rounded-full font-bold bg-amber-400 text-black'
+            : 'hd-vf-btn px-3 py-1 rounded-full font-bold bg-black/60 border border-purple-400/40 text-purple-200';
+        });
+        document.querySelectorAll('#hdRoomsDecorGrid > [data-card-cat]').forEach((card) => {
+          if (mode === 'all') card.classList.remove('hidden');
+          else card.classList.toggle('hidden', card.dataset.cardCat !== mode);
+        });
+      };
+
       window.generateAllHomeRoomImages = async function() {
         const allBtn = el('hdGenerateAllRoomImgsBtn');
         const pending = hdRoomCardsMeta.filter((m) => !m.loaded && !m.loading);
         if (!pending.length) {
-          // If all already loaded, regenerate next batch or notify
           if (allBtn) {
             const orig = allBtn.textContent;
-            allBtn.textContent = '✅ सभी कमरों की फोटो तैयार हैं!';
+            allBtn.textContent = '✅ सभी व्यू और कमरों की फोटो तैयार हैं!';
             setTimeout(() => { allBtn.textContent = orig; }, 2200);
           }
           return;
         }
-        if (allBtn) { allBtn.disabled = true; allBtn.textContent = `⏳ ${pending.length} कमरों की फोटो बन रही हैं...`; }
-        // Run 2 at a time so mobile stays smooth and fast
-        for (let i = 0; i < pending.length; i += 2) {
-          const batch = pending.slice(i, i + 2);
-          await Promise.all(batch.map((m) => window.generateHomeRoomImage(m.uid, false)));
+        if (allBtn) allBtn.disabled = true;
+        for (let i = 0; i < pending.length; i++) {
+          if (allBtn) allBtn.textContent = `⏳ AI फोटो बन रही है (${i + 1}/${pending.length})...`;
+          await window.generateHomeRoomImage(pending[i].uid, false);
         }
-        if (allBtn) { allBtn.disabled = false; allBtn.textContent = '✨ सभी कमरों की रियल AI फोटो बनाएं'; }
+        if (allBtn) {
+          allBtn.disabled = false;
+          allBtn.textContent = '✨ सभी व्यू व कमरों की AI फोटो बनाएं';
+        }
       };
 
       function renderHomeRoomsDecorAndPhotos(plan) {
@@ -12860,21 +12912,66 @@
         const style = el('hdInteriorStyle')?.value || 'Modern Indian Luxury';
         hdRoomCardsMeta = [];
 
-        // Card 0: 3D House Exterior Front Elevation + all generated rooms
+        // 4 Full Completed House Exterior Views (Front, Top Drone, Back, Side) + Every Room Inside (Kitchen, Washroom, Bedrooms, Guest, Hall, Puja, Parking)
+        const roomItems = plan.rooms.map((r) => ({
+          ...r,
+          cat: 'interior',
+          sizeLabel: `${r.w}' × ${r.h}' (${Math.round(r.w * r.h)} Sq.ft)`
+        }));
+        if (!roomItems.some((r) => r.kind === 'bath')) {
+          roomItems.push({
+            name: 'Common Bath',
+            hi: 'मॉडर्न वॉशरूम / बाथरूम (Washroom)',
+            w: 6,
+            h: 8,
+            dir: 'पश्चिम / वायव्य',
+            kind: 'bath',
+            cat: 'interior',
+            sizeLabel: `6' × 8' (48 Sq.ft)`
+          });
+        }
         const items = [
           {
             name: 'Exterior Front',
-            hi: 'मकान का 3D बाहरी लुक (Front Elevation)',
+            hi: '1. फ्रंट व्यू (Front View — सामने का असली लुक)',
             w: plan.W,
             h: plan.L,
             dir: `${plan.facing} मुखी • ${plan.floors} मंजिल`,
             kind: 'exterior',
+            cat: 'exterior',
             sizeLabel: `${plan.W}' × ${plan.L}' प्लॉट`
           },
-          ...plan.rooms.map((r) => ({
-            ...r,
-            sizeLabel: `${r.w}' × ${r.h}' (${Math.round(r.w * r.h)} Sq.ft)`
-          }))
+          {
+            name: 'Exterior Top',
+            hi: '2. टॉप व्यू (Top Drone View — ऊपर से पूरा मकान)',
+            w: plan.W,
+            h: plan.L,
+            dir: `एरियल 3D छत व प्लॉट व्यू`,
+            kind: 'exterior',
+            cat: 'exterior',
+            sizeLabel: `${plan.totalPlotArea} Sq.ft छत`
+          },
+          {
+            name: 'Exterior Back',
+            hi: '3. बैक व्यू (Back View — पीछे का असली लुक)',
+            w: plan.W,
+            h: plan.L,
+            dir: `रियर एलिवेशन व वेंटिलेशन`,
+            kind: 'exterior',
+            cat: 'exterior',
+            sizeLabel: `${plan.W}' चौड़ाई • ${plan.floors} मंजिल`
+          },
+          {
+            name: 'Exterior Side',
+            hi: '4. साइड व्यू (Side View — दाएँ/बाएँ का असली लुक)',
+            w: plan.W,
+            h: plan.L,
+            dir: `पूरी ${plan.L}' गहराई व सीढ़ी टावर`,
+            kind: 'exterior',
+            cat: 'exterior',
+            sizeLabel: `${plan.L}' लंबाई • ${plan.floors} मंजिल`
+          },
+          ...roomItems
         ];
 
         const baseSeed = (plan.W * 131 + plan.L * 37 + plan.beds * 17) % 800000 + 10000;
@@ -12899,7 +12996,7 @@
           });
 
           return `
-            <div class="rounded-2xl overflow-hidden bg-black/55 border border-amber-400/30 flex flex-col justify-between shadow-lg">
+            <div data-card-cat="${item.cat || 'interior'}" class="rounded-2xl overflow-hidden bg-black/55 border border-amber-400/30 flex flex-col justify-between shadow-lg">
               <div>
                 <!-- Real AI Photo Frame (16:10) -->
                 <div id="hdRoomImgBox_${uid}" class="relative w-full aspect-[16/10] bg-gradient-to-br from-[#12162b] to-[#080a16] border-b border-amber-400/25 overflow-hidden flex items-center justify-center">
@@ -12946,22 +13043,11 @@
           `;
         }).join('');
 
-        // Auto-generate Real AI photos for the top 3 flagship views (Front Exterior, Vastu Kitchen, Guest/Drawing Room) immediately!
-        const flagshipIdx = [0];
-        const kitIdx = hdRoomCardsMeta.findIndex((m, i) => i > 0 && m.titleEn === 'Vastu Kitchen');
-        const guestOrDrawIdx = hdRoomCardsMeta.findIndex((m, i) => i > 0 && (m.titleEn === 'Guest Room' || m.titleEn === 'Drawing Room'));
-        if (kitIdx > 0) flagshipIdx.push(kitIdx);
-        if (guestOrDrawIdx > 0 && !flagshipIdx.includes(guestOrDrawIdx)) flagshipIdx.push(guestOrDrawIdx);
-        if (flagshipIdx.length < 3 && hdRoomCardsMeta.length > 1) {
-          for (let i = 1; i < hdRoomCardsMeta.length && flagshipIdx.length < 3; i++) {
-            if (!flagshipIdx.includes(i)) flagshipIdx.push(i);
-          }
-        }
-        flagshipIdx.forEach((idx, order) => {
-          setTimeout(() => {
-            if (hdRoomCardsMeta[idx]) window.generateHomeRoomImage(hdRoomCardsMeta[idx].uid, false);
-          }, order * 450);
-        });
+        // Auto-generate Front View + Top View sequentially so user sees completed house immediately without rate spikes
+        (async () => {
+          if (hdRoomCardsMeta[0]) await window.generateHomeRoomImage(hdRoomCardsMeta[0].uid, false);
+          if (hdRoomCardsMeta[1]) await window.generateHomeRoomImage(hdRoomCardsMeta[1].uid, false);
+        })();
       }
 
 
