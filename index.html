@@ -188,7 +188,56 @@
       aspect-ratio: auto !important;
       width: 100% !important;
     }
-  </style>
+  
+    /* Royal Light Theme & Font-Size Accessibility */
+    body.mj-light-theme {
+      background: linear-gradient(160deg, #fffdf7 0%, #f8f0dc 50%, #f3e8ff 100%) !important;
+      color: #1e1b4b !important;
+    }
+    body.mj-light-theme .gold-card,
+    body.mj-light-theme .gold-card-subtle {
+      background: rgba(255, 252, 245, 0.94) !important;
+      border-color: rgba(180, 83, 9, 0.35) !important;
+      color: #1e1b4b !important;
+      box-shadow: 0 6px 20px rgba(120, 53, 15, 0.08) !important;
+    }
+    body.mj-light-theme .text-purple-100,
+    body.mj-light-theme .text-purple-200,
+    body.mj-light-theme .text-purple-200\/85,
+    body.mj-light-theme .text-purple-200\/80,
+    body.mj-light-theme .text-purple-100\/90,
+    body.mj-light-theme .text-purple-50,
+    body.mj-light-theme .text-white {
+      color: #1e1b4b !important;
+    }
+    body.mj-light-theme .text-amber-200,
+    body.mj-light-theme .text-amber-300 {
+      color: #92400e !important;
+    }
+    body.mj-light-theme .text-cyan-200,
+    body.mj-light-theme .text-cyan-300 {
+      color: #0e7490 !important;
+    }
+    body.mj-light-theme .text-emerald-200,
+    body.mj-light-theme .text-emerald-300 {
+      color: #047857 !important;
+    }
+    body.mj-light-theme .bg-black\/50,
+    body.mj-light-theme .bg-black\/55,
+    body.mj-light-theme .bg-black\/60,
+    body.mj-light-theme .bg-black\/70,
+    body.mj-light-theme .bg-black\/45 {
+      background: rgba(254, 243, 199, 0.45) !important;
+      color: #1e1b4b !important;
+    }
+    body.mj-light-theme input,
+    body.mj-light-theme select,
+    body.mj-light-theme textarea {
+      background: #ffffff !important;
+      color: #1e1b4b !important;
+      border-color: rgba(180, 83, 9, 0.4) !important;
+    }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -308,6 +357,13 @@
           <button type="button" onclick="window.openMjVoiceCallModal && window.openMjVoiceCallModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 text-black shadow-lg">🎙️ लाइव वॉइस पंडित जी</button>
           <button type="button" onclick="window.openDailyStatusCardModal && window.openDailyStatusCardModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-pink-400 to-amber-300 text-black shadow-lg">📲 आज का लकी स्टेटस कार्ड</button>
           <button type="button" onclick="window.openPanditBookingModal && window.openPanditBookingModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-violet-400 to-fuchsia-400 text-black shadow-lg">💼 पर्सनल कॉल बुक करें</button>
+          <button type="button" onclick="window.openFamilyVaultModal && window.openFamilyVaultModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-sky-400 to-indigo-400 text-black shadow-lg">👨‍👩‍👧‍👦 फैमिली प्रोफाइल</button>
+          <button id="mjThemeToggleBtn" type="button" onclick="window.toggleMjThemeMode && window.toggleMjThemeMode()" class="btn-outline-gold px-2.5 py-1.5 rounded-xl text-[11px] font-bold">☀️ लाइट मोड</button>
+          <div class="inline-flex items-center gap-1 bg-black/40 border border-amber-400/35 rounded-xl px-1.5 py-0.5">
+            <button type="button" onclick="window.adjustMjFontSize && window.adjustMjFontSize(-1)" class="px-1.5 py-0.5 text-[11px] font-extrabold text-amber-200 hover:bg-white/10 rounded">A-</button>
+            <button type="button" onclick="window.adjustMjFontSize && window.adjustMjFontSize(0)" class="px-1.5 py-0.5 text-[10px] font-bold text-purple-200 hover:bg-white/10 rounded">A</button>
+            <button type="button" onclick="window.adjustMjFontSize && window.adjustMjFontSize(1)" class="px-1.5 py-0.5 text-[11px] font-extrabold text-amber-200 hover:bg-white/10 rounded">A+</button>
+          </div>
         </div>
       </div>
       <!-- Colorful Hero Banner -->
@@ -395,6 +451,33 @@
           </div>
           <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">सिद्ध टोटके एवं महा-उपाय कोष</div>
           <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">पढ़ाई-नौकरी, धन-कर्ज मुक्ति, व्यापार, शीघ्र विवाह, नज़र दोष व 21-दिन संकल्प ट्रैकर</p>
+        </button>
+
+        <button id="tabPrashnavaliBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border border-orange-400/65 bg-gradient-to-br from-orange-950/60 via-amber-950/45 to-purple-950/50 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-orange-500/20 border border-amber-300/60 flex items-center justify-center text-xl sm:text-2xl">🕉️</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[115px] font-bold bg-orange-400/25 text-orange-200">Ram &amp; Hanuman</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">श्री राम शलाका व हनुमान प्रश्नावली</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">15×15 रामचरितमानस शलाका चक्र व 49-अंक हनुमान प्रश्नावली से तुरंत दिव्य उत्तर</p>
+        </button>
+
+        <button id="tabVratKathaBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border border-pink-400/60 bg-gradient-to-br from-pink-950/55 via-purple-950/45 to-amber-950/45 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-pink-500/20 border border-pink-300/60 flex items-center justify-center text-xl sm:text-2xl">📿</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[115px] font-bold bg-pink-400/25 text-pink-200">Katha + List</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">संपूर्ण व्रत कथाएं व पूजा सामग्री लिस्ट</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">एकादशी, सत्यनारायण, प्रदोष, चतुर्थी कथा (ऑडियो) व टिक-मार्क पूजा सामग्री चेकलिस्ट</p>
+        </button>
+
+        <button id="tabPropVehicleBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border border-cyan-400/60 bg-gradient-to-br from-cyan-950/55 via-indigo-950/45 to-emerald-950/45 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-cyan-500/20 border border-cyan-300/60 flex items-center justify-center text-xl sm:text-2xl">🏘️</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[115px] font-bold bg-cyan-400/25 text-cyan-200">Property + Car</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">प्लॉट/फ्लैट ऑडिट व नई कार लकी गाइड</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">प्रॉपर्टी Buy/Avoid वास्तु स्कोर (0–100%) + नई कार/बाइक का लकी रंग, नंबर व पूजा</p>
         </button>
 
         <button id="tabPanchangBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/45 bg-gradient-to-br from-orange-950/65 via-[#190e2b] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
@@ -3174,6 +3257,171 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== VIEW 25: SHRI RAM SHALAKA & HANUMAN PRASHNAVALI ==================== -->
+    <section id="prashnavaliView" class="hidden space-y-6">
+      <div class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-orange-400/55 bg-gradient-to-br from-orange-950/55 via-amber-950/40 to-purple-950/55 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-orange-400/20 text-orange-200 border border-orange-300/45">🕉️ गोस्वामी तुलसीदास कृत श्री राम शलाका • हनुमान प्रश्नावली</span>
+            <h2 class="mystic-title text-xl sm:text-2xl font-extrabold text-amber-200">श्री राम शलाका प्रश्नावली व हनुमान प्रश्नावली चक्र</h2>
+            <p class="text-xs sm:text-sm text-purple-100/90">मन में श्री राम या बजरंगबली का ध्यान करते हुए अपना प्रश्न सोचें और आंखें बंद कर नीचे किसी भी खाने पर क्लिक करें — तुरंत दिव्य उत्तर प्राप्त होगा।</p>
+          </div>
+          <div class="flex gap-2 text-xs no-print">
+            <button type="button" id="mjPrashTabRam" onclick="window.switchPrashnavaliMode && window.switchPrashnavaliMode('ram')" class="px-4 py-2 rounded-xl font-extrabold bg-amber-400 text-black">🏹 राम शलाका (15×15)</button>
+            <button type="button" id="mjPrashTabHanuman" onclick="window.switchPrashnavaliMode && window.switchPrashnavaliMode('hanuman')" class="px-4 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-orange-400/40">🚩 हनुमान चक्र (1–49)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mjRamShalakaWrap" class="gold-card rounded-2xl p-4 sm:p-5 border border-amber-400/45 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
+          <span class="font-bold text-amber-200">👇 आंखें बंद कर "जय श्री राम" बोलें और किसी भी अक्षर पर क्लिक करें:</span>
+          <button type="button" onclick="window.pickRamShalakaCell && window.pickRamShalakaCell(Math.floor(Math.random()*225))" class="btn-outline-gold px-3 py-1.5 rounded-xl font-bold">✨ स्वतः चुनें</button>
+        </div>
+        <div id="mjRamShalakaGrid" class="grid grid-cols-9 sm:grid-cols-15 gap-1 text-center text-xs font-extrabold"></div>
+        <div id="mjRamShalakaResult" class="hidden p-5 rounded-2xl bg-gradient-to-br from-orange-950/60 via-amber-950/45 to-black border-2 border-amber-400/65 space-y-2.5 text-xs sm:text-sm"></div>
+      </div>
+
+      <div id="mjHanumanChakraWrap" class="hidden gold-card rounded-2xl p-4 sm:p-5 border border-orange-400/45 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
+          <span class="font-bold text-orange-200">👇 "जय बजरंगबली" बोलें और 1 से 49 में किसी एक अंक पर क्लिक करें:</span>
+          <button type="button" onclick="window.pickHanumanNumber && window.pickHanumanNumber(1 + Math.floor(Math.random()*49))" class="btn-outline-gold px-3 py-1.5 rounded-xl font-bold">🚩 स्वतः चुनें</button>
+        </div>
+        <div id="mjHanumanGrid" class="grid grid-cols-7 gap-2 text-center text-sm font-extrabold"></div>
+        <div id="mjHanumanResult" class="hidden p-5 rounded-2xl bg-gradient-to-br from-red-950/60 via-orange-950/45 to-black border-2 border-orange-400/65 space-y-2 text-xs sm:text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 26: VRAT KATHA & PUJA SAMAGRI CHECKLIST ==================== -->
+    <section id="vratKathaView" class="hidden space-y-6">
+      <div class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 bg-gradient-to-br from-pink-950/50 via-purple-950/45 to-amber-950/40 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-pink-400/20 text-pink-200 border border-pink-300/45">📿 संपूर्ण व्रत कथा संग्रह • ऑडियो कथा • बाज़ार पूजा सामग्री लिस्ट</span>
+            <h2 class="mystic-title text-xl sm:text-2xl font-extrabold text-amber-200">व्रत कथाएं व इंटरैक्टिव पूजा सामग्री चेकलिस्ट</h2>
+            <p class="text-xs sm:text-sm text-purple-100/90">प्रमुख हिंदू व्रतों की प्रामाणिक कथा पढ़िए या हिंदी ऑडियो में सुनिए, और पूजा के लिए बाज़ार से सामान लाते समय टिक-मार्क लिस्ट का उपयोग करें।</p>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button type="button" onclick="window.speakActiveVratKatha && window.speakActiveVratKatha()" class="btn-outline-gold px-3.5 py-2 rounded-xl text-xs font-bold">🔊 कथा सुनें</button>
+            <button type="button" onclick="generateAndShowPdfModal('vratKathaView', 'MAHAJYOTISH_Vrat_Katha_Samagri')" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-extrabold">📄 कथा PDF</button>
+          </div>
+        </div>
+        <div id="mjVratTabs" class="flex flex-wrap gap-2 text-xs no-print">
+          <button type="button" data-k="ekadashi" onclick="window.renderVratKatha && window.renderVratKatha('ekadashi')" class="mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-amber-400 text-black">🪷 एकादशी कथा</button>
+          <button type="button" data-k="satyanarayan" onclick="window.renderVratKatha && window.renderVratKatha('satyanarayan')" class="mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-pink-400/35">🕉️ सत्यनारायण कथा</button>
+          <button type="button" data-k="pradosh" onclick="window.renderVratKatha && window.renderVratKatha('pradosh')" class="mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-pink-400/35">🔱 प्रदोष व्रत कथा</button>
+          <button type="button" data-k="chaturthi" onclick="window.renderVratKatha && window.renderVratKatha('chaturthi')" class="mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-pink-400/35">🐘 संकष्टी चतुर्थी</button>
+          <button type="button" data-k="somvar" onclick="window.renderVratKatha && window.renderVratKatha('somvar')" class="mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-pink-400/35">🌙 सोलह सोमवार</button>
+          <button type="button" data-k="navratri" onclick="window.renderVratKatha && window.renderVratKatha('navratri')" class="mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-pink-400/35">🌺 नवरात्रि दुर्गा कथा</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div id="mjVratKathaContent" class="lg:col-span-7 gold-card rounded-2xl p-5 border border-amber-400/40 space-y-3 text-xs sm:text-sm text-purple-100/95 leading-relaxed"></div>
+
+        <div class="lg:col-span-5 gold-card rounded-2xl p-5 border border-emerald-400/45 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">🛒 पूजा सामग्री बाज़ार चेकलिस्ट</h3>
+            <span id="mjSamagriDoneBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-200">0 टिक</span>
+          </div>
+          <select id="mjSamagriPackSel" onchange="window.renderSamagriChecklist && window.renderSamagriChecklist()" class="w-full rounded-xl bg-black/70 border border-emerald-400/40 px-3 py-2 text-xs text-amber-100 font-bold no-print">
+            <option value="daily">🪔 दैनिक / व्रत सामान्य पूजा सामग्री</option>
+            <option value="grih">🏠 गृह प्रवेश महा-पूजा सामग्री</option>
+            <option value="satya">🕉️ श्री सत्यनारायण कथा सामग्री</option>
+            <option value="vehicle">🚗 नई कार / बाइक वाहन पूजा सामग्री</option>
+          </select>
+          <div id="mjSamagriListBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 27: PROPERTY/PLOT BUY VASTU AUDIT + LUCKY CAR/BIKE GUIDE ==================== -->
+    <section id="propertyVehicleView" class="hidden space-y-6">
+      <!-- Part A: Property / Plot Buying Vastu Audit -->
+      <div class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-cyan-400/50 bg-gradient-to-br from-cyan-950/45 via-indigo-950/45 to-black/65 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-300/45">🏘️ Property Buying Audit • Buy / Avoid Vastu Score (0–100%)</span>
+            <h2 class="mystic-title text-xl sm:text-2xl font-extrabold text-amber-200 mt-1">नया प्लॉट, फ्लैट या दुकान खरीदने से पहले वास्तु ऑडिट</h2>
+          </div>
+          <button type="button" onclick="generateAndShowPdfModal('propertyVehicleView', 'MAHAJYOTISH_Property_Vehicle_Audit')" class="btn-gold px-4 py-2 rounded-xl text-xs font-extrabold no-print">📄 ऑडिट PDF</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div>
+            <label class="block text-amber-200 font-bold mb-1">प्रॉपर्टी प्रकार</label>
+            <select id="mjPropType" class="w-full rounded-xl bg-black/70 border border-cyan-400/35 px-3 py-2 text-white">
+              <option value="plot">आवासीय प्लॉट (Plot)</option>
+              <option value="flat">तैयार फ्लैट / घर (Flat)</option>
+              <option value="shop">दुकान / कमर्शियल (Shop)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-amber-200 font-bold mb-1">मुख्य द्वार दिशा (Facing)</label>
+            <select id="mjPropFacing" class="w-full rounded-xl bg-black/70 border border-cyan-400/35 px-3 py-2 text-white">
+              <option value="NE">ईशान (North-East)</option>
+              <option value="N">उत्तर (North)</option>
+              <option value="E">पूर्व (East)</option>
+              <option value="NW">वायव्य (North-West)</option>
+              <option value="SE">आग्नेय (South-East)</option>
+              <option value="W">पश्चिम (West)</option>
+              <option value="S">दक्षिण (South)</option>
+              <option value="SW">नैऋत्य (South-West)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-amber-200 font-bold mb-1">प्लॉट/घर का आकार</label>
+            <select id="mjPropShape" class="w-full rounded-xl bg-black/70 border border-cyan-400/35 px-3 py-2 text-white">
+              <option value="rect">आयताकार / वर्गाकार (Best)</option>
+              <option value="gaumukhi">गौमुखी (आगे कम, पीछे चौड़ा)</option>
+              <option value="shermukhi">शेरमुखी (आगे चौड़ा, पीछे कम)</option>
+              <option value="irregular">तिरछा / L-Shape / त्रिकोणीय</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-amber-200 font-bold mb-1">सड़क की स्थिति</label>
+            <select id="mjPropRoad" class="w-full rounded-xl bg-black/70 border border-cyan-400/35 px-3 py-2 text-white">
+              <option value="corner_ne">2-साइड कॉर्नर (उत्तर-पूर्व खुला)</option>
+              <option value="normal">सामान्य सीधी सड़क</option>
+              <option value="tpoint">T-Point (सीधी सड़क टकराती है)</option>
+              <option value="deadend">बंद गली का आखिरी प्लॉट</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="window.runPropertyVastuAudit && window.runPropertyVastuAudit()" class="btn-gold w-full py-2.5 rounded-xl font-extrabold">🔍 वास्तु स्कोर निकालें</button>
+          </div>
+        </div>
+
+        <div id="mjPropAuditResult" class="hidden p-4 rounded-2xl bg-black/55 border border-amber-400/40 space-y-2.5 text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Part B: New Car / Bike Lucky Color, Number & Delivery Guide -->
+      <div class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-emerald-400/50 bg-gradient-to-br from-emerald-950/45 via-purple-950/45 to-black/65 space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/45">🚗 Lucky Vehicle Guide • रंग, लकी नंबर व वाहन पूजा विधि</span>
+          <h3 class="mystic-title text-lg sm:text-xl font-extrabold text-amber-200 mt-1">नई कार / बाइक लकी कलर, नंबर प्लेट व डिलीवरी गाइड</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block text-amber-200 font-bold mb-1">वाहन मालिक की जन्मतिथि (DOB)</label>
+            <input id="mjVehDobInput" type="date" class="w-full rounded-xl bg-black/60 border border-emerald-400/40 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-amber-200 font-bold mb-1">वाहन प्रकार</label>
+            <select id="mjVehTypeSel" class="w-full rounded-xl bg-black/70 border border-emerald-400/40 px-3 py-2 text-white">
+              <option value="कार (Car / SUV)">🚗 कार / SUV</option>
+              <option value="बाइक / स्कूटी (2-Wheeler)">🏍️ बाइक / स्कूटी</option>
+              <option value="कमर्शियल वाहन (Truck/Cab)">🚚 कमर्शियल वाहन</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="window.runLuckyVehicleGuide && window.runLuckyVehicleGuide()" class="px-4 py-2.5 w-full rounded-xl font-extrabold bg-gradient-to-r from-emerald-400 to-amber-300 text-black shadow-lg">🚗 लकी रंग व नंबर जानें</button>
+          </div>
+        </div>
+        <div id="mjVehGuideResult" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </section>
   </main>
 
   <!-- ==================== MODAL: FAMILY PROFILES (1-CLICK AUTO-FILL) ==================== -->
@@ -3641,6 +3889,33 @@
         </div>
         <button type="button" onclick="window.submitPanditWhatsAppBooking && window.submitPanditWhatsAppBooking()" class="w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-400 via-green-400 to-amber-300 text-black shadow-lg">📲 WhatsApp पर बुकिंग कन्फर्म करें (+91 7500343487)</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== FAMILY PROFILE VAULT MODAL ==================== -->
+  <div id="mjFamilyVaultModal" class="hidden fixed inset-0 z-[98] bg-black/88 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-2xl mx-auto gold-card rounded-3xl border-2 border-sky-400/60 bg-gradient-to-b from-[#0c1d38] via-[#130829] to-[#080312] p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-sky-400/30 pb-3">
+        <div>
+          <div class="text-[10px] font-bold text-sky-300 uppercase">👨‍👩‍👧‍👦 Multi-Profile Family Manager</div>
+          <h3 class="text-lg font-extrabold text-amber-200">फैमिली कुंडली प्रोफाइल वॉल्ट (1-Click Auto-Fill)</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('mjFamilyVaultModal').classList.add('hidden')" class="px-3 py-1 rounded-xl bg-white/10 text-xs font-bold text-white">✕ बंद</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <input id="mjFamName" type="text" placeholder="सदस्य का नाम *" class="rounded-xl bg-black/60 border border-sky-400/35 px-3 py-2 text-white" />
+        <select id="mjFamRel" class="rounded-xl bg-black/70 border border-sky-400/35 px-3 py-2 text-amber-100 font-bold">
+          <option value="स्वयं (Self)">👤 स्वयं (Self)</option>
+          <option value="जीवनसाथी (Spouse)">💑 जीवनसाथी (Spouse)</option>
+          <option value="पुत्र / पुत्री (Child)">👶 पुत्र / पुत्री (Child)</option>
+          <option value="माता / पिता (Parent)">🙏 माता / पिता (Parent)</option>
+          <option value="भाई / बहन (Sibling)">🤝 भाई / बहन (Sibling)</option>
+        </select>
+        <input id="mjFamDob" type="date" class="rounded-xl bg-black/60 border border-sky-400/35 px-3 py-2 text-white" />
+        <input id="mjFamTime" type="time" value="09:00" class="rounded-xl bg-black/60 border border-sky-400/35 px-3 py-2 text-white" />
+      </div>
+      <button type="button" onclick="window.saveFamilyMemberProfile && window.saveFamilyMemberProfile()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-sky-400 to-amber-300 text-black shadow-lg">➕ परिवार सदस्य सेव करें</button>
+      <div id="mjFamilyListBox" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
     </div>
   </div>
 
@@ -11312,7 +11587,10 @@
         personality: '✨ पर्सनैलिटी व AI स्टाइल मेकओवर',
         businessvastu: '🏢 दुकान, ऑफिस व बिज़नेस वास्तु प्लानर',
         positiveenergy: '🛡️ नकारात्मकता से सकारात्मक ऊर्जा महा-कवच',
-        totkevault: '📕 सिद्ध टोटके एवं महा-उपाय कोष'
+        totkevault: '📕 सिद्ध टोटके एवं महा-उपाय कोष',
+        prashnavali: '🕉️ श्री राम शलाका व हनुमान प्रश्नावली',
+        vratkatha: '📿 संपूर्ण व्रत कथाएं व पूजा सामग्री',
+        propvehicle: '🏘️ प्रॉपर्टी वास्तु ऑडिट व नई कार लकी गाइड'
       };
       let currentActiveScreen = 'dashboard';
 
@@ -11321,7 +11599,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -11398,6 +11676,14 @@
         } else if (currentActiveScreen === 'totkevault') {
           el('totkeVaultView').classList.remove('hidden');
           if (typeof window.initTotkeVaultPro === 'function') window.initTotkeVaultPro();
+        } else if (currentActiveScreen === 'prashnavali') {
+          el('prashnavaliView').classList.remove('hidden');
+          if (typeof window.initPrashnavaliPro === 'function') window.initPrashnavaliPro();
+        } else if (currentActiveScreen === 'vratkatha') {
+          el('vratKathaView').classList.remove('hidden');
+          if (typeof window.initVratKathaPro === 'function') window.initVratKathaPro();
+        } else if (currentActiveScreen === 'propvehicle') {
+          el('propertyVehicleView').classList.remove('hidden');
         } else {
           el('scannerView').classList.remove('hidden');
         }
@@ -17219,6 +17505,362 @@
         renderSankalpTracker();
       };
 
+
+      // =========================================================================
+      // ULTIMATE 6-FEATURE SUITE:
+      // 1. Shri Ram Shalaka (15x15) & Hanuman Prashnavali (1-49)
+      // 2. Family Profile Vault (Multi-Member 1-Click Auto-Fill)
+      // 3. Vrat Katha (Audio + PDF) & Interactive Puja Samagri Checklist
+      // 4. Property/Plot Buying Vastu Audit (0-100% Buy/Avoid)
+      // 5. New Car/Bike Lucky Color, Number & Delivery Guide
+      // 6. Royal Light/Dark Theme Toggle & Font Size (A- / A / A+)
+      // =========================================================================
+
+      // --- 1. SHRI RAM SHALAKA & HANUMAN PRASHNAVALI ---
+      const RAM_SHALAKA_CHAUPAIS = [
+        { verdict: '🟢 100% कार्य सिद्ध होगा (अति उत्तम)', chaupai: 'सुनु सिय सत्य असीस हमारी। पूजिहि मन कामना तुम्हारी॥', meaning: 'आपका सोचा हुआ कार्य पूर्ण रूप से और अत्यंत शुभता के साथ सिद्ध होगा। निश्चिंत होकर आगे बढ़ें।' },
+        { verdict: '🟢 शीघ्र सफलता व धन-लाभ', chaupai: 'प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥', meaning: 'भगवान श्री राम का स्मरण कर कार्य आरंभ करें — प्रत्येक बाधा स्वतः दूर होगी और निश्चित विजय मिलेगी।' },
+        { verdict: '🟢 कार्य में निश्चित मंगल व सहयोग', chaupai: 'उघरहिं बिमल बिलोचन ही के। मिटहिं दोष दुख भव रजनी के॥', meaning: 'पुराने संकट और उलझनें अब समाप्त हो रही हैं। सही मार्ग और अच्छे लोगों का सहयोग मिलेगा।' },
+        { verdict: '🟡 धैर्य रखें — थोड़ी प्रतीक्षा के बाद सिद्धि', chaupai: 'जौं बिधि बस अस बनै सँजोगा। तौ कृतकृत्य होब सब लोगा॥', meaning: 'कार्य अच्छा है, परंतु अभी जल्दबाजी न करें। कुछ समय प्रतीक्षा व सही तैयारी के बाद उत्तम फल मिलेगा।' },
+        { verdict: '🟢 मनोरथ पूर्ण होगा (विशेष कृपा)', chaupai: 'मुद मंगलमय संत समाजू। जो जग जंगम तीरथराजू॥', meaning: 'शुभ समाचार, पारिवारिक प्रसन्नता और गुरुजनों के आशीर्वाद से आपका कार्य भली-भांति पूर्ण होगा।' },
+        { verdict: '🟡 सोच-समझकर निर्णय लें (सावधानी)', chaupai: 'होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥', meaning: 'परिणाम ईश्वर की इच्छा पर छोड़ें और अनावश्यक विवाद या जोखिम से बचें। शांत मन से विकल्प जांचें।' },
+        { verdict: '🟢 राजयोग व सम्मान की प्राप्ति', chaupai: 'गरल सुधा रिपु करहिं मिताई। गोपद सिंधु अनल सितलाई॥', meaning: 'विपरीत परिस्थितियां भी आपके पक्ष में बदल जाएंगी। शत्रु शांत होंगे और असंभव दिखने वाला काम बनेगा।' },
+        { verdict: '🟢 यात्रा व नए कार्य में विशेष लाभ', chaupai: 'बरुन कुबेर सुरेस समीरा। रन सन्मुख धरि काहुँ न धीरा॥', meaning: 'साहस और आत्मविश्वास बनाए रखें — नौकरी, व्यापार या यात्रा में बड़ी उपलब्धि के योग हैं।' },
+        { verdict: '🟢 सर्वकार्य सिद्धि (मंगलकारी उत्तर)', chaupai: 'बिधि बस सुजन कुसंगत परहीं। फनि मनि सम निज गुन अनुसरहीं॥', meaning: 'अच्छे आचरण और सकारात्मक संगति से आपका कार्य बिना किसी नुकसान के सफलतापूर्वक संपन्न होगा।' }
+      ];
+      const RAM_AKSHARS = ['सु','प्र','उ','जौं','मु','हो','ग','ब','बि','नु','बि','घ','बि','द','इ','र','रु','धि','सि','सि','र','धि','मं','हि','ल','न','ब','य','न','हिं','ब','ग','सो','सु','कु','स','स','ग','बि','स','ल','इ','धा','बे','सु','त्य','र','म','अ','म','जो','रि','र','ज','अ','की','ल','स','य','रा','पु','सु','न','सी','जे','बि','ब','सं','म','क','रे','कु','स','स','लो','नै','त','र','र','स','सं','ह','ब','च','सँ','स','चि','हिं','स','ग','मा','का','न','जो','मा','रा','मि','मी','त','री','जा','ही','गा','जू','खा','ता','रा','प','पू','हृ','के','तौ','जो','को','ई','र','र','जि','द','मि','कृ','ज','क','गो','न','हीं','हि','यँ','ट','त','ग','रि','प','स','फ','म','रा','हिं','कृ','जं','त','द','न्मु','नि','न','खि','दो','त्य','ग','र्क','सिं','ख','म','का','को','ष','हो','म','ब','धु','ध','नि','म','स','दु','ब','ती','ढ़ा','अ','रि','स','ना','ल','ख','स','र','वै','न','का','म','तु','पु','भ','ब','थ','सा','ल','हुँ','नि','म्हा','र','व','लो','रा','खा','सि','न','ज','री','रा','र','गा','जू','श्री','त','धी','गु','श्री','जा','ज','रा','म','रा','ला','रा','न','रा','रा','नी','म','रा','म','ई','रा','अ','म','म','के','श्री','म','जय','श्री','म','नु','जय','श्री','रा','म','रा','म','रा','म','स'];
+
+      window.switchPrashnavaliMode = function (m) {
+        const isRam = m !== 'hanuman';
+        el('mjRamShalakaWrap')?.classList.toggle('hidden', !isRam);
+        el('mjHanumanChakraWrap')?.classList.toggle('hidden', isRam);
+        if (el('mjPrashTabRam')) el('mjPrashTabRam').className = isRam ? 'px-4 py-2 rounded-xl font-extrabold bg-amber-400 text-black' : 'px-4 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-orange-400/40';
+        if (el('mjPrashTabHanuman')) el('mjPrashTabHanuman').className = !isRam ? 'px-4 py-2 rounded-xl font-extrabold bg-amber-400 text-black' : 'px-4 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-orange-400/40';
+      };
+
+      window.initPrashnavaliPro = function () {
+        const rGrid = el('mjRamShalakaGrid');
+        if (rGrid && !rGrid.innerHTML.trim()) {
+          let htmlCells = '';
+          for (let i = 0; i < 225; i++) {
+            const ch = RAM_AKSHARS[i % RAM_AKSHARS.length];
+            htmlCells += `<button type="button" data-ridx="${i}" onclick="window.pickRamShalakaCell && window.pickRamShalakaCell(${i})" class="mjRamCell py-1.5 rounded-lg bg-black/50 hover:bg-amber-400 hover:text-black border border-amber-400/30 text-amber-100 transition">${ch}</button>`;
+          }
+          rGrid.innerHTML = htmlCells;
+        }
+        const hGrid = el('mjHanumanGrid');
+        if (hGrid && !hGrid.innerHTML.trim()) {
+          let hCells = '';
+          for (let n = 1; n <= 49; n++) {
+            hCells += `<button type="button" onclick="window.pickHanumanNumber && window.pickHanumanNumber(${n})" class="py-2.5 rounded-xl bg-black/50 hover:bg-orange-400 hover:text-black border border-orange-400/35 text-orange-100 transition">${n}</button>`;
+          }
+          hGrid.innerHTML = hCells;
+        }
+      };
+
+      window.pickRamShalakaCell = function (idx) {
+        const mod = idx % 9;
+        document.querySelectorAll('.mjRamCell').forEach((b) => {
+          const bi = Number(b.dataset.ridx);
+          const match = (bi % 9) === mod;
+          b.className = match
+            ? 'mjRamCell py-1.5 rounded-lg bg-amber-400 text-black border border-amber-200 font-extrabold shadow'
+            : 'mjRamCell py-1.5 rounded-lg bg-black/45 text-purple-300/60 border border-purple-400/15';
+        });
+        const ch = RAM_SHALAKA_CHAUPAIS[mod];
+        const res = el('mjRamShalakaResult');
+        if (res && ch) {
+          res.classList.remove('hidden');
+          res.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">${ch.verdict}</span>
+              <button type="button" onclick="if(typeof speakVoiceAnswer==='function') speakVoiceAnswer(this.dataset.t)" data-t="${escapeHtml(ch.chaupai + ' ' + ch.meaning)}" class="btn-outline-gold px-3 py-1 rounded-lg text-[11px] font-bold">🔊 सुनें</button>
+            </div>
+            <div class="text-base sm:text-lg font-extrabold text-amber-300 pt-1">“${ch.chaupai}”</div>
+            <p class="text-purple-100/95 leading-relaxed"><strong>भावार्थ व उत्तर:</strong> ${ch.meaning}</p>
+          `;
+        }
+      };
+
+      const HANUMAN_ANSWERS = [
+        '🚩 अत्यंत शुभ! बजरंगबली की कृपा से आपका कार्य शीघ्र पूर्ण होगा। मंगलवार को बूंदी का प्रसाद चढ़ाएं।',
+        '🚩 कार्य में प्रारंभिक थोड़ी अड़चन है, पर 21 दिनों के भीतर निश्चित सफलता मिलेगी। हनुमान चालीसा का पाठ करें।',
+        '🚩 धन और सम्मान वृद्धि का प्रबल योग है। किसी पुराने मित्र या अनुभवी व्यक्ति से लाभ मिलेगा।',
+        '🚩 अभी शांत रहें और जल्दबाजी में निर्णय न लें। शनिवार को सरसों तेल का दीपक जलाने से राह खुलेगी।',
+        '🚩 नया काम, यात्रा या विवाह संबंधी बात आगे बढ़ाएं — समय पूर्णतः आपके अनुकूल है।',
+        '🚩 गुप्त विरोधियों से सावधान रहें, अपनी योजना सबको न बताएं। अंत में विजय आपकी ही होगी।',
+        '🚩 अटका हुआ धन या रुका कार्य शीघ्र बनने वाला है। मंगलवार को गुड़-चने का दान करें।'
+      ];
+
+      window.pickHanumanNumber = function (num) {
+        const ans = HANUMAN_ANSWERS[(num - 1) % HANUMAN_ANSWERS.length];
+        const res = el('mjHanumanResult');
+        if (res) {
+          res.classList.remove('hidden');
+          res.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-extrabold text-amber-300 text-base">🚩 हनुमान प्रश्नावली अंक #${num} का दिव्य उत्तर</span>
+              <button type="button" onclick="if(typeof speakVoiceAnswer==='function') speakVoiceAnswer(this.dataset.t)" data-t="${escapeHtml(ans)}" class="btn-outline-gold px-3 py-1 rounded-lg text-[11px] font-bold">🔊 सुनें</button>
+            </div>
+            <p class="text-purple-100/95 leading-relaxed">${ans}</p>
+          `;
+        }
+      };
+
+      // --- 2. FAMILY PROFILE VAULT ---
+      function getFamilyProfiles() {
+        try { return JSON.parse(localStorage.getItem('mj_family_profiles_v1') || '[]'); } catch (_) { return []; }
+      }
+      function setFamilyProfiles(arr) {
+        try { localStorage.setItem('mj_family_profiles_v1', JSON.stringify(arr)); } catch (_) {}
+      }
+      window.openFamilyVaultModal = function () {
+        el('mjFamilyVaultModal')?.classList.remove('hidden');
+        renderFamilyProfilesList();
+      };
+      window.saveFamilyMemberProfile = function () {
+        const name = (el('mjFamName')?.value || '').trim();
+        const rel = el('mjFamRel')?.value || 'स्वयं';
+        const dob = el('mjFamDob')?.value || '';
+        const time = el('mjFamTime')?.value || '09:00';
+        if (!name || !dob) {
+          if (typeof showToast === 'function') showToast('कृपया नाम और जन्मतिथि दोनों दर्ज करें।');
+          return;
+        }
+        const list = getFamilyProfiles();
+        list.unshift({ id: Date.now(), name, rel, dob, time });
+        setFamilyProfiles(list.slice(0, 12));
+        if (el('mjFamName')) el('mjFamName').value = '';
+        renderFamilyProfilesList();
+        if (typeof showToast === 'function') showToast(`✅ ${name} की प्रोफाइल सेव हो गई!`);
+      };
+      window.deleteFamilyProfile = function (id) {
+        setFamilyProfiles(getFamilyProfiles().filter((x) => x.id !== id));
+        renderFamilyProfilesList();
+      };
+      window.applyFamilyProfileTo = function (id, target) {
+        const p = getFamilyProfiles().find((x) => x.id === id);
+        if (!p) return;
+        el('mjFamilyVaultModal')?.classList.add('hidden');
+        if (target === 'kundli') {
+          if (el('kundliNameInput')) el('kundliNameInput').value = p.name;
+          if (el('kundliDobInput')) el('kundliDobInput').value = p.dob;
+          if (el('kundliTimeInput')) el('kundliTimeInput').value = p.time;
+          switchPrimaryTab('kundli');
+          setTimeout(() => el('generateKundliBtn')?.click(), 120);
+        } else if (target === 'numerology') {
+          if (el('numNameInput')) el('numNameInput').value = p.name;
+          if (el('numDobInput')) el('numDobInput').value = p.dob;
+          switchPrimaryTab('numerology');
+          setTimeout(() => el('calcNumerologyBtn')?.click(), 120);
+        } else if (target === 'marriage') {
+          if (el('marriageNameInput')) el('marriageNameInput').value = p.name;
+          if (el('marriageDobInput')) el('marriageDobInput').value = p.dob;
+          if (el('marriageTimeInput')) el('marriageTimeInput').value = p.time;
+          switchPrimaryTab('marriage');
+        }
+      };
+      function renderFamilyProfilesList() {
+        const box = el('mjFamilyListBox');
+        if (!box) return;
+        const list = getFamilyProfiles();
+        if (!list.length) {
+          box.innerHTML = '<div class="p-3 rounded-xl bg-black/45 text-center text-purple-300">अभी कोई सदस्य सेव नहीं है — ऊपर विवरण भरकर जोड़ें।</div>';
+          return;
+        }
+        box.innerHTML = list.map((p) => `
+          <div class="p-3 rounded-xl bg-black/55 border border-sky-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-amber-200">${escapeHtml(p.name)} <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200">${escapeHtml(p.rel)}</span></div>
+              <div class="text-[11px] text-purple-200/80">🎂 ${escapeHtml(p.dob)} • ⏰ ${escapeHtml(p.time)}</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.applyFamilyProfileTo(${p.id}, 'kundli')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-black font-bold text-[10px]">🪐 कुंडली</button>
+              <button type="button" onclick="window.applyFamilyProfileTo(${p.id}, 'numerology')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-black font-bold text-[10px]">🔢 नेम करेक्शन</button>
+              <button type="button" onclick="window.applyFamilyProfileTo(${p.id}, 'marriage')" class="px-2.5 py-1 rounded-lg bg-pink-400 text-black font-bold text-[10px]">💑 विवाह</button>
+              <button type="button" onclick="window.deleteFamilyProfile(${p.id})" class="px-2 py-1 rounded-lg bg-red-500/25 text-red-200 font-bold text-[10px]">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // --- 3. VRAT KATHA & PUJA SAMAGRI CHECKLIST ---
+      const MJ_VRAT_KATHAS = {
+        ekadashi: { title: '🪷 एकादशी व्रत कथा व महात्म्य', vidhi: 'दशमी की शाम से सात्विक भोजन, एकादशी को भगवान विष्णु व तुलसी पूजन, रात्रि जागरण और द्वादशी को पारण।', story: 'पौराणिक कथा के अनुसार सतयुग में मुर नामक भयंकर राक्षस ने देवताओं को स्वर्ग से निकाल दिया। तब भगवान विष्णु की योगमाया से एकादशी देवी प्रकट हुईं और उन्होंने मुर राक्षस का वध कर देवताओं को अभय दिया। प्रसन्न होकर श्रीहरि ने वरदान दिया कि जो भक्त एकादशी का व्रत रखकर कथा श्रवण करेगा, उसके समस्त पाप नष्ट होकर उसे सुख, समृद्धि और मोक्ष प्राप्त होगा।' },
+        satyanarayan: { title: '🕉️ श्री सत्यनारायण व्रत कथा (संक्षिप्त सार)', vidhi: 'पूर्णिमा या संक्रांति पर केले के पत्तों का मंडप, पंचामृत व आटे की पंजीरी का भोग, श्रीहरि व लक्ष्मी पूजन।', story: 'नारद जी के लोक-कल्याण प्रश्न पर भगवान विष्णु ने बताया कि कलियुग में सबसे सरल व शीघ्र फलदायी व्रत श्री सत्यनारायण कथा है। काशी के निर्धन ब्राह्मण शतानंद, लकड़हारे, राजा उल्कामुख और साधु वैश्य ने सच्ची श्रद्धा से कथा व प्रसाद ग्रहण कर खोया हुआ धन, संतान और राज्य पुनः प्राप्त किया। सत्य का पालन व प्रसाद का आदर ही इस कथा का मूल संदेश है।' },
+        pradosh: { title: '🔱 प्रदोष व्रत कथा (शिव-पार्वती कृपा)', vidhi: 'त्रयोदशी तिथि की संध्या (प्रदोष काल) में शिवलिंग पर जल, बेलपत्र व घी का दीपक अर्पित करें।', story: 'शास्त्रों के अनुसार प्रदोष काल में भगवान शिव कैलाश पर आनंद तांडव करते हैं और सभी देवता उनकी स्तुति करते हैं। एक निर्धन ब्राह्मणी ने ऋषि शांडिल्य की सलाह से प्रदोष व्रत रखा, जिससे उसके पुत्र धर्मगुप्त को विदर्भ का राज्य व अपार ऐश्वर्य प्राप्त हुआ। प्रदोष व्रत करने से कर्ज, रोग और मानसिक क्लेश शीघ्र दूर होते हैं।' },
+        chaturthi: { title: '🐘 संकष्टी चतुर्थी व्रत कथा', vidhi: 'प्रातः गणेश जी को दूर्वा व मोदक अर्पित करें और रात्रि में चंद्रमा को अर्घ्य देकर व्रत खोलें।', story: 'एक बार देवताओं पर भारी संकट आने पर वे भगवान शिव के पास पहुंचे। शिवजी ने कार्तिकेय और गणेश से पूछा कि संकट कौन हरेगा — तब गणेश जी ने अपनी बुद्धि व भक्ति से समस्त देवताओं के विघ्न दूर किए। जो भक्त संकष्टी चतुर्थी का व्रत कर गणेश कथा सुनता है, उसके जीवन के सभी रुके कार्य निर्विघ्न पूरे होते हैं।' },
+        somvar: { title: '🌙 सोलह सोमवार व्रत कथा', vidhi: 'सोमवार को शिवलिंग पर कच्चा दूध, जल, अक्षत व बेलपत्र अर्पित करें और चूरमा/खीर का भोग लगाएं।', story: 'कथा के अनुसार एक बार भगवान शिव और माता पार्वती भ्रमण करते हुए अमरावती पहुंचे। वहां शिव मंदिर के पुजारी की भक्ति और सोलह सोमवार व्रत के प्रभाव से एक कोढ़ी व्यक्ति पूर्णतः स्वस्थ हो गया और उसे सुयोग्य जीवनसाथी व राज्य सुख मिला। यह व्रत सुयोग्य वर/वधू, दांपत्य सुख और मनोकामना पूर्ति के लिए सर्वश्रेष्ठ है।' },
+        navratri: { title: '🌺 नवरात्रि माँ दुर्गा व्रत कथा', vidhi: 'कलश स्थापना, अखंड ज्योति, लाल चुनरी व नौ दिनों तक माँ के नौ स्वरूपों की आराधना एवं कन्या पूजन।', story: 'महिषासुर के अत्याचार से त्रस्त देवताओं के तेज से आदिशक्ति माँ दुर्गा प्रकट हुईं। नौ दिनों तक चले महासंग्राम में माँ ने शुंभ-निशुंभ और महिषासुर का संहार कर धर्म की पुनः स्थापना की। नवरात्रि में श्रद्धा से माँ का पूजन करने से भय, दरिद्रता और नकारात्मक ऊर्जा का नाश होकर शक्ति व समृद्धि मिलती है।' }
+      };
+
+      const MJ_SAMAGRI_LISTS = {
+        daily: ['रोली व कुमकुम', 'अक्षत (साबुत चावल)', 'शुद्ध देसी घी व रुई बाती', 'भीमसेनी कपूर', 'अगरबत्ती / धूपबत्ती', 'तांबे का कलश', 'ताजे फूल व माला', 'मौली (कलावा)', 'गंगाजल', 'मिष्ठान / फल भोग', 'माचिस व घंटी', 'पूजा का शुद्ध आसन'],
+        grih: ['तांबे का कलश व नारियल', 'आम के पत्तों का तोरण', 'हवन कुंड व आम की लकड़ी', 'हवन सामग्री व शुद्ध घी', 'गौमूत्र व गंगाजल', 'हल्दी, कुमकुम व अबीर', 'सुपारी, लौंग, इलायची', 'नया दूध उबालने का बर्तन', 'पीला व लाल वस्त्र', 'पञ्चमेवा व मिठाई', 'नवग्रह समिधा', 'चावल व गुड़'],
+        satya: ['केले के 4 पत्ते/खंभे', 'गेहूं आटे की पंजीरी', 'पंचामृत (दूध, दही, घी, शहद, शक्कर)', 'तुलसी दल (अनिवार्य)', 'पीला कपड़ा व चौकी', 'कलश व जटा वाला नारियल', 'रोली, चंदन, अक्षत', 'सुपारी व पान के पत्ते', 'केले व मौसमी फल', 'धूप, दीप, कपूर', 'कथा पुस्तक व शंख', 'दक्षिणा'],
+        vehicle: ['नारियल (फोड़ने हेतु)', '4 ताजे नींबू (पहियों हेतु)', 'लाल मौली / कलावा', 'रोली व हल्दी (स्वस्तिक हेतु)', 'गेंदे के फूल की माला', 'कपूर व अगरबत्ती', 'मीठा प्रसाद (लड्डू/पेड़ा)', 'गंगाजल छिड़काव हेतु', 'छोटा गणेश/हनुमान स्टैच्यू', 'लाल/पीला रुमाल']
+      };
+
+      let mjActiveVratKey = 'ekadashi';
+      window.renderVratKatha = function (key) {
+        mjActiveVratKey = key || 'ekadashi';
+        document.querySelectorAll('.mjVratBtn').forEach((b) => {
+          const act = b.dataset.k === mjActiveVratKey;
+          b.className = act ? 'mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-amber-400 text-black' : 'mjVratBtn px-3 py-1.5 rounded-xl font-bold bg-white/10 text-purple-100 border border-pink-400/35';
+        });
+        const d = MJ_VRAT_KATHAS[mjActiveVratKey] || MJ_VRAT_KATHAS.ekadashi;
+        const box = el('mjVratKathaContent');
+        if (box) {
+          box.innerHTML = `
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300">${d.title}</h3>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/35 text-xs text-amber-100"><strong>🪔 पूजा विधि:</strong> ${d.vidhi}</div>
+            <p class="leading-relaxed">${d.story}</p>
+          `;
+        }
+      };
+      window.speakActiveVratKatha = function () {
+        const d = MJ_VRAT_KATHAS[mjActiveVratKey] || MJ_VRAT_KATHAS.ekadashi;
+        const txt = `${d.title}। पूजा विधि: ${d.vidhi} कथा: ${d.story}`;
+        if (typeof speakVoiceAnswer === 'function') speakVoiceAnswer(txt);
+      };
+      window.renderSamagriChecklist = function () {
+        const pack = el('mjSamagriPackSel')?.value || 'daily';
+        const items = MJ_SAMAGRI_LISTS[pack] || MJ_SAMAGRI_LISTS.daily;
+        let checked = [];
+        try { checked = JSON.parse(localStorage.getItem('mj_samagri_' + pack) || '[]'); } catch (_) {}
+        const box = el('mjSamagriListBox');
+        if (el('mjSamagriDoneBadge')) el('mjSamagriDoneBadge').textContent = `${checked.length} / ${items.length} टिक`;
+        if (!box) return;
+        box.innerHTML = items.map((it, idx) => {
+          const ok = checked.includes(idx);
+          return `<button type="button" onclick="window.toggleSamagriItem('${pack}', ${idx})" class="p-2.5 rounded-xl text-left border flex items-center gap-2 transition ${ok ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 line-through' : 'bg-black/45 border-purple-400/25 text-purple-100'}"><span>${ok ? '✅' : '⬜'}</span><span>${it}</span></button>`;
+        }).join('');
+      };
+      window.toggleSamagriItem = function (pack, idx) {
+        let checked = [];
+        try { checked = JSON.parse(localStorage.getItem('mj_samagri_' + pack) || '[]'); } catch (_) {}
+        if (checked.includes(idx)) checked = checked.filter((x) => x !== idx);
+        else checked.push(idx);
+        try { localStorage.setItem('mj_samagri_' + pack, JSON.stringify(checked)); } catch (_) {}
+        window.renderSamagriChecklist();
+      };
+      window.initVratKathaPro = function () {
+        window.renderVratKatha(mjActiveVratKey);
+        window.renderSamagriChecklist();
+      };
+
+      // --- 4. PROPERTY BUYING VASTU AUDIT ---
+      window.runPropertyVastuAudit = function () {
+        const pType = el('mjPropType')?.value || 'plot';
+        const facing = el('mjPropFacing')?.value || 'NE';
+        const shape = el('mjPropShape')?.value || 'rect';
+        const road = el('mjPropRoad')?.value || 'normal';
+        let score = 55;
+        const pros = [], cons = [];
+
+        if (['NE', 'N', 'E'].includes(facing)) { score += 22; pros.push('मुख्य दिशा (उत्तर/पूर्व/ईशान) धन, स्वास्थ्य व सूर्य ऊर्जा के लिए सर्वोत्तम है।'); }
+        else if (['NW', 'W'].includes(facing)) { score += 12; pros.push('पश्चिम/वायव्य दिशा व्यापार, यात्रा और स्थिर उन्नति देती है।'); }
+        else if (facing === 'SE' && pType === 'shop') { score += 14; pros.push('दुकान/कमर्शियल के लिए आग्नेय दिशा तेज़ कैश-फ्लो देती है।'); }
+        else { score -= 12; cons.push('दक्षिण/नैऋत्य मुख्य द्वार में विशेष वास्तु द्वार-शोधन (तांबा पट्टी व पंचमुखी हनुमान) जरूरी है।'); }
+
+        if (shape === 'rect') { score += 16; pros.push('आयताकार/वर्गाकार आकार वास्तु में 100% संतुलित माना गया है।'); }
+        else if (shape === 'gaumukhi' && pType !== 'shop') { score += 14; pros.push('गौमुखी प्लॉट आवासीय घर के लिए अत्यंत भाग्यशाली होता है।'); }
+        else if (shape === 'shermukhi' && pType === 'shop') { score += 14; pros.push('शेरमुखी आकार दुकान व शोरूम के लिए ग्राहकों की भीड़ खींचता है।'); }
+        else { score -= 15; cons.push('तिरछे/असमान आकार में मुख्य निर्माण आयताकार रखें और कोने में वास्तु पिरामिड/पौधे लगाएं।'); }
+
+        if (road === 'corner_ne') { score += 10; pros.push('उत्तर-पूर्व खुला कॉर्नर प्लॉट राजयोग व तेज़ प्रॉपर्टी ग्रोथ देता है।'); }
+        else if (road === 'tpoint' || road === 'deadend') { score -= 14; cons.push('T-Point या बंद गली के सामने मुख्य गेट न बनाएं — प्रवेश थोड़ा दाईं/बाईं ओर शिफ्ट करें और बाहर बड़ा हरा पौधा लगाएं।'); }
+
+        score = Math.max(25, Math.min(98, score));
+        const verdict = score >= 78 ? { txt: '🟢 BUY — अत्यंत शुभ प्रॉपर्टी (खरीदें)', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50' }
+          : (score >= 58 ? { txt: '🟡 CONDITIONAL BUY — छोटे वास्तु उपाय सहित शुभ', cls: 'bg-amber-500/20 text-amber-200 border-amber-400/50' }
+          : { txt: '🔴 AVOID / सावधानी — बड़े वास्तु सुधार के बिना न खरीदें', cls: 'bg-red-500/20 text-red-200 border-red-400/50' });
+
+        const box = el('mjPropAuditResult');
+        if (!box) return;
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-400/25 pb-2">
+            <span class="text-base font-extrabold text-amber-300">🏘️ वास्तु ऑडिट स्कोर: ${score} / 100</span>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${verdict.cls}">${verdict.txt}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
+            <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-400/35"><strong class="text-emerald-300 block mb-1">✅ मजबूत पक्ष (Pros):</strong><ul class="list-disc pl-4 space-y-1">${(pros.length ? pros : ['बुनियादी स्थिति सामान्य है।']).map((x) => `<li>${x}</li>`).join('')}</ul></div>
+            <div class="p-3 rounded-xl bg-amber-950/35 border border-amber-400/35"><strong class="text-amber-300 block mb-1">⚠️ सावधानी व बिना तोड़-फोड़ उपाय:</strong><ul class="list-disc pl-4 space-y-1">${(cons.length ? cons : ['कोई बड़ा वास्तु दोष नहीं — गृह प्रवेश से पहले वास्तु शांति पूजा कराएं।']).map((x) => `<li>${x}</li>`).join('')}</ul></div>
+          </div>
+        `;
+      };
+
+      // --- 5. LUCKY CAR / BIKE COLOR & NUMBER GUIDE ---
+      const VEH_BY_MULANK = {
+        1: { best: 'सफेद, सुनहरा (Gold), कॉपर या हल्का पीला', avoid: 'काला व गहरा नीला', nums: '1, 2, 3, 5, 9 (जैसे 1909, 5104)', day: 'रविवार या गुरुवार' },
+        2: { best: 'पर्ल व्हाइट, सिल्वर या हल्का क्रीम', avoid: 'काला व गहरा लाल', nums: '1, 2, 5, 7 (जैसे 2009, 1550)', day: 'सोमवार या शुक्रवार' },
+        3: { best: 'शैम्पेन गोल्ड, क्रीम, सफेद या हल्का पीला', avoid: 'काला व गहरा हरा', nums: '1, 3, 5, 6, 9 (जैसे 3009, 1236)', day: 'गुरुवार या सोमवार' },
+        4: { best: 'इलेक्ट्रिक ब्लू, ग्रे, सिल्वर या सफेद', avoid: 'गहरा लाल व नारंगी', nums: '1, 5, 6, 8 (जैसे 5001, 6054)', day: 'बुधवार या शुक्रवार' },
+        5: { best: 'सफेद, सिल्वर, हरा या हल्का ग्रे', avoid: 'बहुत गहरा लाल', nums: '1, 3, 5, 6 (जैसे 5504, 1409)', day: 'बुधवार या शुक्रवार' },
+        6: { best: 'पर्ल व्हाइट, रॉयल ब्लू, सिल्वर या गुलाबी टिंट', avoid: 'पीला व गहरा लाल', nums: '1, 5, 6, 8 (जैसे 6009, 1509)', day: 'शुक्रवार या बुधवार' },
+        7: { best: 'सफेद, सिल्वर, आसमानी या हल्का हरा', avoid: 'काला व गहरा लाल', nums: '1, 2, 5, 6 (जैसे 7009, 2509)', day: 'सोमवार या गुरुवार' },
+        8: { best: 'नेवी ब्लू, मैटेलिक ग्रे, काला या सिल्वर', avoid: 'लाल व नारंगी', nums: '5, 6, 8 (जैसे 5009, 6080)', day: 'शनिवार या बुधवार' },
+        9: { best: 'लाल, मैरून, सफेद या सुनहरा', avoid: 'काला व गहरा नीला', nums: '1, 3, 5, 9 (जैसे 9009, 1809)', day: 'मंगलवार या गुरुवार' }
+      };
+
+      window.runLuckyVehicleGuide = function () {
+        const dob = el('mjVehDobInput')?.value || '';
+        const vType = el('mjVehTypeSel')?.value || 'कार';
+        if (!dob) {
+          if (typeof showToast === 'function') showToast('कृपया जन्मतिथि चुनें।');
+          return;
+        }
+        const dayPart = Number(dob.split('-')[2] || 1);
+        let mul = dayPart;
+        while (mul > 9) mul = String(mul).split('').reduce((a, b) => a + Number(b), 0);
+        const info = VEH_BY_MULANK[mul] || VEH_BY_MULANK[1];
+        const out = el('mjVehGuideResult');
+        if (!out) return;
+        out.classList.remove('hidden');
+        out.innerHTML = `
+          <div class="p-4 rounded-2xl bg-black/55 border border-emerald-400/40 space-y-2">
+            <div class="font-extrabold text-emerald-300 text-sm">🎨 ${escapeHtml(vType)} के लिए लकी रंग व नंबर (मूलांक ${mul})</div>
+            <div><strong class="text-amber-200">✅ सबसे शुभ रंग:</strong> ${info.best}</div>
+            <div><strong class="text-red-300">⚠️ बचने योग्य रंग:</strong> ${info.avoid}</div>
+            <div><strong class="text-cyan-200">🔢 लकी नंबर प्लेट योग:</strong> ${info.nums}</div>
+            <div><strong class="text-pink-200">📅 शुभ डिलीवरी दिन:</strong> ${info.day}</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-black/55 border border-amber-400/35 space-y-1.5">
+            <div class="font-extrabold text-amber-300 text-sm">🪔 नई गाड़ी की 5-मिनट शुभ पूजा विधि</div>
+            <p class="text-purple-100/90 leading-relaxed">1) बोनट/हैंडल पर रोली-हल्दी से स्वस्तिक बनाएं व मौली बांधें। 2) डैशबोर्ड पर छोटा गणेश/हनुमान विग्रह रखें। 3) चारों पहियों के नीचे 1-1 नींबू रखकर पहली बार आगे बढ़ाएं और नारियल फोड़कर प्रसाद बांटें।</p>
+          </div>
+        `;
+      };
+
+      // --- 6. ROYAL LIGHT/DARK THEME & FONT SIZE ACCESSIBILITY ---
+      window.toggleMjThemeMode = function () {
+        const isLight = document.body.classList.toggle('mj-light-theme');
+        try { localStorage.setItem('mj_theme_mode', isLight ? 'light' : 'dark'); } catch (_) {}
+        const btn = el('mjThemeToggleBtn');
+        if (btn) btn.textContent = isLight ? '🌙 डार्क मोड' : '☀️ लाइट मोड';
+      };
+
+      window.adjustMjFontSize = function (delta) {
+        let cur = Number(localStorage.getItem('mj_font_pct') || 100);
+        if (delta === 0) cur = 100;
+        else cur = Math.max(90, Math.min(125, cur + delta * 8));
+        document.documentElement.style.fontSize = cur + '%';
+        try { localStorage.setItem('mj_font_pct', String(cur)); } catch (_) {}
+      };
+
+      window.restoreMjThemeAndFont = function () {
+        try {
+          if (localStorage.getItem('mj_theme_mode') === 'light') {
+            document.body.classList.add('mj-light-theme');
+            const btn = el('mjThemeToggleBtn');
+            if (btn) btn.textContent = '🌙 डार्क मोड';
+          }
+          const fp = Number(localStorage.getItem('mj_font_pct') || 100);
+          if (fp && fp !== 100) document.documentElement.style.fontSize = fp + '%';
+        } catch (_) {}
+      };
+
       function init() {
         state.lang = safeGetStorage(STORAGE_KEYS.LANG, 'hi') === 'en' ? 'en' : 'hi';
         state.backendUrl = safeGetStorage(STORAGE_KEYS.BACKEND_URL, '');
@@ -17676,6 +18318,10 @@
       if (el('tabTotkeVaultBtn')) el('tabTotkeVaultBtn').addEventListener('click', () => {
         switchPrimaryTab('totkevault');
       });
+      if (el('tabPrashnavaliBtn')) el('tabPrashnavaliBtn').addEventListener('click', () => switchPrimaryTab('prashnavali'));
+      if (el('tabVratKathaBtn')) el('tabVratKathaBtn').addEventListener('click', () => switchPrimaryTab('vratkatha'));
+      if (el('tabPropVehicleBtn')) el('tabPropVehicleBtn').addEventListener('click', () => switchPrimaryTab('propvehicle'));
+      if (typeof window.restoreMjThemeAndFont === 'function') window.restoreMjThemeAndFont();
       if (el('bvPdfBtn')) el('bvPdfBtn').addEventListener('click', () => generateAndShowPdfModal('bvResultWrap', 'MAHAJYOTISH_Business_Vastu_Report'));
       if (typeof initMjSuperUpgrades === 'function') initMjSuperUpgrades();
       if (el('pdPhotoFile')) el('pdPhotoFile').addEventListener('change', (ev) => {
