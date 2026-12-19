@@ -11890,18 +11890,19 @@
             return true;
           }
 
-          // 2. Standard PC & Mobile Browser Direct File Download
+          // 2. Standard PC & Mobile Browser Direct File Download + Mobile Viewer Fallback
           if (blobObj) {
             const url = URL.createObjectURL(blobObj);
             const a = document.createElement('a');
             a.href = url;
             a.download = filename;
+            a.target = '_blank';
             a.rel = 'noopener';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 12000);
-            showToast(`✅ ${filename} डाउनलोड हो गई!`);
+            setTimeout(() => URL.revokeObjectURL(url), 25000);
+            showToast(`✅ ${filename} डाउनलोड हो रही है! (Downloads फोल्डर देखें)`);
             return true;
           }
         } catch (err) {
@@ -12258,6 +12259,14 @@
 
           currentPdfBlob = pdf.output('blob');
           try { currentPdfBase64 = pdf.output('datauristring').split(',')[1] || ''; } catch (_) { currentPdfBase64 = ''; }
+          if (!currentPdfBase64 && currentPdfBlob) {
+            currentPdfBase64 = await new Promise((resolve) => {
+              const fr = new FileReader();
+              fr.onload = () => resolve(String(fr.result || '').split(',')[1] || '');
+              fr.onerror = () => resolve('');
+              fr.readAsDataURL(currentPdfBlob);
+            });
+          }
           el('pdfReadyFileName').textContent = currentPdfFilename;
           el('pdfReadyMetaInfo').textContent = `${totalPagesCount} पेज • ${Math.max(1, Math.round(currentPdfBlob.size / 1024))} KB • सभी इमेजेज़ सहित तैयार`;
           spinner.classList.add('hidden');
@@ -18742,22 +18751,35 @@
           }
         });
         el('pdfRealShareBtn').addEventListener('click', async () => {
-          if (currentPdfBlob && navigator.canShare) {
+          // 1. Native Android APK Share Sheet (WhatsApp / Gmail / Telegram with PDF attached!)
+          if (currentPdfBase64 && window.AndroidPdfBridge && typeof window.AndroidPdfBridge.shareBase64File === 'function') {
+            window.AndroidPdfBridge.shareBase64File(currentPdfBase64, currentPdfFilename, 'application/pdf');
+            showToast('📤 शेयर मेन्यू खुल रहा है (WhatsApp / Gmail)...');
+            return;
+          }
+          // 2. Older Android APK fallback: Save to Downloads so user can share immediately
+          if (currentPdfBase64 && window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+            window.AndroidPdfBridge.saveBase64File(currentPdfBase64, currentPdfFilename, 'application/pdf');
+            showToast('✅ PDF Downloads में सेव हो गई — अब WhatsApp से भेजें!');
+            return;
+          }
+          // 3. Mobile Chrome / Safari Web Share API with actual PDF File
+          if (currentPdfBlob && typeof navigator.share === 'function') {
             try {
               const file = new File([currentPdfBlob], currentPdfFilename, { type: 'application/pdf' });
-              if (navigator.canShare({ files: [file] })) {
+              if (!navigator.canShare || navigator.canShare({ files: [file] })) {
                 await navigator.share({ files: [file], title: 'MAHAJYOTISH PDF Report', text: 'MAHAJYOTISH द्वारा तैयार वैदिक रिपोर्ट PDF' });
                 return;
               }
             } catch (e) {}
           }
-          if (navigator.share) {
-            try {
-              await navigator.share({ title: 'MAHAJYOTISH Report', text: 'MAHAJYOTISH वैदिक ज्योतिष एवं हस्तरेखा रिपोर्ट' });
-              return;
-            } catch (e) {}
+          // 4. Universal fallback: Download PDF + Open WhatsApp Share text
+          if (currentPdfBlob) {
+            await window.triggerUniversalFileDownload(currentPdfBlob, currentPdfFilename, 'application/pdf');
+            showToast('✅ PDF डाउनलोड हो गई! अब WhatsApp/Email में Attach कर शेयर करें।');
+            return;
           }
-          showToast('कृपया पहले "⬇️ PDF डाउनलोड करें" दबाकर फाइल सेव करें और WhatsApp/Email से भेजें।');
+          showToast('कृपया पहले रिपोर्ट तैयार होने दें, फिर डाउनलोड या शेयर करें।');
         });
         el('pdfRealPrintBtn').addEventListener('click', () => {
           if (currentPdfBlob) {
