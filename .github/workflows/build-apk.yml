@@ -130,6 +130,14 @@ jobs:
               }
           """)
 
+          write_clean('android-app/app/src/main/res/xml/file_paths.xml', """
+                  <?xml version="1.0" encoding="utf-8"?>
+                  <paths>
+                      <cache-path name="shared_pdfs" path="." />
+                      <external-path name="external_downloads" path="Download/" />
+                      <external-files-path name="ext_files" path="." />
+                  </paths>
+          """)
           write_clean('android-app/app/src/main/AndroidManifest.xml', """
               <?xml version="1.0" encoding="utf-8"?>
               <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -157,6 +165,15 @@ jobs:
                               <category android:name="android.intent.category.LAUNCHER" />
                           </intent-filter>
                       </activity>
+                      <provider
+                          android:name="androidx.core.content.FileProvider"
+                          android:authorities="${applicationId}.fileprovider"
+                          android:exported="false"
+                          android:grantUriPermissions="true">
+                          <meta-data
+                              android:name="android.support.FILE_PROVIDER_PATHS"
+                              android:resource="@xml/file_paths" />
+                      </provider>
                   </application>
               </manifest>
           """)
@@ -205,6 +222,7 @@ jobs:
               import android.webkit.JavascriptInterface;
               import android.webkit.PermissionRequest;
               import android.widget.Toast;
+                  import androidx.core.content.FileProvider;
               import java.io.File;
               import java.io.FileOutputStream;
               import java.io.OutputStream;
@@ -324,7 +342,7 @@ jobs:
                                               fos.write(bytes);
                                               fos.flush();
                                           }
-                                          savedUri = Uri.fromFile(outFile);
+                                          savedUri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".fileprovider", outFile);
                                       }
                                       Toast.makeText(MainActivity.this, "✅ Downloads/MAHAJYOTISH में सेव हो गई: " + safeName, Toast.LENGTH_LONG).show();
                                       if (savedUri != null) {
@@ -339,6 +357,34 @@ jobs:
                                       }
                                   } catch (Exception e) {
                                       Toast.makeText(MainActivity.this, "PDF सेव करने में समस्या आई: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                  }
+                              });
+                          }
+
+                          @JavascriptInterface
+                          public void shareBase64File(final String base64Data, final String fileName, final String mimeType) {
+                              runOnUiThread(() -> {
+                                  try {
+                                      byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                                      String safeName = (fileName == null || fileName.isEmpty()) ? "MAHAJYOTISH_Report.pdf" : fileName.replaceAll("[^a-zA-Z0-9._-]", "_");
+                                      String mime = (mimeType == null || mimeType.isEmpty()) ? "application/pdf" : mimeType;
+                                      File cacheFile = new File(getCacheDir(), safeName);
+                                      try (FileOutputStream fos = new FileOutputStream(cacheFile)) {
+                                          fos.write(bytes);
+                                          fos.flush();
+                                      }
+                                      Uri contentUri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".fileprovider", cacheFile);
+                                      Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                                      shareIntent.setType(mime);
+                                      shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+                                      shareIntent.putExtra(Intent.EXTRA_SUBJECT, "MAHAJYOTISH Report");
+                                      shareIntent.putExtra(Intent.EXTRA_TEXT, "MAHAJYOTISH द्वारा तैयार वैदिक रिपोर्ट PDF");
+                                      shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                      Intent chooser = Intent.createChooser(shareIntent, "PDF शेयर करें (WhatsApp / Gmail)");
+                                      chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                      startActivity(chooser);
+                                  } catch (Exception e) {
+                                      Toast.makeText(MainActivity.this, "PDF शेयर करने में समस्या: " + e.getMessage(), Toast.LENGTH_LONG).show();
                                   }
                               });
                           }
