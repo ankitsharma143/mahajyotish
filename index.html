@@ -3458,6 +3458,9 @@
           <button type="button" data-gz="career" onclick="window.switchGenZTab && window.switchGenZTab('career')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">🚀 Career &amp; Side-Hustle</button>
           <button type="button" data-gz="angel" onclick="window.switchGenZTab && window.switchGenZTab('angel')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">🔢 11:11 Angel Numbers</button>
           <button type="button" data-gz="manifest" onclick="window.switchGenZTab && window.switchGenZTab('manifest')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">🎧 3-6-9 &amp; 528Hz Sound</button>
+          <button type="button" data-gz="archetype" onclick="window.switchGenZTab && window.switchGenZTab('archetype')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">👑 Aura Archetype Pro</button>
+          <button type="button" data-gz="glowup" onclick="window.switchGenZTab && window.switchGenZTab('glowup')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">🎯 90-Day Glow-Up</button>
+          <button type="button" onclick="switchPrimaryTab('vedicscience'); setTimeout(function(){ window.switchVsTab && window.switchVsTab('mind'); }, 80);" class="px-3.5 py-2 rounded-xl font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">🧘 7-Chakra Meditation Pro ↗</button>
         </div>
       </div>
 
@@ -3550,6 +3553,73 @@
           </div>
         </div>
       </div>
+
+      <!-- PRO TAB 6: AURA & MAIN CHARACTER ARCHETYPE PRO (HD 9:16 STORY PNG) -->
+      <div id="gzPanel_archetype" class="hidden space-y-4">
+        <div class="gold-card rounded-3xl p-5 border-2 border-fuchsia-400/55 bg-gradient-to-br from-fuchsia-950/60 via-purple-950/60 to-indigo-950/60 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-300/50">👑 GEN-Z PRO • 100% REAL VEDIC + NUMEROLOGY</span>
+              <h3 class="text-lg font-extrabold text-amber-200 mt-1">👑 Aura &amp; Main Character Archetype Pro Card</h3>
+              <p class="text-xs text-purple-200/85">आपकी जन्म तिथि, असली चंद्र राशि (लाहिड़ी) और भाग्यांक से आपका Cosmic Archetype + 9:16 Instagram/WhatsApp Story HD कार्ड।</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-black/35 p-3.5 rounded-2xl border border-fuchsia-400/30">
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">आपका नाम</label>
+              <input id="gzArchName" type="text" placeholder="जैसे: अंकित / आर्या" class="w-full rounded-xl bg-slate-900 border border-fuchsia-400/40 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">जन्म तिथि (DOB)</label>
+              <input id="gzArchDob" type="date" value="2002-08-15" class="w-full rounded-xl bg-slate-900 border border-fuchsia-400/40 px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="window.generateGenZArchetypePro()" class="w-full py-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-pink-500 to-amber-400 text-slate-950 font-extrabold text-xs shadow">✨ प्रो ऑरा कार्ड बनाएँ</button>
+            </div>
+          </div>
+          <div id="gzArchResultGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+            <div id="gzArchDetailsBox" class="space-y-3 text-xs text-purple-100"></div>
+            <div class="flex flex-col items-center space-y-2.5">
+              <canvas id="gzArchStoryCanvas" width="720" height="1080" class="w-full max-w-[300px] rounded-2xl border-2 border-amber-300/60 shadow-2xl bg-slate-950"></canvas>
+              <button type="button" onclick="window.downloadGenZCanvasPng('gzArchStoryCanvas', 'MAHAJYOTISH_Aura_Archetype_Story.png')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-400 text-slate-950 font-extrabold text-xs shadow">📥 9:16 Story PNG डाउनलोड करें</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRO TAB 7: 90-DAY GLOW-UP & PLANETARY HABIT BLUEPRINT -->
+      <div id="gzPanel_glowup" class="hidden space-y-4">
+        <div class="gold-card rounded-3xl p-5 border-2 border-cyan-400/55 bg-gradient-to-br from-cyan-950/60 via-slate-950/70 to-indigo-950/60 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/25 text-cyan-200 border border-cyan-300/50">🎯 90-DAY TRANSFORMATION • REAL PLANETARY RULER</span>
+              <h3 class="text-lg font-extrabold text-cyan-200 mt-1">🎯 90-Day Cosmic Glow-Up Blueprint</h3>
+              <p class="text-xs text-purple-200/85">आपके असली मूलांक व स्वामी ग्रह के अनुसार करियर, पैसा, फोकस और फिटनेस का 90-दिन का एक्शन प्लान + PDF।</p>
+            </div>
+            <button type="button" onclick="generateAndShowPdfModal('gzGlowUpPdfArea', 'MAHAJYOTISH_90Day_GlowUp')" class="no-print px-3.5 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300/60 text-cyan-100 text-xs font-bold">📄 PDF डाउनलोड / शेयर</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-black/35 p-3.5 rounded-2xl border border-cyan-400/30">
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">आपका लक्ष्य (Main Goal)</label>
+              <select id="gzGlowGoal" class="w-full rounded-xl bg-slate-900 border border-cyan-400/40 px-3 py-2 text-xs text-white">
+                <option value="career">🚀 करियर / जॉब / स्टार्टअप ग्रोथ</option>
+                <option value="exam">🎓 एग्ज़ाम (NEET/JEE/UPSC/SSC) क्रैक</option>
+                <option value="money">💰 साइड-हसल &amp; फाइनेंशियल फ्रीडम</option>
+                <option value="mind">🧠 कॉन्फिडेंस, फिटनेस &amp; लाइफ रीसेट</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">जन्म तिथि (DOB)</label>
+              <input id="gzGlowDob" type="date" value="2002-08-15" class="w-full rounded-xl bg-slate-900 border border-cyan-400/40 px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="window.generateGenZGlowUp()" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-xs shadow">🔥 90-दिन का ब्लूप्रिंट बनाएँ</button>
+            </div>
+          </div>
+          <div id="gzGlowUpPdfArea" class="space-y-4"></div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ==================== VIEW: AUTHENTIC VEDIC SCIENCE & NEXT-GEN LIFE HUB (100% REAL MATH) ==================== -->
@@ -3757,6 +3827,94 @@
 
       <!-- TAB 6: DIGITAL DETOX, OVERTHINKING & SLEEP RESET -->
       <div id="vsPanel_mind" class="vs-panel hidden space-y-4">
+
+        <!-- PRO MEDITATION & 7-CHAKRA SOUND SANCTUARY -->
+        <div class="gold-card rounded-3xl p-5 border-2 border-purple-400/55 bg-gradient-to-br from-indigo-950/70 via-purple-950/60 to-slate-950/70 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/25 border border-purple-300/50 text-purple-200 text-[10px] font-extrabold">🧘 PRO MEDITATION SANCTUARY • 100% OFFLINE AUDIO</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-amber-200 mt-1">🌈 7-चक्र हीलिंग ध्यान, साउंड मिक्सर & गाइडेड मेडिटेशन</h3>
+              <p class="text-xs text-purple-200/85">सोलफेजियो फ्रीक्वेंसी, ऑफलाइन नेचर साउंडस्केप (बारिश/ॐ नाद/सिंगिंग बाउल) और हिंदी वॉइस गाइड के साथ गहरा ध्यान।</p>
+            </div>
+            <div id="vsMedTotalBadge" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">🧘 कुल ध्यान: 0 मिनट</div>
+          </div>
+
+          <!-- 7 Chakras Grid -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-purple-200">1️⃣ अपना चक्र चुनें (टैप करते ही असली Solfeggio फ्रीक्वेंसी व चक्र ऊर्जा शुरू होगी):</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="vsChakraButtons">
+              <button type="button" onclick="window.vsSelectChakra(0)" class="p-2.5 rounded-2xl bg-red-950/60 border border-red-400/50 hover:scale-[1.03] transition text-center"><div class="text-lg">🔴</div><div class="text-[11px] font-bold text-red-200">मूलाधार</div><div class="text-[10px] text-red-300/80">396 Hz • लं</div></button>
+              <button type="button" onclick="window.vsSelectChakra(1)" class="p-2.5 rounded-2xl bg-orange-950/60 border border-orange-400/50 hover:scale-[1.03] transition text-center"><div class="text-lg">🟠</div><div class="text-[11px] font-bold text-orange-200">स्वाधिष्ठान</div><div class="text-[10px] text-orange-300/80">417 Hz • वं</div></button>
+              <button type="button" onclick="window.vsSelectChakra(2)" class="p-2.5 rounded-2xl bg-amber-950/60 border border-amber-400/50 hover:scale-[1.03] transition text-center"><div class="text-lg">🟡</div><div class="text-[11px] font-bold text-amber-200">मणिपुर</div><div class="text-[10px] text-amber-300/80">528 Hz • रं</div></button>
+              <button type="button" onclick="window.vsSelectChakra(3)" class="p-2.5 rounded-2xl bg-emerald-950/60 border border-emerald-400/50 hover:scale-[1.03] transition text-center"><div class="text-lg">🟢</div><div class="text-[11px] font-bold text-emerald-200">अनाहत</div><div class="text-[10px] text-emerald-300/80">639 Hz • यं</div></button>
+              <button type="button" onclick="window.vsSelectChakra(4)" class="p-2.5 rounded-2xl bg-sky-950/60 border border-sky-400/50 hover:scale-[1.03] transition text-center"><div class="text-lg">🔵</div><div class="text-[11px] font-bold text-sky-200">विशुद्ध</div><div class="text-[10px] text-sky-300/80">741 Hz • हं</div></button>
+              <button type="button" onclick="window.vsSelectChakra(5)" class="p-2.5 rounded-2xl bg-indigo-950/60 border border-indigo-400/50 hover:scale-[1.03] transition text-center"><div class="text-lg">🟣</div><div class="text-[11px] font-bold text-indigo-200">आज्ञा</div><div class="text-[10px] text-indigo-300/80">852 Hz • ॐ</div></button>
+              <button type="button" onclick="window.vsSelectChakra(6)" class="p-2.5 rounded-2xl bg-fuchsia-950/60 border border-fuchsia-300/60 hover:scale-[1.03] transition text-center"><div class="text-lg">⚪</div><div class="text-[11px] font-bold text-fuchsia-100">सहस्रार</div><div class="text-[10px] text-fuchsia-200/80">963 Hz • शांत</div></button>
+            </div>
+            <div id="vsChakraActiveBox" class="rounded-2xl p-3.5 bg-black/40 border border-purple-400/35 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="vsChakraOrb" class="w-11 h-11 rounded-full bg-amber-500/40 border-2 border-amber-300 flex items-center justify-center text-lg shadow-[0_0_18px_rgba(251,191,36,0.6)]">🟡</div>
+                <div>
+                  <div id="vsChakraTitle" class="text-sm font-extrabold text-amber-200">मणिपुर चक्र (Solar Plexus — 528 Hz)</div>
+                  <div id="vsChakraAffirm" class="text-xs text-purple-100/90">बीज मंत्र: "रं" • संकल्प: "मैं आत्मविश्वासी, शांत और अपने लक्ष्य के लिए पूरी तरह तैयार हूँ।"</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="window.vsSpeakChakraGuide()" class="px-3 py-1.5 rounded-xl bg-amber-400/25 border border-amber-300/60 text-amber-100 text-xs font-bold">🔊 हिंदी वॉइस गाइड</button>
+                <button type="button" onclick="window.vsStopChakraTone()" class="px-3 py-1.5 rounded-xl bg-red-500/20 border border-red-400/45 text-red-200 text-xs font-bold">⏹ टोन बंद</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offline Ambient Soundscape Mixer + Guided Session Timer -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-2xl p-4 bg-black/35 border border-cyan-400/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-bold text-cyan-200">🎧 2️⃣ ऑफलाइन साउंडस्केप मिक्सर (एक साथ कई चलाएँ)</div>
+                <button type="button" onclick="window.vsStopAllAmbient()" class="text-[11px] px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200 border border-red-400/40 font-bold">⏹ सब बंद</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="vsAmbBtn_om" type="button" onclick="window.vsToggleAmbient('om')" class="p-2.5 rounded-xl bg-slate-900/80 border border-purple-400/35 text-xs font-bold text-purple-100 text-left">🕉️ ॐ तानपुरा (136.1Hz)</button>
+                <button id="vsAmbBtn_rain" type="button" onclick="window.vsToggleAmbient('rain')" class="p-2.5 rounded-xl bg-slate-900/80 border border-purple-400/35 text-xs font-bold text-purple-100 text-left">🌧️ शांत बारिश (Rain)</button>
+                <button id="vsAmbBtn_brown" type="button" onclick="window.vsToggleAmbient('brown')" class="p-2.5 rounded-xl bg-slate-900/80 border border-purple-400/35 text-xs font-bold text-purple-100 text-left">🧠 ब्राउन नॉइज़ (Focus)</button>
+                <button id="vsAmbBtn_bowl" type="button" onclick="window.vsToggleAmbient('bowl')" class="p-2.5 rounded-xl bg-slate-900/80 border border-purple-400/35 text-xs font-bold text-purple-100 text-left">🔔 तिब्बती सिंगिंग बाउल</button>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-purple-200">
+                <span>🔊 वॉल्यूम:</span>
+                <input id="vsAmbVolume" type="range" min="5" max="100" value="45" oninput="window.vsUpdateAmbVolume(this.value)" class="flex-1 accent-cyan-400" />
+                <span id="vsAmbVolLabel" class="font-mono text-[11px]">45%</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-4 bg-black/35 border border-emerald-400/30 space-y-3">
+              <div class="text-xs font-bold text-emerald-200">⏱️ 3️⃣ गाइडेड मेडिटेशन सेशन टाइमर</div>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="vsMedModeSel" class="rounded-xl bg-slate-900 border border-emerald-400/40 px-2.5 py-2 text-xs text-white">
+                  <option value="morning">☀️ सुबह ऊर्जा व फोकस ध्यान</option>
+                  <option value="exam">🎯 एग्ज़ाम / इंटरव्यू शांति</option>
+                  <option value="nidra">🌙 योग निद्रा (गहरी नींद)</option>
+                  <option value="silent">🔔 मौन ध्यान (सिर्फ बाउल घंटी)</option>
+                </select>
+                <select id="vsMedMinsSel" class="rounded-xl bg-slate-900 border border-emerald-400/40 px-2.5 py-2 text-xs text-white">
+                  <option value="3">3 मिनट (त्वरित)</option>
+                  <option value="5" selected>5 मिनट (बेस्ट)</option>
+                  <option value="10">10 मिनट (गहरा ध्यान)</option>
+                  <option value="15">15 मिनट (प्रो सेशन)</option>
+                  <option value="20">20 मिनट (योग निद्रा)</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between bg-slate-950/70 rounded-xl px-4 py-2.5 border border-emerald-400/25">
+                <div id="vsMedClock" class="text-2xl font-mono font-black text-emerald-200">05:00</div>
+                <div class="flex gap-2">
+                  <button id="vsMedStartBtn" type="button" onclick="window.vsToggleMedSession()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-extrabold text-xs">▶ ध्यान शुरू करें</button>
+                  <button type="button" onclick="window.vsResetMedSession()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-purple-200 text-xs font-bold">↺</button>
+                </div>
+              </div>
+              <div id="vsMedCueText" class="text-[11px] text-purple-200/85">कमर सीधी रखें, आँखें बंद करें और ध्यान शुरू करें। शुरुआत व अंत में सिंगिंग बाउल बजेगा।</div>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Breathwork Reset -->
           <div class="gold-card rounded-3xl p-5 border border-indigo-400/45 space-y-4">
@@ -13221,7 +13379,7 @@
                 lagna: RASHIS_HI[lagnaIdx], seventhSign: RASHIS_HI[seventhIdx], seventhLord: RASHI_LORDS_HI[seventhIdx],
                 moonSign: RASHIS_HI[moonIdx], nakshatra: NAKSHATRAS_HI[nakIdx], venusSign: RASHIS_HI[venusIdx],
                 venusHouse, jupiterSign: RASHIS_HI[jupIdx], jupiterHouse: jupHouse, marsHouse, isManglik,
-                estimatedYears: `${estYear1}-${estYear2}`, bestMonths, dirHint, loveChance
+                estimatedYears: `${estYear1}-${estYear2}`, bestMonths, dirHint, loveChance, initials: prof.initials
               }
             })
           });
@@ -13246,6 +13404,48 @@
                 </div>
               `;
               if (ai.sketch_prompt_en) lastMarriageSketchPrompt = ai.sketch_prompt_en;
+              // Sync Soulmate Card 100% with printed AI Marriage Report
+              try {
+                const ctxSync = Object.assign({}, window._lastMarriageContext || {});
+                const dirInitTxt = String(ai.spouse_direction_initials || '');
+                if (dirInitTxt) {
+                  // Extract English letters inside parentheses e.g. (A, V, S, M, D)
+                  const enMatch = dirInitTxt.match(/\(([A-Z][A-Z,\s/या&]{1,30})\)/);
+                  // Extract Hindi letters near अक्षर
+                  const hiMatch = dirInitTxt.match(/अक्षर\s*[:\-]?\s*([^।\(\n]{2,36})/);
+                  if (hiMatch && enMatch) {
+                    const hiClean = hiMatch[1].replace(/होने.*$/,'').replace(/या/g, ',').replace(/\s+,/g, ',').trim().replace(/[,\s]+$/, '');
+                    ctxSync.initials = hiClean + ' (' + enMatch[1].trim() + ')';
+                  } else if (enMatch) {
+                    ctxSync.initials = enMatch[1].trim();
+                  } else if (hiMatch) {
+                    ctxSync.initials = hiMatch[1].replace(/होने.*$/,'').trim();
+                  } else {
+                    ctxSync.initials = dirInitTxt.slice(0, 48);
+                  }
+                  // Sync direction if mentioned in AI text
+                  const dirPatterns = [
+                    'उत्तर-पूर्व (North-East)', 'दक्षिण-पूर्व (South-East)', 'दक्षिण-पश्चिम (South-West)', 'उत्तर-पश्चिम (North-West)',
+                    'उत्तर-पूर्व', 'दक्षिण-पूर्व', 'दक्षिण-पश्चिम', 'उत्तर-पश्चिम', 'पूर्व (East)', 'पश्चिम (West)', 'उत्तर (North)', 'दक्षिण (South)'
+                  ];
+                  for (const dp of dirPatterns) {
+                    if (dirInitTxt.includes(dp)) { ctxSync.dirHint = dp; break; }
+                  }
+                }
+                const timingTxt = String(ai.marriage_timing || '');
+                const yrMatch = timingTxt.match(/(20\d{2})\s*[–\-सेto]+\s*(20\d{2})/i);
+                if (yrMatch) ctxSync.estYears = yrMatch[1] + ' – ' + yrMatch[2];
+                const typeTxt = String(ai.marriage_type || '');
+                if (typeTxt) {
+                  if (/लव\s*कम\s*अरेंज|Love-cum-Arrange/i.test(typeTxt)) ctxSync.marriageTypeLabel = 'लव-कम-अरेंज मैरिज';
+                  else if (/प्रेम विवाह|लव मैरिज|Love Marriage/i.test(typeTxt) && !/अरेंज/i.test(typeTxt)) ctxSync.marriageTypeLabel = 'शुभ प्रेम विवाह (Love)';
+                  else if (/अरेंज|Arrange/i.test(typeTxt) && !/प्रेम विवाह|लव मैरिज/i.test(typeTxt)) ctxSync.marriageTypeLabel = 'शुभ अरेंज मैरिज';
+                }
+                window._lastMarriageContext = ctxSync;
+                if (typeof window.drawCoupleCompatibilityCard === 'function') {
+                  window.drawCoupleCompatibilityCard(ctxSync);
+                }
+              } catch (syncErr) { console.warn('Soulmate card sync warning:', syncErr); }
             }
           }
         } catch (_) {}
@@ -16062,14 +16262,29 @@
         c.font = 'bold 18px sans-serif';
         c.fillText('DESTINY HARMONY', W / 2, 342);
 
-        // Info cards
+        // Auto-fit text helper so card text NEVER clips or truncates
+        function drawFitCenterText(text, cx, cy, maxW, startPx, minPx) {
+          let sz = startPx;
+          const str = String(text || '');
+          while (sz > minPx) {
+            c.font = `bold ${sz}px sans-serif`;
+            if (c.measureText(str).width <= maxW) break;
+            sz -= 1;
+          }
+          c.font = `bold ${sz}px sans-serif`;
+          c.fillText(str, cx, cy, maxW);
+        }
+
+        // Info cards (100% synced with report)
+        const typeLabel = ctx.marriageTypeLabel || (ctx.loveChance >= 55 ? `लव / लव-कम-अरेंज (${ctx.loveChance}%)` : `शुभ अरेंज मैरिज (${100 - (ctx.loveChance || 45)}%)`);
         const rows = [
           ['💍 विवाह का प्रबल योग', `${ctx.estYears || '2026 – 2028'} (${ctx.bestMonths || 'शुभ माह'})`],
-          ['🔤 पार्टनर के लकी अक्षर', String(ctx.initials || 'A, S, R, P').slice(0, 34)],
-          ['💞 विवाह प्रकार', (ctx.loveChance >= 55 ? `लव / लव-कम-अरेंज (${ctx.loveChance}%)` : `शुभ अरेंज मैरिज (${100 - (ctx.loveChance || 45)}%)`)],
+          ['🔤 पार्टनर के लकी अक्षर', String(ctx.initials || 'A, S, R, P')],
+          ['💞 विवाह प्रकार', typeLabel],
           ['🧭 जीवनसाथी की दिशा', `${ctx.dirHint || 'उत्तर-पूर्व'} • सप्तम भाव: ${ctx.seventhSign || ''}`]
         ];
         let y = 430;
+        const maxBoxTextW = W - 172;
         rows.forEach(([k, v]) => {
           c.fillStyle = 'rgba(255,255,255,0.08)';
           c.fillRect(68, y, W - 136, 86);
@@ -16080,8 +16295,7 @@
           c.font = 'bold 20px sans-serif';
           c.fillText(k, W / 2, y + 32);
           c.fillStyle = '#ffffff';
-          c.font = 'bold 24px sans-serif';
-          c.fillText(v, W / 2, y + 66);
+          drawFitCenterText(v, W / 2, y + 66, maxBoxTextW, 23, 13);
           y += 102;
         });
 
@@ -18291,7 +18505,7 @@
       };
 
       window.switchGenZTab = function (tab) {
-        ['crush', 'wrapped', 'career', 'angel', 'manifest'].forEach((t) => {
+        ['crush', 'wrapped', 'career', 'angel', 'manifest', 'archetype', 'glowup'].forEach((t) => {
           el('gzPanel_' + t)?.classList.toggle('hidden', t !== tab);
         });
         document.querySelectorAll('.mjGzTabBtn').forEach((b) => {
@@ -20270,6 +20484,470 @@
             el('vsDetoxStreakText').textContent = '🔥 आपकी डिजिटल डिटॉक्स स्ट्रीक: ' + streak + ' दिन';
           }
           window.vsComputeAll();
+        };
+      })();
+
+      
+      // ==================== PRO MEDITATION SANCTUARY + GEN-Z PRO ENGINE (v2.7.0) ====================
+      (function setupProMeditationAndGenZ() {
+        // ---- A. 7-CHAKRA HEALING + OFFLINE AMBIENT SOUNDSCAPES + GUIDED TIMER ----
+        const CHAKRAS = [
+          { name: 'मूलाधार चक्र (Root — 396 Hz)', freq: 396, icon: '🔴', color: 'rgba(239,68,68,0.55)', border: '#f87171', bija: 'लं', affirm: 'मैं सुरक्षित, स्थिर और हर डर से पूरी तरह मुक्त हूँ।' },
+          { name: 'स्वाधिष्ठान चक्र (Sacral — 417 Hz)', freq: 417, icon: '🟠', color: 'rgba(249,115,22,0.55)', border: '#fb923c', bija: 'वं', affirm: 'मेरी रचनात्मकता और सकारात्मक ऊर्जा सहज रूप से प्रवाहित हो रही है।' },
+          { name: 'मणिपुर चक्र (Solar Plexus — 528 Hz)', freq: 528, icon: '🟡', color: 'rgba(245,158,11,0.55)', border: '#fbbf24', bija: 'रं', affirm: 'मैं आत्मविश्वासी, शांत और अपने लक्ष्य के लिए पूरी तरह तैयार हूँ।' },
+          { name: 'अनाहत चक्र (Heart — 639 Hz)', freq: 639, icon: '🟢', color: 'rgba(16,185,129,0.55)', border: '#34d399', bija: 'यं', affirm: 'मेरा हृदय प्रेम, करुणा, क्षमा और गहरी शांति से भरा हुआ है।' },
+          { name: 'विशुद्ध चक्र (Throat — 741 Hz)', freq: 741, icon: '🔵', color: 'rgba(14,165,233,0.55)', border: '#38bdf8', bija: 'हं', affirm: 'मैं अपनी बात स्पष्टता, सत्य और पूर्ण आत्मविश्वास से व्यक्त करता हूँ।' },
+          { name: 'आज्ञा चक्र (Third Eye — 852 Hz)', freq: 852, icon: '🟣', color: 'rgba(99,102,241,0.55)', border: '#818cf4', bija: 'ॐ', affirm: 'मेरी एकाग्रता, बुद्धि और अंतर्ज्ञान बिल्कुल स्पष्ट और तीव्र हैं।' },
+          { name: 'सहस्रार चक्र (Crown — 963 Hz)', freq: 963, icon: '⚪', color: 'rgba(217,70,239,0.55)', border: '#e879f9', bija: 'अहम् ब्रह्मास्मि', affirm: 'मैं ब्रह्मांड की शांत, शुद्ध और अनंत चेतना से जुड़ा हुआ हूँ।' }
+        ];
+        let activeChakraIdx = 2;
+        let chakraAudioCtx = null, chakraOsc1 = null, chakraOsc2 = null, chakraGain = null;
+
+        function getMedAudioCtx() {
+          if (!chakraAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) chakraAudioCtx = new Ctx();
+          }
+          if (chakraAudioCtx && chakraAudioCtx.state === 'suspended') chakraAudioCtx.resume();
+          return chakraAudioCtx;
+        }
+
+        window.vsStopChakraTone = function () {
+          try { if (chakraOsc1) { chakraOsc1.stop(); chakraOsc1.disconnect(); } } catch (e) {}
+          try { if (chakraOsc2) { chakraOsc2.stop(); chakraOsc2.disconnect(); } } catch (e) {}
+          chakraOsc1 = null; chakraOsc2 = null;
+        };
+
+        window.vsSelectChakra = function (idx) {
+          activeChakraIdx = idx;
+          const ch = CHAKRAS[idx] || CHAKRAS[2];
+          if (el('vsChakraOrb')) {
+            el('vsChakraOrb').textContent = ch.icon;
+            el('vsChakraOrb').style.background = ch.color;
+            el('vsChakraOrb').style.borderColor = ch.border;
+            el('vsChakraOrb').style.boxShadow = '0 0 22px ' + ch.color;
+          }
+          if (el('vsChakraTitle')) el('vsChakraTitle').textContent = ch.name;
+          if (el('vsChakraAffirm')) el('vsChakraAffirm').textContent = 'बीज मंत्र: "' + ch.bija + '" • संकल्प: "' + ch.affirm + '"';
+
+          // Play gentle Solfeggio harmonic tone
+          window.vsStopChakraTone();
+          const ctx = getMedAudioCtx();
+          if (!ctx) return;
+          const vol = ((parseInt((el('vsAmbVolume') && el('vsAmbVolume').value) || '45', 10) || 45) / 100) * 0.14;
+          chakraGain = ctx.createGain();
+          chakraGain.gain.setValueAtTime(0.001, ctx.currentTime);
+          chakraGain.gain.exponentialRampToValueAtTime(Math.max(0.01, vol), ctx.currentTime + 0.8);
+          chakraGain.connect(ctx.destination);
+
+          chakraOsc1 = ctx.createOscillator();
+          chakraOsc1.type = 'sine';
+          chakraOsc1.frequency.setValueAtTime(ch.freq, ctx.currentTime);
+          chakraOsc1.connect(chakraGain);
+          chakraOsc1.start();
+
+          chakraOsc2 = ctx.createOscillator();
+          chakraOsc2.type = 'sine';
+          chakraOsc2.frequency.setValueAtTime(ch.freq / 2, ctx.currentTime); // warm sub-octave
+          const g2 = ctx.createGain();
+          g2.gain.value = 0.35;
+          chakraOsc2.connect(g2); g2.connect(chakraGain);
+          chakraOsc2.start();
+        };
+
+        window.vsSpeakChakraGuide = function () {
+          const ch = CHAKRAS[activeChakraIdx] || CHAKRAS[2];
+          try {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(
+              'आँखें बंद करें। गहरी सांस अंदर लें और धीरे-धीरे छोड़ें। अपना ध्यान ' + ch.name.split('(')[0] + ' पर ले जाएँ। मन ही मन बीज मंत्र ' + ch.bija + ' का जाप करें। ' + ch.affirm
+            );
+            u.lang = 'hi-IN'; u.rate = 0.88;
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        };
+
+        // Offline Ambient Soundscape Mixer
+        const ambNodes = {};
+        let ambMasterGain = null;
+        let bowlLoop = null;
+
+        function ensureMasterGain() {
+          const ctx = getMedAudioCtx();
+          if (!ctx) return null;
+          if (!ambMasterGain) {
+            ambMasterGain = ctx.createGain();
+            ambMasterGain.gain.value = 0.45;
+            ambMasterGain.connect(ctx.destination);
+          }
+          return ambMasterGain;
+        }
+
+        function playSingingBowlOnce() {
+          const ctx = getMedAudioCtx();
+          const mg = ensureMasterGain();
+          if (!ctx || !mg) return;
+          const now = ctx.currentTime;
+          [256, 514, 772].forEach((f, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(i === 0 ? 0.22 : (i === 1 ? 0.09 : 0.04), now);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 4.5);
+            o.connect(g); g.connect(mg);
+            o.start(now); o.stop(now + 4.6);
+          });
+        }
+
+        window.vsUpdateAmbVolume = function (val) {
+          if (el('vsAmbVolLabel')) el('vsAmbVolLabel').textContent = val + '%';
+          if (ambMasterGain) ambMasterGain.gain.value = (parseInt(val, 10) || 45) / 100;
+          if (chakraGain) chakraGain.gain.value = ((parseInt(val, 10) || 45) / 100) * 0.14;
+        };
+
+        function styleAmbBtn(key, on) {
+          const b = el('vsAmbBtn_' + key);
+          if (!b) return;
+          b.className = 'p-2.5 rounded-xl border text-xs font-bold text-left transition ' + (
+            on ? 'bg-cyan-500/30 border-cyan-300 text-white shadow' : 'bg-slate-900/80 border-purple-400/35 text-purple-100'
+          );
+        }
+
+        window.vsToggleAmbient = function (key) {
+          const ctx = getMedAudioCtx();
+          const mg = ensureMasterGain();
+          if (!ctx || !mg) return;
+
+          if (ambNodes[key]) {
+            try { ambNodes[key].stop(); } catch (e) {}
+            delete ambNodes[key];
+            if (key === 'bowl' && bowlLoop) { clearInterval(bowlLoop); bowlLoop = null; }
+            styleAmbBtn(key, false);
+            return;
+          }
+
+          if (key === 'om') {
+            const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+            o1.type = 'sine'; o1.frequency.value = 136.1;
+            o2.type = 'triangle'; o2.frequency.value = 272.2;
+            g.gain.value = 0.18;
+            o1.connect(g); o2.connect(g); g.connect(mg);
+            o1.start(); o2.start();
+            ambNodes.om = { stop: () => { o1.stop(); o2.stop(); g.disconnect(); } };
+          } else if (key === 'rain' || key === 'brown') {
+            const bufSize = ctx.sampleRate * 2;
+            const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            let lastOut = 0;
+            for (let i = 0; i < bufSize; i++) {
+              const white = Math.random() * 2 - 1;
+              if (key === 'brown') {
+                data[i] = (lastOut + (0.02 * white)) / 1.02;
+                lastOut = data[i];
+                data[i] *= 3.2;
+              } else {
+                data[i] = white * 0.35;
+              }
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buf; src.loop = true;
+            const flt = ctx.createBiquadFilter();
+            flt.type = key === 'rain' ? 'bandpass' : 'lowpass';
+            flt.frequency.value = key === 'rain' ? 1100 : 320;
+            const g = ctx.createGain();
+            g.gain.value = key === 'rain' ? 0.22 : 0.28;
+            src.connect(flt); flt.connect(g); g.connect(mg);
+            src.start();
+            ambNodes[key] = { stop: () => { src.stop(); g.disconnect(); } };
+          } else if (key === 'bowl') {
+            playSingingBowlOnce();
+            bowlLoop = setInterval(playSingingBowlOnce, 12000);
+            ambNodes.bowl = { stop: () => { if (bowlLoop) { clearInterval(bowlLoop); bowlLoop = null; } } };
+          }
+          styleAmbBtn(key, true);
+        };
+
+        window.vsStopAllAmbient = function () {
+          Object.keys(ambNodes).forEach((k) => {
+            try { ambNodes[k].stop(); } catch (e) {}
+            delete ambNodes[k];
+            styleAmbBtn(k, false);
+          });
+          window.vsStopChakraTone();
+        };
+
+        // Guided Meditation Session Timer
+        let medTimer = null, medRem = 300, medPlannedMins = 5;
+        const MED_SCRIPTS = {
+          morning: 'सुप्रभात। कमर सीधी रखें, गहरी सांस लें और आज के अपने सबसे महत्वपूर्ण लक्ष्य को स्पष्ट रूप से महसूस करें।',
+          exam: 'सब तनाव छोड़ दें। 4 सेकंड सांस लें, 4 सेकंड रोकें और 6 सेकंड में छोड़ें। आपका मन शांत और एकाग्र है।',
+          nidra: 'अपना शरीर ढीला छोड़ दें। पैरों से सिर तक हर मांसपेशी को विश्राम दें। गहरी और शांत नींद आपका स्वागत कर रही है।',
+          silent: ''
+        };
+
+        function updateMedTotalBadge() {
+          const total = parseInt(safeGetStorage('mj_med_total_mins', '0'), 10) || 0;
+          if (el('vsMedTotalBadge')) el('vsMedTotalBadge').textContent = '🧘 कुल ध्यान: ' + total + ' मिनट';
+        }
+        updateMedTotalBadge();
+
+        window.vsResetMedSession = function () {
+          if (medTimer) { clearInterval(medTimer); medTimer = null; }
+          medPlannedMins = parseInt((el('vsMedMinsSel') && el('vsMedMinsSel').value) || '5', 10) || 5;
+          medRem = medPlannedMins * 60;
+          if (el('vsMedClock')) el('vsMedClock').textContent = String(medPlannedMins).padStart(2, '0') + ':00';
+          if (el('vsMedStartBtn')) el('vsMedStartBtn').textContent = '▶ ध्यान शुरू करें';
+        };
+
+        window.vsToggleMedSession = function () {
+          if (medTimer) {
+            clearInterval(medTimer); medTimer = null;
+            if (el('vsMedStartBtn')) el('vsMedStartBtn').textContent = '▶ जारी रखें';
+            return;
+          }
+          if (medRem <= 0 || medRem === medPlannedMins * 60) {
+            medPlannedMins = parseInt((el('vsMedMinsSel') && el('vsMedMinsSel').value) || '5', 10) || 5;
+            medRem = medPlannedMins * 60;
+            playSingingBowlOnce();
+            const mode = (el('vsMedModeSel') && el('vsMedModeSel').value) || 'morning';
+            if (MED_SCRIPTS[mode] && window.speechSynthesis) {
+              try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(MED_SCRIPTS[mode]);
+                u.lang = 'hi-IN'; u.rate = 0.88;
+                window.speechSynthesis.speak(u);
+              } catch (e) {}
+            }
+            if (el('vsMedCueText')) el('vsMedCueText').textContent = MED_SCRIPTS[mode] || '🔔 मौन ध्यान चालू है—सिर्फ अपनी सांसों को महसूस करें।';
+          }
+          if (el('vsMedStartBtn')) el('vsMedStartBtn').textContent = '⏸ रोकें';
+          medTimer = setInterval(() => {
+            medRem--;
+            const m = Math.floor(medRem / 60), s = medRem % 60;
+            if (el('vsMedClock')) el('vsMedClock').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            if (medRem <= 0) {
+              clearInterval(medTimer); medTimer = null;
+              playSingingBowlOnce();
+              const prev = parseInt(safeGetStorage('mj_med_total_mins', '0'), 10) || 0;
+              safeSetStorage('mj_med_total_mins', String(prev + medPlannedMins));
+              updateMedTotalBadge();
+              if (el('vsMedStartBtn')) el('vsMedStartBtn').textContent = '✅ पूर्ण! फिर शुरू करें';
+              if (el('vsMedCueText')) el('vsMedCueText').textContent = '🙏 शानदार! आपने ' + medPlannedMins + ' मिनट का शांत ध्यान पूरा किया।';
+            }
+          }, 1000);
+        };
+
+        // ---- B. GEN-Z PRO: AURA & MAIN CHARACTER ARCHETYPE PRO ----
+        const ARCHETYPES = [
+          { title: 'THE SOVEREIGN ARCHITECT', hi: 'अग्रणी निर्माता (सूर्य ऊर्जा)', aura: '#f59e0b', aura2: '#dc2626', auraName: 'Solar Gold & Crimson', planet: 'सूर्य (Sun)', vibe: 'Bold Leadership • Original Vision • High Standards', habit: 'सुबह 60 मिनट बिना फ़ोन के सबसे बड़ा काम पूरा करना', peak: 'अप्रैल व अगस्त' },
+          { title: 'THE MAGNETIC EMPATH', hi: 'आकर्षक व गहन चिंतक (चंद्र ऊर्जा)', aura: '#38bdf8', aura2: '#6366f1', auraName: 'Moonlight Silver & Indigo', planet: 'चंद्र (Moon)', vibe: 'Deep Intuition • Aesthetic Taste • Quiet Power', habit: 'रात को 10 मिनट जर्नलिंग और डिजिटल सनसेट', peak: 'जून व नवंबर' },
+          { title: 'THE VISIONARY MENTOR', hi: 'ज्ञान व विस्तारक (गुरु ऊर्जा)', aura: '#fbbf24', aura2: '#10b981', auraName: 'Royal Saffron & Emerald', planet: 'गुरु (Jupiter)', vibe: 'Big Picture • Wisdom • Abundance Mindset', habit: 'रोज़ 20 पेज किताब या डीप स्किल लर्निंग', peak: 'फरवरी व सितंबर' },
+          { title: 'THE DISRUPTOR GENIUS', hi: 'नया रास्ता बनाने वाला (राहु ऊर्जा)', aura: '#a855f7', aura2: '#06b6d4', auraName: 'Electric Violet & Neon Cyan', planet: 'राहु (Rahu)', vibe: 'Unconventional • Tech-Forward • Viral Energy', habit: 'हर हफ्ते एक नया आइडिया या प्रोजेक्ट शिप करना', peak: 'मई व अक्टूबर' },
+          { title: 'THE VELOCITY STRATEGIST', hi: 'तेज़ बुद्धि व कम्युनिकेटर (बुध ऊर्जा)', aura: '#10b981', aura2: '#0ea5e9', auraName: 'Emerald Mint & Electric Blue', planet: 'बुध (Mercury)', vibe: 'Sharp Wit • Fast Learner • Deal Maker', habit: 'डेली 2-ब्लॉक 50m डीप वर्क + क्लियर टू-डू लिस्ट', peak: 'मार्च व सितंबर' },
+          { title: 'THE AESTHETIC ALCHEMIST', hi: 'सौंदर्य व ब्रांड क्रिएटर (शुक्र ऊर्जा)', aura: '#ec4899', aura2: '#f59e0b', auraName: 'Rose Gold & Velvet Magenta', planet: 'शुक्र (Venus)', vibe: 'Luxury Taste • Magnetic Charm • Creative Flow', habit: 'अपने पर्सनल ब्रांड और क्रिएटिव पोर्टफोलियो पर रोज़ काम', peak: 'अप्रैल व अक्टूबर' },
+          { title: 'THE MYSTIC RESEARCHER', hi: 'गहन खोजी व विशेषज्ञ (केतु ऊर्जा)', aura: '#8b5cf6', aura2: '#334155', auraName: 'Deep Amethyst & Obsidian', planet: 'केतु (Ketu)', vibe: 'Silent Mastery • Truth Seeker • Zero Fake Drama', habit: 'रोज़ 10 मिनट त्राटक या मौन ध्यान', peak: 'जुलाई व दिसंबर' },
+          { title: 'THE EMPIRE BUILDER', hi: 'धैर्य व स्थायी साम्राज्य (शनि ऊर्जा)', aura: '#3b82f6', aura2: '#1e1b4b', auraName: 'Sapphire Blue & Midnight Gold', planet: 'शनि (Saturn)', vibe: 'Unstoppable Discipline • Long-Term Wealth • Grit', habit: 'हर दिन तय समय पर सिस्टम और फाइनेंस ट्रैक करना', peak: 'जनवरी व अक्टूबर' },
+          { title: 'THE FEARLESS CATALYST', hi: 'साहसी एक्शन टेकर (मंगल ऊर्जा)', aura: '#ef4444', aura2: '#f97316', auraName: 'Blazing Coral & Amber Flame', planet: 'मंगल (Mars)', vibe: 'High Execution • Fearless • Athletic & Driven', habit: 'रोज़ 40 मिनट वर्कआउट + तेज़ निर्णय लेना', peak: 'मार्च व नवंबर' }
+        ];
+
+        function reduceDigit(n) {
+          let s = Math.abs(parseInt(n, 10) || 1);
+          while (s > 9) s = String(s).split('').reduce((a, b) => a + Number(b), 0);
+          return s || 1;
+        }
+
+        window.generateGenZArchetypePro = function () {
+          const name = (el('gzArchName') && el('gzArchName').value.trim()) || 'Cosmic Star';
+          const dob = (el('gzArchDob') && el('gzArchDob').value) || '2002-08-15';
+          const parts = dob.split('-').map(Number);
+          const mulank = reduceDigit(parts[2] || 15);
+          const bhagyank = reduceDigit(dob.replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0));
+          const arch = ARCHETYPES[(mulank - 1) % 9];
+
+          if (el('gzArchDetailsBox')) {
+            el('gzArchDetailsBox').innerHTML =
+              '<div class="rounded-2xl p-4 bg-black/40 border border-fuchsia-400/40 space-y-2">' +
+                '<div class="text-[11px] font-bold text-fuchsia-300">✨ आपका असली कॉस्मिक आर्किटाइप</div>' +
+                '<div class="text-xl font-black text-amber-200">' + arch.title + '</div>' +
+                '<div class="text-xs font-bold text-cyan-200">' + arch.hi + ' • मूलांक ' + mulank + ' • भाग्यांक ' + bhagyank + '</div>' +
+                '<div class="pt-2 space-y-1.5 text-xs text-purple-100">' +
+                  '<div><b>🌈 ऑरा कलर पैलेट:</b> ' + arch.auraName + '</div>' +
+                  '<div><b>🪐 रूलिंग प्लैनेट:</b> ' + arch.planet + '</div>' +
+                  '<div><b>⚡ सिग्नेचर वाइब:</b> ' + arch.vibe + '</div>' +
+                  '<div><b>📈 2026–2027 पीक ग्लो-अप माह:</b> ' + arch.peak + '</div>' +
+                  '<div><b>🔥 नंबर-1 पावर हैबिट:</b> ' + arch.habit + '</div>' +
+                '</div>' +
+              '</div>';
+          }
+
+          // Draw 9:16 HD Story PNG Card
+          const cv = el('gzArchStoryCanvas');
+          if (!cv) return;
+          const c = cv.getContext('2d');
+          const W = cv.width, H = cv.height;
+
+          const grad = c.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, '#0f0720');
+          grad.addColorStop(0.45, arch.aura2);
+          grad.addColorStop(1, '#120826');
+          c.fillStyle = grad;
+          c.fillRect(0, 0, W, H);
+
+          // Glowing Aura Orb
+          const rad = c.createRadialGradient(W / 2, 340, 20, W / 2, 340, 240);
+          rad.addColorStop(0, arch.aura);
+          rad.addColorStop(0.55, 'rgba(255,255,255,0.12)');
+          rad.addColorStop(1, 'rgba(0,0,0,0)');
+          c.fillStyle = rad;
+          c.beginPath(); c.arc(W / 2, 340, 240, 0, Math.PI * 2); c.fill();
+
+          // Frame
+          c.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+          c.lineWidth = 4;
+          c.strokeRect(28, 28, W - 56, H - 56);
+
+          function fitTxt(txt, cx, cy, maxW, px, minPx) {
+            let s = px;
+            while (s > minPx) {
+              c.font = 'bold ' + s + 'px sans-serif';
+              if (c.measureText(txt).width <= maxW) break;
+              s -= 1;
+            }
+            c.font = 'bold ' + s + 'px sans-serif';
+            c.fillText(txt, cx, cy, maxW);
+          }
+
+          c.textAlign = 'center';
+          c.fillStyle = '#fde68a';
+          fitTxt('✦ MAHAJYOTISH • AURA ARCHETYPE PRO ✦', W / 2, 86, W - 100, 22, 14);
+
+          c.fillStyle = '#ffffff';
+          fitTxt(name.toUpperCase(), W / 2, 155, W - 110, 42, 22);
+
+          c.fillStyle = '#f5d0fe';
+          fitTxt('Mulank ' + mulank + '  •  Bhagyank ' + bhagyank + '  •  ' + arch.planet, W / 2, 198, W - 110, 20, 14);
+
+          c.fillStyle = '#ffffff';
+          fitTxt(arch.title, W / 2, 342, W - 110, 36, 20);
+          c.fillStyle = '#fef08a';
+          fitTxt(arch.hi, W / 2, 386, W - 110, 22, 14);
+
+          const cards = [
+            ['🌈 AURA PALETTE', arch.auraName],
+            ['⚡ MAIN CHARACTER VIBE', arch.vibe],
+            ['📈 PEAK GLOW-UP MONTHS', arch.peak],
+            ['🔥 POWER HABIT', arch.habit]
+          ];
+          let y = 475;
+          cards.forEach(([k, v]) => {
+            c.fillStyle = 'rgba(10, 6, 24, 0.65)';
+            c.fillRect(62, y, W - 124, 108);
+            c.strokeStyle = 'rgba(255,255,255,0.22)';
+            c.lineWidth = 1.5;
+            c.strokeRect(62, y, W - 124, 108);
+            c.fillStyle = '#fde047';
+            fitTxt(k, W / 2, y + 38, W - 160, 19, 13);
+            c.fillStyle = '#ffffff';
+            fitTxt(v, W / 2, y + 78, W - 160, 22, 13);
+            y += 126;
+          });
+
+          c.fillStyle = '#e9d5ff';
+          fitTxt('MAHAJYOTISH – By Mahaindustries • +91 7500343487', W / 2, H - 56, W - 100, 18, 12);
+        };
+
+        // ---- C. GEN-Z PRO: 90-DAY GLOW-UP BLUEPRINT ----
+        window.generateGenZGlowUp = function () {
+          const dob = (el('gzGlowDob') && el('gzGlowDob').value) || '2002-08-15';
+          const goal = (el('gzGlowGoal') && el('gzGlowGoal').value) || 'career';
+          const parts = dob.split('-').map(Number);
+          const mulank = reduceDigit(parts[2] || 15);
+          const arch = ARCHETYPES[(mulank - 1) % 9];
+
+          const goalMap = {
+            career: {
+              title: '🚀 करियर / जॉब / स्टार्टअप 90-Day Glow-Up',
+              p1: ['अपना 1 मुख्य हाई-इनकम स्किल चुनकर रोज़ 90 मिनट डीप प्रैक्टिस', 'LinkedIn / Resume / Portfolio को प्रोफेशनल अपग्रेड करना', 'रोज़ सुबह ' + arch.planet + ' के अनुकूल समय में सबसे कठिन काम पूरा करना'],
+              p2: ['3 रियल प्रोजेक्ट्स या केस स्टडीज़ बनाकर पब्लिश करना', 'हर हफ्ते 5 नए मेंटर्स / रिक्रूटर्स / क्लाइंट्स से स्मार्ट नेटवर्किंग', 'सप्ताह में 1 मॉक इंटरव्यू या पिच प्रैक्टिस'],
+              p3: ['टारगेट कंपनियों / क्लाइंट्स को 30+ कस्टमाइज़्ड आवेदन या प्रपोज़ल', 'नेगोशिएशन व पब्लिक स्पीकिंग पर काम (बुध/गुरु होरा में)', '90वें दिन अपनी ग्रोथ का ऑडिट और अगले 6 महीने का लक्ष्य']
+            },
+            exam: {
+              title: '🎓 Competitive Exam 90-Day Topper Glow-Up',
+              p1: ['पूरे सिलेबस के हाई-वेटेज टॉपिक्स की लिस्ट व डेली 2 Pomodoro ब्लॉक', 'सुबह बुध/गुरु होरा में कठिन विषय + रात को 20 मिनट रिवीजन', 'Reels/Shorts पर सख्त 20-मिनट डेली लिमिट'],
+              p2: ['पिछले 10 साल के PYQs और हफ्ते में 2 फुल मॉक टेस्ट', 'गलतियों की अलग Error Notebook बनाकर हर रविवार रिव्यू', 'रोज़ 5 मिनट त्राटक या 4-4-4-4 बॉक्स ब्रीदिंग'],
+              p3: ['रोज़ाना 1 टाइम-बाउंड फुल टेस्ट + स्पीड और एक्यूरेसी ऑडिट', 'नींद 7 घंटे पक्की रखना और नया कठिन टॉपिक शुरू न करना', 'अंतिम 7 दिन सिर्फ शॉर्ट नोट्स व शांत माइंडसेट']
+            },
+            money: {
+              title: '💰 Side-Hustle & Financial Freedom 90-Day Glow-Up',
+              p1: ['पिछले 30 दिन के अनावश्यक खर्च काटकर 20% सेविंग्स ऑटोमेशन', '1 मोनेटाइज़ेबल डिजिटल स्किल (कोडिंग/डिज़ाइन/कंटेंट/एडिटिंग) चुनना', 'ब्रांड नाम व ऑफर की सटीक पोज़िशनिंग तय करना'],
+              p2: ['पहला पेड क्लाइंट या डिजिटल प्रोडक्ट लॉन्च करना', 'हफ्ते में 3 वैल्यू-बेस्ड कंटेंट पोस्ट करके ऑर्गेनिक लीड्स लाना', 'हर रुपए का इनकम/खर्च ट्रैकर मेंटेन करना'],
+              p3: ['बेस्ट परफॉर्मिंग ऑफर को स्केल करना और प्राइसिंग अपग्रेड करना', 'इमरजेंसी फंड (3 माह खर्च) की नींव रखना', 'रिपीट क्लाइंट सिस्टम व रेफरल इंजन सेट करना']
+            },
+            mind: {
+              title: '🧠 Confidence, Fitness & Life Reset 90-Day Glow-Up',
+              p1: ['रोज़ 30–40 मिनट वर्कआउट/वॉक + 3 लीटर पानी का नियम', 'सोने से 30 मिनट पहले फ़ोन बंद (डिजिटल सनसेट)', 'सुबह 5 मिनट 7-चक्र या 4-7-8 ब्रीदिंग'],
+              p2: ['रोज़ 15 पेज किताब पढ़ना और 3 लाइन ग्रेटिट्यूड जर्नल', 'जंक फूड/शुगर 80% कम करके हाई-प्रोटीन/सात्विक डाइट', 'अपनी ड्रेसिंग, बॉडी लैंग्वेज और कम्युनिकेशन अपग्रेड करना'],
+              p3: ['नए सोशल/प्रोफेशनल सर्कल में एक्टिव हिस्सेदारी', 'एक डर या टालमटोल वाली आदत को पूरी तरह तोड़ना', '90-दिन के बदलाव का सेलिब्रेशन और स्थायी रूटीन लॉक करना']
+            }
+          };
+          const g = goalMap[goal] || goalMap.career;
+          const allTasks = [
+            { phase: 'चरण 1: नींव (दिन 1–30)', items: g.p1 },
+            { phase: 'चरण 2: रफ़्तार (दिन 31–60)', items: g.p2 },
+            { phase: 'चरण 3: ब्रेकथ्रू (दिन 61–90)', items: g.p3 }
+          ];
+          const storeKey = 'mj_glowup_chk_' + goal;
+          let saved = {};
+          try { saved = JSON.parse(safeGetStorage(storeKey, '{}') || '{}'); } catch (e) { saved = {}; }
+
+          let total = 0, done = 0;
+          allTasks.forEach((ph, pi) => ph.items.forEach((_, ii) => { total++; if (saved[pi + '_' + ii]) done++; }));
+          const pct = Math.round((done / Math.max(1, total)) * 100);
+
+          const area = el('gzGlowUpPdfArea');
+          if (!area) return;
+          area.innerHTML =
+            '<div class="rounded-2xl p-4 bg-black/40 border border-cyan-400/35 space-y-2">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="text-sm sm:text-base font-extrabold text-cyan-200">' + g.title + '</div>' +
+                '<span id="gzGlowPctBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">' + pct + '% पूर्ण</span>' +
+              '</div>' +
+              '<div class="text-xs text-purple-200/90">🪐 आपका रूलिंग प्लैनेट: <b>' + arch.planet + '</b> (मूलांक ' + mulank + ') • पावर हैबिट: <b>' + arch.habit + '</b></div>' +
+              '<div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden"><div id="gzGlowBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all" style="width:' + pct + '%"></div></div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+            allTasks.map((ph, pi) =>
+              '<div class="rounded-2xl p-4 bg-black/35 border border-purple-400/25 space-y-2.5">' +
+                '<div class="text-xs font-extrabold text-amber-200">' + ph.phase + '</div>' +
+                ph.items.map((txt, ii) => {
+                  const k = pi + '_' + ii;
+                  const chk = saved[k] ? 'checked' : '';
+                  return '<label class="flex items-start gap-2 text-xs text-purple-100 cursor-pointer">' +
+                    '<input type="checkbox" ' + chk + ' onchange="window.toggleGlowUpTask(\'' + goal + '\',\'' + k + '\',this.checked)" class="mt-0.5 accent-emerald-400" />' +
+                    '<span class="' + (saved[k] ? 'line-through opacity-65' : '') + '">' + txt + '</span>' +
+                  '</label>';
+                }).join('') +
+              '</div>'
+            ).join('') + '</div>';
+        };
+
+        window.toggleGlowUpTask = function (goal, key, checked) {
+          const storeKey = 'mj_glowup_chk_' + goal;
+          let saved = {};
+          try { saved = JSON.parse(safeGetStorage(storeKey, '{}') || '{}'); } catch (e) { saved = {}; }
+          saved[key] = !!checked;
+          safeSetStorage(storeKey, JSON.stringify(saved));
+          window.generateGenZGlowUp();
+        };
+
+        // Auto-init Gen-Z Pro tabs on first load when studio opens
+        const origInitGz = window.initGenZStudioPro;
+        window.initGenZStudioPro = function () {
+          if (typeof origInitGz === 'function') origInitGz();
+          if (typeof window.generateGenZArchetypePro === 'function') window.generateGenZArchetypePro();
+          if (typeof window.generateGenZGlowUp === 'function') window.generateGenZGlowUp();
         };
       })();
 
