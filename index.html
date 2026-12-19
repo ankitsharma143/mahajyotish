@@ -3915,6 +3915,33 @@
           </div>
         </div>
 
+
+        <!-- 20-EXERCISE MIND HEALING & POSTURE CLIP STUDIO (INDEPENDENT TIMERS) -->
+        <div id="vsMind20Studio" class="gold-card rounded-3xl p-5 border-2 border-teal-400/60 bg-gradient-to-br from-teal-950/65 via-slate-950/75 to-indigo-950/65 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/25 border border-teal-300/50 text-teal-200 text-[10px] font-extrabold">🧠 20 MIND HEALING EXERCISES • अलग-अलग टाइमर + लाइव पोस्चर क्लिप</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-teal-200 mt-1">🧘‍♀️ 20 माइंड हीलिंग एक्टिविटीज़, बैठने की मुद्रा &amp; लाइव डेमो क्लिप्स</h3>
+              <p class="text-xs text-purple-200/85">हर एक्सरसाइज़ का अपना अलग टाइमर, सही बैठने की स्थिति, स्टेप-बाय-स्टेप गाइड, ऑफलाइन एनिमेटेड क्लिप और रियल वीडियो डेमो लिंक है।</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="vsMind20ProgressBadge" class="px-3 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-300/50 text-emerald-200 text-xs font-extrabold">✅ आज पूर्ण: 0 / 20</span>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" data-m20="all" onclick="window.vsFilterMind20('all')" class="vs-m20-filter px-3 py-1.5 rounded-xl font-extrabold bg-teal-400 text-slate-950">✨ सभी 20</button>
+            <button type="button" data-m20="pranayama" onclick="window.vsFilterMind20('pranayama')" class="vs-m20-filter px-3 py-1.5 rounded-xl font-bold bg-slate-900/80 text-purple-100 border border-teal-400/35">🌬️ प्राणायाम (5)</button>
+            <button type="button" data-m20="meditation" onclick="window.vsFilterMind20('meditation')" class="vs-m20-filter px-3 py-1.5 rounded-xl font-bold bg-slate-900/80 text-purple-100 border border-teal-400/35">🧘 ध्यान मुद्राएँ (5)</button>
+            <button type="button" data-m20="yoga" onclick="window.vsFilterMind20('yoga')" class="vs-m20-filter px-3 py-1.5 rounded-xl font-bold bg-slate-900/80 text-purple-100 border border-teal-400/35">🤸 योगासन &amp; स्ट्रेच (5)</button>
+            <button type="button" data-m20="healing" onclick="window.vsFilterMind20('healing')" class="vs-m20-filter px-3 py-1.5 rounded-xl font-bold bg-slate-900/80 text-purple-100 border border-teal-400/35">🧠 मेंटल हीलिंग (5)</button>
+          </div>
+
+          <!-- 20 Exercise Cards Grid -->
+          <div id="vsMind20Grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Breathwork Reset -->
           <div class="gold-card rounded-3xl p-5 border border-indigo-400/45 space-y-4">
@@ -20948,6 +20975,455 @@
           if (typeof origInitGz === 'function') origInitGz();
           if (typeof window.generateGenZArchetypePro === 'function') window.generateGenZArchetypePro();
           if (typeof window.generateGenZGlowUp === 'function') window.generateGenZGlowUp();
+        };
+      })();
+
+      
+      // ==================== 20 MIND HEALING ACTIVITIES, INDEPENDENT TIMERS & LIVE POSTURE CLIPS (v2.8.0) ====================
+      (function setupMindHealing20() {
+        const EXERCISES = [
+          // 1-5: PRANAYAMA
+          { id: 1, cat: 'pranayama', icon: '🌬️', title: '1. अनुलोम-विलोम प्राणायाम', sub: 'Alternate Nostril Breathing • तनाव व एंज़ायटी तुरंत कम', sec: 300, anim: 'anulom',
+            pos: 'सुखासन या पद्मासन में कमर व गर्दन सीधी रखकर बैठें। बायाँ हाथ ज्ञान मुद्रा में घुटने पर रखें।',
+            steps: 'दाएँ अँगूठे से दायाँ नथुना बंद कर बाएँ से 4 सेकंड सांस लें → अनामिका से बायाँ बंद कर दाएँ से 4 सेकंड छोड़ें → अब दाएँ से लें और बाएँ से छोड़ें।',
+            yt: 'https://www.youtube.com/results?search_query=Anulom+Vilom+Pranayama+short+demo+hindi' },
+          { id: 2, cat: 'pranayama', icon: '🐝', title: '2. भ्रामरी प्राणायाम', sub: 'Humming Bee Breath • ओवरथिंकिंग व माइग्रेन शांति', sec: 180, anim: 'bhramari',
+            pos: 'सुखासन या कुर्सी पर सीधे बैठें। अँगूठों से दोनों कान हल्के बंद करें और उँगलियाँ बंद आँखों व माथे पर रखें (षण्मुखी मुद्रा)।',
+            steps: 'नाक से गहरी सांस भरें और मुँह बंद रखकर भँवरे की तरह "ह्म्म्म्म..." की मधुर गूँज करते हुए धीरे-धीरे सांस छोड़ें।',
+            yt: 'https://www.youtube.com/results?search_query=Bhramari+Pranayama+short+demo+hindi' },
+          { id: 3, cat: 'pranayama', icon: '😴', title: '3. 4-7-8 डीप स्लीप ब्रीदिंग', sub: 'Dr. Weil Sleep Reset • 2 मिनट में मन शांत', sec: 240, anim: 'breath478',
+            pos: 'पीठ के बल शवासन में लेटें या कुर्सी पर रीढ़ सीधी रखें। जीभ की नोक ऊपरी दाँतों के पीछे तालू पर टिकाएँ।',
+            steps: '4 सेकंड नाक से सांस लें → 7 सेकंड आराम से रोकें → 8 सेकंड मुँह से हल्की "फू..." आवाज़ के साथ पूरी हवा छोड़ें।',
+            yt: 'https://www.youtube.com/results?search_query=4+7+8+breathing+exercise+short+demo' },
+          { id: 4, cat: 'pranayama', icon: '🟦', title: '4. 4-4-4-4 बॉक्स ब्रीदिंग', sub: 'Focus & Exam Calm • तुरंत एकाग्रता बढ़ाएँ', sec: 180, anim: 'box',
+            pos: 'वज्रासन या सुखासन में कंधे ढीले छोड़ें, आँखें हल्की बंद रखें।',
+            steps: '4 सेकंड सांस लें → 4 सेकंड भीतर रोकें → 4 सेकंड धीरे छोड़ें → 4 सेकंड खाली रुकें। यही चक्र दोहराएँ।',
+            yt: 'https://www.youtube.com/results?search_query=box+breathing+technique+short+demo' },
+          { id: 5, cat: 'pranayama', icon: '❄️', title: '5. शीतली प्राणायाम (Cooling Breath)', sub: 'गुस्सा, चिड़चिड़ापन व ब्लड प्रेशर शांति', sec: 180, anim: 'cooling',
+            pos: 'सुखासन में सीधे बैठें, दोनों हाथ घुटनों पर और चेहरा तनाव-मुक्त रखें।',
+            steps: 'जीभ को हल्का बाहर निकालकर नली (ट्यूब) जैसा गोल करें, उससे ठंडी सांस अंदर खींचें, फिर मुँह बंद कर नाक से धीरे छोड़ें।',
+            yt: 'https://www.youtube.com/results?search_query=Sheetali+Pranayama+short+demo+hindi' },
+
+          // 6-10: MEDITATION POSITIONS
+          { id: 6, cat: 'meditation', icon: '🪷', title: '6. पद्मासन / सुखासन मौन ध्यान', sub: 'Mindfulness Sitting • विचारों का शोर शांत', sec: 600, anim: 'lotus',
+            pos: 'ज़मीन पर आसन बिछाकर सुखासन या पद्मासन में बैठें। रीढ़ सीधी, ठोड़ी ज़मीन के समानांतर, हाथ ज्ञान मुद्रा में।',
+            steps: 'आँखें बंद करें और सिर्फ नाक के अगले हिस्से पर आती-जाती प्राकृतिक सांस को बिना बदले साक्षी भाव से देखें।',
+            yt: 'https://www.youtube.com/results?search_query=how+to+sit+for+meditation+padmasana+sukhasana+short' },
+          { id: 7, cat: 'meditation', icon: '🕯️', title: '7. त्राटक (Candle Flame Focus)', sub: 'Reels/Shorts से घटती एकाग्रता वापस पाएँ', sec: 180, anim: 'trataka',
+            pos: 'अँधेरे शांत कमरे में सुखासन में बैठें। आँखों से 2 फीट दूर ठीक आँखों के स्तर पर दीपक या मोमबत्ती रखें।',
+            steps: 'बिना पलक झपकाए लौ के सुनहरे केंद्र को 30–40 सेकंड देखें, फिर आँखें बंद कर भौंहों के बीच उसकी छवि महसूस करें।',
+            yt: 'https://www.youtube.com/results?search_query=Trataka+meditation+short+demo+hindi' },
+          { id: 8, cat: 'meditation', icon: '🛌', title: '8. शवासन बॉडी-स्कैन (योग निद्रा)', sub: 'Deep Nervous System Healing • थकान व अनिद्रा दूर', sec: 480, anim: 'shavasana',
+            pos: 'पीठ के बल सीधे लेटें, पैरों में 1 फीट की दूरी, हथेलियाँ शरीर से थोड़ी दूर आकाश की ओर खुली।',
+            steps: 'पैर के अँगूठों से शुरू कर पिंडलियों, पेट, कंधों, जबड़े और माथे तक हर अंग को मन से ढीला छोड़ते जाएँ।',
+            yt: 'https://www.youtube.com/results?search_query=Yoga+Nidra+Shavasana+body+scan+short+hindi' },
+          { id: 9, cat: 'meditation', icon: '✋', title: '9. 5-4-3-2-1 ग्राउंडिंग तकनीक', sub: 'Panic Attack & Overthinking Instant Brake', sec: 120, anim: 'grounding',
+            pos: 'कुर्सी पर सीधे बैठें, दोनों पैरों के तलवे ज़मीन पर मजबूती से टिकाएँ।',
+            steps: 'आसपास 5 चीज़ें देखें → 4 चीज़ें छूकर महसूस करें → 3 आवाज़ें सुनें → 2 गंध पहचानें → 1 गहरी सांस के साथ वर्तमान में लौटें।',
+            yt: 'https://www.youtube.com/results?search_query=5+4+3+2+1+grounding+technique+short' },
+          { id: 10, cat: 'meditation', icon: '🕉️', title: '10. ओंकार नाद ध्यान (Om Vibration)', sub: 'मस्तिष्क में अल्फा वेव्स व गहरी शांति', sec: 300, anim: 'om',
+            pos: 'सिद्धासन या सुखासन में रीढ़ सीधी, दोनों हाथ नाभि के पास ध्यान मुद्रा में।',
+            steps: 'गहरी सांस लें और "अ—उ—म्म्म" का लंबा उच्चारण करें (नाभि से छाती और फिर सिर में कंपन महसूस करें)।',
+            yt: 'https://www.youtube.com/results?search_query=Om+chanting+meditation+correct+way+short+hindi' },
+
+          // 11-15: STRESS-RELIEF YOGA & STRETCHES
+          { id: 11, cat: 'yoga', icon: '🙇', title: '11. बालासन (Child’s Pose)', sub: 'Anxiety, Back & Mental Fatigue Instant Relief', sec: 180, anim: 'balasana',
+            pos: 'वज्रासन में घुटनों के बल बैठें, फिर आगे झुककर माथा मैट पर टिका दें और हाथ आगे या पीछे फैलाएँ।',
+            steps: 'पूरे शरीर का भार ज़मीन पर छोड़ दें और पीठ के निचले हिस्से में गहरी, धीमी सांसों को फैलते हुए महसूस करें।',
+            yt: 'https://www.youtube.com/results?search_query=Balasana+child+pose+short+demo+hindi' },
+          { id: 12, cat: 'yoga', icon: '🐈', title: '12. मार्जरी-बिटिलासन (Cat-Cow)', sub: 'रीढ़ व नर्वस सिस्टम का तनाव खोलें', sec: 150, anim: 'catcow',
+            pos: 'हाथों और घुटनों के बल टेबलटॉप पोजीशन में आएँ (कलाई कंधों के नीचे, घुटने कूल्हों के नीचे)।',
+            steps: 'सांस लेते हुए पेट नीचे झुकाएँ और सिर ऊपर उठाएँ (Cow) → सांस छोड़ते हुए पीठ ऊपर गोल करें और ठोड़ी छाती से लगाएँ (Cat)।',
+            yt: 'https://www.youtube.com/results?search_query=Cat+Cow+pose+Marjaryasana+short+demo' },
+          { id: 13, cat: 'yoga', icon: '🦵', title: '13. विपरीत करणी (Legs-Up-The-Wall)', sub: 'रात की गहरी नींद व पैरों/दिमाग की थकान दूर', sec: 300, anim: 'legsup',
+            pos: 'दीवार के पास पीठ के बल लेटकर दोनों पैरों को 90° ऊपर दीवार के सहारे सीधा टिका दें, हाथ बगल में खुले।',
+            steps: 'आँखें बंद रखें और 5 मिनट शांत सांस लें—यह मस्तिष्क में शांत रक्त प्रवाह बढ़ाकर तुरंत तनाव घटाता है।',
+            yt: 'https://www.youtube.com/results?search_query=Viparita+Karani+legs+up+the+wall+short+demo' },
+          { id: 14, cat: 'yoga', icon: '🦋', title: '14. बद्धकोणासन (Butterfly Stretch)', sub: 'हिप्स व इमोशनल टेंशन रिलीज़', sec: 180, anim: 'butterfly',
+            pos: 'ज़मीन पर बैठकर दोनों पैरों के तलवे आपस में मिलाएँ, हाथों से पंजों को पकड़ें और कमर सीधी रखें।',
+            steps: 'दोनों घुटनों को तितली के पंखों की तरह धीरे-धीरे ऊपर-नीचे चलाएँ और गहरी सांस लेते रहें।',
+            yt: 'https://www.youtube.com/results?search_query=Baddha+Konasana+butterfly+pose+short+demo' },
+          { id: 15, cat: 'yoga', icon: '💆', title: '15. नेक & शोल्डर टेंशन रिलीज़', sub: 'लैपटॉप/फ़ोन व पढ़ाई का गर्दन तनाव हटाएँ', sec: 120, anim: 'neck',
+            pos: 'कुर्सी या सुखासन में सीधे बैठें, कंधों को कानों से नीचे ढीला छोड़ें।',
+            steps: 'सिर को धीरे दाएँ कंधे की ओर झुकाएँ (10s) → बाएँ झुकाएँ (10s) → फिर दोनों कंधों को पीछे की ओर गोलाकार 10 बार घुमाएँ।',
+            yt: 'https://www.youtube.com/results?search_query=neck+and+shoulder+stress+relief+stretches+short' },
+
+          // 16-20: MENTAL HEALING & DIGITAL DETOX ACTIVITIES
+          { id: 16, cat: 'healing', icon: '👀', title: '16. आई पामिंग & 20-20-20 हीलिंग', sub: 'स्क्रीन थकान व सिरदर्द तुरंत दूर', sec: 120, anim: 'palming',
+            pos: 'सुखासन या कुर्सी पर सीधे बैठें और कोहनियाँ हल्की आरामदायक रखें।',
+            steps: 'दोनों हथेलियाँ 15 सेकंड तेज़ी से रगड़कर गर्म करें, फिर बंद आँखों पर बिना दबाव डाले कटोरी की तरह रखें और अँधेरे में विश्राम करें।',
+            yt: 'https://www.youtube.com/results?search_query=eye+palming+yoga+exercise+short+demo' },
+          { id: 17, cat: 'healing', icon: '📝', title: '17. ब्रेन-डम्प जर्नलिंग (Mental Declutter)', sub: 'दिमाग में घूमते सभी विचार कागज़ पर उतारें', sec: 300, anim: 'journal',
+            pos: 'शांत मेज़ पर सीधे बैठें, फ़ोन दूसरे कमरे में या साइलेंट पर रखें।',
+            steps: '5 मिनट बिना रुके जो भी चिंता, काम या विचार दिमाग में चल रहे हैं, कागज़ पर लिख डालें—दिमाग तुरंत हल्का होगा।',
+            yt: 'https://www.youtube.com/results?search_query=brain+dump+journaling+for+overthinking+short' },
+          { id: 18, cat: 'healing', icon: '🚶', title: '18. माइंडफुल वॉकिंग (ध्यानपूर्वक चाल)', sub: 'बेचैनी और स्क्रीन बर्नआउट का सक्रिय इलाज', sec: 360, anim: 'walk',
+            pos: 'कमरे, छत या पार्क में बिना फ़ोन के नंगे पैर या आरामदायक चप्पल में खड़े हों।',
+            steps: 'सामान्य से आधी रफ़्तार से चलें—हर कदम पर एड़ी उठने, हवा और पंजे के ज़मीन छूने को पूरी जागरूकता से महसूस करें।',
+            yt: 'https://www.youtube.com/results?search_query=mindful+walking+meditation+short+demo' },
+          { id: 19, cat: 'healing', icon: '💪', title: '19. प्रोग्रेसिव मसल रिलैक्सेशन (PMR)', sub: 'दबा हुआ शारीरिक व मानसिक तनाव निकालें', sec: 300, anim: 'pmr',
+            pos: 'शवासन में लेटें या कुर्सी पर पीठ टिकाकर आराम से बैठें।',
+            steps: 'दोनों मुट्ठियाँ व कंधे 5 सेकंड कसकर टाइट करें, फिर अचानक 10 सेकंड पूरी तरह ढीला छोड़ दें। यही पैर व चेहरे पर दोहराएँ।',
+            yt: 'https://www.youtube.com/results?search_query=progressive+muscle+relaxation+PMR+short+demo' },
+          { id: 20, cat: 'healing', icon: '💖', title: '20. ग्रेटिट्यूड व हार्ट-हीलिंग पॉज़', sub: 'अकेलापन, उदासी व सेल्फ-डाउट से मुक्ति', sec: 180, anim: 'heart',
+            pos: 'सुखासन में बैठें, अपना दायाँ हाथ सीधे हृदय (दिल) के केंद्र पर रखें और आँखें बंद करें।',
+            steps: 'धीमी सांस लेते हुए आज की 3 छोटी अच्छी बातों के लिए मन से आभार व्यक्त करें और खुद से कहें: "मैं पर्याप्त और शांत हूँ।"',
+            yt: 'https://www.youtube.com/results?search_query=heart+coherence+gratitude+meditation+short' }
+        ];
+
+        // Independent timer state per exercise ID
+        const stateMap = {};
+        EXERCISES.forEach((ex) => {
+          stateMap[ex.id] = { rem: ex.sec, total: ex.sec, interval: null, playingClip: true };
+        });
+
+        let activeFilter = 'all';
+        let animFrameId = null;
+
+        function getDoneMap() {
+          const k = 'mj_mind20_done_' + new Date().toISOString().slice(0, 10);
+          try { return JSON.parse(safeGetStorage(k, '{}') || '{}'); } catch (e) { return {}; }
+        }
+        function setDone(id) {
+          const k = 'mj_mind20_done_' + new Date().toISOString().slice(0, 10);
+          const m = getDoneMap();
+          m[id] = true;
+          safeSetStorage(k, JSON.stringify(m));
+          updateProgressBadge();
+        }
+        function updateProgressBadge() {
+          const m = getDoneMap();
+          const cnt = Object.keys(m).length;
+          if (el('vsMind20ProgressBadge')) el('vsMind20ProgressBadge').textContent = '✅ आज पूर्ण: ' + cnt + ' / 20';
+        }
+        function fmtMMSS(sec) {
+          const m = Math.floor(Math.max(0, sec) / 60);
+          const s = Math.max(0, sec) % 60;
+          return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+        function playChime() {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ctx = new Ctx();
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(528, ctx.currentTime);
+            g.gain.setValueAtTime(0.18, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.8);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(); o.stop(ctx.currentTime + 1.9);
+          } catch (e) {}
+        }
+
+        // Real-time 60fps Animated Posture & Movement Demo Clips (Works 100% Offline!)
+        function drawExerciseClip(canvas, ex, t) {
+          if (!canvas) return;
+          const c = canvas.getContext('2d');
+          const W = canvas.width, H = canvas.height;
+          c.clearRect(0, 0, W, H);
+
+          // Soft dark studio background
+          const bg = c.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, '#091521');
+          bg.addColorStop(1, '#180d2c');
+          c.fillStyle = bg;
+          c.fillRect(0, 0, W, H);
+
+          // Floor mat line
+          c.strokeStyle = 'rgba(45, 212, 191, 0.35)';
+          c.lineWidth = 2;
+          c.beginPath(); c.moveTo(24, H - 22); c.lineTo(W - 24, H - 22); c.stroke();
+
+          const cx = W / 2, cy = H / 2 + 12;
+          const breath = (Math.sin(t * 1.4) + 1) / 2; // 0..1 smooth cycle
+
+          // Helper: draw seated lotus figure
+          function drawSeated(opts) {
+            const o = opts || {};
+            const sway = o.sway || 0;
+            // Aura pulse
+            const r = 28 + breath * 22;
+            const rg = c.createRadialGradient(cx, cy - 12, 4, cx, cy - 12, r);
+            rg.addColorStop(0, o.aura || 'rgba(45, 212, 191, 0.45)');
+            rg.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = rg;
+            c.beginPath(); c.arc(cx, cy - 12, r, 0, Math.PI * 2); c.fill();
+
+            c.strokeStyle = '#e2e8f0';
+            c.fillStyle = '#38bdf8';
+            c.lineWidth = 4;
+            c.lineCap = 'round';
+            // Head
+            c.beginPath(); c.arc(cx + sway, cy - 42, 11, 0, Math.PI * 2); c.fill();
+            // Spine/Torso (chest expands gently)
+            c.beginPath(); c.moveTo(cx + sway, cy - 31); c.lineTo(cx, cy + 4); c.stroke();
+            // Crossed legs (Sukhasana / Padmasana)
+            c.beginPath();
+            c.moveTo(cx, cy + 4); c.quadraticCurveTo(cx - 28, cy + 6, cx - 32, cy + 20);
+            c.lineTo(cx + 32, cy + 20);
+            c.quadraticCurveTo(cx + 28, cy + 6, cx, cy + 4);
+            c.stroke();
+            // Arms
+            if (o.arms === 'anulom') {
+              const side = Math.sin(t * 1.1) > 0 ? 1 : -1;
+              // Left arm resting
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx - 22, cy + 10); c.stroke();
+              // Right hand up to nose
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx + 18, cy - 16); c.lineTo(cx + 5 * side, cy - 40); c.stroke();
+              // Airflow particle
+              c.fillStyle = side > 0 ? '#34d399' : '#fbbf24';
+              c.beginPath(); c.arc(cx + 14 * side, cy - 44 - breath * 10, 4, 0, Math.PI * 2); c.fill();
+            } else if (o.arms === 'bhramari') {
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx - 20, cy - 34); c.lineTo(cx - 11, cy - 42); c.stroke();
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx + 20, cy - 34); c.lineTo(cx + 11, cy - 42); c.stroke();
+              // Sound waves
+              c.strokeStyle = 'rgba(251, 191, 36, ' + (0.7 - breath * 0.5) + ')';
+              c.lineWidth = 1.5;
+              c.beginPath(); c.arc(cx, cy - 42, 16 + breath * 26, 0, Math.PI * 2); c.stroke();
+            } else if (o.arms === 'palming') {
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx - 14, cy - 36); c.lineTo(cx - 6, cy - 43); c.stroke();
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx + 14, cy - 36); c.lineTo(cx + 6, cy - 43); c.stroke();
+            } else if (o.arms === 'heart') {
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx - 18, cy - 8); c.lineTo(cx - 2, cy - 16); c.stroke();
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx + 18, cy - 8); c.lineTo(cx + 2, cy - 16); c.stroke();
+              c.fillStyle = '#f472b6';
+              c.beginPath(); c.arc(cx, cy - 16, 4 + breath * 3, 0, Math.PI * 2); c.fill();
+            } else {
+              // Jnana Mudra on knees
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx - 24, cy + 8); c.stroke();
+              c.beginPath(); c.moveTo(cx, cy - 22); c.lineTo(cx + 24, cy + 8); c.stroke();
+            }
+          }
+
+          const a = ex.anim;
+          if (a === 'anulom') {
+            drawSeated({ arms: 'anulom', aura: 'rgba(52,211,153,0.45)' });
+          } else if (a === 'bhramari') {
+            drawSeated({ arms: 'bhramari', aura: 'rgba(251,191,36,0.45)' });
+          } else if (a === 'breath478' || a === 'cooling') {
+            drawSeated({ aura: a === 'cooling' ? 'rgba(56,189,248,0.55)' : 'rgba(129,140,248,0.5)' });
+            c.fillStyle = '#e0f2fe'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center';
+            c.fillText(breath > 0.5 ? '↑ सांस अंदर (Inhale)' : '↓ धीरे छोड़ें (Exhale)', cx, 18);
+          } else if (a === 'box') {
+            const p = (t * 0.25) % 4;
+            const s = 68, x0 = cx - s / 2, y0 = H / 2 - s / 2;
+            c.strokeStyle = 'rgba(56,189,248,0.4)'; c.lineWidth = 3; c.strokeRect(x0, y0, s, s);
+            let px = x0, py = y0, lbl = 'सांस लें 4s';
+            if (p < 1) { px = x0 + p * s; py = y0; lbl = 'सांस लें (4s)'; }
+            else if (p < 2) { px = x0 + s; py = y0 + (p - 1) * s; lbl = 'रोकें (4s)'; }
+            else if (p < 3) { px = x0 + s - (p - 2) * s; py = y0 + s; lbl = 'छोड़ें (4s)'; }
+            else { px = x0; py = y0 + s - (p - 3) * s; lbl = 'रुकें (4s)'; }
+            c.fillStyle = '#34d399'; c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fde68a'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center'; c.fillText(lbl, cx, H / 2 + 4);
+          } else if (a === 'lotus' || a === 'om') {
+            drawSeated({ aura: a === 'om' ? 'rgba(245,158,11,0.5)' : 'rgba(167,139,250,0.45)' });
+            if (a === 'om') {
+              c.fillStyle = 'rgba(253,224,71,' + (0.4 + breath * 0.5) + ')';
+              c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.fillText('ॐ', cx, 24);
+            }
+          } else if (a === 'trataka') {
+            // Candle flame flicker
+            c.fillStyle = '#e2e8f0'; c.fillRect(cx - 8, cy - 2, 16, 34);
+            const fl = Math.sin(t * 8) * 2;
+            const fg = c.createRadialGradient(cx + fl, cy - 18, 2, cx, cy - 18, 34);
+            fg.addColorStop(0, '#fef08a'); fg.addColorStop(0.4, 'rgba(251,146,60,0.6)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = fg; c.beginPath(); c.arc(cx, cy - 18, 34, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fbbf24'; c.beginPath();
+            c.ellipse(cx + fl * 0.5, cy - 16, 6, 14, 0, 0, Math.PI * 2); c.fill();
+          } else if (a === 'shavasana' || a === 'pmr') {
+            // Lying figure with body-scan wave
+            const yL = H - 34;
+            c.strokeStyle = a === 'pmr' && breath > 0.6 ? '#fbbf24' : '#34d399';
+            c.lineWidth = 4; c.lineCap = 'round';
+            c.beginPath(); c.arc(cx - 56, yL - 6, 9, 0, Math.PI * 2); c.stroke();
+            c.beginPath(); c.moveTo(cx - 46, yL); c.lineTo(cx + 55, yL); c.stroke();
+            // Scan light moving head <-> feet
+            const scanX = cx - 55 + ((Math.sin(t * 0.9) + 1) / 2) * 110;
+            const sg = c.createRadialGradient(scanX, yL, 2, scanX, yL, 26);
+            sg.addColorStop(0, 'rgba(253,224,71,0.75)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = sg; c.beginPath(); c.arc(scanX, yL, 26, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#e2e8f0'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center';
+            c.fillText(a === 'pmr' ? (breath > 0.6 ? '✊ 5s टाइट करें' : '😌 10s ढीला छोड़ें') : '✨ शांत बॉडी स्कैन', cx, 22);
+          } else if (a === 'balasana') {
+            // Child's pose
+            const yB = H - 28;
+            c.strokeStyle = '#38bdf8'; c.lineWidth = 4; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(cx - 38, yB); c.quadraticCurveTo(cx - 10, yB - 28 - breath * 4, cx + 18, yB - 6); c.lineTo(cx + 52, yB); c.stroke();
+            c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(cx + 22, yB - 10, 8, 0, Math.PI * 2); c.fill();
+          } else if (a === 'catcow') {
+            const arch = Math.sin(t * 1.5) * 16;
+            const yM = H - 30;
+            c.strokeStyle = '#34d399'; c.lineWidth = 4; c.lineCap = 'round';
+            // Legs & arms
+            c.beginPath(); c.moveTo(cx - 34, yM); c.lineTo(cx - 34, yM - 30); c.stroke();
+            c.beginPath(); c.moveTo(cx + 34, yM); c.lineTo(cx + 34, yM - 30); c.stroke();
+            // Spine arching
+            c.beginPath(); c.moveTo(cx - 34, yM - 30); c.quadraticCurveTo(cx, yM - 30 - arch, cx + 34, yM - 30); c.stroke();
+            c.fillStyle = '#fde047'; c.beginPath(); c.arc(cx + 44, yM - 32 + arch * 0.4, 8, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#e2e8f0'; c.font = 'bold 10px sans-serif'; c.textAlign = 'center';
+            c.fillText(arch > 0 ? '🐈 कैट पोज़ (सांस छोड़ें)' : '🐄 काऊ पोज़ (सांस लें)', cx, 18);
+          } else if (a === 'legsup') {
+            const yM = H - 26;
+            // Wall
+            c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(cx + 44, 16); c.lineTo(cx + 44, yM); c.stroke();
+            // Body lying + legs 90° up wall
+            c.strokeStyle = '#38bdf8'; c.lineWidth = 4; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(cx - 38, yM - 4); c.lineTo(cx + 38, yM - 4); c.lineTo(cx + 38, 26); c.stroke();
+            c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(cx - 48, yM - 8, 8, 0, Math.PI * 2); c.fill();
+          } else if (a === 'butterfly') {
+            const flap = Math.sin(t * 4) * 10;
+            drawSeated({ aura: 'rgba(244,114,182,0.4)' });
+            c.strokeStyle = '#f472b6'; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(cx, cy + 8); c.lineTo(cx - 34, cy + 8 + flap); c.stroke();
+            c.beginPath(); c.moveTo(cx, cy + 8); c.lineTo(cx + 34, cy + 8 + flap); c.stroke();
+          } else if (a === 'neck') {
+            drawSeated({ sway: Math.sin(t * 1.8) * 10, aura: 'rgba(56,189,248,0.4)' });
+          } else if (a === 'palming') {
+            drawSeated({ arms: 'palming', aura: 'rgba(99,102,241,0.45)' });
+          } else if (a === 'heart') {
+            drawSeated({ arms: 'heart', aura: 'rgba(244,114,182,0.5)' });
+          } else if (a === 'walk') {
+            const step = Math.sin(t * 2.2) * 16;
+            c.strokeStyle = '#34d399'; c.lineWidth = 4; c.lineCap = 'round';
+            c.fillStyle = '#34d399'; c.beginPath(); c.arc(cx, cy - 36, 9, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.moveTo(cx, cy - 27); c.lineTo(cx, cy + 4); c.stroke();
+            c.beginPath(); c.moveTo(cx, cy + 4); c.lineTo(cx - step, H - 24); c.stroke();
+            c.beginPath(); c.moveTo(cx, cy + 4); c.lineTo(cx + step, H - 24); c.stroke();
+          } else {
+            // grounding / journal
+            drawSeated({ aura: 'rgba(45,212,191,0.45)' });
+            c.fillStyle = '#fde68a'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center';
+            c.fillText(a === 'grounding' ? '5 देखें • 4 छुएँ • 3 सुनें • 2 गंध • 1 सांस' : '📝 मन के विचार कागज़ पर उतारें', cx, 18);
+          }
+        }
+
+        function startAnimLoop() {
+          if (animFrameId) return;
+          function loop(ts) {
+            const t = ts / 1000;
+            const grid = el('vsMind20Grid');
+            if (grid && !el('vsPanel_mind')?.classList.contains('hidden')) {
+              EXERCISES.forEach((ex) => {
+                if (stateMap[ex.id] && stateMap[ex.id].playingClip) {
+                  const cv = el('vsM20Canvas_' + ex.id);
+                  if (cv) drawExerciseClip(cv, ex, t);
+                }
+              });
+            }
+            animFrameId = requestAnimationFrame(loop);
+          }
+          animFrameId = requestAnimationFrame(loop);
+        }
+
+        window.vsRenderMind20Grid = function () {
+          const grid = el('vsMind20Grid');
+          if (!grid) return;
+          const doneMap = getDoneMap();
+          const list = activeFilter === 'all' ? EXERCISES : EXERCISES.filter((e) => e.cat === activeFilter);
+          grid.innerHTML = list.map((ex) => {
+            const st = stateMap[ex.id];
+            const isDone = !!doneMap[ex.id];
+            const isRun = !!st.interval;
+            const pct = Math.round(((st.total - st.rem) / Math.max(1, st.total)) * 100);
+            return '<div class="rounded-2xl p-4 bg-black/40 border ' + (isDone ? 'border-emerald-400/70' : 'border-teal-400/30') + ' space-y-3 flex flex-col justify-between">' +
+              '<div class="space-y-2.5">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div>' +
+                    '<div class="text-sm font-extrabold text-teal-100">' + ex.icon + ' ' + ex.title + '</div>' +
+                    '<div class="text-[11px] text-purple-200/80">' + ex.sub + '</div>' +
+                  '</div>' +
+                  (isDone ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">✅ पूर्ण</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 text-teal-200">' + Math.round(ex.sec / 60 * 10) / 10 + 'm</span>') +
+                '</div>' +
+                '<!-- Live Animated Posture Clip + Real Video Clip Link -->' +
+                '<div class="relative rounded-xl overflow-hidden border border-teal-400/35 bg-slate-950">' +
+                  '<canvas id="vsM20Canvas_' + ex.id + '" width="280" height="126" class="w-full h-[126px] block"></canvas>' +
+                  '<div class="absolute bottom-1.5 left-2 right-2 flex items-center justify-between gap-1">' +
+                    '<span class="px-2 py-0.5 rounded bg-black/65 text-[10px] text-teal-200 font-bold">🎬 लाइव पोस्चर क्लिप</span>' +
+                    '<a href="' + ex.yt + '" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-rose-600/90 hover:bg-rose-500 text-[10px] text-white font-bold">▶ रियल वीडियो क्लिप</a>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="text-[11px] space-y-1 text-purple-100/90 bg-slate-900/60 p-2.5 rounded-xl border border-purple-400/20">' +
+                  '<div><b class="text-amber-300">🪑 बैठने की स्थिति:</b> ' + ex.pos + '</div>' +
+                  '<div><b class="text-cyan-300">✨ कैसे करें:</b> ' + ex.steps + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<!-- Independent Per-Exercise Timer -->' +
+              '<div class="pt-1 space-y-2">' +
+                '<div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="vsM20Bar_' + ex.id + '" class="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all" style="width:' + pct + '%"></div></div>' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div id="vsM20Clock_' + ex.id + '" class="text-xl font-mono font-black text-white">' + fmtMMSS(st.rem) + '</div>' +
+                  '<div class="flex gap-1.5">' +
+                    '<button id="vsM20Btn_' + ex.id + '" type="button" onclick="window.vsToggleMind20Timer(' + ex.id + ')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ' + (isRun ? 'bg-amber-400 text-slate-950' : 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950') + '">' + (isRun ? '⏸ रोकें' : '▶ शुरू') + '</button>' +
+                    '<button type="button" onclick="window.vsResetMind20Timer(' + ex.id + ')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-purple-400/30 text-purple-200 text-xs font-bold">↺</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          updateProgressBadge();
+          startAnimLoop();
+        };
+
+        window.vsFilterMind20 = function (cat) {
+          activeFilter = cat;
+          document.querySelectorAll('.vs-m20-filter').forEach((b) => {
+            const on = b.getAttribute('data-m20') === cat;
+            b.className = 'vs-m20-filter px-3 py-1.5 rounded-xl text-xs transition ' + (
+              on ? 'font-extrabold bg-teal-400 text-slate-950 shadow' : 'font-bold bg-slate-900/80 text-purple-100 border border-teal-400/35'
+            );
+          });
+          window.vsRenderMind20Grid();
+        };
+
+        window.vsToggleMind20Timer = function (id) {
+          const st = stateMap[id];
+          if (!st) return;
+          if (st.interval) {
+            clearInterval(st.interval);
+            st.interval = null;
+            const b = el('vsM20Btn_' + id);
+            if (b) { b.textContent = '▶ जारी रखें'; b.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950'; }
+            return;
+          }
+          if (st.rem <= 0) st.rem = st.total;
+          const b = el('vsM20Btn_' + id);
+          if (b) { b.textContent = '⏸ रोकें'; b.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950'; }
+          st.interval = setInterval(() => {
+            st.rem--;
+            const ck = el('vsM20Clock_' + id);
+            if (ck) ck.textContent = fmtMMSS(st.rem);
+            const bar = el('vsM20Bar_' + id);
+            if (bar) bar.style.width = Math.round(((st.total - st.rem) / Math.max(1, st.total)) * 100) + '%';
+            if (st.rem <= 0) {
+              clearInterval(st.interval);
+              st.interval = null;
+              playChime();
+              setDone(id);
+              st.rem = st.total;
+              window.vsRenderMind20Grid();
+            }
+          }, 1000);
+        };
+
+        window.vsResetMind20Timer = function (id) {
+          const st = stateMap[id];
+          if (!st) return;
+          if (st.interval) { clearInterval(st.interval); st.interval = null; }
+          st.rem = st.total;
+          const ck = el('vsM20Clock_' + id);
+          if (ck) ck.textContent = fmtMMSS(st.rem);
+          const bar = el('vsM20Bar_' + id);
+          if (bar) bar.style.width = '0%';
+          const b = el('vsM20Btn_' + id);
+          if (b) { b.textContent = '▶ शुरू'; b.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950'; }
+        };
+
+        // Hook into initVedicScienceHub so the 20 cards render immediately when opened
+        const origVsInit = window.initVedicScienceHub;
+        window.initVedicScienceHub = function () {
+          if (typeof origVsInit === 'function') origVsInit();
+          if (typeof window.vsRenderMind20Grid === 'function') window.vsRenderMind20Grid();
         };
       })();
 
