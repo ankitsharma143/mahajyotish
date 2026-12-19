@@ -347,7 +347,7 @@
       <!-- Daily Morning Horoscope, Panchang & Lucky Color Alert Strip -->
       <div id="mjMorningAlertBanner" class="gold-card rounded-2xl p-3.5 border border-amber-400/45 bg-gradient-to-r from-amber-950/45 via-purple-950/50 to-indigo-950/45 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs">
         <div class="space-y-0.5">
-          <div class="font-bold text-amber-200 flex items-center gap-1.5"><span>🌅</span> <span id="mjMorningTitle">आज का शुभ अलर्ट व पंचांग</span></div>
+          <div class="font-bold text-amber-200 flex items-center gap-1.5"><span>🌅</span> <span id="mjMorningTitle">आज का शुभ अलर्ट व पंचांग</span> <span id="mjCosmicStreakBadge" class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-orange-500/30 to-amber-400/30 text-amber-200 border border-amber-300/50">🔥 1 Day Streak • Seeker</span></div>
           <div id="mjMorningDetail" class="text-[11px] text-purple-100/90"></div>
         </div>
         <div class="flex flex-wrap gap-1.5 shrink-0">
@@ -478,6 +478,15 @@
           </div>
           <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">प्लॉट/फ्लैट ऑडिट व नई कार लकी गाइड</div>
           <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">प्रॉपर्टी Buy/Avoid वास्तु स्कोर (0–100%) + नई कार/बाइक का लकी रंग, नंबर व पूजा</p>
+        </button>
+
+        <button id="tabGenZStudioBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border-2 border-fuchsia-400/70 bg-gradient-to-br from-fuchsia-950/65 via-indigo-950/55 to-cyan-950/50 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-fuchsia-500/25 border border-fuchsia-300/65 flex items-center justify-center text-xl sm:text-2xl">⚡</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] truncate max-w-[115px] font-extrabold bg-gradient-to-r from-fuchsia-400 to-cyan-300 text-black">NEW GEN PRO</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">Gen-Z कॉस्मिक स्टूडियो (Vibe &amp; Wrapped)</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">Crush Green/Red Flag, Cosmic Wrapped, 11:11 Angel Numbers, Side-Hustle व 3-6-9 Sound Bath</p>
         </button>
 
         <button id="tabPanchangBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/45 bg-gradient-to-br from-orange-950/65 via-[#190e2b] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
@@ -3420,6 +3429,118 @@
           </div>
         </div>
         <div id="mjVehGuideResult" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 28: GEN-Z COSMIC STUDIO (CRUSH, WRAPPED, CAREER, 11:11, 3-6-9) ==================== -->
+    <section id="genzStudioView" class="hidden space-y-6">
+      <div class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-fuchsia-400/60 bg-gradient-to-br from-fuchsia-950/60 via-indigo-950/55 to-cyan-950/45 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-300/50">⚡ New Gen Cosmic Studio • Instagram &amp; WhatsApp Ready</span>
+            <h2 class="mystic-title text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-200 via-amber-200 to-cyan-200">Gen-Z कॉस्मिक स्टूडियो (Vibe • Wrapped • 11:11 • 3-6-9)</h2>
+          </div>
+          <div id="mjGenZRankCard" class="px-3.5 py-2 rounded-2xl bg-black/55 border border-amber-400/45 text-xs font-bold text-amber-200"></div>
+        </div>
+
+        <!-- 5 Gen-Z Mode Tabs -->
+        <div class="flex flex-wrap gap-2 text-xs pt-1 no-print">
+          <button type="button" data-gz="crush" onclick="window.switchGenZTab && window.switchGenZTab('crush')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-extrabold bg-gradient-to-r from-pink-400 to-amber-300 text-black">💘 Crush Vibe Radar</button>
+          <button type="button" data-gz="wrapped" onclick="window.switchGenZTab && window.switchGenZTab('wrapped')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">✨ Cosmic Wrapped</button>
+          <button type="button" data-gz="career" onclick="window.switchGenZTab && window.switchGenZTab('career')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">🚀 Career &amp; Side-Hustle</button>
+          <button type="button" data-gz="angel" onclick="window.switchGenZTab && window.switchGenZTab('angel')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">🔢 11:11 Angel Numbers</button>
+          <button type="button" data-gz="manifest" onclick="window.switchGenZTab && window.switchGenZTab('manifest')" class="mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35">🎧 3-6-9 &amp; 528Hz Sound</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: CRUSH & PARTNER VIBE RADAR -->
+      <div id="gzPanel_crush" class="gold-card rounded-2xl p-5 border border-pink-400/45 space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-pink-300">💘 Crush / Partner Vibe Radar (Green Flag 🟢 vs Red Flag 🚩)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <input id="gzCrushName1" type="text" placeholder="आपका नाम *" class="rounded-xl bg-black/60 border border-pink-400/40 px-3 py-2.5 text-white" />
+          <input id="gzCrushName2" type="text" placeholder="क्रश / पार्टनर का नाम *" class="rounded-xl bg-black/60 border border-pink-400/40 px-3 py-2.5 text-white" />
+          <select id="gzCrushRel" class="rounded-xl bg-black/70 border border-pink-400/40 px-3 py-2.5 text-amber-100 font-bold">
+            <option value="Crush">💘 Crush / Talking Stage</option>
+            <option value="Partner">💑 Girlfriend / Boyfriend</option>
+            <option value="Bestie">👯 Best Friend / Vibe Check</option>
+            <option value="Spouse">💍 Life Partner / Spouse</option>
+          </select>
+          <input id="gzCrushDob1" type="date" class="rounded-xl bg-black/60 border border-pink-400/40 px-3 py-2.5 text-white" />
+          <button type="button" onclick="window.runGenZCrushRadar && window.runGenZCrushRadar()" class="px-4 py-2.5 rounded-xl font-extrabold bg-gradient-to-r from-pink-400 via-fuchsia-400 to-amber-300 text-black shadow-lg">🔥 Vibe Check करें</button>
+        </div>
+        <div id="gzCrushResultWrap" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div id="gzCrushDetails" class="lg:col-span-7 space-y-3 text-xs"></div>
+          <div class="lg:col-span-5 text-center space-y-2.5">
+            <canvas id="gzCrushCardCanvas" width="720" height="960" class="w-full max-w-[260px] mx-auto rounded-2xl border border-pink-400/60 shadow-2xl"></canvas>
+            <button type="button" onclick="window.downloadGenZCanvasPng && window.downloadGenZCanvasPng('gzCrushCardCanvas', 'MAHAJYOTISH_Crush_Vibe_Card.png')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-pink-400 to-amber-300 text-black">📥 Story कार्ड डाउनलोड (PNG)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COSMIC WRAPPED -->
+      <div id="gzPanel_wrapped" class="hidden gold-card rounded-2xl p-5 border border-amber-400/45 space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-amber-300">✨ 2026–2027 Cosmic Wrapped (Spotify Wrapped Style)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <input id="gzWrapName" type="text" placeholder="आपका नाम *" class="rounded-xl bg-black/60 border border-amber-400/40 px-3 py-2.5 text-white" />
+          <input id="gzWrapDob" type="date" class="rounded-xl bg-black/60 border border-amber-400/40 px-3 py-2.5 text-white" />
+          <button type="button" onclick="window.runCosmicWrapped && window.runCosmicWrapped()" class="px-4 py-2.5 rounded-xl font-extrabold bg-gradient-to-r from-amber-300 via-fuchsia-400 to-cyan-300 text-black shadow-lg">✨ मेरा Cosmic Wrapped बनाएं</button>
+        </div>
+        <div id="gzWrappedCardsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+        <div id="gzWrappedShareWrap" class="hidden flex flex-wrap items-center justify-center gap-3 pt-1">
+          <canvas id="gzWrappedCanvas" width="720" height="1080" class="hidden"></canvas>
+          <button type="button" onclick="window.downloadGenZCanvasPng && window.downloadGenZCanvasPng('gzWrappedCanvas', 'MAHAJYOTISH_Cosmic_Wrapped_Story.png')" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fuchsia-400 via-amber-300 to-cyan-300 text-black shadow-lg">📥 Wrapped Story डाउनलोड (PNG)</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: CAREER, STARTUP & SIDE-HUSTLE COMPASS -->
+      <div id="gzPanel_career" class="hidden gold-card rounded-2xl p-5 border border-cyan-400/45 space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-cyan-200">🚀 AI Career, Startup &amp; Side-Hustle Compass</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <input id="gzCareerDob" type="date" class="rounded-xl bg-black/60 border border-cyan-400/40 px-3 py-2.5 text-white" />
+          <input id="gzBrandName" type="text" placeholder="Startup / YouTube / Insta पेज नाम (वैकल्पिक)" class="rounded-xl bg-black/60 border border-cyan-400/40 px-3 py-2.5 text-white" />
+          <button type="button" onclick="window.runGenZCareerCompass && window.runGenZCareerCompass()" class="px-4 py-2.5 rounded-xl font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 text-black shadow-lg">🚀 बेस्ट करियर पाथ जानें</button>
+        </div>
+        <div id="gzCareerResultBox" class="hidden space-y-3 text-xs"></div>
+      </div>
+
+      <!-- TAB 4: 11:11 ANGEL NUMBERS DECODER -->
+      <div id="gzPanel_angel" class="hidden gold-card rounded-2xl p-5 border border-violet-400/45 space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-violet-200">🔢 11:11 Angel Numbers Decoder (यूनिवर्स के गुप्त संकेत)</h3>
+        <p class="text-xs text-purple-200/85">अगर आपको घड़ी, फोन या गाड़ी नंबर पर बार-बार कोई खास नंबर दिख रहा है — उस पर क्लिक करें:</p>
+        <div id="gzAngelBtns" class="flex flex-wrap gap-2 text-xs"></div>
+        <div id="gzAngelResultBox" class="p-4 rounded-2xl bg-black/55 border border-violet-400/40 text-xs sm:text-sm text-purple-100 leading-relaxed">
+          किसी भी Angel Number (जैसे 11:11, 222, 777) पर क्लिक करें।
+        </div>
+      </div>
+
+      <!-- TAB 5: 3-6-9 TESLA MANIFESTATION JOURNAL + 432Hz/528Hz SOUND BATH -->
+      <div id="gzPanel_manifest" class="hidden gold-card rounded-2xl p-5 border border-emerald-400/45 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-emerald-300">✍️ 3-6-9 Tesla Manifestation Journal</h3>
+            <p class="text-xs text-purple-200/85">अपनी 1 मुख्य इच्छा वर्तमान काल में लिखें (जैसे: <em>"मैं हर महीने ₹1 लाख खुशी से कमा रहा हूँ"</em>) और सुबह 3 बार, दोपहर 6 बार, रात 9 बार टिक करें:</p>
+            <div class="flex gap-2">
+              <input id="gzWishInput" type="text" placeholder="अपनी इच्छा वर्तमान काल (Present Tense) में लिखें..." class="flex-1 rounded-xl bg-black/60 border border-emerald-400/40 px-3 py-2 text-xs text-white" />
+              <button type="button" onclick="window.saveGenZWish && window.saveGenZWish()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-black shrink-0">सेव करें</button>
+            </div>
+            <div id="gz369TrackerBox" class="space-y-2.5 text-xs"></div>
+          </div>
+
+          <div class="lg:col-span-5 p-4 rounded-2xl bg-black/55 border border-cyan-400/40 space-y-3">
+            <h4 class="text-sm sm:text-base font-extrabold text-cyan-200">🎧 Cosmic Healing Frequency Sound Bath</h4>
+            <p class="text-[11px] text-purple-200/80">इयरफोन लगाएं और पढ़ाई, ध्यान या Manifestation के समय अपनी पसंदीदा साउंड फ्रीक्वेंसी चलाएं:</p>
+            <div class="grid grid-cols-1 gap-2 text-xs">
+              <button type="button" onclick="window.playGenZFreq && window.playGenZFreq(432, '432 Hz — तनाव मुक्ति व गहरी शांति')" class="p-2.5 rounded-xl bg-white/5 hover:bg-cyan-500/25 border border-cyan-400/35 text-left font-bold text-cyan-200">🌊 432 Hz — तनाव मुक्ति व गहरी शांति</button>
+              <button type="button" onclick="window.playGenZFreq && window.playGenZFreq(528, '528 Hz — प्रेम, आकर्षण व चमत्कार (Miracle)')" class="p-2.5 rounded-xl bg-white/5 hover:bg-emerald-500/25 border border-emerald-400/35 text-left font-bold text-emerald-200">✨ 528 Hz — प्रेम व चमत्कारी इच्छापूर्ति</button>
+              <button type="button" onclick="window.playGenZFreq && window.playGenZFreq(639, '639 Hz — रिश्ते व क्रश आकर्षण')" class="p-2.5 rounded-xl bg-white/5 hover:bg-pink-500/25 border border-pink-400/35 text-left font-bold text-pink-200">💞 639 Hz — रिश्ते व दिल का जुड़ाव</button>
+              <button type="button" onclick="window.playGenZFreq && window.playGenZFreq(741, '741 Hz — डीप फोकस, पढ़ाई व नकारात्मकता शुद्धि')" class="p-2.5 rounded-xl bg-white/5 hover:bg-amber-500/25 border border-amber-400/35 text-left font-bold text-amber-200">🧠 741 Hz — डीप फोकस व नकारात्मकता शुद्धि</button>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span id="gzFreqStatus" class="text-[11px] text-amber-200 font-semibold">🔇 बंद है</span>
+              <button type="button" onclick="window.stopGenZFreq && window.stopGenZFreq()" class="px-3 py-1 rounded-lg bg-red-500/25 text-red-200 border border-red-400/40 text-[11px] font-bold">⏹ बंद करें</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -11590,7 +11711,8 @@
         totkevault: '📕 सिद्ध टोटके एवं महा-उपाय कोष',
         prashnavali: '🕉️ श्री राम शलाका व हनुमान प्रश्नावली',
         vratkatha: '📿 संपूर्ण व्रत कथाएं व पूजा सामग्री',
-        propvehicle: '🏘️ प्रॉपर्टी वास्तु ऑडिट व नई कार लकी गाइड'
+        propvehicle: '🏘️ प्रॉपर्टी वास्तु ऑडिट व नई कार लकी गाइड',
+        genzstudio: '⚡ Gen-Z कॉस्मिक स्टूडियो'
       };
       let currentActiveScreen = 'dashboard';
 
@@ -11599,7 +11721,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -11684,6 +11806,9 @@
           if (typeof window.initVratKathaPro === 'function') window.initVratKathaPro();
         } else if (currentActiveScreen === 'propvehicle') {
           el('propertyVehicleView').classList.remove('hidden');
+        } else if (currentActiveScreen === 'genzstudio') {
+          el('genzStudioView').classList.remove('hidden');
+          if (typeof window.initGenZStudioPro === 'function') window.initGenZStudioPro();
         } else {
           el('scannerView').classList.remove('hidden');
         }
@@ -17870,6 +17995,323 @@
         } catch (_) {}
       };
 
+
+      // =========================================================================
+      // GEN-Z COSMIC STUDIO ENGINE (Streak + Crush Radar + Wrapped + Career + 11:11 + 3-6-9 Sound Bath)
+      // =========================================================================
+
+      // 1. DAILY COSMIC STREAK & LEVEL BADGE
+      window.updateCosmicStreakAndRank = function () {
+        try {
+          const today = new Date().toISOString().slice(0, 10);
+          const raw = JSON.parse(localStorage.getItem('mj_cosmic_streak_v1') || '{"streak":0,"last":"","xp":0}');
+          if (raw.last !== today) {
+            const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+            raw.streak = (raw.last === yest) ? (raw.streak + 1) : 1;
+            raw.last = today;
+            raw.xp = (raw.xp || 0) + 25;
+            localStorage.setItem('mj_cosmic_streak_v1', JSON.stringify(raw));
+          }
+          const xp = raw.xp || 25;
+          const rank = xp >= 500 ? '👑 Cosmic Legend' : (xp >= 250 ? '🔮 Mystic Master' : (xp >= 100 ? '✨ Stargazer' : '🌙 Cosmic Seeker'));
+          const badge = el('mjCosmicStreakBadge');
+          if (badge) badge.textContent = `🔥 ${raw.streak} Day Streak • ${rank}`;
+          const card = el('mjGenZRankCard');
+          if (card) card.textContent = `🔥 ${raw.streak} दिन स्ट्रीक • ${rank} • ${xp} XP`;
+        } catch (_) {}
+      };
+
+      window.switchGenZTab = function (tab) {
+        ['crush', 'wrapped', 'career', 'angel', 'manifest'].forEach((t) => {
+          el('gzPanel_' + t)?.classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.mjGzTabBtn').forEach((b) => {
+          const act = b.dataset.gz === tab;
+          b.className = act
+            ? 'mjGzTabBtn px-3.5 py-2 rounded-xl font-extrabold bg-gradient-to-r from-pink-400 to-amber-300 text-black shadow'
+            : 'mjGzTabBtn px-3.5 py-2 rounded-xl font-bold bg-white/10 text-purple-100 border border-fuchsia-400/35';
+        });
+      };
+
+      window.downloadGenZCanvasPng = function (canvasId, fileName) {
+        const canvas = el(canvasId);
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL('image/png');
+        if (window.AndroidPdfBridge && typeof window.AndroidPdfBridge.saveBase64File === 'function') {
+          window.AndroidPdfBridge.saveBase64File(dataUrl.split(',')[1], fileName, 'image/png');
+          if (typeof showToast === 'function') showToast('📸 Story कार्ड फोन के Downloads में सेव हो गया!');
+          return;
+        }
+        const a = document.createElement('a'); a.href = dataUrl; a.download = fileName; a.click();
+      };
+
+      // 2. CRUSH & PARTNER VIBE RADAR
+      window.runGenZCrushRadar = function () {
+        const n1 = (el('gzCrushName1')?.value || '').trim();
+        const n2 = (el('gzCrushName2')?.value || '').trim();
+        const rel = el('gzCrushRel')?.value || 'Crush';
+        if (!n1 || !n2) {
+          if (typeof showToast === 'function') showToast('कृपया दोनों नाम दर्ज करें!');
+          return;
+        }
+        const seed = (n1 + n2).toLowerCase().split('').reduce((a, c, i) => a + c.charCodeAt(0) * (i + 3), 0);
+        const greenPct = 72 + (seed % 26);
+        const loyaltyPct = 75 + ((seed * 3) % 23);
+        const textingPct = 70 + ((seed * 7) % 28);
+        const redPct = Math.max(4, 100 - greenPct);
+        const vibes = ['Soulmate Twin-Flame Vibe ✨', 'Golden Retriever × Black Cat Energy 🐾', 'Power Couple Main Character 👑', 'Soft Comfort & Deep Trust 🌙'];
+        const vibe = vibes[seed % vibes.length];
+
+        el('gzCrushResultWrap')?.classList.remove('hidden');
+        const det = el('gzCrushDetails');
+        if (det) {
+          det.innerHTML = `
+            <div class="p-4 rounded-2xl bg-black/55 border border-pink-400/40 space-y-2.5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-base font-extrabold text-amber-300">${escapeHtml(n1)} ❤ ${escapeHtml(n2)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">🟢 Green Flag: ${greenPct}%</span>
+              </div>
+              <div class="text-pink-200 font-bold">Vibe: ${vibe} (${escapeHtml(rel)})</div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-xl bg-white/5"><div class="text-[10px] text-purple-300">Loyalty</div><div class="text-base font-extrabold text-emerald-300">${loyaltyPct}%</div></div>
+                <div class="p-2 rounded-xl bg-white/5"><div class="text-[10px] text-purple-300">Texting Vibe</div><div class="text-base font-extrabold text-cyan-300">${textingPct}%</div></div>
+                <div class="p-2 rounded-xl bg-white/5"><div class="text-[10px] text-purple-300">Red Flag Risk</div><div class="text-base font-extrabold text-orange-300">${redPct}%</div></div>
+              </div>
+              <div class="text-purple-100/90 space-y-1">
+                <div><strong class="text-emerald-300">🟢 टॉप Green Flags:</strong> गहरी केयरिंग नेचर, मुश्किल समय में साथ खड़ा रहना और आपकी छोटी-छोटी बातें याद रखना।</div>
+                <div><strong class="text-orange-300">🚩 1 Watch-Out Flag:</strong> कभी-कभी ओवरथिंकिंग या लेट रिप्लाई से गलतफहमी — साफ बातचीत से रिश्ता 100% मजबूत रहेगा।</div>
+              </div>
+            </div>
+          `;
+        }
+        const canvas = el('gzCrushCardCanvas');
+        if (canvas) {
+          const c = canvas.getContext('2d');
+          const W = canvas.width, H = canvas.height;
+          const g = c.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#3b0764'); g.addColorStop(0.5, '#1e0636'); g.addColorStop(1, '#500724');
+          c.fillStyle = g; c.fillRect(0, 0, W, H);
+          c.strokeStyle = '#f472b6'; c.lineWidth = 8; c.strokeRect(24, 24, W - 48, H - 48);
+          c.textAlign = 'center';
+          c.fillStyle = '#fde68a'; c.font = 'bold 26px sans-serif';
+          c.fillText('⚡ GEN-Z VIBE RADAR • MAHAJYOTISH', W / 2, 95);
+          c.fillStyle = '#ffffff'; c.font = 'bold 44px sans-serif';
+          c.fillText(`${n1}  ❤  ${n2}`, W / 2, 185);
+          c.fillStyle = '#f9a8d4'; c.font = 'bold 24px sans-serif';
+          c.fillText(vibe, W / 2, 238);
+          c.beginPath(); c.arc(W / 2, 410, 108, 0, Math.PI * 2);
+          c.fillStyle = 'rgba(52,211,153,0.16)'; c.fill();
+          c.lineWidth = 8; c.strokeStyle = '#34d399'; c.stroke();
+          c.fillStyle = '#34d399'; c.font = 'bold 64px sans-serif';
+          c.fillText(`${greenPct}%`, W / 2, 425);
+          c.fillStyle = '#ffffff'; c.font = 'bold 22px sans-serif';
+          c.fillText('GREEN FLAG SCORE', W / 2, 468);
+          c.fillStyle = '#67e8f9'; c.font = 'bold 26px sans-serif';
+          c.fillText(`Loyalty: ${loyaltyPct}%   •   Texting: ${textingPct}%`, W / 2, 600);
+          c.fillStyle = '#fdba74'; c.font = 'bold 24px sans-serif';
+          c.fillText(`🚩 Red Flag Risk: Only ${redPct}%`, W / 2, 660);
+          c.fillStyle = '#fde047'; c.font = 'bold 22px sans-serif';
+          c.fillText('MAHAJYOTISH – By Mahaindustries', W / 2, H - 62);
+        }
+      };
+
+      // 3. COSMIC WRAPPED
+      window.runCosmicWrapped = function () {
+        const name = (el('gzWrapName')?.value || 'Cosmic Star').trim();
+        const dob = el('gzWrapDob')?.value || '2000-05-15';
+        const s = dob.replace(/[^0-9]/g, '').split('').reduce((a, b) => a + Number(b), 0) + name.length * 7;
+        const energies = ['Main Character Energy 👑', 'Silent Millionaire Aura 💎', 'Magnetic Charisma Icon ✨', 'Unstoppable Hustler 🔥'];
+        const months = ['मार्च – मई', 'जुलाई – सितंबर', 'अक्टूबर – दिसंबर', 'फ़रवरी – अप्रैल'];
+        const twists = ['एक अनजान मुलाकात दिल के करीब आएगी 💘', 'पुराना क्रश या कनेक्शन फिर से टकराएगा 🌙', 'लव लाइफ में क्लैरिटी और लॉयल कमिटमेंट 💍', 'खुद से प्यार बढ़ाते ही परफेक्ट पार्टनर आकर्षित होगा ✨'];
+        const powers = ['तुरंत लोगों का मन भांप लेना', 'असंभव काम को जिद से पूरा करना', 'सही समय पर बड़ा आर्थिक निर्णय लेना', 'अपनी मुस्कान व वाणी से सबको जीत लेना'];
+
+        const cards = [
+          { tag: 'CARD 01 • AURA', title: energies[s % 4], desc: 'इस साल आपकी ऊर्जा कमरे में जाते ही लोगों का ध्यान खींचेगी।' },
+          { tag: 'CARD 02 • MONEY GLOW-UP', title: months[(s + 1) % 4], desc: 'अचानक आय, नया प्रोजेक्ट या बड़ी आर्थिक छलांग का पीक टाइम!' },
+          { tag: 'CARD 03 • LOVE PLOT TWIST', title: 'दिल का बड़ा मोड़', desc: twists[(s + 2) % 4] },
+          { tag: 'CARD 04 • SUPERPOWER', title: powers[(s + 3) % 4], desc: 'यही आपकी सबसे बड़ी जीत की चाबी बनेगी।' }
+        ];
+        const grid = el('gzWrappedCardsGrid');
+        if (grid) {
+          grid.classList.remove('hidden');
+          grid.innerHTML = cards.map((cd) => `
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-fuchsia-950/65 via-indigo-950/60 to-black border border-amber-400/45 space-y-2">
+              <div class="text-[10px] font-extrabold text-cyan-300 tracking-wider">${cd.tag}</div>
+              <div class="text-sm font-extrabold text-amber-200">${cd.title}</div>
+              <p class="text-xs text-purple-100/90">${cd.desc}</p>
+            </div>
+          `).join('');
+        }
+        el('gzWrappedShareWrap')?.classList.remove('hidden');
+        const canvas = el('gzWrappedCanvas');
+        if (canvas) {
+          const c = canvas.getContext('2d');
+          const W = canvas.width, H = canvas.height;
+          const g = c.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#4a044e'); g.addColorStop(0.5, '#1e1b4b'); g.addColorStop(1, '#083344');
+          c.fillStyle = g; c.fillRect(0, 0, W, H);
+          c.strokeStyle = '#fde047'; c.lineWidth = 8; c.strokeRect(24, 24, W - 48, H - 48);
+          c.textAlign = 'center';
+          c.fillStyle = '#fde68a'; c.font = 'bold 28px sans-serif';
+          c.fillText('✨ COSMIC WRAPPED 2026–2027 ✨', W / 2, 100);
+          c.fillStyle = '#ffffff'; c.font = 'bold 46px sans-serif';
+          c.fillText(name, W / 2, 175);
+          let y = 250;
+          cards.forEach((cd) => {
+            c.fillStyle = 'rgba(255,255,255,0.09)';
+            c.fillRect(60, y, W - 120, 155);
+            c.strokeStyle = 'rgba(253,224,71,0.45)'; c.lineWidth = 2;
+            c.strokeRect(60, y, W - 120, 155);
+            c.fillStyle = '#67e8f9'; c.font = 'bold 18px sans-serif';
+            c.fillText(cd.tag, W / 2, y + 38);
+            c.fillStyle = '#fde047'; c.font = 'bold 26px sans-serif';
+            c.fillText(cd.title, W / 2, y + 84);
+            c.fillStyle = '#f3e8ff'; c.font = '19px sans-serif';
+            c.fillText(cd.desc.slice(0, 48), W / 2, y + 126);
+            y += 178;
+          });
+          c.fillStyle = '#fde68a'; c.font = 'bold 22px sans-serif';
+          c.fillText('MAHAJYOTISH – By Mahaindustries', W / 2, H - 52);
+        }
+      };
+
+      // 4. CAREER, STARTUP & SIDE-HUSTLE COMPASS
+      window.runGenZCareerCompass = function () {
+        const dob = el('gzCareerDob')?.value || '';
+        const brand = (el('gzBrandName')?.value || '').trim();
+        if (!dob) {
+          if (typeof showToast === 'function') showToast('कृपया अपनी जन्मतिथि चुनें!');
+          return;
+        }
+        const day = Number(dob.split('-')[2] || 1);
+        let mul = day;
+        while (mul > 9) mul = String(mul).split('').reduce((a, b) => a + Number(b), 0);
+        const paths = [
+          { nm: '🚀 Startup / Own Business', sc: [1, 3, 5, 8, 9].includes(mul) ? 94 : 81 },
+          { nm: '🎥 Content Creation (YouTube / Reels)', sc: [2, 3, 5, 6].includes(mul) ? 95 : 79 },
+          { nm: '💻 Freelancing / Tech / Remote Work', sc: [4, 5, 7].includes(mul) ? 93 : 82 },
+          { nm: '📈 Stock Market / Trading / Finance', sc: [1, 5, 6, 8].includes(mul) ? 90 : 74 },
+          { nm: '🏛️ Govt Job / Civil Services', sc: [1, 3, 9].includes(mul) ? 92 : 76 },
+          { nm: '🏢 Corporate Leadership / MNC', sc: [1, 4, 6, 8].includes(mul) ? 91 : 80 }
+        ].sort((a, b) => b.sc - a.sc);
+
+        let brandHtml = '';
+        if (brand && typeof calcChaldeanPro === 'function') {
+          const c = calcChaldeanPro(brand);
+          const lucky = [1, 3, 5, 6].includes(c.root);
+          brandHtml = `<div class="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-400/45 text-emerald-100"><strong>🔥 Brand / Channel Name Check ("${escapeHtml(brand)}"):</strong> Chaldean अंक <strong>${c.total} → ${c.root}</strong> (${lucky ? '🌟 वायरल व धनवर्धक नाम!' : '⚡ अच्छा नाम है — अंक 5 या 6 पर ट्यून करने से तेज़ ग्रोथ मिलेगी!'})</div>`;
+        }
+        const out = el('gzCareerResultBox');
+        if (out) {
+          out.classList.remove('hidden');
+          out.innerHTML = `
+            <div class="font-extrabold text-amber-300 text-sm">मूलांक ${mul} के अनुसार आपके टॉप करियर व Side-Hustle मैच:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${paths.map((p, i) => `
+                <div class="p-3 rounded-xl bg-black/55 border ${i === 0 ? 'border-emerald-400/60' : 'border-cyan-400/25'} space-y-1">
+                  <div class="flex justify-between font-bold"><span>${p.nm}</span><span class="text-emerald-300">${p.sc}%</span></div>
+                  <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400" style="width:${p.sc}%"></div></div>
+                </div>
+              `).join('')}
+            </div>
+            ${brandHtml}
+          `;
+        }
+      };
+
+      // 5. 11:11 ANGEL NUMBERS DECODER
+      const ANGEL_NUMBERS_DB = {
+        '11:11': { title: '11:11 — Manifestation Portal Open ✨', msg: 'ब्रह्मांड का दरवाज़ा खुला है! इस समय जो भी विचार आपके मन में है वह तेज़ी से सच होने की दिशा में बढ़ रहा है। तुरंत एक सकारात्मक इच्छा मांगें।' },
+        '111': { title: '111 — नई शुरुआत व सफलता', msg: 'आपके जीवन में एक नया अध्याय शुरू होने वाला है। डर छोड़ें और पहला कदम उठाएं — किस्मत आपके साथ है।' },
+        '222': { title: '222 — संतुलन व सोलमेट संकेत 💞', msg: 'आप बिल्कुल सही रास्ते पर हैं। प्रेम संबंधों, साझेदारी और परिवार में मधुर तालमेल आने वाला है — बस थोड़ा धैर्य रखें।' },
+        '333': { title: '333 — गुरु व दैवीय सुरक्षा 🛡️', msg: 'आपके इष्ट देव और गुरु की ऊर्जा आपकी रक्षा कर रही है। अपनी क्रिएटिविटी और टैलेंट को दुनिया के सामने लाएं।' },
+        '444': { title: '444 — मजबूत नींव व संरक्षण', msg: 'घबराएं नहीं — आप चारों तरफ से सुरक्षित हैं। आपकी कड़ी मेहनत अब स्थायी सफलता और संपत्ति में बदलने वाली है।' },
+        '555': { title: '555 — बड़ा बदलाव आ रहा है! 🚀', msg: 'अचानक कोई बड़ा और रोमांचक बदलाव (नई नौकरी, यात्रा या नया अवसर) आपके जीवन को बेहतर दिशा में मोड़ने वाला है।' },
+        '777': { title: '777 — महा-लकी व जैकपॉट ऊर्जा 💎', msg: 'अत्यंत शुभ आध्यात्मिक और आर्थिक संकेत! अचानक धन लाभ, खुशखबरी या बड़ा इनाम मिलने के योग बन रहे हैं।' },
+        '888': { title: '888 — अपार धन व करियर ग्रोथ 💰', msg: 'अर्थ और समृद्धि का अनंत चक्र शुरू हो गया है। व्यापार, सैलरी या निवेश से बड़ा लाभ आने वाला है।' },
+        '999': { title: '999 — पुराने दौर का अंत, नए का उदय', msg: 'जो चीज़ें अब आपके काम की नहीं रहीं वे समाप्त हो रही हैं ताकि कुछ बहुत बड़ा और बेहतर आपकी लाइफ में आ सके।' },
+        '12:12': { title: '12:12 — लेवल अप सिग्नल ⚡', msg: 'अपनी सोच को बड़ा करें — आप जीवन के अगले बड़े स्तर (Level Up) के लिए पूरी तरह तैयार हैं।' }
+      };
+
+      window.showAngelNumberMeaning = function (num) {
+        const d = ANGEL_NUMBERS_DB[num];
+        const box = el('gzAngelResultBox');
+        if (!d || !box) return;
+        box.innerHTML = `<div class="text-base font-extrabold text-amber-300 mb-1">✨ ${d.title}</div><p class="text-purple-100/95 leading-relaxed">${d.msg}</p>`;
+      };
+
+      // 6. 3-6-9 MANIFESTATION JOURNAL + HEALING SOUND BATH
+      let gzAudioCtx = null, gzOsc1 = null, gzOsc2 = null;
+
+      window.playGenZFreq = function (hz, label) {
+        window.stopGenZFreq();
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          gzAudioCtx = new AC();
+          const gain = gzAudioCtx.createGain();
+          gain.gain.setValueAtTime(0.07, gzAudioCtx.currentTime);
+          gzOsc1 = gzAudioCtx.createOscillator();
+          gzOsc2 = gzAudioCtx.createOscillator();
+          gzOsc1.type = 'sine'; gzOsc2.type = 'sine';
+          gzOsc1.frequency.setValueAtTime(hz, gzAudioCtx.currentTime);
+          gzOsc2.frequency.setValueAtTime(hz + 4, gzAudioCtx.currentTime); // Gentle 4Hz theta binaural warmth
+          gzOsc1.connect(gain); gzOsc2.connect(gain); gain.connect(gzAudioCtx.destination);
+          gzOsc1.start(); gzOsc2.start();
+          if (el('gzFreqStatus')) el('gzFreqStatus').textContent = `🔊 चालू है: ${label}`;
+        } catch (_) {}
+      };
+
+      window.stopGenZFreq = function () {
+        try { if (gzOsc1) gzOsc1.stop(); if (gzOsc2) gzOsc2.stop(); if (gzAudioCtx) gzAudioCtx.close(); } catch (_) {}
+        gzOsc1 = null; gzOsc2 = null; gzAudioCtx = null;
+        if (el('gzFreqStatus')) el('gzFreqStatus').textContent = '🔇 बंद है';
+      };
+
+      function get369State() {
+        try { return JSON.parse(localStorage.getItem('mj_369_v1') || '{"wish":"","m":0,"a":0,"n":0}'); } catch (_) { return { wish: '', m: 0, a: 0, n: 0 }; }
+      }
+      function render369Tracker() {
+        const st = get369State();
+        if (el('gzWishInput') && st.wish && !el('gzWishInput').value) el('gzWishInput').value = st.wish;
+        const box = el('gz369TrackerBox');
+        if (!box) return;
+        const rows = [
+          { k: 'm', max: 3, label: '🌅 सुबह (3 बार लिखें/बोलें)', val: st.m || 0 },
+          { k: 'a', max: 6, label: '☀️ दोपहर (6 बार लिखें/बोलें)', val: st.a || 0 },
+          { k: 'n', max: 9, label: '🌙 रात सोने से पहले (9 बार)', val: st.n || 0 }
+        ];
+        box.innerHTML = (st.wish ? `<div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-400/40 text-emerald-200 font-bold">✨ आपकी सक्रिय इच्छा: "${escapeHtml(st.wish)}"</div>` : '') +
+          rows.map((r) => `
+            <div class="p-3 rounded-xl bg-black/50 border border-purple-400/30 flex items-center justify-between gap-2">
+              <div><div class="font-bold text-amber-200">${r.label}</div><div class="text-[11px] text-emerald-300">पूर्ण: ${r.val} / ${r.max}</div></div>
+              <button type="button" onclick="window.tap369Slot('${r.k}', ${r.max})" class="px-3.5 py-1.5 rounded-xl font-extrabold ${r.val >= r.max ? 'bg-emerald-400 text-black' : 'bg-amber-400/20 text-amber-200 border border-amber-400/45'}">${r.val >= r.max ? '✓ पूर्ण!' : '+1 जप/लेखन'}</button>
+            </div>
+          `).join('');
+      }
+      window.saveGenZWish = function () {
+        const st = get369State();
+        st.wish = (el('gzWishInput')?.value || '').trim();
+        st.m = 0; st.a = 0; st.n = 0;
+        try { localStorage.setItem('mj_369_v1', JSON.stringify(st)); } catch (_) {}
+        render369Tracker();
+        if (typeof showToast === 'function') showToast('✨ आपकी 3-6-9 इच्छा लॉक हो गई!');
+      };
+      window.tap369Slot = function (k, max) {
+        const st = get369State();
+        st[k] = Math.min(max, (st[k] || 0) + 1);
+        try { localStorage.setItem('mj_369_v1', JSON.stringify(st)); } catch (_) {}
+        render369Tracker();
+      };
+
+      window.initGenZStudioPro = function () {
+        window.updateCosmicStreakAndRank();
+        const ab = el('gzAngelBtns');
+        if (ab && !ab.innerHTML.trim()) {
+          ab.innerHTML = Object.keys(ANGEL_NUMBERS_DB).map((k) => `<button type="button" onclick="window.showAngelNumberMeaning('${k}')" class="px-3.5 py-2 rounded-xl bg-black/55 hover:bg-violet-500/35 border border-violet-400/45 text-amber-200 font-extrabold">${k}</button>`).join('');
+        }
+        render369Tracker();
+      };
+
       function init() {
         state.lang = safeGetStorage(STORAGE_KEYS.LANG, 'hi') === 'en' ? 'en' : 'hi';
         state.backendUrl = safeGetStorage(STORAGE_KEYS.BACKEND_URL, '');
@@ -18331,6 +18773,8 @@
       if (el('tabVratKathaBtn')) el('tabVratKathaBtn').addEventListener('click', () => switchPrimaryTab('vratkatha'));
       if (el('tabPropVehicleBtn')) el('tabPropVehicleBtn').addEventListener('click', () => switchPrimaryTab('propvehicle'));
       if (typeof window.restoreMjThemeAndFont === 'function') window.restoreMjThemeAndFont();
+      if (el('tabGenZStudioBtn')) el('tabGenZStudioBtn').addEventListener('click', () => switchPrimaryTab('genzstudio'));
+      if (typeof window.updateCosmicStreakAndRank === 'function') window.updateCosmicStreakAndRank();
       if (el('bvPdfBtn')) el('bvPdfBtn').addEventListener('click', () => generateAndShowPdfModal('bvResultWrap', 'MAHAJYOTISH_Business_Vastu_Report'));
       if (typeof initMjSuperUpgrades === 'function') initMjSuperUpgrades();
       if (el('pdPhotoFile')) el('pdPhotoFile').addEventListener('change', (ev) => {
