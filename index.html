@@ -488,6 +488,14 @@
           <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">Gen-Z कॉस्मिक स्टूडियो (Vibe &amp; Wrapped)</div>
           <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">Crush Green/Red Flag, Cosmic Wrapped, 11:11 Angel Numbers, Side-Hustle व 3-6-9 Sound Bath</p>
         </button>
+        <button id="tabVedicScienceBtn" type="button" class="gold-card rounded-2xl p-3 sm:p-4 text-left space-y-2 hover:scale-[1.02] transition border-2 border-emerald-400/75 bg-gradient-to-br from-emerald-950/70 via-teal-950/55 to-sky-950/50 shadow-xl">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-500/25 border border-emerald-300/65 flex items-center justify-center text-xl sm:text-2xl">🧭</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-300/50">100% REAL</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-emerald-200 leading-snug">असली वैदिक साइंस & लाइफ हब</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/85 leading-snug line-clamp-2">असली महादशा, लाइव गोचर, होरा स्टडी प्लानर, नक्षत्र ब्लूप्रिंट, को-फाउंडर मैच व डिटॉक्स</p>
+        </button>
 
         <button id="tabPanchangBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/45 bg-gradient-to-br from-orange-950/65 via-[#190e2b] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
@@ -3543,6 +3551,263 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== VIEW: AUTHENTIC VEDIC SCIENCE & NEXT-GEN LIFE HUB (100% REAL MATH) ==================== -->
+    <section id="vedicScienceHubView" class="hidden space-y-6">
+      <div class="gold-card rounded-3xl p-5 sm:p-6 border-2 border-emerald-400/65 bg-gradient-to-br from-emerald-950/65 via-teal-950/55 to-slate-950/60 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/50 text-emerald-200 text-xs font-bold">
+              <span>🧭</span> 100% असली लाहिड़ी अयनांश व वैदिक गणित • Zero Prank
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-100">असली वैदिक साइंस & नेक्स्ट-जेन लाइफ हब</h2>
+            <p class="text-xs sm:text-sm text-purple-200/85">हर परिणाम असली ग्रह डिग्री, नक्षत्र, विंशोत्तरी दशा, होरा और वैज्ञानिक माइंडफुलनेस पर आधारित है।</p>
+          </div>
+          <div class="text-right text-[11px] text-emerald-200/90 bg-black/30 px-3 py-2 rounded-xl border border-emerald-400/30">
+            <div id="vsLiveAyanamsaBadge" class="font-bold">लाहिड़ी अयनांश: गणना हो रही है...</div>
+            <div id="vsLiveMoonBadge" class="text-purple-200/80">आज का चंद्रमा व नक्षत्र</div>
+          </div>
+        </div>
+
+        <!-- Shared Authentic Birth Profile Bar -->
+        <div class="rounded-2xl bg-black/35 border border-emerald-400/30 p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold text-emerald-200">🪐 आपका असली जन्म विवरण (एक बार भरें — सभी 6 टूल्स में अपने-आप लागू होगा)</div>
+            <button type="button" onclick="window.vsComputeAll()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-xs shadow hover:brightness-110 transition">✨ सटीक गणना करें</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">आपका नाम</label>
+              <input id="vsNameInput" type="text" placeholder="जैसे: आरव शर्मा" class="w-full rounded-xl bg-slate-900/80 border border-emerald-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-300" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">जन्म तिथि (DOB)</label>
+              <input id="vsDobInput" type="date" value="2002-08-15" class="w-full rounded-xl bg-slate-900/80 border border-emerald-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-300" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">जन्म समय (IST)</label>
+              <input id="vsTimeInput" type="time" value="09:30" class="w-full rounded-xl bg-slate-900/80 border border-emerald-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-300" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">शहर (सूर्योदय/होरा के लिए)</label>
+              <select id="vsCitySelect" class="w-full rounded-xl bg-slate-900/80 border border-emerald-400/35 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-300">
+                <option value="26.85,80.95,लखनऊ / उत्तर प्रदेश">लखनऊ / उत्तर प्रदेश (26.85°N)</option>
+                <option value="28.61,77.21,नई दिल्ली">नई दिल्ली (28.61°N)</option>
+                <option value="19.07,72.88,मुंबई">मुंबई (19.07°N)</option>
+                <option value="12.97,77.59,बेंगलुरु">बेंगलुरु (12.97°N)</option>
+                <option value="22.57,88.36,कोलकाता">कोलकाता (22.57°N)</option>
+                <option value="26.91,75.79,जयपुर">जयपुर (26.91°N)</option>
+              </select>
+            </div>
+          </div>
+          <div id="vsBirthSummaryStrip" class="text-[11px] text-emerald-200/90 flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <!-- 6 Sub-Module Navigation Pills -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-vs-tab="dasha" onclick="window.switchVsTab('dasha')" class="vs-tab-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-emerald-500/30 border-emerald-300 text-emerald-100">⏳ महादशा टाइमलाइन</button>
+          <button type="button" data-vs-tab="transit" onclick="window.switchVsTab('transit')" class="vs-tab-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/70 border-purple-400/30 text-purple-200">📡 लाइव गोचर & ताराबल</button>
+          <button type="button" data-vs-tab="hora" onclick="window.switchVsTab('hora')" class="vs-tab-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/70 border-purple-400/30 text-purple-200">🎯 Exam & Focus होरा</button>
+          <button type="button" data-vs-tab="nakshatra" onclick="window.switchVsTab('nakshatra')" class="vs-tab-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/70 border-purple-400/30 text-purple-200">🧬 नक्षत्र ब्लूप्रिंट</button>
+          <button type="button" data-vs-tab="sync" onclick="window.switchVsTab('sync')" class="vs-tab-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/70 border-purple-400/30 text-purple-200">🤝 Co-Founder / Friend मैच</button>
+          <button type="button" data-vs-tab="mind" onclick="window.switchVsTab('mind')" class="vs-tab-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-slate-900/70 border-purple-400/30 text-purple-200">📵 डिटॉक्स & स्लीप रीसेट</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: VIMSHOTTARI MAHADASHA & ANTARDASHA -->
+      <div id="vsPanel_dasha" class="vs-panel space-y-4">
+        <div id="vsDashaPdfArea" class="gold-card rounded-3xl p-5 border border-emerald-400/45 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-amber-200">⏳ असली 120-वर्ष विंशोत्तरी महादशा & अंतर्दशा</h3>
+              <p class="text-xs text-purple-200/80">जन्म चंद्रमा की सटीक नक्षत्र डिग्री (भोग्य दशा) से गणना की गई असली तारीखें।</p>
+            </div>
+            <button type="button" onclick="generateAndShowPdfModal('vsDashaPdfArea', 'MAHAJYOTISH_Vimshottari_Dasha')" class="no-print px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs font-bold hover:bg-amber-400/30">📄 PDF डाउनलोड / शेयर</button>
+          </div>
+          <div id="vsDashaActiveCard" class="rounded-2xl bg-gradient-to-r from-emerald-950/70 to-indigo-950/70 border border-emerald-400/40 p-4 space-y-2"></div>
+          <div id="vsAntardashaBox" class="space-y-2"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-emerald-400/30 text-amber-200">
+                  <th class="py-2 px-2">महादशा ग्रह</th>
+                  <th class="py-2 px-2">अवधि</th>
+                  <th class="py-2 px-2">शुरुआत</th>
+                  <th class="py-2 px-2">समाप्ति</th>
+                  <th class="py-2 px-2">स्थिति</th>
+                </tr>
+              </thead>
+              <tbody id="vsDashaTableBody" class="divide-y divide-purple-500/20 text-purple-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVE PERSONAL TRANSIT, TARABALA & CHANDRABALA -->
+      <div id="vsPanel_transit" class="vs-panel hidden space-y-4">
+        <div id="vsTransitPdfArea" class="gold-card rounded-3xl p-5 border border-sky-400/45 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-sky-200">📡 रियल-टाइम ग्रह गोचर, ताराबल और चंद्रबल</h3>
+              <p class="text-xs text-purple-200/80">आज के असली नवग्रहों की स्थिति (निरयण लाहिड़ी) और आपकी जन्म राशि पर उनका सीधा असर।</p>
+            </div>
+            <button type="button" onclick="generateAndShowPdfModal('vsTransitPdfArea', 'MAHAJYOTISH_Live_Gochar')" class="no-print px-3 py-1.5 rounded-xl bg-sky-400/20 border border-sky-300/60 text-sky-200 text-xs font-bold hover:bg-sky-400/30">📄 PDF डाउनलोड / शेयर</button>
+          </div>
+          <div id="vsTaraChandraGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-sky-400/30 text-sky-200">
+                  <th class="py-2 px-2">ग्रह</th>
+                  <th class="py-2 px-2">वर्तमान राशि व अंश</th>
+                  <th class="py-2 px-2">जन्म चंद्र से भाव</th>
+                  <th class="py-2 px-2">प्रैक्टिकल असर</th>
+                </tr>
+              </thead>
+              <tbody id="vsTransitTableBody" class="divide-y divide-purple-500/20 text-purple-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: EXAM, INTERVIEW & FOCUS HORA PLANNER -->
+      <div id="vsPanel_hora" class="vs-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="gold-card rounded-3xl p-5 border border-amber-400/45 space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-amber-200">🎯 आज का असली ग्रह होरा & Exam स्लॉट्स</h3>
+              <p class="text-xs text-purple-200/80">सूर्योदय से गणना किए गए असली वैदिक होरा—पढ़ाई, कोडिंग, फॉर्म और इंटरव्यू का श्रेष्ठ समय।</p>
+            </div>
+            <div id="vsCurrentHoraBanner" class="rounded-2xl p-4 bg-gradient-to-r from-amber-950/70 to-purple-950/70 border border-amber-400/45 space-y-1"></div>
+            <div id="vsBestSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="vsHoraTimelineList" class="max-h-60 overflow-y-auto space-y-1.5 pr-1"></div>
+          </div>
+
+          <!-- Real Pomodoro Focus Timer -->
+          <div class="gold-card rounded-3xl p-5 border border-emerald-400/45 space-y-4 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-emerald-200">⏱️ Deep Focus & Exam टाइमर</h3>
+                <span id="vsFocusSessionsBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">आज: 0 सत्र</span>
+              </div>
+              <p class="text-xs text-purple-200/80">NEET, JEE, UPSC, कोडिंग या किसी भी गहरे काम के लिए बिना भटकाव का असली पोमोडोरो टाइमर।</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="window.vsSetFocusPreset(25, '25m पढ़ाई / फोकस')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-100">25m स्टडी</button>
+                <button type="button" onclick="window.vsSetFocusPreset(50, '50m डीप वर्क')" class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-100">50m डीप वर्क</button>
+                <button type="button" onclick="window.vsSetFocusPreset(5, '5m माइंड ब्रेक')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-100">5m ब्रेक</button>
+              </div>
+            </div>
+
+            <div class="text-center py-6 rounded-2xl bg-black/40 border border-emerald-400/30 space-y-2">
+              <div id="vsFocusLabel" class="text-xs text-emerald-300 font-bold">25m पढ़ाई / फोकस</div>
+              <div id="vsFocusClock" class="text-5xl font-black tracking-wider text-white font-mono">25:00</div>
+              <div class="text-[11px] text-purple-200/75">संकल्प: "मैं अगले 25 मिनट पूरी एकाग्रता से अपना लक्ष्य पूरा करूँगा।"</div>
+            </div>
+
+            <div class="flex gap-2">
+              <button id="vsFocusStartBtn" type="button" onclick="window.vsToggleFocusTimer()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-sm">▶ शुरू करें</button>
+              <button type="button" onclick="window.vsResetFocusTimer()" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-purple-400/30 text-purple-200 font-bold text-sm">↺ रीसेट</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: AUTHENTIC NAKSHATRA PSYCHOLOGY & STRENGTH BLUEPRINT -->
+      <div id="vsPanel_nakshatra" class="vs-panel hidden space-y-4">
+        <div id="vsNakshatraPdfArea" class="gold-card rounded-3xl p-5 border border-fuchsia-400/45 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-fuchsia-200">🧬 असली नक्षत्र साइकोलॉजी & स्ट्रेंथ ब्लूप्रिंट</h3>
+              <p class="text-xs text-purple-200/80">जन्म नक्षत्र, चरण (पाद), गण, तत्व और नाड़ी पर आधारित आपकी असली पर्सनैलिटी और ग्रोथ प्रोफाइल।</p>
+            </div>
+            <button type="button" onclick="generateAndShowPdfModal('vsNakshatraPdfArea', 'MAHAJYOTISH_Nakshatra_Blueprint')" class="no-print px-3 py-1.5 rounded-xl bg-fuchsia-400/20 border border-fuchsia-300/60 text-fuchsia-200 text-xs font-bold hover:bg-fuchsia-400/30">📄 PDF डाउनलोड / शेयर</button>
+          </div>
+          <div id="vsNakshatraBlueprintContent" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: CO-FOUNDER, BEST FRIEND & ROOMMATE SYNC -->
+      <div id="vsPanel_sync" class="vs-panel hidden space-y-4">
+        <div class="gold-card rounded-3xl p-5 border border-cyan-400/45 space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-cyan-200">🤝 Co-Founder, Best Friend & Roommate मिलान</h3>
+            <p class="text-xs text-purple-200/80">असली वैदिक ग्रह-मैत्री, वश्य, गण, तारा और भकूट गणित से जानें—पार्टनरशिप, दोस्ती या रूम शेयरिंग कितनी चलेगी।</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-black/30 p-3.5 rounded-2xl border border-cyan-400/25">
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">दूसरे व्यक्ति का नाम</label>
+              <input id="vsSyncP2Name" type="text" placeholder="जैसे: कबीर / रिया" class="w-full rounded-xl bg-slate-900/80 border border-cyan-400/35 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">उनकी जन्म तिथि</label>
+              <input id="vsSyncP2Dob" type="date" value="2001-11-22" class="w-full rounded-xl bg-slate-900/80 border border-cyan-400/35 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-purple-200/80 mb-1">उनका जन्म समय (अनुमानित भी चलेगा)</label>
+              <input id="vsSyncP2Time" type="time" value="12:00" class="w-full rounded-xl bg-slate-900/80 border border-cyan-400/35 px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="window.vsComputeSync()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold text-xs">🔍 असली वैदिक सिंक चेक करें</button>
+            <button type="button" onclick="generateAndShowPdfModal('vsSyncPdfArea', 'MAHAJYOTISH_Partner_Sync')" class="no-print px-3.5 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300/60 text-cyan-200 text-xs font-bold">📄 PDF डाउनलोड / शेयर</button>
+          </div>
+          <div id="vsSyncPdfArea" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: DIGITAL DETOX, OVERTHINKING & SLEEP RESET -->
+      <div id="vsPanel_mind" class="vs-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Breathwork Reset -->
+          <div class="gold-card rounded-3xl p-5 border border-indigo-400/45 space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-200">🌬️ Overthinking & Sleep ब्रीदिंग रीसेट</h3>
+              <p class="text-xs text-purple-200/80">देर रात की चिंता या स्क्रीन थकान तुरंत शांत करने के लिए वैज्ञानिक 4-7-8 स्लीप और 4-4-4-4 बॉक्स ब्रीदिंग।</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="window.vsStartBreath('sleep478')" class="px-3 py-1.5 rounded-xl bg-indigo-500/25 border border-indigo-300/50 text-xs font-bold text-indigo-100">😴 4-7-8 स्लीप रीसेट</button>
+              <button type="button" onclick="window.vsStartBreath('box4444')" class="px-3 py-1.5 rounded-xl bg-teal-500/25 border border-teal-300/50 text-xs font-bold text-teal-100">🧘 4-4-4-4 बॉक्स ब्रीद</button>
+              <button type="button" onclick="window.vsStopBreath()" class="px-3 py-1.5 rounded-xl bg-red-500/20 border border-red-400/40 text-xs font-bold text-red-200">⏹ रोकें</button>
+            </div>
+            <div class="flex flex-col items-center justify-center py-5 rounded-2xl bg-black/35 border border-indigo-400/25 space-y-3">
+              <div id="vsBreathOrb" class="w-28 h-28 rounded-full bg-gradient-to-br from-indigo-500/40 to-cyan-500/40 border-2 border-indigo-300/70 flex flex-col items-center justify-center transition-all duration-1000">
+                <div id="vsBreathPhase" class="text-xs font-extrabold text-white">तैयार</div>
+                <div id="vsBreathCount" class="text-2xl font-black text-cyan-200">--</div>
+              </div>
+              <div id="vsBreathHint" class="text-xs text-purple-200/85 text-center px-3">किसी भी बटन पर टैप करें और गाइड के अनुसार सांस लें।</div>
+            </div>
+            <div id="vsSunsetDetoxCard" class="rounded-2xl p-3.5 bg-amber-950/35 border border-amber-400/35 text-xs text-amber-100 space-y-1"></div>
+          </div>
+
+          <!-- Trataka Focus & Digital Sunset Tracker -->
+          <div class="gold-card rounded-3xl p-5 border border-amber-400/45 space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-amber-200">🕯️ त्राटक (Trataka) फोकस & डिजिटल डिटॉक्स</h3>
+              <p class="text-xs text-purple-200/80">Reels/Shorts से घटती एकाग्रता को वापस बढ़ाने का असली वैदिक अभ्यास—बिना पलक झपकाए केंद्र बिंदु को देखें।</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="window.vsStartTrataka(60)" class="px-3 py-1.5 rounded-xl bg-amber-500/25 border border-amber-300/50 text-xs font-bold text-amber-100">1 मिनट</button>
+              <button type="button" onclick="window.vsStartTrataka(180)" class="px-3 py-1.5 rounded-xl bg-amber-500/25 border border-amber-300/50 text-xs font-bold text-amber-100">3 मिनट</button>
+              <button type="button" onclick="window.vsStartTrataka(300)" class="px-3 py-1.5 rounded-xl bg-amber-500/25 border border-amber-300/50 text-xs font-bold text-amber-100">5 मिनट</button>
+              <button type="button" onclick="window.vsStopTrataka()" class="px-3 py-1.5 rounded-xl bg-red-500/20 border border-red-400/40 text-xs font-bold text-red-200">⏹ बंद</button>
+            </div>
+            <div class="flex flex-col items-center justify-center py-8 rounded-2xl bg-slate-950 border border-amber-400/35 space-y-3">
+              <div class="w-4 h-4 rounded-full bg-amber-400 shadow-[0_0_24px_8px_rgba(251,191,36,0.85)]"></div>
+              <div id="vsTratakaTimer" class="text-lg font-mono font-bold text-amber-200">01:00</div>
+              <div id="vsTratakaStatus" class="text-[11px] text-purple-200/75 text-center px-3">आँखें शांत रखकर सुनहरे बिंदु पर ध्यान टिकाएँ (पूरा होने पर घंटी बजेगी)।</div>
+            </div>
+            <div class="rounded-2xl bg-black/30 border border-emerald-400/30 p-3 flex items-center justify-between gap-2">
+              <div class="text-xs text-emerald-100">
+                <div class="font-bold">🌙 आज का नो-स्क्रीन स्लीप संकल्प</div>
+                <div id="vsDetoxStreakText" class="text-[11px] text-purple-200/80">सोने से 30 मिनट पहले फ़ोन दूर रखें</div>
+              </div>
+              <button type="button" onclick="window.vsMarkDetoxDone()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">✅ पूरा किया</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== MODAL: FAMILY PROFILES (1-CLICK AUTO-FILL) ==================== -->
@@ -11712,7 +11977,8 @@
         prashnavali: '🕉️ श्री राम शलाका व हनुमान प्रश्नावली',
         vratkatha: '📿 संपूर्ण व्रत कथाएं व पूजा सामग्री',
         propvehicle: '🏘️ प्रॉपर्टी वास्तु ऑडिट व नई कार लकी गाइड',
-        genzstudio: '⚡ Gen-Z कॉस्मिक स्टूडियो'
+        genzstudio: '⚡ Gen-Z कॉस्मिक स्टूडियो',
+        vedicscience: '🧭 असली वैदिक साइंस & लाइफ हब (100% Real)',
       };
       let currentActiveScreen = 'dashboard';
 
@@ -11721,7 +11987,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -11809,6 +12075,9 @@
         } else if (currentActiveScreen === 'genzstudio') {
           el('genzStudioView').classList.remove('hidden');
           if (typeof window.initGenZStudioPro === 'function') window.initGenZStudioPro();
+        } else if (currentActiveScreen === 'vedicscience') {
+          el('vedicScienceHubView').classList.remove('hidden');
+          if (typeof window.initVedicScienceHub === 'function') window.initVedicScienceHub();
         } else {
           el('scannerView').classList.remove('hidden');
         }
@@ -18774,6 +19043,7 @@
       if (el('tabPropVehicleBtn')) el('tabPropVehicleBtn').addEventListener('click', () => switchPrimaryTab('propvehicle'));
       if (typeof window.restoreMjThemeAndFont === 'function') window.restoreMjThemeAndFont();
       if (el('tabGenZStudioBtn')) el('tabGenZStudioBtn').addEventListener('click', () => switchPrimaryTab('genzstudio'));
+      if (el('tabVedicScienceBtn')) el('tabVedicScienceBtn').addEventListener('click', () => switchPrimaryTab('vedicscience'));
       if (typeof window.updateCosmicStreakAndRank === 'function') window.updateCosmicStreakAndRank();
       if (el('bvPdfBtn')) el('bvPdfBtn').addEventListener('click', () => generateAndShowPdfModal('bvResultWrap', 'MAHAJYOTISH_Business_Vastu_Report'));
       if (typeof initMjSuperUpgrades === 'function') initMjSuperUpgrades();
@@ -19267,6 +19537,741 @@
 
         applyLanguageAndModeUI();
       }
+
+      
+      // ==================== AUTHENTIC VEDIC SCIENCE & NEXT-GEN LIFE HUB ENGINE (v2.6.0 - 100% REAL MATH) ====================
+      (function setupVedicScienceHub() {
+        const RASHIS = [
+          { name: 'मेष (Aries)', lord: 'मंगल', lordKey: 'Mars', elem: 'अग्नि', vashya: 'चतुष्पद' },
+          { name: 'वृषभ (Taurus)', lord: 'शुक्र', lordKey: 'Venus', elem: 'पृथ्वी', vashya: 'चतुष्पद' },
+          { name: 'मिथुन (Gemini)', lord: 'बुध', lordKey: 'Mercury', elem: 'वायु', vashya: 'मानव' },
+          { name: 'कर्क (Cancer)', lord: 'चंद्र', lordKey: 'Moon', elem: 'जल', vashya: 'जलचर' },
+          { name: 'सिंह (Leo)', lord: 'सूर्य', lordKey: 'Sun', elem: 'अग्नि', vashya: 'वनचर' },
+          { name: 'कन्या (Virgo)', lord: 'बुध', lordKey: 'Mercury', elem: 'पृथ्वी', vashya: 'मानव' },
+          { name: 'तुला (Libra)', lord: 'शुक्र', lordKey: 'Venus', elem: 'वायु', vashya: 'मानव' },
+          { name: 'वृश्चिक (Scorpio)', lord: 'मंगल', lordKey: 'Mars', elem: 'जल', vashya: 'कीट' },
+          { name: 'धनु (Sagittarius)', lord: 'गुरु', lordKey: 'Jupiter', elem: 'अग्नि', vashya: 'मानव' },
+          { name: 'मकर (Capricorn)', lord: 'शनि', lordKey: 'Saturn', elem: 'पृथ्वी', vashya: 'जलचर' },
+          { name: 'कुंभ (Aquarius)', lord: 'शनि', lordKey: 'Saturn', elem: 'वायु', vashya: 'मानव' },
+          { name: 'मीन (Pisces)', lord: 'गुरु', lordKey: 'Jupiter', elem: 'जल', vashya: 'जलचर' }
+        ];
+
+        const NAKSHATRAS = [
+          { name: 'अश्विनी', lord: 'केतु', yrs: 7, gana: 'देव', nadi: 'आदि', yoni: 'अश्व', deity: 'अश्विनी कुमार', trait: 'तेज़ निर्णय, नई शुरुआत और हीलिंग क्षमता', burnout: 'बहुत जल्दी रिज़ल्ट चाहना और अधूरे प्रोजेक्ट्स छोड़ना', style: 'तेज़ स्प्रिंट और प्रैक्टिकल एक्सपेरिमेंट से सीखना', career: 'स्टार्टअप, मेडिकल/हेल्थटेक, स्पोर्ट्स, इमरजेंसी टेक' },
+          { name: 'भरणी', lord: 'शुक्र', yrs: 20, gana: 'मनुष्य', nadi: 'मध्य', yoni: 'गज', deity: 'यम', trait: 'गहरी ज़िम्मेदारी, क्रिएटिव पावर और ट्रांसफॉर्मेशन', burnout: 'सबका बोझ अकेले उठाना और परफेक्शन का दबाव', style: 'रियल-वर्ल्ड प्रोजेक्ट्स और क्रिएटिव चैलेंज से', career: 'डिज़ाइन, फ़िल्म/मीडिया, फ़ाइनेंस, ब्रांड बिल्डिंग' },
+          { name: 'कृत्तिका', lord: 'सूर्य', yrs: 6, gana: 'राक्षस', nadi: 'अंत्य', yoni: 'मेष', deity: 'अग्नि', trait: 'तीक्ष्ण बुद्धि, सीधी बात और लीडरशिप', burnout: 'दूसरों की धीमी रफ़्तार से चिड़चिड़ापन', style: 'टू-द-पॉइंट नोट्स और टारगेट-आधारित तैयारी', career: 'प्रशासन (UPSC), इंजीनियरिंग, टेक लीड, डिफेंस' },
+          { name: 'रोहिणी', lord: 'चंद्र', yrs: 10, gana: 'मनुष्य', nadi: 'अंत्य', yoni: 'सर्प', deity: 'ब्रह्मा', trait: 'स्थिर ग्रोथ, कलात्मकता और आकर्षण', burnout: 'कम्फर्ट ज़ोन में फँस जाना या ज़्यादा संवेदनशीलता', style: 'शांत माहौल, विज़ुअल नोट्स और नियमित अभ्यास', career: 'क्रिएटिव बिज़नेस, एग्रीटेक, फ़ैशन, कंटेंट व इन्वेस्टिंग' },
+          { name: 'मृगशिरा', lord: 'मंगल', yrs: 7, gana: 'देव', nadi: 'मध्य', yoni: 'सर्प', deity: 'सोम', trait: 'जिज्ञासा, रिसर्च माइंडसेट और खोजने की कला', burnout: 'एक साथ बहुत सारे विकल्पों में भटकना', style: 'क्यों और कैसे पूछकर गहराई से रिसर्च करना', career: 'रिसर्च, डेटा साइंस, ट्रैवल टेक, मार्केटिंग व जर्नलिज़्म' },
+          { name: 'आर्द्रा', lord: 'राहु', yrs: 18, gana: 'मनुष्य', nadi: 'आदि', yoni: 'श्वान', deity: 'रुद्र', trait: 'तूफ़ान में भी टिके रहने की ताकत और तेज़ एनालिटिक्स', burnout: 'ओवरथिंकिंग और भावनात्मक थकान', style: 'लॉजिकल प्रॉब्लम सॉल्विंग और कोडिंग/केस स्टडी', career: 'AI/सॉफ्टवेयर, साइबर सिक्योरिटी, साइकोलॉजी, रिसर्च' },
+          { name: 'पुनर्वसु', lord: 'गुरु', yrs: 16, gana: 'देव', nadi: 'आदि', yoni: 'मार्जार', deity: 'अदिति', trait: 'बाउंस-बैक पावर, आशावाद और सही मार्गदर्शन', burnout: 'बार-बार रीस्टार्ट करने से ऊर्जा बिखरना', style: 'कॉन्सेप्ट समझकर दूसरों को सिखाते हुए पढ़ना', career: 'एजुकेशन, कंसल्टिंग, लॉ, प्रोडक्ट मैनेजमेंट' },
+          { name: 'पुष्य', lord: 'शनि', yrs: 19, gana: 'देव', nadi: 'मध्य', yoni: 'मेष', deity: 'बृहस्पति', trait: 'अनुशासन, पोषण और दीर्घकालिक सफलता', burnout: 'दूसरों की मदद में खुद की सीमाएँ भूल जाना', style: 'रोज़ाना तय रूटीन और स्ट्रक्चर्ड सिलेबस', career: 'फ़ाइनेंस, सरकारी सेवा, हेल्थकेयर, ऑपरेशंस व एजुकेशन' },
+          { name: 'आश्लेषा', lord: 'बुध', yrs: 17, gana: 'राक्षस', nadi: 'अंत्य', yoni: 'मार्जार', deity: 'नाग', trait: 'गहरी रणनीति, ह्यूमन साइकोलॉजी की समझ और फोकस', burnout: 'विश्वास की कमी और मन में बातें दबाए रखना', style: 'एकांत में गहन अध्ययन और स्ट्रैटेजिक प्लानिंग', career: 'स्ट्रैटेजी, साइबर/लॉ, मेडिकल, इन्वेस्टमेंट एनालिसिस' },
+          { name: 'मघा', lord: 'केतु', yrs: 7, gana: 'राक्षस', nadi: 'अंत्य', yoni: 'मूषक', deity: 'पितृ', trait: 'स्वाभिमान, विरासत बनाना और मज़बूत नेतृत्व', burnout: 'ईगो क्लैश या सराहना न मिलने पर निराशा', style: 'बड़े लक्ष्य और सम्मानजनक ज़िम्मेदारी के साथ', career: 'मैनेजमेंट, पॉलिटिक्स/सिविल सर्विस, कॉर्पोरेट लीडरशिप' },
+          { name: 'पूर्वाफाल्गुनी', lord: 'शुक्र', yrs: 20, gana: 'मनुष्य', nadi: 'मध्य', yoni: 'मूषक', deity: 'भग', trait: 'रचनात्मकता, नेटवर्किंग और जीवंत ऊर्जा', burnout: 'बोरिंग रूटीन और ज़्यादा मनोरंजन में समय जाना', style: 'इंटरएक्टिव ग्रुप डिस्कशन और क्रिएटिव टूल्स', career: 'मीडिया, इवेंट/ब्रांडिंग, UI/UX, एंटरटेनमेंट' },
+          { name: 'उत्तराफाल्गुनी', lord: 'सूर्य', yrs: 6, gana: 'मनुष्य', nadi: 'आदि', yoni: 'गौ', deity: 'अर्यमा', trait: 'विश्वसनीयता, सिस्टम बनाना और टीमवर्क', burnout: 'दूसरों की गलतियों को खुद सुधारते रहना', style: 'चेकलिस्ट, टाइमटेबल और क्लियर डेडलाइन', career: 'प्रोजेक्ट मैनेजमेंट, HR, कंसल्टिंग, सोशल एंटरप्राइज' },
+          { name: 'हस्त', lord: 'चंद्र', yrs: 10, gana: 'देव', nadi: 'आदि', yoni: 'महिष', deity: 'सविता', trait: 'कौशल, बारीकियों पर पकड़ और प्रैक्टिकल जुगाड़', burnout: 'छोटी-छोटी बातों पर ज़्यादा चिंता करना', style: 'हाथ से लिखकर और प्रैक्टिकल डेमो करके सीखना', career: 'डिज़ाइन, क्राफ्ट/आर्किटेक्चर, सर्जरी, सॉफ्टवेयर डेव' },
+          { name: 'चित्रा', lord: 'मंगल', yrs: 7, gana: 'राक्षस', nadi: 'मध्य', yoni: 'व्याघ्र', deity: 'त्वष्टा', trait: 'विज़नरी डिज़ाइन सेंस, स्टाइल और सटीकता', burnout: 'परफेक्शन के चक्कर में लॉन्च में देरी', style: 'डायग्राम, माइंडमैप और विज़ुअल आर्किटेक्चर', career: 'आर्किटेक्चर, प्रोडक्ट डिज़ाइन, ग्राफिक्स, इंजीनियरिंग' },
+          { name: 'स्वाति', lord: 'राहु', yrs: 18, gana: 'देव', nadi: 'अंत्य', yoni: 'महिष', deity: 'वायु', trait: 'स्वतंत्र सोच, लचीलापन और बिज़नेस कम्युनिकेशन', burnout: 'माइक्रो-मैनेजमेंट और अनिर्णय की स्थिति', style: 'सेल्फ-पेस्ड ऑनलाइन लर्निंग और फ्रीडम के साथ', career: 'बिज़नेस, डिजिटल मार्केटिंग, लॉ, सेल्स व फ्रीलांसिंग' },
+          { name: 'विशाखा', lord: 'गुरु', yrs: 16, gana: 'राक्षस', nadi: 'अंत्य', yoni: 'व्याघ्र', deity: 'इंद्राग्नि', trait: 'जुनूनी लक्ष्य-भेद, महत्वाकांक्षा और डटे रहना', burnout: 'तुलना करना और खुद पर बहुत सख्त होना', style: 'कॉम्पिटिटिव टेस्ट सीरीज़ और क्लियर माइलस्टोन', career: 'UPSC/प्रतियोगी परीक्षा, लॉ, स्टार्टअप फाउंडर, रिसर्च' },
+          { name: 'अनुराधा', lord: 'शनि', yrs: 19, gana: 'देव', nadi: 'मध्य', yoni: 'मृग', deity: 'मित्र', trait: 'गहरी निष्ठा, संगठन क्षमता और टीम को जोड़ना', burnout: 'इमोशनल लोड और दूसरों से बहुत उम्मीदें', style: 'अनुशासित रूटीन + भरोसेमंद मेंटर के साथ', career: 'डेटा/फ़ाइनेंस, ऑपरेशंस, इंटरनेशनल बिज़नेस, रिसर्च' },
+          { name: 'ज्येष्ठा', lord: 'बुध', yrs: 17, gana: 'राक्षस', nadi: 'आदि', yoni: 'मृग', deity: 'इंद्र', trait: 'प्रोटेक्टिव लीडर, तेज़ संकट प्रबंधन और गहराई', burnout: 'अकेलेपन का एहसास और हर चीज़ कंट्रोल करना', style: 'चुनौतीपूर्ण समस्याएँ और एडवांस्ड टॉपिक्स', career: 'साइबर सिक्योरिटी, एडमिनिस्ट्रेशन, सीनियर टेक, लॉ' },
+          { name: 'मूल', lord: 'केतु', yrs: 7, gana: 'राक्षस', nadi: 'आदि', yoni: 'श्वान', deity: 'निरृति', trait: 'जड़ तक सत्य खोजना, निडरता और नया रास्ता बनाना', burnout: 'अचानक दिशा बदलना या बेचैनी', style: 'फर्स्ट-प्रिंसिपल थिंकिंग और मूल सिद्धांत समझना', career: 'डीप रिसर्च, फिलॉसफी, इन्वेस्टिगेशन, डीप-टेक' },
+          { name: 'पूर्वाषाढ़ा', lord: 'शुक्र', yrs: 20, gana: 'मनुष्य', nadi: 'मध्य', yoni: 'वानर', deity: 'आपः', trait: 'अजेय आत्मविश्वास, प्रभावशाली वाणी और मोटिवेशन', burnout: 'बिना पूरी तैयारी के बहस या जल्दबाज़ी', style: 'प्रेज़ेंटेशन, डिबेट और पब्लिक स्पीकिंग द्वारा', career: 'पब्लिक स्पीकिंग, लॉ, मीडिया, ब्रांड मार्केटिंग' },
+          { name: 'उत्तराषाढ़ा', lord: 'सूर्य', yrs: 6, gana: 'मनुष्य', nadi: 'अंत्य', yoni: 'नकुल', deity: 'विश्वेदेवा', trait: 'अटूट ईमानदारी, धीमी पर पक्की और स्थायी जीत', burnout: 'धीरे चलने पर खुद को कम आँकना', style: 'स्टेप-बाय-स्टेप मास्टरी और लॉन्ग-टर्म प्लान', career: 'सिविल सर्विस, कॉर्पोरेट गवर्नेंस, रिसर्च, लीडरशिप' },
+          { name: 'श्रवण', lord: 'चंद्र', yrs: 10, gana: 'देव', nadi: 'अंत्य', yoni: 'वानर', deity: 'विष्णु', trait: 'गहराई से सुनने की कला, तेज़ याददाश्त और सीखना', burnout: 'दूसरों की आलोचना को दिल पर ले लेना', style: 'ऑडियो लेक्चर, पॉडकास्ट और शांत रिवीजन', career: 'एडटेक, कंसल्टिंग, कम्युनिकेशन, ऑडियो/टेक, टीचिंग' },
+          { name: 'धनिष्ठा', lord: 'मंगल', yrs: 7, gana: 'राक्षस', nadi: 'मध्य', yoni: 'सिंह', deity: 'वसु', trait: 'रिदम, मल्टी-टैलेंट, वेल्थ बिल्डिंग और तेज़ एक्शन', burnout: 'लगातार भागदौड़ से नींद व आराम की कमी', style: 'टाइम-बॉक्स्ड प्रैक्टिस और ग्रुप प्रोजेक्ट्स', career: 'फ़ाइनेंस, म्यूज़िक/मीडिया, स्पोर्ट्स, रियल एस्टेट/टेक' },
+          { name: 'शतभिषा', lord: 'राहु', yrs: 18, gana: 'राक्षस', nadi: 'आदि', yoni: 'अश्व', deity: 'वरुण', trait: 'इंडिपेंडेंट थिंकर, फ्यूचरिस्टिक टेक और हीलिंग', burnout: 'खुद को दुनिया से बहुत अलग-थलग कर लेना', style: 'सेल्फ-स्टडी, कोडिंग और अनूठे आइडियाज़ पर काम', career: 'AI/स्पेस टेक, हेल्थकेयर रिसर्च, डेटा इंजीनियरिंग' },
+          { name: 'पूर्वभाद्रपद', lord: 'गुरु', yrs: 16, gana: 'मनुष्य', nadi: 'आदि', yoni: 'सिंह', deity: 'अज एकपाद', trait: 'गहरी दृष्टि, बड़ा बदलाव लाने की क्षमता', burnout: 'अति-विचार और बहुत ज़्यादा गंभीरता', style: 'बड़े विज़न को छोटे लक्ष्यों में बाँटकर पढ़ना', career: 'रिसर्च, सोशल इम्पैक्ट, टेक आर्किटेक्ट, राइटिंग' },
+          { name: 'उत्तरभाद्रपद', lord: 'शनि', yrs: 19, gana: 'मनुष्य', nadi: 'मध्य', yoni: 'गौ', deity: 'अहिर्बुध्न्य', trait: 'धैर्य, गहरी समझदारी और स्थिर सफलता', burnout: 'शुरुआत करने में आलस्य या टालमटोल', style: 'शांत, बिना शोर का गहरा और नियमित अध्ययन', career: 'रिसर्च, फ़ाइनेंस, काउंसलिंग, एनजीओ व सरकारी क्षेत्र' },
+          { name: 'रेवती', lord: 'बुध', yrs: 17, gana: 'देव', nadi: 'अंत्य', yoni: 'गज', deity: 'पूषा', trait: 'संवेदनशील बुद्धि, रचनात्मकता और सही दिशा दिखाना', burnout: 'दूसरों की समस्याओं से ऊर्जा खोना', style: 'स्टोरीटेलिंग, विज़ुअल लर्निंग और शांत वातावरण', career: 'क्रिएटिव राइटिंग, प्रोडक्ट डिज़ाइन, ट्रैवल, काउंसलिंग' }
+        ];
+
+        const DASHA_ORDER = [
+          { lord: 'केतु', yrs: 7, theme: 'आत्म-विश्लेषण, डीप रिसर्च और अनावश्यक चीज़ों से मुक्ति का समय।' },
+          { lord: 'शुक्र', yrs: 20, theme: 'क्रिएटिविटी, करियर ग्रोथ, नेटवर्क, कला और लाइफस्टाइल सुधार का समय।' },
+          { lord: 'सूर्य', yrs: 6, theme: 'आत्मविश्वास, लीडरशिप, सरकारी/प्रशासनिक लक्ष्य और पहचान बनाने का समय।' },
+          { lord: 'चंद्र', yrs: 10, theme: 'मानसिक स्पष्टता, पब्लिक कनेक्शन, क्रिएटिव फ्लो और भावनात्मक संतुलन।' },
+          { lord: 'मंगल', yrs: 7, theme: 'ऊर्जा, साहस, टेक्निकल स्किल्स, प्रॉपर्टी और तेज़ एक्शन का समय।' },
+          { lord: 'राहु', yrs: 18, theme: 'बड़ी महत्वाकांक्षा, मॉडर्न टेक/विदेश अवसर—फोकस और अनुशासन बेहद ज़रूरी।' },
+          { lord: 'गुरु', yrs: 16, theme: 'ज्ञान, उच्च शिक्षा, सही मेंटर, आर्थिक स्थिरता और दीर्घकालिक विस्तार।' },
+          { lord: 'शनि', yrs: 19, theme: 'कड़ी मेहनत, अनुशासन और मजबूत नींव—धीमा लेकिन सबसे टिकाऊ रिज़ल्ट।' },
+          { lord: 'बुध', yrs: 17, theme: 'पढ़ाई, कम्युनिकेशन, बिज़नेस, कोडिंग, एनालिटिक्स और तेज़ स्किल ग्रोथ।' }
+        ];
+
+        const FRIENDSHIP = {
+          Sun:     { f: ['Moon','Mars','Jupiter'], n: ['Mercury'], e: ['Venus','Saturn'] },
+          Moon:    { f: ['Sun','Mercury'], n: ['Mars','Jupiter','Venus','Saturn'], e: [] },
+          Mars:    { f: ['Sun','Moon','Jupiter'], n: ['Venus','Saturn'], e: ['Mercury'] },
+          Mercury: { f: ['Sun','Venus'], n: ['Mars','Jupiter','Saturn'], e: ['Moon'] },
+          Jupiter: { f: ['Sun','Moon','Mars'], n: ['Saturn'], e: ['Mercury','Venus'] },
+          Venus:   { f: ['Mercury','Saturn'], n: ['Mars','Jupiter'], e: ['Sun','Moon'] },
+          Saturn:  { f: ['Mercury','Venus'], n: ['Jupiter'], e: ['Sun','Moon','Mars'] }
+        };
+
+        const HORA_SEQUENCE = ['सूर्य', 'शुक्र', 'बुध', 'चंद्र', 'शनि', 'गुरु', 'मंगल'];
+        const DAY_START_HORA = [0, 3, 6, 2, 5, 1, 4]; // Sun=0, Mon=3(Moon), Tue=6(Mars), Wed=2(Merc), Thu=5(Jup), Fri=1(Ven), Sat=4(Sat)
+        const HORA_ADVICE = {
+          'सूर्य': { tag: 'लीडरशिप / सरकारी काम', desc: 'इंटरव्यू, सीनियर से मीटिंग, आवेदन या लीडरशिप निर्णय के लिए उत्तम।' },
+          'शुक्र': { tag: 'क्रिएटिव / डिज़ाइन / नेटवर्किंग', desc: 'डिज़ाइन, कंटेंट, प्रेज़ेंटेशन और सामाजिक मेलजोल के लिए श्रेष्ठ।' },
+          'बुध': { tag: 'पढ़ाई / कोडिंग / इंटरव्यू', desc: 'मैथ्स, कोडिंग, एग्जाम रिवीजन, डॉक्यूमेंट और इंटरव्यू के लिए सर्वश्रेष्ठ।' },
+          'चंद्र': { tag: 'रिविज़न / क्रिएटिव सोच', desc: 'शांत रिवीजन, राइटिंग, प्लानिंग और हल्के कार्यों के लिए शुभ।' },
+          'शनि': { tag: 'डीप वर्क / कठिन टास्क', desc: 'लंबे अनुशासित काम, बग फिक्सिंग और रूटीन निपटाने के लिए बढ़िया (नई शुरुआत से बचें)।' },
+          'गुरु': { tag: 'एग्ज़ाम / ज्ञान / फॉर्म', desc: 'एडमिशन फॉर्म, बड़ा फैसला, मेंटर से सलाह और कठिन विषय सीखने के लिए सर्वोत्तम।' },
+          'मंगल': { tag: 'एनर्जी / वर्कआउट / एक्शन', desc: 'एक्सरसाइज, पेंडिंग चैलेंज निपटाने और तेज़ एक्शन के लिए—गुस्से या बहस से बचें।' }
+        };
+
+        const TARA_NAMES = [
+          { n: 'जन्म तारा', good: false, desc: 'सामान्य दिन—रिस्क न लें, स्वास्थ्य व शांत रूटीन पर ध्यान दें।' },
+          { n: 'संपत तारा', good: true, desc: 'अत्यंत शुभ—पैसे, करियर, फॉर्म और नई शुरुआत के लिए शानदार।' },
+          { n: 'विपत तारा', good: false, desc: 'सावधानी का दिन—जल्दबाज़ी में बड़ा फैसला या निवेश टालें।' },
+          { n: 'क्षेम तारा', good: true, desc: 'शुभ व सुरक्षित—पढ़ाई, इंटरव्यू और परिवार के काम आसानी से बनेंगे।' },
+          { n: 'प्रत्यरि तारा', good: false, desc: 'रुकावट संभव—बहस से बचें और सिर्फ नियमित काम पूरा करें।' },
+          { n: 'साधक तारा', good: true, desc: 'उत्तम सफलता—मेहनत का पूरा फल मिलेगा, लक्ष्य पर फोकस रखें।' },
+          { n: 'नैधन (वध) तारा', good: false, desc: 'अशुभ तारा—कोई नया बड़ा रिस्क न लें, ध्यान व रिवीजन करें।' },
+          { n: 'मित्र तारा', good: true, desc: 'सहयोग का दिन—दोस्तों, टीम या मेंटर से बढ़िया मदद मिलेगी।' },
+          { n: 'परम मित्र तारा', good: true, desc: 'सर्वश्रेष्ठ दिन—अटके काम, इंटरव्यू और बड़े फैसले के लिए अति शुभ।' }
+        ];
+
+        function norm360(x) { return ((x % 360) + 360) % 360; }
+        function deg2rad(d) { return d * Math.PI / 180; }
+        function rad2deg(r) { return r * 180 / Math.PI; }
+
+        function toJulianDay(dateObj) {
+          return (dateObj.getTime() / 86400000) + 2440587.5;
+        }
+
+        function lahiriAyanamsa(jd) {
+          return 23.8530556 + ((jd - 2451545.0) / 365.25) * (50.2879695 / 3600);
+        }
+
+        // Authentic Meeus-based geocentric ecliptic longitudes (degrees) -> Sidereal (Lahiri)
+        function computeSiderealPlanets(dateObj) {
+          const jd = toJulianDay(dateObj);
+          const d = jd - 2451545.0; // days since J2000.0
+          const T = d / 36525.0;
+          const ayan = lahiriAyanamsa(jd);
+
+          // Sun (accurate to ~0.01 deg)
+          const L0 = norm360(280.46646 + 36000.76983 * T);
+          const Ms = norm360(357.52911 + 35999.05029 * T);
+          const C = (1.914602 - 0.004817 * T) * Math.sin(deg2rad(Ms))
+                  + 0.019993 * Math.sin(deg2rad(2 * Ms))
+                  + 0.000289 * Math.sin(deg2rad(3 * Ms));
+          const sunTrop = norm360(L0 + C);
+
+          // Moon (major Meeus terms, accurate to ~0.1 deg)
+          const Lm = norm360(218.3164477 + 481267.88123421 * T);
+          const D  = norm360(297.8501921 + 445267.1114034 * T);
+          const Mm = norm360(134.9633964 + 477198.8675055 * T);
+          const F  = norm360(93.2720950 + 483202.0175233 * T);
+          const moonTrop = norm360(
+            Lm
+            + 6.288774 * Math.sin(deg2rad(Mm))
+            + 1.274027 * Math.sin(deg2rad(2 * D - Mm))
+            + 0.658314 * Math.sin(deg2rad(2 * D))
+            + 0.213618 * Math.sin(deg2rad(2 * Mm))
+            - 0.185116 * Math.sin(deg2rad(Ms))
+            - 0.114332 * Math.sin(deg2rad(2 * F))
+            + 0.058793 * Math.sin(deg2rad(2 * D - 2 * Mm))
+            + 0.057066 * Math.sin(deg2rad(2 * D - Ms - Mm))
+            + 0.053322 * Math.sin(deg2rad(2 * D + Mm))
+            + 0.045758 * Math.sin(deg2rad(2 * D - Ms))
+          );
+
+          // Mean Rahu (True/Mean Lunar Ascending Node)
+          const rahuTrop = norm360(125.04452 - 1934.136261 * T);
+          const ketuTrop = norm360(rahuTrop + 180);
+
+          // Heliocentric -> Geocentric for Mercury, Venus, Mars, Jupiter, Saturn
+          function helioPos(a, e, M0, n, wbar) {
+            const M = norm360(M0 + n * d);
+            const E = deg2rad(M) + e * Math.sin(deg2rad(M)) * (1 + e * Math.cos(deg2rad(M)));
+            const xv = a * (Math.cos(E) - e);
+            const yv = a * Math.sqrt(1 - e * e) * Math.sin(E);
+            const v = rad2deg(Math.atan2(yv, xv));
+            const r = Math.sqrt(xv * xv + yv * yv);
+            const lon = deg2rad(norm360(v + wbar));
+            return { x: r * Math.cos(lon), y: r * Math.sin(lon) };
+          }
+          const earth = helioPos(1.000001, 0.016709, 357.5291, 0.98560028, 102.9373);
+          function geoLon(a, e, M0, n, wbar) {
+            const p = helioPos(a, e, M0, n, wbar);
+            return norm360(rad2deg(Math.atan2(p.y - earth.y, p.x - earth.x)));
+          }
+
+          const mercTrop = geoLon(0.387098, 0.205635, 174.7948, 4.09233445, 77.4561);
+          const venTrop  = geoLon(0.723330, 0.006773, 50.4161,  1.60213034, 131.5637);
+          const marsTrop = geoLon(1.523688, 0.093405, 19.3730,  0.52402068, 336.0602);
+          const jupTrop  = geoLon(5.20256,  0.048498, 20.0202,  0.08308529, 14.3312);
+          const satTrop  = geoLon(9.55475,  0.055546, 317.0207, 0.03344414, 93.0572);
+
+          function pack(name, trop) {
+            const sid = norm360(trop - ayan);
+            const rashiIdx = Math.floor(sid / 30);
+            const degInRashi = sid % 30;
+            const nakIdx = Math.floor(sid / (360 / 27));
+            const pada = Math.floor((sid % (360 / 27)) / (360 / 108)) + 1;
+            return { name, sid, rashiIdx, degInRashi, nakIdx, pada };
+          }
+
+          return {
+            ayan,
+            Sun: pack('सूर्य (Sun)', sunTrop),
+            Moon: pack('चंद्र (Moon)', moonTrop),
+            Mars: pack('मंगल (Mars)', marsTrop),
+            Mercury: pack('बुध (Mercury)', mercTrop),
+            Jupiter: pack('गुरु (Jupiter)', jupTrop),
+            Venus: pack('शुक्र (Venus)', venTrop),
+            Saturn: pack('शनि (Saturn)', satTrop),
+            Rahu: pack('राहु (Rahu)', rahuTrop),
+            Ketu: pack('केतु (Ketu)', ketuTrop)
+          };
+        }
+
+        function parseIstDate(dobStr, timeStr) {
+          const [y, m, d] = (dobStr || '2002-08-15').split('-').map(Number);
+          const [hh, mm] = (timeStr || '09:30').split(':').map(Number);
+          // Convert IST (UTC+5:30) to UTC timestamp
+          return new Date(Date.UTC(y, (m || 1) - 1, d || 1, (hh || 9) - 5, (mm || 30) - 30));
+        }
+
+        function fmtDateHi(dt) {
+          const months = ['जन', 'फर', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिस'];
+          return dt.getDate() + ' ' + months[dt.getMonth()] + ' ' + dt.getFullYear();
+        }
+
+        function fmtDeg(deg) {
+          const d = Math.floor(deg);
+          const m = Math.floor((deg - d) * 60);
+          return d + '°' + String(m).padStart(2, '0') + "'";
+        }
+
+        // Approximate astronomical Sunrise & Sunset (IST) for given latitude/longitude and date
+        function calcSunTimesIST(dateObj, lat, lon) {
+          const start = new Date(dateObj.getFullYear(), 0, 0);
+          const dayOfYear = Math.floor((dateObj - start) / 86400000);
+          const decl = 23.44 * Math.sin(deg2rad((360 / 365) * (dayOfYear - 81)));
+          const cosH = Math.max(-0.99, Math.min(0.99,
+            (Math.cos(deg2rad(90.833)) - Math.sin(deg2rad(lat)) * Math.sin(deg2rad(decl))) /
+            (Math.cos(deg2rad(lat)) * Math.cos(deg2rad(decl)))
+          ));
+          const H = rad2deg(Math.acos(cosH)) / 15; // half-day length in hours
+          // Equation of time (mins)
+          const B = deg2rad((360 / 365) * (dayOfYear - 81));
+          const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+          // Solar noon in IST (82.5°E reference meridian)
+          const noonIST = 12 + (82.5 - lon) * (4 / 60) - (eot / 60);
+          return {
+            sunriseHr: noonIST - H,
+            sunsetHr: noonIST + H,
+            noonHr: noonIST
+          };
+        }
+
+        function fmtHr12(hr) {
+          const totalMins = Math.round(hr * 60);
+          const hh24 = ((Math.floor(totalMins / 60) % 24) + 24) % 24;
+          const mm = ((totalMins % 60) + 60) % 60;
+          const ampm = hh24 >= 12 ? 'PM' : 'AM';
+          const hh12 = hh24 % 12 || 12;
+          return hh12 + ':' + String(mm).padStart(2, '0') + ' ' + ampm;
+        }
+
+        window.switchVsTab = function (tab) {
+          document.querySelectorAll('.vs-panel').forEach((p) => p.classList.add('hidden'));
+          const target = el('vsPanel_' + tab);
+          if (target) target.classList.remove('hidden');
+          document.querySelectorAll('.vs-tab-btn').forEach((b) => {
+            const active = b.getAttribute('data-vs-tab') === tab;
+            b.className = 'vs-tab-btn px-3 py-2 rounded-xl text-xs font-bold border transition ' + (
+              active
+                ? 'bg-emerald-500/30 border-emerald-300 text-emerald-100 shadow'
+                : 'bg-slate-900/70 border-purple-400/30 text-purple-200 hover:border-emerald-400/50'
+            );
+          });
+        };
+
+        window.vsComputeAll = function () {
+          const dob = (el('vsDobInput') && el('vsDobInput').value) || '2002-08-15';
+          const time = (el('vsTimeInput') && el('vsTimeInput').value) || '09:30';
+          const name = (el('vsNameInput') && el('vsNameInput').value.trim()) || 'आप';
+          const cityVal = (el('vsCitySelect') && el('vsCitySelect').value) || '26.85,80.95,लखनऊ / उत्तर प्रदेश';
+          const [latStr, lonStr, cityName] = cityVal.split(',');
+          const lat = parseFloat(latStr) || 26.85;
+          const lon = parseFloat(lonStr) || 80.95;
+
+          const birthDate = parseIstDate(dob, time);
+          const birthPlanets = computeSiderealPlanets(birthDate);
+          const now = new Date();
+          const livePlanets = computeSiderealPlanets(now);
+
+          const bMoon = birthPlanets.Moon;
+          const bRashi = RASHIS[bMoon.rashiIdx];
+          const bNak = NAKSHATRAS[bMoon.nakIdx];
+          const lMoon = livePlanets.Moon;
+          const lRashi = RASHIS[lMoon.rashiIdx];
+          const lNak = NAKSHATRAS[lMoon.nakIdx];
+
+          if (el('vsLiveAyanamsaBadge')) el('vsLiveAyanamsaBadge').textContent = 'लाहिड़ी अयनांश: ' + fmtDeg(livePlanets.ayan);
+          if (el('vsLiveMoonBadge')) el('vsLiveMoonBadge').textContent = 'आज चंद्र: ' + lRashi.name.split(' ')[0] + ' • ' + lNak.name + ' नक्षत्र';
+          if (el('vsBirthSummaryStrip')) {
+            el('vsBirthSummaryStrip').innerHTML =
+              '<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40">🌙 जन्म राशि: <b>' + bRashi.name + '</b></span>' +
+              '<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40">⭐ जन्म नक्षत्र: <b>' + bNak.name + ' (चरण ' + bMoon.pada + ')</b></span>' +
+              '<span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40">🪐 नक्षत्र स्वामी: <b>' + bNak.lord + '</b></span>' +
+              '<span class="px-2.5 py-1 rounded-lg bg-fuchsia-500/20 border border-fuchsia-400/40">🧬 गण: <b>' + bNak.gana + '</b> • नाड़ी: <b>' + bNak.nadi + '</b></span>';
+          }
+
+          // ---- 1. VIMSHOTTARI MAHADASHA & ANTARDASHA ----
+          const nakSpan = 360 / 27;
+          const traversedInNak = (bMoon.sid % nakSpan) / nakSpan;
+          const remainingFrac = 1 - traversedInNak;
+          const startIdx = bMoon.nakIdx % 9;
+          const MS_YEAR = 365.2425 * 86400000;
+
+          let cursorMs = birthDate.getTime();
+          const dashas = [];
+          for (let i = 0; i < 9; i++) {
+            const dInfo = DASHA_ORDER[(startIdx + i) % 9];
+            const yrs = (i === 0) ? (dInfo.yrs * remainingFrac) : dInfo.yrs;
+            const endMs = cursorMs + yrs * MS_YEAR;
+            dashas.push({
+              lord: dInfo.lord,
+              fullYrs: dInfo.yrs,
+              actualYrs: yrs,
+              start: new Date(cursorMs),
+              end: new Date(endMs),
+              theme: dInfo.theme,
+              orderIdx: (startIdx + i) % 9
+            });
+            cursorMs = endMs;
+          }
+
+          const nowMs = now.getTime();
+          const activeMD = dashas.find((x) => nowMs >= x.start.getTime() && nowMs <= x.end.getTime()) || dashas[0];
+
+          // Antardasha inside Active Mahadasha (based on full MD cycle anchored to end of MD)
+          const mdFullStartMs = activeMD.end.getTime() - activeMD.fullYrs * MS_YEAR;
+          let adCursor = mdFullStartMs;
+          const antardashas = [];
+          for (let j = 0; j < 9; j++) {
+            const adInfo = DASHA_ORDER[(activeMD.orderIdx + j) % 9];
+            const adYrs = (activeMD.fullYrs * adInfo.yrs) / 120;
+            const adEnd = adCursor + adYrs * MS_YEAR;
+            antardashas.push({
+              lord: adInfo.lord,
+              start: new Date(adCursor),
+              end: new Date(adEnd),
+              theme: adInfo.theme,
+              active: nowMs >= adCursor && nowMs <= adEnd
+            });
+            adCursor = adEnd;
+          }
+          const activeAD = antardashas.find((a) => a.active) || antardashas[0];
+          const mdPct = Math.max(0, Math.min(100, Math.round(((nowMs - activeMD.start.getTime()) / (activeMD.end.getTime() - activeMD.start.getTime())) * 100)));
+
+          if (el('vsDashaActiveCard')) {
+            el('vsDashaActiveCard').innerHTML =
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="text-sm sm:text-base font-extrabold text-emerald-200">🔥 ' + name + ' की वर्तमान दशा: <span class="text-amber-300">' + activeMD.lord + ' महादशा</span> → <span class="text-cyan-300">' + activeAD.lord + ' अंतर्दशा</span></div>' +
+                '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200">' + mdPct + '% पूर्ण</span>' +
+              '</div>' +
+              '<div class="w-full h-2 rounded-full bg-black/50 overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-400 to-amber-300" style="width:' + mdPct + '%"></div></div>' +
+              '<div class="text-xs text-purple-100"><b>महादशा अवधि:</b> ' + fmtDateHi(activeMD.start) + ' से ' + fmtDateHi(activeMD.end) + ' तक &nbsp;|&nbsp; <b>अंतर्दशा:</b> ' + fmtDateHi(activeAD.start) + ' से ' + fmtDateHi(activeAD.end) + '</div>' +
+              '<div class="text-xs text-emerald-100/90 pt-1"><b>प्रैक्टिकल मार्गदर्शन:</b> ' + activeMD.theme + ' अभी ' + activeAD.lord + ' अंतर्दशा के कारण: ' + activeAD.theme + '</div>';
+          }
+
+          if (el('vsAntardashaBox')) {
+            el('vsAntardashaBox').innerHTML =
+              '<div class="text-xs font-bold text-cyan-200">📌 ' + activeMD.lord + ' महादशा के अंदर सभी अंतर्दशाएँ:</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">' +
+              antardashas.map((a) =>
+                '<div class="rounded-xl p-2.5 border text-xs ' + (a.active ? 'bg-cyan-500/20 border-cyan-300 text-white shadow' : 'bg-black/30 border-purple-400/20 text-purple-200/85') + '">' +
+                  '<div class="font-bold flex items-center justify-between"><span>' + activeMD.lord + '–' + a.lord + '</span>' + (a.active ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-400 text-slate-950 font-extrabold">चालू</span>' : '') + '</div>' +
+                  '<div class="text-[11px] opacity-85 mt-0.5">' + fmtDateHi(a.start) + ' → ' + fmtDateHi(a.end) + '</div>' +
+                '</div>'
+              ).join('') + '</div>';
+          }
+
+          if (el('vsDashaTableBody')) {
+            el('vsDashaTableBody').innerHTML = dashas.map((d) => {
+              const isNow = d === activeMD;
+              const isPast = nowMs > d.end.getTime();
+              return '<tr class="' + (isNow ? 'bg-emerald-500/20 font-bold text-white' : '') + '">' +
+                '<td class="py-2 px-2">' + d.lord + ' महादशा</td>' +
+                '<td class="py-2 px-2">' + d.actualYrs.toFixed(1) + ' वर्ष</td>' +
+                '<td class="py-2 px-2">' + fmtDateHi(d.start) + '</td>' +
+                '<td class="py-2 px-2">' + fmtDateHi(d.end) + '</td>' +
+                '<td class="py-2 px-2">' + (isNow ? '<span class="text-emerald-300">● वर्तमान</span>' : (isPast ? '<span class="text-slate-400">पूर्ण</span>' : '<span class="text-amber-200">आगामी</span>')) + '</td>' +
+              '</tr>';
+            }).join('');
+          }
+
+          // ---- 2. LIVE TRANSIT, TARABALA & CHANDRABALA ----
+          const chandraHouse = ((lMoon.rashiIdx - bMoon.rashiIdx + 12) % 12) + 1;
+          const chandraGood = [1, 3, 6, 7, 10, 11].includes(chandraHouse);
+          const taraIdx = ((lMoon.nakIdx - bMoon.nakIdx + 27) % 27) % 9;
+          const taraObj = TARA_NAMES[taraIdx];
+          const overallGood = chandraGood && taraObj.good;
+
+          if (el('vsTaraChandraGrid')) {
+            el('vsTaraChandraGrid').innerHTML =
+              '<div class="rounded-2xl p-3.5 border ' + (chandraGood ? 'bg-emerald-950/50 border-emerald-400/50' : 'bg-amber-950/50 border-amber-400/50') + '">' +
+                '<div class="text-[11px] font-bold text-purple-200">🌙 आज का चंद्रबल (जन्म राशि से ' + chandraHouse + 'वाँ भाव)</div>' +
+                '<div class="text-base font-extrabold mt-1 ' + (chandraGood ? 'text-emerald-300' : 'text-amber-300') + '">' + (chandraGood ? '✅ शुभ चंद्रबल' : '⚠️ मध्यम/सावधान चंद्रबल') + '</div>' +
+                '<div class="text-[11px] text-purple-100/85 mt-1">' + (chandraGood ? 'मानसिक स्पष्टता, मीटिंग और निर्णयों के लिए अच्छा समर्थन।' : 'जल्दबाज़ी या भावुक फैसले न लें; रूटीन और रिवीजन पर फोकस करें।') + '</div>' +
+              '</div>' +
+              '<div class="rounded-2xl p-3.5 border ' + (taraObj.good ? 'bg-emerald-950/50 border-emerald-400/50' : 'bg-rose-950/45 border-rose-400/50') + '">' +
+                '<div class="text-[11px] font-bold text-purple-200">⭐ आज का ताराबल (' + lNak.name + ' नक्षत्र)</div>' +
+                '<div class="text-base font-extrabold mt-1 ' + (taraObj.good ? 'text-emerald-300' : 'text-rose-300') + '">' + taraObj.n + '</div>' +
+                '<div class="text-[11px] text-purple-100/85 mt-1">' + taraObj.desc + '</div>' +
+              '</div>' +
+              '<div class="rounded-2xl p-3.5 border bg-indigo-950/50 border-indigo-400/50">' +
+                '<div class="text-[11px] font-bold text-purple-200">🧭 आज का एक्शन वर्डिक्ट</div>' +
+                '<div class="text-base font-extrabold mt-1 text-cyan-200">' + (overallGood ? '🚀 ग्रीन सिग्नल (Go Ahead)' : (chandraGood || taraObj.good ? '⚖️ संतुलित दिन (Steady)' : '🛡️ प्लानिंग & रिवीजन डे')) + '</div>' +
+                '<div class="text-[11px] text-purple-100/85 mt-1">' + (overallGood ? 'इंटरव्यू, फॉर्म, नई शुरुआत और बड़े लक्ष्य के लिए शानदार दिन।' : 'बड़े रिस्क की जगह अधूरे काम निपटाने और तैयारी मजबूत करने का दिन।') + '</div>' +
+              '</div>';
+          }
+
+          const houseMeaning = {
+            1: 'सेल्फ-फोकस, पर्सनैलिटी और ऊर्जा पर सीधा असर।',
+            2: 'बचत, परिवार और वाणी—बोलने व खर्च में स्पष्टता रखें।',
+            3: 'साहस, स्किल, शॉर्ट ट्रिप और कम्युनिकेशन में बढ़त।',
+            4: 'घर, मन की शांति, पढ़ाई का माहौल और वाहन/सुख।',
+            5: 'बुद्धि, एग्जाम, क्रिएटिविटी, लव और नए आइडियाज़।',
+            6: 'प्रतियोगिता, हेल्थ रूटीन और डेली हार्ड-वर्क से जीत।',
+            7: 'पार्टनरशिप, क्लाइंट, को-फाउंडर और रिश्तों में तालमेल।',
+            8: 'डीप रिसर्च, अचानक बदलाव—धैर्य और सेफ्टी ज़रूरी।',
+            9: 'भाग्य, उच्च शिक्षा, मेंटर और लंबी यात्रा का योग।',
+            10: 'करियर, प्रोफेशन, पब्लिक इमेज और बड़े लक्ष्य।',
+            11: 'आय, नेटवर्क, दोस्तों से लाभ और इच्छा-पूर्ति।',
+            12: 'आराम, विदेश/ऑनलाइन काम और अनावश्यक खर्च पर कंट्रोल।'
+          };
+          const pList = [livePlanets.Sun, livePlanets.Moon, livePlanets.Mars, livePlanets.Mercury, livePlanets.Jupiter, livePlanets.Venus, livePlanets.Saturn, livePlanets.Rahu, livePlanets.Ketu];
+          if (el('vsTransitTableBody')) {
+            el('vsTransitTableBody').innerHTML = pList.map((p) => {
+              const h = ((p.rashiIdx - bMoon.rashiIdx + 12) % 12) + 1;
+              return '<tr>' +
+                '<td class="py-2 px-2 font-bold text-white">' + p.name + '</td>' +
+                '<td class="py-2 px-2">' + RASHIS[p.rashiIdx].name.split(' ')[0] + ' • ' + fmtDeg(p.degInRashi) + '</td>' +
+                '<td class="py-2 px-2 font-bold text-sky-300">' + h + 'वाँ भाव</td>' +
+                '<td class="py-2 px-2 text-purple-100/90">' + houseMeaning[h] + '</td>' +
+              '</tr>';
+            }).join('');
+          }
+
+          // ---- 3. EXAM, INTERVIEW & FOCUS HORA PLANNER ----
+          const sunTimes = calcSunTimesIST(now, lat, lon);
+          const dayLen = sunTimes.sunsetHr - sunTimes.sunriseHr;
+          const dayHoraLen = dayLen / 12;
+          const nightHoraLen = (24 - dayLen) / 12;
+          const startH = DAY_START_HORA[now.getDay()];
+          const nowIstHr = now.getHours() + now.getMinutes() / 60;
+          const horas = [];
+          for (let i = 0; i < 24; i++) {
+            const isDay = i < 12;
+            const st = isDay ? (sunTimes.sunriseHr + i * dayHoraLen) : (sunTimes.sunsetHr + (i - 12) * nightHoraLen);
+            const en = isDay ? (st + dayHoraLen) : (st + nightHoraLen);
+            const lord = HORA_SEQUENCE[(startH + i) % 7];
+            const active = nowIstHr >= st && nowIstHr < en;
+            horas.push({ i, lord, st, en, active, isDay });
+          }
+          const curH = horas.find((h) => h.active) || horas[0];
+          const abhStart = sunTimes.noonHr - 0.4;
+          const abhEnd = sunTimes.noonHr + 0.4;
+
+          if (el('vsCurrentHoraBanner')) {
+            el('vsCurrentHoraBanner').innerHTML =
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="text-sm font-extrabold text-amber-200">⚡ अभी चल रहा है: ' + curH.lord + ' होरा (' + fmtHr12(curH.st) + ' – ' + fmtHr12(curH.en) + ')</div>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-bold">' + HORA_ADVICE[curH.lord].tag + '</span>' +
+              '</div>' +
+              '<div class="text-xs text-purple-100/90">' + HORA_ADVICE[curH.lord].desc + '</div>' +
+              '<div class="text-[11px] text-emerald-200 pt-1">📍 ' + cityName + ' — सूर्योदय: ' + fmtHr12(sunTimes.sunriseHr) + ' • सूर्यास्त: ' + fmtHr12(sunTimes.sunsetHr) + ' • <b>अभिजीत मुहूर्त:</b> ' + fmtHr12(abhStart) + ' – ' + fmtHr12(abhEnd) + '</div>';
+          }
+
+          const budhSlots = horas.filter((h) => h.lord === 'बुध' && h.st >= 6 && h.st <= 22).slice(0, 2);
+          const guruSlots = horas.filter((h) => h.lord === 'गुरु' && h.st >= 6 && h.st <= 22).slice(0, 2);
+          if (el('vsBestSlotsGrid')) {
+            el('vsBestSlotsGrid').innerHTML =
+              '<div class="rounded-xl p-3 bg-emerald-950/45 border border-emerald-400/35 text-xs">' +
+                '<div class="font-bold text-emerald-200">💻 बुध होरा (पढ़ाई / कोडिंग / इंटरव्यू)</div>' +
+                '<div class="text-purple-100 mt-1">' + budhSlots.map((s) => fmtHr12(s.st) + ' – ' + fmtHr12(s.en)).join('<br>') + '</div>' +
+              '</div>' +
+              '<div class="rounded-xl p-3 bg-amber-950/45 border border-amber-400/35 text-xs">' +
+                '<div class="font-bold text-amber-200">🎓 गुरु होरा (एग्ज़ाम / फॉर्म / बड़ा निर्णय)</div>' +
+                '<div class="text-purple-100 mt-1">' + guruSlots.map((s) => fmtHr12(s.st) + ' – ' + fmtHr12(s.en)).join('<br>') + '</div>' +
+              '</div>';
+          }
+
+          if (el('vsHoraTimelineList')) {
+            el('vsHoraTimelineList').innerHTML = horas.slice(0, 16).map((h) =>
+              '<div class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs border ' + (h.active ? 'bg-amber-500/25 border-amber-300 text-white font-bold' : 'bg-black/25 border-purple-500/15 text-purple-200/85') + '">' +
+                '<span>' + (h.isDay ? '☀️' : '🌙') + ' ' + h.lord + ' होरा</span>' +
+                '<span class="text-[11px] opacity-90">' + fmtHr12(h.st) + ' – ' + fmtHr12(h.en) + '</span>' +
+                '<span class="text-[10px] text-emerald-200 hidden sm:inline">' + HORA_ADVICE[h.lord].tag + '</span>' +
+              '</div>'
+            ).join('');
+          }
+
+          // ---- 4. NAKSHATRA PSYCHOLOGY & STRENGTH BLUEPRINT ----
+          if (el('vsNakshatraBlueprintContent')) {
+            el('vsNakshatraBlueprintContent').innerHTML =
+              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' +
+                '<div class="rounded-2xl p-3 bg-fuchsia-950/45 border border-fuchsia-400/35"><div class="text-[10px] text-purple-200">जन्म नक्षत्र</div><div class="text-sm font-extrabold text-fuchsia-200">' + bNak.name + ' (चरण ' + bMoon.pada + ')</div></div>' +
+                '<div class="rounded-2xl p-3 bg-indigo-950/45 border border-indigo-400/35"><div class="text-[10px] text-purple-200">देवता & स्वामी</div><div class="text-sm font-extrabold text-indigo-200">' + bNak.deity + ' • ' + bNak.lord + '</div></div>' +
+                '<div class="rounded-2xl p-3 bg-emerald-950/45 border border-emerald-400/35"><div class="text-[10px] text-purple-200">गण & तत्व</div><div class="text-sm font-extrabold text-emerald-200">' + bNak.gana + ' गण • ' + bRashi.elem + '</div></div>' +
+                '<div class="rounded-2xl p-3 bg-amber-950/45 border border-amber-400/35"><div class="text-[10px] text-purple-200">नाड़ी & योनि</div><div class="text-sm font-extrabold text-amber-200">' + bNak.nadi + ' नाड़ी • ' + bNak.yoni + '</div></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">' +
+                '<div class="rounded-2xl p-4 bg-black/35 border border-emerald-400/30 space-y-1"><div class="font-bold text-emerald-300">💪 आपकी असली कोर स्ट्रेंथ</div><p class="text-purple-100 leading-relaxed">' + bNak.trait + '</p></div>' +
+                '<div class="rounded-2xl p-4 bg-black/35 border border-rose-400/30 space-y-1"><div class="font-bold text-rose-300">⚠️ आपका असली बर्नआउट ट्रिगर</div><p class="text-purple-100 leading-relaxed">' + bNak.burnout + '</p></div>' +
+                '<div class="rounded-2xl p-4 bg-black/35 border border-sky-400/30 space-y-1"><div class="font-bold text-sky-300">📚 सीखने व पढ़ने का बेस्ट तरीका</div><p class="text-purple-100 leading-relaxed">' + bNak.style + '</p></div>' +
+                '<div class="rounded-2xl p-4 bg-black/35 border border-amber-400/30 space-y-1"><div class="font-bold text-amber-300">🚀 करियर व ग्रोथ एनवायरनमेंट</div><p class="text-purple-100 leading-relaxed">' + bNak.career + '</p></div>' +
+              '</div>';
+          }
+
+          // ---- 6. SUNSET DIGITAL DETOX CARD ----
+          if (el('vsSunsetDetoxCard')) {
+            el('vsSunsetDetoxCard').innerHTML =
+              '<div class="font-bold text-amber-200">🌅 ' + cityName + ' — आज का असली सूर्यास्त: ' + fmtHr12(sunTimes.sunsetHr) + '</div>' +
+              '<div>सूर्यास्त के बाद स्क्रीन की नीली रोशनी (Blue Light) कम रखें और रात <b>10:30 PM</b> के बाद फ़ोन बिस्तर से दूर रखने का अभ्यास करें।</div>';
+          }
+
+          window.vsComputeSync();
+        };
+
+        // ---- 5. AUTHENTIC CO-FOUNDER / BEST FRIEND / ROOMMATE SYNC ----
+        window.vsComputeSync = function () {
+          const dob1 = (el('vsDobInput') && el('vsDobInput').value) || '2002-08-15';
+          const time1 = (el('vsTimeInput') && el('vsTimeInput').value) || '09:30';
+          const name1 = (el('vsNameInput') && el('vsNameInput').value.trim()) || 'आप';
+          const dob2 = (el('vsSyncP2Dob') && el('vsSyncP2Dob').value) || '2001-11-22';
+          const time2 = (el('vsSyncP2Time') && el('vsSyncP2Time').value) || '12:00';
+          const name2 = (el('vsSyncP2Name') && el('vsSyncP2Name').value.trim()) || 'पार्टनर / मित्र';
+
+          const p1 = computeSiderealPlanets(parseIstDate(dob1, time1)).Moon;
+          const p2 = computeSiderealPlanets(parseIstDate(dob2, time2)).Moon;
+          const r1 = RASHIS[p1.rashiIdx], r2 = RASHIS[p2.rashiIdx];
+          const n1 = NAKSHATRAS[p1.nakIdx], n2 = NAKSHATRAS[p2.nakIdx];
+
+          // 1) Graha Maitri (0 to 5)
+          function rel(a, b) {
+            if (a === b) return 'f';
+            if (FRIENDSHIP[a].f.includes(b)) return 'f';
+            if (FRIENDSHIP[a].n.includes(b)) return 'n';
+            return 'e';
+          }
+          const m12 = rel(r1.lordKey, r2.lordKey), m21 = rel(r2.lordKey, r1.lordKey);
+          let maitri = 0.5;
+          if (r1.lordKey === r2.lordKey || (m12 === 'f' && m21 === 'f')) maitri = 5;
+          else if ((m12 === 'f' && m21 === 'n') || (m12 === 'n' && m21 === 'f')) maitri = 4;
+          else if (m12 === 'n' && m21 === 'n') maitri = 3;
+          else if ((m12 === 'f' && m21 === 'e') || (m12 === 'e' && m21 === 'f')) maitri = 1;
+          else maitri = 0;
+
+          // 2) Gana (0 to 6)
+          let ganaPts = 6;
+          if (n1.gana === n2.gana) ganaPts = 6;
+          else if ((n1.gana === 'देव' && n2.gana === 'मनुष्य') || (n1.gana === 'मनुष्य' && n2.gana === 'देव')) ganaPts = 5;
+          else if ((n1.gana === 'मनुष्य' && n2.gana === 'राक्षस') || (n1.gana === 'राक्षस' && n2.gana === 'मनुष्य')) ganaPts = 1;
+          else ganaPts = 0;
+
+          // 3) Bhakoot (0 or 7)
+          const diff = ((p2.rashiIdx - p1.rashiIdx + 12) % 12) + 1;
+          const badBhakoot = [2, 12, 5, 9, 6, 8].includes(diff);
+          const bhakootPts = badBhakoot ? 0 : 7;
+
+          // 4) Tara (0, 1.5, 3)
+          const t12 = TARA_NAMES[((p2.nakIdx - p1.nakIdx + 27) % 27) % 9].good;
+          const t21 = TARA_NAMES[((p1.nakIdx - p2.nakIdx + 27) % 27) % 9].good;
+          const taraPts = (t12 && t21) ? 3 : ((t12 || t21) ? 1.5 : 0);
+
+          // 5) Vashya (0 to 2)
+          const vashyaPts = (r1.vashya === r2.vashya) ? 2 : 1;
+
+          // Derived real-logic category percentages (0-100%)
+          const cofounderPct = Math.round(((maitri / 5) * 40 + (bhakootPts / 7) * 35 + (taraPts / 3) * 25));
+          const friendPct = Math.round(((maitri / 5) * 45 + (ganaPts / 6) * 35 + (taraPts / 3) * 20));
+          const roommatePct = Math.round(((ganaPts / 6) * 45 + (vashyaPts / 2) * 30 + (maitri / 5) * 25));
+
+          const area = el('vsSyncPdfArea');
+          if (!area) return;
+          area.innerHTML =
+            '<div class="rounded-2xl p-3.5 bg-black/35 border border-cyan-400/30 text-xs flex flex-wrap gap-2 justify-between">' +
+              '<span>👤 <b>' + name1 + ':</b> ' + r1.name.split(' ')[0] + ' • ' + n1.name + ' (' + n1.gana + ')</span>' +
+              '<span>👤 <b>' + name2 + ':</b> ' + r2.name.split(' ')[0] + ' • ' + n2.name + ' (' + n2.gana + ')</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+              '<div class="rounded-2xl p-4 bg-emerald-950/45 border border-emerald-400/40 text-center"><div class="text-xs text-emerald-200 font-bold">🚀 Startup / Co-Founder</div><div class="text-3xl font-black text-white my-1">' + cofounderPct + '%</div><div class="text-[11px] text-purple-200/85">' + (cofounderPct >= 65 ? 'मज़बूत बिज़नेस ट्यूनिंग व ग्रोथ' : 'रोल्स व पैसे का एग्रीमेंट लिखित रखें') + '</div></div>' +
+              '<div class="rounded-2xl p-4 bg-sky-950/45 border border-sky-400/40 text-center"><div class="text-xs text-sky-200 font-bold">🤝 Best Friend Vibe</div><div class="text-3xl font-black text-white my-1">' + friendPct + '%</div><div class="text-[11px] text-purple-200/85">' + (friendPct >= 65 ? 'लंबी व भरोसेमंद दोस्ती' : 'विचार अलग—सम्मान से चलें') + '</div></div>' +
+              '<div class="rounded-2xl p-4 bg-amber-950/45 border border-amber-400/40 text-center"><div class="text-xs text-amber-200 font-bold">🏠 Roommate Harmony</div><div class="text-3xl font-black text-white my-1">' + roommatePct + '%</div><div class="text-[11px] text-purple-200/85">' + (roommatePct >= 65 ? 'शांत और आरामदायक साथ' : 'प्राइवेसी व रूटीन पहले तय करें') + '</div></div>' +
+            '</div>' +
+            '<div class="rounded-2xl p-4 bg-black/30 border border-purple-400/25 text-xs space-y-1.5 text-purple-100">' +
+              '<div class="font-bold text-cyan-200">📊 असली वैदिक कूट स्कोर ब्रेकअप:</div>' +
+              '<div>• <b>ग्रह मैत्री (सोच का मेल):</b> ' + maitri + '/5 (' + r1.lord + ' ↔ ' + r2.lord + ')</div>' +
+              '<div>• <b>गण (स्वभाव व झगड़े का तरीका):</b> ' + ganaPts + '/6 (' + n1.gana + ' ↔ ' + n2.gana + ')</div>' +
+              '<div>• <b>भकूट (आर्थिक व ग्रोथ सिंक):</b> ' + bhakootPts + '/7 (राशि अंतर: ' + diff + '/' + (14 - diff > 12 ? 1 : 14 - diff) + ')</div>' +
+              '<div>• <b>तारा (लक व माइलस्टोन):</b> ' + taraPts + '/3 &nbsp;|&nbsp; <b>वश्य (सहयोग):</b> ' + vashyaPts + '/2</div>' +
+            '</div>';
+        };
+
+        // ---- POMODORO FOCUS TIMER ----
+        let focusTotalSec = 25 * 60;
+        let focusRemSec = 25 * 60;
+        let focusInterval = null;
+
+        function playGentleBell() {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ctx = new Ctx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(528, ctx.currentTime);
+            gain.gain.setValueAtTime(0.18, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 1.5);
+          } catch (e) {}
+        }
+
+        function renderFocusClock() {
+          const m = Math.floor(focusRemSec / 60);
+          const s = focusRemSec % 60;
+          if (el('vsFocusClock')) el('vsFocusClock').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+          const key = 'mj_focus_sessions_' + new Date().toISOString().slice(0, 10);
+          const cnt = parseInt(safeGetStorage(key, '0'), 10) || 0;
+          if (el('vsFocusSessionsBadge')) el('vsFocusSessionsBadge').textContent = 'आज: ' + cnt + ' सत्र';
+        }
+
+        window.vsSetFocusPreset = function (mins, label) {
+          if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
+          focusTotalSec = mins * 60;
+          focusRemSec = focusTotalSec;
+          if (el('vsFocusLabel')) el('vsFocusLabel').textContent = label;
+          if (el('vsFocusStartBtn')) el('vsFocusStartBtn').textContent = '▶ शुरू करें';
+          renderFocusClock();
+        };
+
+        window.vsToggleFocusTimer = function () {
+          if (focusInterval) {
+            clearInterval(focusInterval);
+            focusInterval = null;
+            if (el('vsFocusStartBtn')) el('vsFocusStartBtn').textContent = '▶ जारी रखें';
+            return;
+          }
+          if (el('vsFocusStartBtn')) el('vsFocusStartBtn').textContent = '⏸ रोकें';
+          focusInterval = setInterval(() => {
+            focusRemSec--;
+            renderFocusClock();
+            if (focusRemSec <= 0) {
+              clearInterval(focusInterval);
+              focusInterval = null;
+              playGentleBell();
+              const key = 'mj_focus_sessions_' + new Date().toISOString().slice(0, 10);
+              const cnt = (parseInt(safeGetStorage(key, '0'), 10) || 0) + 1;
+              safeSetStorage(key, String(cnt));
+              renderFocusClock();
+              if (el('vsFocusStartBtn')) el('vsFocusStartBtn').textContent = '✅ पूर्ण! फिर शुरू करें';
+              focusRemSec = focusTotalSec;
+            }
+          }, 1000);
+        };
+
+        window.vsResetFocusTimer = function () {
+          if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
+          focusRemSec = focusTotalSec;
+          if (el('vsFocusStartBtn')) el('vsFocusStartBtn').textContent = '▶ शुरू करें';
+          renderFocusClock();
+        };
+
+        // ---- BREATHWORK & TRATAKA ----
+        let breathTimer = null;
+        window.vsStopBreath = function () {
+          if (breathTimer) { clearInterval(breathTimer); breathTimer = null; }
+          if (el('vsBreathPhase')) el('vsBreathPhase').textContent = 'रुका हुआ';
+          if (el('vsBreathCount')) el('vsBreathCount').textContent = '--';
+          if (el('vsBreathOrb')) el('vsBreathOrb').style.transform = 'scale(1)';
+        };
+
+        window.vsStartBreath = function (mode) {
+          window.vsStopBreath();
+          const steps = (mode === 'sleep478')
+            ? [{ p: 'सांस लें', s: 4, sc: 1.25, h: 'नाक से धीरे-धीरे 4 सेकंड सांस अंदर भरें' },
+               { p: 'रोकें', s: 7, sc: 1.25, h: '7 सेकंड आराम से सांस को भीतर रोकें' },
+               { p: 'छोड़ें', s: 8, sc: 0.9,  h: 'मुँह से धीरे-धीरे 8 सेकंड में पूरा तनाव बाहर छोड़ें' }]
+            : [{ p: 'सांस लें', s: 4, sc: 1.22, h: '4 सेकंड गहरी सांस अंदर लें' },
+               { p: 'रोकें', s: 4, sc: 1.22, h: '4 सेकंड स्थिर रुकें' },
+               { p: 'छोड़ें', s: 4, sc: 0.9,  h: '4 सेकंड आराम से सांस छोड़ें' },
+               { p: 'शांत रुकें', s: 4, sc: 0.9, h: '4 सेकंड खाली और शांत रहें' }];
+          let idx = 0, rem = steps[0].s;
+          function tick() {
+            const st = steps[idx];
+            if (el('vsBreathPhase')) el('vsBreathPhase').textContent = st.p;
+            if (el('vsBreathCount')) el('vsBreathCount').textContent = String(rem);
+            if (el('vsBreathHint')) el('vsBreathHint').textContent = st.h;
+            if (el('vsBreathOrb')) el('vsBreathOrb').style.transform = 'scale(' + st.sc + ')';
+            rem--;
+            if (rem <= 0) {
+              idx = (idx + 1) % steps.length;
+              rem = steps[idx].s;
+            }
+          }
+          tick();
+          breathTimer = setInterval(tick, 1000);
+        };
+
+        let tratakaTimer = null;
+        window.vsStopTrataka = function () {
+          if (tratakaTimer) { clearInterval(tratakaTimer); tratakaTimer = null; }
+          if (el('vsTratakaStatus')) el('vsTratakaStatus').textContent = 'त्राटक रोका गया। आँखें बंद करके 10 सेकंड आराम करें।';
+        };
+
+        window.vsStartTrataka = function (sec) {
+          window.vsStopTrataka();
+          let rem = sec;
+          if (el('vsTratakaStatus')) el('vsTratakaStatus').textContent = 'शांत बैठें और सुनहरे बिंदु को सहजता से देखें...';
+          function showT() {
+            const m = Math.floor(rem / 60), s = rem % 60;
+            if (el('vsTratakaTimer')) el('vsTratakaTimer').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+          }
+          showT();
+          tratakaTimer = setInterval(() => {
+            rem--;
+            showT();
+            if (rem <= 0) {
+              clearInterval(tratakaTimer);
+              tratakaTimer = null;
+              playGentleBell();
+              if (el('vsTratakaStatus')) el('vsTratakaStatus').textContent = '✅ त्राटक पूर्ण! अब आँखें बंद करके 30 सेकंड शांति महसूस करें।';
+            }
+          }, 1000);
+        };
+
+        window.vsMarkDetoxDone = function () {
+          const today = new Date().toISOString().slice(0, 10);
+          const last = safeGetStorage('mj_detox_last_day', '');
+          let streak = parseInt(safeGetStorage('mj_detox_streak', '0'), 10) || 0;
+          if (last !== today) {
+            streak += 1;
+            safeSetStorage('mj_detox_last_day', today);
+            safeSetStorage('mj_detox_streak', String(streak));
+          }
+          if (el('vsDetoxStreakText')) el('vsDetoxStreakText').textContent = '🔥 शानदार! आपकी डिजिटल डिटॉक्स स्ट्रीक: ' + streak + ' दिन';
+          playGentleBell();
+        };
+
+        window.initVedicScienceHub = function () {
+          renderFocusClock();
+          const streak = parseInt(safeGetStorage('mj_detox_streak', '0'), 10) || 0;
+          if (streak > 0 && el('vsDetoxStreakText')) {
+            el('vsDetoxStreakText').textContent = '🔥 आपकी डिजिटल डिटॉक्स स्ट्रीक: ' + streak + ' दिन';
+          }
+          window.vsComputeAll();
+        };
+      })();
 
       window.addEventListener('DOMContentLoaded', init);
     })();
