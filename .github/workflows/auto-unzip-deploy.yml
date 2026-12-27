@@ -1,6 +1,7 @@
 name: Auto Unzip & Deploy MAHAJYOTISH
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
     paths:
@@ -19,7 +20,14 @@ jobs:
           fetch-depth: 0
 
       - name: Unzip Latest MAHAJYOTISH Package
+        shell: bash
         run: |
+          shopt -s nullglob
+          ZIPS=(MAHAJYOTISH*.zip)
+          if [ ${#ZIPS[@]} -eq 0 ]; then
+            echo "No MAHAJYOTISH*.zip found."
+            exit 0
+          fi
           ZIP_FILE=$(ls -t MAHAJYOTISH*.zip | head -n 1)
           echo "Extracting: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d .
@@ -37,8 +45,19 @@ jobs:
             echo "No changes to commit."
           fi
 
-      - name: Deploy to Cloudflare Workers (if API Token is set)
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      - name: Check Cloudflare Secret
+        id: cf_check
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CF_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy to Cloudflare Workers
+        if: steps.cf_check.outputs.enabled == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
