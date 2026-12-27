@@ -1,0 +1,45 @@
+name: Auto Unzip & Deploy MAHAJYOTISH
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'MAHAJYOTISH*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unzip Latest MAHAJYOTISH Package
+        run: |
+          ZIP_FILE=$(ls -t MAHAJYOTISH*.zip | head -n 1)
+          echo "Extracting: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d .
+          rm -f MAHAJYOTISH*.zip
+
+      - name: Commit & Push Extracted Files
+        run: |
+          git config user.name "MAHAJYOTISH AutoBot"
+          git config user.email "bot@mahaindustries.in"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update MAHAJYOTISH from uploaded ZIP [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Deploy to Cloudflare Workers (if API Token is set)
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
