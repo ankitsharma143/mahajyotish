@@ -369,6 +369,167 @@ export default {
       }
     }
 
+    
+    // --- v4.6.0 PERMANENT ADMIN MP3 BHAJAN UPLOAD API (Visible to ALL App Users!) ---
+    // Supports Cloudflare R2 (env.BHAJAN_BUCKET) or KV (env.BHAJAN_KV / env.USER_SYNC_KV) with Edge Memory fallback
+    const DEFAULT_ADMIN_PIN = env.ADMIN_UPLOAD_PIN || '7500';
+    globalThis.__mjBhajanMeta = globalThis.__mjBhajanMeta || {};
+    globalThis.__mjBhajanBytes = globalThis.__mjBhajanBytes || {};
+
+    async function readBhajanMetaList(deityId) {
+      const key = 'bhajan_list_' + deityId;
+      if (env.BHAJAN_KV) {
+        const raw = await env.BHAJAN_KV.get(key);
+        return raw ? JSON.parse(raw) : [];
+      }
+      if (env.USER_SYNC_KV) {
+        const raw = await env.USER_SYNC_KV.get(key);
+        return raw ? JSON.parse(raw) : [];
+      }
+      if (env.BHAJAN_BUCKET) {
+        const obj = await env.BHAJAN_BUCKET.get('meta/' + deityId + '.json');
+        return obj ? JSON.parse(await obj.text()) : [];
+      }
+      return globalThis.__mjBhajanMeta[deityId] || [];
+    }
+
+    async function writeBhajanMetaList(deityId, list) {
+      const key = 'bhajan_list_' + deityId;
+      const str = JSON.stringify(list);
+      if (env.BHAJAN_KV) {
+        await env.BHAJAN_KV.put(key, str);
+        return 'Cloudflare KV';
+      }
+      if (env.USER_SYNC_KV) {
+        await env.USER_SYNC_KV.put(key, str);
+        return 'Cloudflare KV';
+      }
+      if (env.BHAJAN_BUCKET) {
+        await env.BHAJAN_BUCKET.put('meta/' + deityId + '.json', str, {
+          httpMetadata: { contentType: 'application/json' }
+        });
+        return 'Cloudflare R2';
+      }
+      globalThis.__mjBhajanMeta[deityId] = list;
+      return 'Edge Memory (KV/R2 जोड़ने पर हमेशा के लिए सेव)';
+    }
+
+    if (path === '/api/bhajan/list' && request.method === 'GET') {
+      try {
+        const deityId = (url.searchParams.get('deity') || 'shiva').toLowerCase().replace(/[^a-z0-9_]/g, '');
+        const list = await readBhajanMetaList(deityId);
+        return jsonRes({ ok: true, deity: deityId, items: list });
+      } catch (e) {
+        return jsonRes({ ok: false, error: String(e.message || e), items: [] }, 500);
+      }
+    }
+
+    if (path === '/api/bhajan/upload' && request.method === 'POST') {
+      try {
+        const form = await request.formData();
+        const pin = String(form.get('pin') || '').trim();
+        if (pin !== DEFAULT_ADMIN_PIN) {
+          return jsonRes({ ok: false, error: 'गलत Admin PIN! सही PIN दर्ज करें।' }, 403);
+        }
+        const deityId = String(form.get('deity') || 'shiva').toLowerCase().replace(/[^a-z0-9_]/g, '');
+        const title = String(form.get('title') || '').trim().slice(0, 120);
+        const file = form.get('file');
+        if (!title || !file || typeof file.arrayBuffer !== 'function') {
+          return jsonRes({ ok: false, error: 'भजन का नाम और MP3 फ़ाइल दोनों ज़रूरी हैं।' }, 400);
+        }
+        const buf = await file.arrayBuffer();
+        if (buf.byteLength > 20 * 1024 * 1024) {
+          return jsonRes({ ok: false, error: 'MP3 फ़ाइल 20 MB से छोटी रखें।' }, 413);
+        }
+        const id = deityId + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        let storageType = 'Edge Memory';
+        if (env.BHAJAN_BUCKET) {
+          await env.BHAJAN_BUCKET.put('audio/' + id + '.mp3', buf, {
+            httpMetadata: { contentType: 'audio/mpeg' }
+          });
+          storageType = 'Cloudflare R2 (Permanent)';
+        } else if (env.BHAJAN_KV) {
+          await env.BHAJAN_KV.put('audio_' + id, buf);
+          storageType = 'Cloudflare KV (Permanent)';
+        } else if (env.USER_SYNC_KV) {
+          await env.USER_SYNC_KV.put('audio_' + id, buf);
+          storageType = 'Cloudflare KV (Permanent)';
+        } else {
+          globalThis.__mjBhajanBytes[id] = new Uint8Array(buf);
+        }
+        const list = await readBhajanMetaList(deityId);
+        const entry = {
+          id,
+          deity: deityId,
+          title,
+          size: buf.byteLength,
+          url: '/api/bhajan/file/' + id,
+          uploadedAt: new Date().toISOString()
+        };
+        list.unshift(entry);
+        await writeBhajanMetaList(deityId, list);
+        return jsonRes({ ok: true, item: entry, storage: storageType });
+      } catch (e) {
+        return jsonRes({ ok: false, error: String(e.message || e) }, 500);
+      }
+    }
+
+    if (path.startsWith('/api/bhajan/file/') && request.method === 'GET') {
+      try {
+        const id = path.slice('/api/bhajan/file/'.length).replace(/[^a-zA-Z0-9_]/g, '');
+        if (!id) return new Response('Not found', { status: 404, headers: corsHeaders });
+        if (env.BHAJAN_BUCKET) {
+          const obj = await env.BHAJAN_BUCKET.get('audio/' + id + '.mp3');
+          if (obj) {
+            return new Response(obj.body, {
+              status: 200,
+              headers: { ...corsHeaders, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000' }
+            });
+          }
+        }
+        const kv = env.BHAJAN_KV || env.USER_SYNC_KV;
+        if (kv) {
+          const ab = await kv.get('audio_' + id, { type: 'arrayBuffer' });
+          if (ab) {
+            return new Response(ab, {
+              status: 200,
+              headers: { ...corsHeaders, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000' }
+            });
+          }
+        }
+        const mem = globalThis.__mjBhajanBytes[id];
+        if (mem) {
+          return new Response(mem, {
+            status: 200,
+            headers: { ...corsHeaders, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000' }
+          });
+        }
+        return new Response('MP3 not found', { status: 404, headers: corsHeaders });
+      } catch (e) {
+        return new Response('Error reading MP3', { status: 500, headers: corsHeaders });
+      }
+    }
+
+    if (path === '/api/bhajan/delete' && request.method === 'POST') {
+      try {
+        const body = await request.json();
+        if (String(body.pin || '').trim() !== DEFAULT_ADMIN_PIN) {
+          return jsonRes({ ok: false, error: 'गलत Admin PIN' }, 403);
+        }
+        const deityId = String(body.deity || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
+        const id = String(body.id || '').replace(/[^a-zA-Z0-9_]/g, '');
+        const list = (await readBhajanMetaList(deityId)).filter((x) => x.id !== id);
+        await writeBhajanMetaList(deityId, list);
+        if (env.BHAJAN_BUCKET) await env.BHAJAN_BUCKET.delete('audio/' + id + '.mp3');
+        if (env.BHAJAN_KV) await env.BHAJAN_KV.delete('audio_' + id);
+        if (env.USER_SYNC_KV) await env.USER_SYNC_KV.delete('audio_' + id);
+        delete globalThis.__mjBhajanBytes[id];
+        return jsonRes({ ok: true, items: list });
+      } catch (e) {
+        return jsonRes({ ok: false, error: String(e.message || e) }, 500);
+      }
+    }
+
     if (path === '/api/health' && request.method === 'GET') {
       return jsonRes({
         status: 'ok',

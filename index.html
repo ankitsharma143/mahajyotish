@@ -26261,6 +26261,178 @@
 
       setTimeout(dmRenderRealMp3Library, 150);
 
+
+
+      // ============================================================
+      // v4.6.0 PER-DEITY PERMANENT MP3 BHAJAN UPLOADER (ALL USERS!)
+      // - Every deity's 🎶 भजन tab loads uploaded MP3s from /api/bhajan/list?deity=<id>
+      // - Admin can upload MP3 right inside the app (PIN protected: default 7500)
+      // - Every user immediately sees, plays & downloads the uploaded MP3 permanently!
+      // ============================================================
+      let v46ActiveDeityId = 'shiva';
+
+      window.dmToggleAdminUploadBox = function () {
+        const box = document.getElementById('dmAdminMp3UploadForm');
+        if (box) box.classList.toggle('hidden');
+      };
+
+      window.dmPlayUploadedCloudMp3 = function (url, title) {
+        if (typeof mjStopExactSync === 'function') mjStopExactSync();
+        if (typeof mjStopSoftTanpura === 'function') mjStopSoftTanpura();
+        const bar = document.getElementById('dmRealMp3NowPlaying');
+        const au = document.getElementById('dmRealMp3AudioEl');
+        const ttl = document.getElementById('dmRealMp3Title');
+        const pill = document.getElementById('dmAudioStatusPill');
+        if (bar) bar.classList.remove('hidden');
+        if (ttl) ttl.textContent = '🎵 चल रहा है: ' + title;
+        if (pill) pill.textContent = '🎵 ' + title;
+        if (au) {
+          au.src = url;
+          au.volume = 1.0;
+          try { au.load(); } catch (e) {}
+          const pr = au.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+          if (au.scrollIntoView) { try { au.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
+        }
+        // Also play inside the shrine's inline player if present
+        const inlineAu = document.getElementById('dmShrineUploadedAudio');
+        if (inlineAu) {
+          inlineAu.classList.remove('hidden');
+          inlineAu.src = url;
+          inlineAu.volume = 1.0;
+          try { inlineAu.load(); } catch (e) {}
+          const pr2 = inlineAu.play();
+          if (pr2 && typeof pr2.catch === 'function') pr2.catch(() => {});
+        }
+      };
+
+      window.dmLoadCloudBhajansForDeity = async function (deityId) {
+        const listEl = document.getElementById('dmCloudUploadedBhajanList');
+        if (!listEl) return;
+        const dId = deityId || v46ActiveDeityId || 'shiva';
+        listEl.innerHTML = '<div class="text-[11px] text-amber-200/80 py-1">⏳ अपलोड किए गए भजन लोड हो रहे हैं...</div>';
+        try {
+          const res = await fetch('/api/bhajan/list?deity=' + encodeURIComponent(dId), { cache: 'no-store' });
+          const data = await res.json();
+          const items = (data && Array.isArray(data.items)) ? data.items : [];
+          if (!items.length) {
+            listEl.innerHTML = '<div class="rounded-xl p-2.5 bg-black/40 border border-amber-400/25 text-[11px] text-amber-200/75">अभी इस देवता के लिए कोई कस्टम MP3 अपलोड नहीं हुआ है। ऊपर <b>📤 MP3 अपलोड करें</b> दबाकर स्थायी भजन जोड़ें।</div>';
+            return;
+          }
+          listEl.innerHTML = items.map((item, idx) => {
+            const safeT = String(item.title || 'भजन').replace(/'/g, "\\'");
+            const safeU = String(item.url || '').replace(/'/g, "\\'");
+            const mb = item.size ? ((item.size / (1024 * 1024)).toFixed(1) + ' MB') : 'MP3';
+            return '<div class="rounded-xl p-2.5 bg-emerald-950/45 border border-emerald-400/45 flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="text-xs font-extrabold text-amber-100 truncate">🎵 ' + (idx + 1) + '. ' + item.title + '</div>' +
+                '<div class="text-[10px] text-emerald-300/90">स्थायी MP3 • ' + mb + ' • सभी यूज़र्स के लिए</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<button type="button" onclick="window.dmPlayUploadedCloudMp3(\'' + safeU + '\',\'' + safeT + '\')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[11px]">▶ सुनें</button>' +
+                '<a href="' + item.url + '" download="' + safeT.replace(/\s+/g, '_') + '.mp3" class="px-2 py-1 rounded-lg bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-bold text-[11px]">⬇️</a>' +
+                '<button type="button" onclick="window.dmDeleteCloudBhajan(\'' + dId + '\',\'' + item.id + '\')" class="px-1.5 py-1 rounded-lg bg-rose-500/25 text-rose-200 font-bold text-[10px]" title="एडमिन डिलीट">🗑️</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        } catch (e) {
+          listEl.innerHTML = '<div class="text-[11px] text-amber-200/70">ऑफलाइन मोड: इंटरनेट आने पर स्थायी अपलोड किए गए MP3 भजन यहाँ दिखेंगे।</div>';
+        }
+      };
+
+      window.dmUploadPermanentBhajan = async function () {
+        const titleEl = document.getElementById('dmUploadBhajanTitle');
+        const fileEl = document.getElementById('dmUploadBhajanFile');
+        const pinEl = document.getElementById('dmUploadAdminPin');
+        const statusEl = document.getElementById('dmUploadBhajanStatus');
+        const title = (titleEl && titleEl.value.trim()) || '';
+        const pin = (pinEl && pinEl.value.trim()) || '';
+        const file = fileEl && fileEl.files && fileEl.files[0];
+
+        if (!title) { if (statusEl) statusEl.textContent = '⚠️ कृपया भजन का नाम लिखें।'; return; }
+        if (!file) { if (statusEl) statusEl.textContent = '⚠️ कृपया कोई MP3 फ़ाइल चुनें।'; return; }
+        if (!pin) { if (statusEl) statusEl.textContent = '⚠️ Admin PIN दर्ज करें।'; return; }
+
+        if (statusEl) statusEl.textContent = '⏳ MP3 अपलोड हो रहा है... कृपया प्रतीक्षा करें।';
+        try {
+          const fd = new FormData();
+          fd.append('deity', v46ActiveDeityId || 'shiva');
+          fd.append('title', title);
+          fd.append('pin', pin);
+          fd.append('file', file);
+          const res = await fetch('/api/bhajan/upload', { method: 'POST', body: fd });
+          const data = await res.json();
+          if (!data || !data.ok) {
+            if (statusEl) statusEl.textContent = '❌ ' + ((data && data.error) || 'अपलोड विफल रहा।');
+            return;
+          }
+          if (statusEl) statusEl.textContent = '✅ सफलतापूर्वक अपलोड! (' + (data.storage || 'Saved') + ') — अब सभी यूज़र्स को दिखेगा।';
+          if (titleEl) titleEl.value = '';
+          if (fileEl) fileEl.value = '';
+          if (typeof showToast === 'function') showToast('✅ "' + title + '" स्थायी रूप से सभी यूज़र्स के लिए जुड़ गया!');
+          window.dmLoadCloudBhajansForDeity(v46ActiveDeityId);
+        } catch (e) {
+          if (statusEl) statusEl.textContent = '❌ नेटवर्क त्रुटि: अपलोड नहीं हो सका।';
+        }
+      };
+
+      window.dmDeleteCloudBhajan = async function (deityId, id) {
+        const pin = (typeof prompt === 'function') ? prompt('भजन हटाने के लिए Admin PIN दर्ज करें:') : '';
+        if (!pin) return;
+        try {
+          const res = await fetch('/api/bhajan/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ deity: deityId, id, pin })
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            if (typeof showToast === 'function') showToast('🗑️ भजन हटा दिया गया।');
+            window.dmLoadCloudBhajansForDeity(deityId);
+          } else {
+            if (typeof showToast === 'function') showToast('❌ ' + ((data && data.error) || 'PIN गलत है।'));
+          }
+        } catch (e) {}
+      };
+
+      // Track active deity whenever any deity shrine opens
+      const origOpenV46 = window.dmOpenDeity;
+      window.dmOpenDeity = function (id) {
+        v46ActiveDeityId = id || 'shiva';
+        if (typeof origOpenV46 === 'function') origOpenV46(id);
+      };
+
+      // Inject Permanent Upload UI + Live List right at the top of EVERY deity's "🎶 भजन" tab
+      const origSubV46 = window.dmSwitchShrineSub;
+      window.dmSwitchShrineSub = function (sub) {
+        if (typeof origSubV46 === 'function') origSubV46(sub);
+        if (sub === 'bhajans') {
+          const box = document.getElementById('dmShrineContentBox');
+          if (!box) return;
+          if (document.getElementById('dmCloudBhajanSection')) return;
+          const dName = (document.getElementById('dmShrineName') && document.getElementById('dmShrineName').textContent) || 'इस देवता';
+          const uploadPanel =
+            '<div id="dmCloudBhajanSection" class="rounded-2xl p-3 bg-gradient-to-b from-emerald-950/55 to-black/65 border-2 border-emerald-400/50 space-y-2.5 mb-3">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="text-xs sm:text-sm font-extrabold text-emerald-200">☁️ ' + dName + ' — स्थायी MP3 भजन (सभी यूज़र्स के लिए)</div>' +
+                '<button type="button" onclick="window.dmToggleAdminUploadBox && window.dmToggleAdminUploadBox()" class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-extrabold text-[11px]">📤 MP3 अपलोड करें</button>' +
+              '</div>' +
+              '<div id="dmAdminMp3UploadForm" class="hidden rounded-xl p-3 bg-black/60 border border-amber-400/45 space-y-2 text-xs">' +
+                '<div class="font-bold text-amber-200">🔐 एडमिन अपलोड — एक बार MP3 अपलोड करें, सभी यूज़र्स को स्थायी दिखेगा:</div>' +
+                '<input id="dmUploadBhajanTitle" type="text" placeholder="भजन का नाम लिखें (जैसे: शिव तांडव स्तोत्र)" class="w-full rounded-xl bg-slate-900 border border-amber-400/45 px-3 py-2 text-white" />' +
+                '<input id="dmUploadBhajanFile" type="file" accept=".mp3,audio/mpeg,audio/*" class="w-full text-[11px] text-amber-100 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-extrabold" />' +
+                '<input id="dmUploadAdminPin" type="password" inputmode="numeric" placeholder="Admin PIN दर्ज करें (डिफ़ॉल्ट: 7500)" class="w-full rounded-xl bg-slate-900 border border-amber-400/45 px-3 py-2 text-white" />' +
+                '<button type="button" onclick="window.dmUploadPermanentBhajan && window.dmUploadPermanentBhajan()" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold">🚀 अपलोड कर सभी यूज़र्स के लिए स्थायी जोड़ें</button>' +
+                '<div id="dmUploadBhajanStatus" class="text-[11px] text-amber-200 font-bold"></div>' +
+              '</div>' +
+              '<audio id="dmShrineUploadedAudio" controls playsinline class="hidden w-full h-9 rounded-lg"></audio>' +
+              '<div id="dmCloudUploadedBhajanList" class="space-y-2"></div>' +
+            '</div>';
+          box.innerHTML = uploadPanel + box.innerHTML;
+          setTimeout(() => window.dmLoadCloudBhajansForDeity(v46ActiveDeityId), 60);
+        }
+      };
+
 </script>
 
   <!-- Floating Global AI Hindi Voice Reader (Works on Kundli, Palm, Vastu, Home Design & All Reports) -->
