@@ -4420,10 +4420,33 @@
       <!-- Hidden status holder for weekday theme -->
       <div id="dmWeekdayThemeStrip" class="hidden"><span id="dmTodayIshtaText"></span></div>
 
+      
+      <!-- DEDICATED REAL OFFLINE MP3 BHAJAN LIBRARY (v4.5.0 — 5 Full-Length Studio Tracks + Direct MP3 Download) -->
+      <div id="dmRealMp3LibraryBox" class="rounded-3xl p-4 border-2 border-amber-400/65 bg-gradient-to-br from-[#2a0c0c]/90 via-[#1a0b26]/90 to-black space-y-3 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm sm:text-base font-extrabold text-amber-200">🎵 रियल ऑफलाइन MP3 भजन संग्रह (5 फुल ट्रैक)</div>
+            <div class="text-[11px] text-amber-100/80">100% इन-ऐप ऑफलाइन प्ले • ऑटो-नेक्स्ट • डायरेक्ट MP3 डाउनलोड</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="window.dmPlayAllRealMp3 && window.dmPlayAllRealMp3()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[11px] active:scale-95">▶ सभी चलाएँ</button>
+            <button type="button" onclick="window.dmStopRealMp3 && window.dmStopRealMp3()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/30 border border-rose-400/60 text-rose-100 font-bold text-[11px]">⏹</button>
+          </div>
+        </div>
+        <div id="dmRealMp3List" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="dmRealMp3NowPlaying" class="hidden rounded-2xl p-3 bg-black/65 border border-amber-400/50 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span id="dmRealMp3Title" class="font-extrabold text-amber-200 truncate">🎵 भजन तैयार</span>
+            <span id="dmRealMp3Badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 font-bold shrink-0">ऑफलाइन MP3</span>
+          </div>
+          <audio id="dmRealMp3AudioEl" controls playsinline preload="metadata" class="w-full h-9 rounded-lg"></audio>
+        </div>
+      </div>
+
       <!-- Global Real Singer Studio Bhajan Player Bar (Plays when active) -->
       <div id="dmRealAudioBar" class="hidden rounded-2xl p-3 border border-amber-400/55 bg-black/65 space-y-2">
         <div class="flex items-center justify-between gap-2 text-xs">
-          <span id="dmRealAudioTitle" class="font-extrabold text-amber-200 truncate">🎵 रियल स्टूडियो भजन (100% ऑफलाइन)</span><button type="button" onclick="window.dmSwitchStudioTrack && window.dmSwitchStudioTrack()" class="px-2 py-0.5 rounded-lg bg-amber-400/25 border border-amber-300/50 text-amber-100 text-[10px] font-bold shrink-0">🔄 ट्रैक बदलें</button>
+          <span id="dmRealAudioTitle" class="font-extrabold text-amber-200 truncate">🔊 सटीक चालीसा / आरती / पाठ प्लेयर (लाइन-बाय-लाइन हाईलाइट)</span><button type="button" onclick="window.dmToggleMusicOnly && window.dmToggleMusicOnly()" class="px-2 py-0.5 rounded-lg bg-amber-400/25 border border-amber-300/50 text-amber-100 text-[10px] font-bold shrink-0">🎵 तानपूरा धुन</button>
           <button type="button" onclick="window.dmStopAllAudio && window.dmStopAllAudio()" class="px-2 py-0.5 rounded-lg bg-rose-500/30 text-rose-200 text-[11px] font-bold">✕ बंद</button>
         </div>
         <audio id="dmStudioBhajanPlayer" controls playsinline preload="auto" class="w-full h-9 rounded-lg"></audio>
@@ -23170,8 +23193,8 @@
           if (sp) {
             try {
               const targetBg = (typeof curDeity === 'object' && curDeity && curDeity.id === 'shiva')
-                ? './assets/audio/bhajan_mahadev.mp3'
-                : './assets/audio/bhajan_universal.mp3';
+                ? ''
+                : '';
               if (sp.getAttribute('data-track') !== targetBg) {
                 sp.setAttribute('data-track', targetBg);
                 sp.src = targetBg;
@@ -24464,7 +24487,7 @@
       (function setupRealMandirAudioV35() {
         const REAL_GHANTI_SRC = "./assets/audio/ghanti.mp3";
         const REAL_SHANKH_SRC = "./assets/audio/shankh.mp3";
-        const REAL_BHAJAN_SRC = "./assets/audio/bhajan_universal.mp3";
+        const REAL_BHAJAN_SRC = "";
 
         // Verified full-length real-singer YouTube tracks (Hariharan, Anuradha Paudwal, Premprakash Dubey, T-Series)
         const FULL_SINGER_MAP = {
@@ -24546,7 +24569,7 @@
           try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
           if (!player) return;
           const isMahadev = (currentDeityIdForSinger === 'shiva');
-          const targetTrack = isMahadev ? './assets/audio/bhajan_mahadev.mp3' : REAL_BHAJAN_SRC;
+          const targetTrack = isMahadev ? '' : REAL_BHAJAN_SRC;
           const trackLabel = isMahadev ? '🎵 चल रहा है: हिमालय के वासी (महादेव स्टूडियो भजन)' : '🎵 चल रहा है: श्री चरणम् शरणम् (रियल स्टूडियो भजन)';
           if (player.getAttribute('data-track') !== targetTrack) {
             player.setAttribute('data-track', targetTrack);
@@ -24861,7 +24884,7 @@
         // Real MP3 Download + Save to In-App Offline Library
         window.dmDownloadBhajanMp3 = function (deityId, songTitle) {
           const isShiva = (deityId === 'shiva' || deityId === 'shiv');
-          const mp3Src = isShiva ? './assets/audio/bhajan_mahadev.mp3' : './assets/audio/bhajan_universal.mp3';
+          const mp3Src = isShiva ? '' : '';
           const safeName = String(songTitle || 'MAHAJYOTISH_Bhajan').replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').slice(0, 42) + '.mp3';
 
           // 1. Save into localStorage Offline Saved Bhajan Library so it plays inside app anytime!
@@ -24899,7 +24922,7 @@
 
         window.dmPlaySavedOrDeityBhajan = function (deityId, songTitle) {
           const isShiva = (deityId === 'shiva' || deityId === 'shiv');
-          const mp3Src = isShiva ? './assets/audio/bhajan_mahadev.mp3' : './assets/audio/bhajan_universal.mp3';
+          const mp3Src = isShiva ? '' : '';
           const bar = el('dmRealAudioBar');
           const player = el('dmStudioBhajanPlayer');
           const vp = el('dmVoiceTtsPlayer');
@@ -25140,8 +25163,8 @@
       (function setupV40Pro() {
         let studioTrackIdx = 0;
         const STUDIO_TRACKS = [
-          { src: './assets/audio/bhajan_mahadev.mp3', title: '🔱 हिमालय के वासी — ॐ नमः शिवाय (रियल स्टूडियो भजन)' },
-          { src: './assets/audio/bhajan_universal.mp3', title: '🎵 श्री चरणम् शरणम् — संपूर्ण देव भजन (रियल स्टूडियो)' }
+          { src: '', title: '🔱 हिमालय के वासी — ॐ नमः शिवाय (रियल स्टूडियो भजन)' },
+          { src: '', title: '🎵 श्री चरणम् शरणम् — संपूर्ण देव भजन (रियल स्टूडियो)' }
         ];
         window.dmSwitchStudioTrack = function () {
           studioTrackIdx = (studioTrackIdx + 1) % STUDIO_TRACKS.length;
@@ -25521,9 +25544,9 @@
       // - Jyotish Pro Hub (Gochar, Family Multi-Profile, 30-Day Muhurat, Transit, FAQ)
       // ============================================================
       const STUDIO_TRACKS_V43 = [
-        { src: './assets/audio/bhajan_hanuman.mp3', label: '🎵 संकट हरण मंगल करण (हनुमान स्टूडियो भजन)' },
-        { src: './assets/audio/bhajan_mahadev.mp3', label: '🎵 हिमालय के वासी (महादेव स्टूडियो भजन)' },
-        { src: './assets/audio/bhajan_universal.mp3', label: '🎵 श्री चरणम् शरणम् (सार्वभौमिक स्टूडियो भजन)' }
+        { src: '', label: '🎵 संकट हरण मंगल करण (हनुमान स्टूडियो भजन)' },
+        { src: '', label: '🎵 हिमालय के वासी (महादेव स्टूडियो भजन)' },
+        { src: '', label: '🎵 श्री चरणम् शरणम् (सार्वभौमिक स्टूडियो भजन)' }
       ];
       let studioIdxV43 = 0;
       let dmAutoNextOn = true;
@@ -25555,8 +25578,8 @@
           const sp = document.getElementById('dmStudioBhajanPlayer');
           const bar = document.getElementById('dmRealAudioBar');
           if (sp) {
-            sp.setAttribute('data-track', './assets/audio/bhajan_hanuman.mp3');
-            sp.src = './assets/audio/bhajan_hanuman.mp3';
+            sp.setAttribute('data-track', '');
+            sp.src = '';
             try { sp.load(); } catch (e) {}
             sp.volume = 1.0;
             sp.loop = !dmAutoNextOn;
@@ -25865,6 +25888,378 @@
         const hc = document.getElementById('dmHavanCount');
         if (hc) hc.textContent = String(dmHavanCnt);
       }, 300);
+
+
+
+      // ============================================================
+      // v4.4.0 TRUE EXACT-SYNC WRITTEN CHALISA / AARTI / BHAJAN ENGINE
+      // - NO extra/unrelated bhajan songs!
+      // - Plays EXACTLY the written text on screen line-by-line
+      // - Highlights the exact spoken line in gold & auto-scrolls UP smoothly
+      // - Works for ALL 8 Chalisas, ALL 8 Aartis, 15 Aarti Sangrah, Bhajans, Stutis
+      // - Tap ANY line to jump playback straight to that line!
+      // ============================================================
+      let mjSyncToken = 0;
+      let mjSyncActiveLines = [];
+      let mjSyncContainerEl = null;
+
+      // Clean split preserving exact devotional lines (never cuts mid-meaning)
+      function mjSplitWrittenLines(text) {
+        return String(text || '')
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      // Render clickable lyric lines into a container so user can see & tap any line
+      function mjRenderSyncedLinesHtml(rawText, containerKey) {
+        const lines = mjSplitWrittenLines(rawText);
+        const safeKey = String(containerKey || 'shrine').replace(/'/g, '');
+        return '<div class="mj-sync-lines-wrap space-y-1.5" data-synckey="' + safeKey + '">' +
+          lines.map((ln, idx) =>
+            '<span class="dm-lyric-line cursor-pointer hover:bg-amber-400/15" data-li="' + idx + '" onclick="window.dmJumpToSyncedLine && window.dmJumpToSyncedLine(\'' + safeKey + '\',' + idx + ')">' +
+              ln.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+            '</span>'
+          ).join('') +
+        '</div>';
+      }
+
+      function mjHighlightLine(container, idx) {
+        if (!container) return;
+        const nodes = container.querySelectorAll('.dm-lyric-line');
+        nodes.forEach((n, i) => {
+          if (i === idx) {
+            n.classList.add('dm-lyric-active');
+            // Smoothly scroll the active line UP into clear view
+            if (typeof n.scrollIntoView === 'function') {
+              try { n.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            }
+          } else {
+            n.classList.remove('dm-lyric-active');
+          }
+        });
+      }
+
+      function mjStopExactSync() {
+        mjSyncToken++;
+        const vp = document.getElementById('dmVoiceTtsPlayer');
+        if (vp) {
+          try { vp.pause(); vp.onended = null; vp.onerror = null; } catch (e) {}
+        }
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        if (mjSyncContainerEl) {
+          try {
+            mjSyncContainerEl.querySelectorAll('.dm-lyric-active').forEach((n) => n.classList.remove('dm-lyric-active'));
+          } catch (e) {}
+        }
+      }
+
+      // Soft pure Tanpura / Temple drone (no lyrics, no unrelated songs)
+      let mjDroneCtx = null, mjDroneNodes = [];
+      function mjStartSoftTanpura() {
+        if (mjDroneNodes.length) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!mjDroneCtx) mjDroneCtx = new AC();
+          if (mjDroneCtx.state === 'suspended' && mjDroneCtx.resume) mjDroneCtx.resume().catch(() => {});
+          const g = mjDroneCtx.createGain();
+          g.gain.value = 0.045;
+          g.connect(mjDroneCtx.destination);
+          [136.1, 204.15, 272.2].forEach((f) => {
+            const o = mjDroneCtx.createOscillator();
+            o.type = 'sine';
+            o.frequency.value = f;
+            o.connect(g);
+            o.start();
+            mjDroneNodes.push(o);
+          });
+          mjDroneNodes.push(g);
+        } catch (e) {}
+      }
+      function mjStopSoftTanpura() {
+        mjDroneNodes.forEach((n) => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+        mjDroneNodes = [];
+      }
+
+      // Core exact line-by-line synced player
+      window.dmPlayExactSyncedText = function (rawText, statusLabel, containerEl, startIdx, onDone) {
+        mjStopExactSync();
+        if (typeof mjHighlightTimer !== 'undefined' && mjHighlightTimer) {
+          try { clearInterval(mjHighlightTimer); } catch (e) {}
+        }
+        // Pause any old audio element so nothing clashes
+        const oldSp = document.getElementById('dmStudioBhajanPlayer');
+        if (oldSp) { try { oldSp.pause(); } catch (e) {} }
+
+        const myTok = mjSyncToken;
+        const lines = mjSplitWrittenLines(rawText);
+        if (!lines.length) return;
+        mjSyncActiveLines = lines;
+        mjSyncContainerEl = containerEl || document.getElementById('dmShrineContentBox');
+
+        // Ensure lines are wrapped with .dm-lyric-line spans for exact highlighting
+        if (mjSyncContainerEl) {
+          const existing = mjSyncContainerEl.querySelectorAll('.dm-lyric-line');
+          if (!existing || existing.length !== lines.length) {
+            const targetWrap = mjSyncContainerEl.querySelector('.whitespace-pre-line') || mjSyncContainerEl.querySelector('.mj-sync-lines-wrap');
+            if (targetWrap) {
+              targetWrap.innerHTML = lines.map((ln, idx) =>
+                '<span class="dm-lyric-line cursor-pointer hover:bg-amber-400/15" data-li="' + idx + '" onclick="window.dmJumpToSyncedLine && window.dmJumpToSyncedLine(\'active\',' + idx + ')">' +
+                  ln.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+                '</span>'
+              ).join('');
+            }
+          }
+        }
+
+        mjStartSoftTanpura();
+        const bar = document.getElementById('dmRealAudioBar');
+        if (bar) bar.classList.remove('hidden');
+        if (document.getElementById('dmRealAudioTitle')) document.getElementById('dmRealAudioTitle').textContent = '🔊 चल रहा है: ' + (statusLabel || 'पाठ');
+        if (document.getElementById('dmAudioStatusPill')) document.getElementById('dmAudioStatusPill').textContent = '🔊 ' + (statusLabel || 'पाठ');
+
+        const vp = document.getElementById('dmVoiceTtsPlayer');
+        let idx = Math.max(0, Math.min(lines.length - 1, startIdx || 0));
+        let useWebSpeechFallback = false;
+
+        function speakOneLine() {
+          if (myTok !== mjSyncToken) return;
+          if (idx >= lines.length) {
+            mjStopSoftTanpura();
+            if (document.getElementById('dmAudioStatusPill')) document.getElementById('dmAudioStatusPill').textContent = '✅ पाठ पूर्ण: ' + (statusLabel || '');
+            if (typeof onDone === 'function') onDone();
+            return;
+          }
+          const lineText = lines[idx].replace(/[॥|]+/g, ' ').trim();
+          mjHighlightLine(mjSyncContainerEl, idx);
+          if (!lineText) { idx++; speakOneLine(); return; }
+
+          const advance = () => {
+            if (myTok !== mjSyncToken) return;
+            idx++;
+            setTimeout(speakOneLine, 120);
+          };
+
+          const speakWebFallback = () => {
+            if (myTok !== mjSyncToken) return;
+            if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+              // Graceful reading pace fallback if browser/emulator has zero TTS engine
+              setTimeout(advance, Math.max(2200, Math.min(5500, lineText.length * 65)));
+              return;
+            }
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(lineText);
+              u.lang = 'hi-IN';
+              u.rate = 0.86;
+              u.pitch = 1.0;
+              u.onend = advance;
+              u.onerror = () => setTimeout(advance, 2500);
+              window.speechSynthesis.speak(u);
+            } catch (e) {
+              setTimeout(advance, 2500);
+            }
+          };
+
+          if (!vp || useWebSpeechFallback) {
+            speakWebFallback();
+            return;
+          }
+
+          const url = '/api/hindi-tts?text=' + encodeURIComponent(lineText.slice(0, 190));
+          vp.onended = advance;
+          vp.onerror = () => {
+            useWebSpeechFallback = true;
+            speakWebFallback();
+          };
+          try {
+            vp.src = url;
+            vp.volume = 1.0;
+            vp.load();
+            const pr = vp.play();
+            if (pr && typeof pr.catch === 'function') {
+              pr.catch(() => {
+                useWebSpeechFallback = true;
+                speakWebFallback();
+              });
+            }
+          } catch (e) {
+            useWebSpeechFallback = true;
+            speakWebFallback();
+          }
+        }
+        speakOneLine();
+      };
+
+      window.dmJumpToSyncedLine = function (key, lineIdx) {
+        if (!mjSyncActiveLines || !mjSyncActiveLines.length) return;
+        const lbl = (document.getElementById('dmAudioStatusPill') && document.getElementById('dmAudioStatusPill').textContent) || 'पाठ';
+        window.dmPlayExactSyncedText(mjSyncActiveLines.join('\n'), lbl.replace(/^🔊\s*/, ''), mjSyncContainerEl, lineIdx);
+      };
+
+      // Override shrine audio so Chalisa, Aarti, Bhajans ALWAYS read the exact written lines with synchronized highlight + scroll!
+      window.dmPlayShrineMusicalAudio = function (kind) {
+        const box = document.getElementById('dmShrineContentBox');
+        const dName = (document.getElementById('dmShrineName') && document.getElementById('dmShrineName').textContent) || 'देवता';
+        // Switch sub-tab first if needed so the EXACT written lines are visible on screen!
+        if (typeof window.dmSwitchShrineSub === 'function' && (kind === 'chalisa' || kind === 'aarti' || kind === 'bhajans')) {
+          window.dmSwitchShrineSub(kind);
+        }
+        if (kind === 'aarti' && document.getElementById('dmAartiThaliOverlay')) {
+          document.getElementById('dmAartiThaliOverlay').classList.remove('hidden');
+        }
+        setTimeout(() => {
+          if (!box) return;
+          const wrap = box.querySelector('.mj-sync-lines-wrap') || box.querySelector('.whitespace-pre-line');
+          const exactText = (wrap && (wrap.innerText || wrap.textContent)) || '';
+          const suffix = kind === 'chalisa' ? ' चालीसा' : (kind === 'aarti' ? ' आरती' : ' भजन');
+          window.dmPlayExactSyncedText(exactText, dName + suffix, box, 0);
+        }, 80);
+      };
+
+      // Override Aarti Sangrah play button to sync exact written lines inside #dmAartiPdfArea
+      const origPlayAartiV44 = window.dmPlaySelectedAartiAudio;
+      window.dmPlaySelectedAartiAudio = function () {
+        const box = document.getElementById('dmAartiPdfArea') || document.getElementById('dmPanel_aartis');
+        if (box) {
+          const textEl = box.querySelector('.whitespace-pre-line') || box;
+          const raw = (textEl && (textEl.innerText || textEl.textContent)) || '';
+          if (raw.trim()) {
+            if (typeof window.dmPlayBell === 'function') window.dmPlayBell();
+            window.dmPlayExactSyncedText(raw, 'संपूर्ण आरती', box, 0);
+            return;
+          }
+        }
+        if (typeof origPlayAartiV44 === 'function') origPlayAartiV44();
+      };
+
+      // Remove old unrelated bhajan trigger — route dmPlayRealStudioBhajan / dmPlaySavedOrDeityBhajan to exact written text!
+      window.dmPlayRealStudioBhajan = function () {
+        if (typeof window.dmPlayShrineMusicalAudio === 'function') {
+          window.dmPlayShrineMusicalAudio('chalisa');
+        }
+      };
+      window.dmPlaySavedOrDeityBhajan = function (deityId, songTitle) {
+        if (typeof window.dmOpenDeity === 'function' && deityId) {
+          const mappedId = deityId === 'shiv' ? 'shiva' : (deityId === 'shyam' ? 'krishna' : deityId);
+          try { window.dmOpenDeity(mappedId); } catch (e) {}
+        }
+        if (typeof window.dmPlayShrineMusicalAudio === 'function') {
+          window.dmPlayShrineMusicalAudio('bhajans');
+        }
+      };
+
+      // Disable fake interval highlighter from v4.3.0 so ONLY exact-sync highlighter runs
+      window.dmStartLyricHighlight = function () {};
+
+      // Clean full stop stops voice, webSpeech, and tanpura drone together
+      const origStopV44 = window.dmStopAllAudio;
+      window.dmStopAllAudio = function () {
+        mjStopExactSync();
+        mjStopSoftTanpura();
+        if (typeof origStopV44 === 'function') origStopV44();
+      };
+
+      // Wrap shrine sub-tabs so clicking Chalisa / Aarti / Bhajans always renders clickable sync-ready lines
+      const origSubV44 = window.dmSwitchShrineSub;
+      window.dmSwitchShrineSub = function (sub) {
+        if (typeof origSubV44 === 'function') origSubV44(sub);
+        if (sub === 'chalisa' || sub === 'aarti' || sub === 'bhajans') {
+          const box = document.getElementById('dmShrineContentBox');
+          if (!box) return;
+          const rawDiv = box.querySelector('.whitespace-pre-line');
+          if (rawDiv && rawDiv.textContent && !rawDiv.querySelector('.dm-lyric-line')) {
+            const lines = mjSplitWrittenLines(rawDiv.textContent);
+            rawDiv.innerHTML = lines.map((ln, idx) =>
+              '<span class="dm-lyric-line cursor-pointer hover:bg-amber-400/15" data-li="' + idx + '" onclick="window.dmJumpToSyncedLine && window.dmJumpToSyncedLine(\'shrine\',' + idx + ')">' +
+                ln.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+              '</span>'
+            ).join('');
+            mjSyncActiveLines = lines;
+            mjSyncContainerEl = box;
+          }
+        }
+      };
+
+
+
+      // ============================================================
+      // v4.5.0 REAL OFFLINE MP3 BHAJAN LIBRARY (5 Full-Length Studio Tracks)
+      // (Exact-sync written Chalisa/Aarti/Stuti player stays 100% intact!)
+      // ============================================================
+      const REAL_MP3_BHAJANS = [
+        { id: 'ram', title: 'श्री राम भजन — चरण कमल', sub: '2+ मिनट • फुल स्टूडियो MP3 (ऑफलाइन)', img: './assets/img/art_10.jpg', src: './assets/audio/bhajan_ram.mp3', file: 'Shri_Ram_Bhajan_Charan_Kamal.mp3' },
+        { id: 'hanuman', title: 'हनुमान भजन — संकट हरण मंगल करण', sub: '2+ मिनट • फुल स्टूडियो MP3 (ऑफलाइन)', img: './assets/img/art_11.jpg', src: './assets/audio/bhajan_hanuman.mp3', file: 'Hanuman_Bhajan_Sankat_Haran.mp3' },
+        { id: 'mahadev', title: 'महादेव भजन — हिमालय के वासी', sub: '90+ सेकंड • फुल स्टूडियो MP3 (ऑफलाइन)', img: './assets/img/art_12.jpg', src: './assets/audio/bhajan_mahadev.mp3', file: 'Mahadev_Bhajan_Himalaya_Ke_Vasi.mp3' },
+        { id: 'universal', title: 'भक्ति भजन — श्री चरणम् शरणम्', sub: '2 मिनट • फुल स्टूडियो MP3 (ऑफलाइन)', img: './assets/img/art_13.jpg', src: './assets/audio/bhajan_universal.mp3', file: 'Bhakti_Bhajan_Charanam_Sharanam.mp3' },
+        { id: 'temple', title: 'पावन मंदिर नाद — शंख, घंटी व तानपूरा', sub: '2 मिनट • रियल मंदिर ध्वनि MP3', img: './assets/img/art_09.jpg', src: './assets/audio/temple_sanctum.mp3', file: 'Temple_Shankh_Ghanti_Ambience.mp3' }
+      ];
+      let dmMp3QueueIdx = 0;
+
+      function dmRenderRealMp3Library() {
+        const list = document.getElementById('dmRealMp3List');
+        if (!list) return;
+        list.innerHTML = REAL_MP3_BHAJANS.map((t, i) =>
+          '<div class="rounded-2xl p-2.5 bg-black/55 border border-amber-400/40 flex items-center justify-between gap-2.5">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<img src="' + t.img + '" alt="' + t.title + '" class="w-11 h-11 rounded-xl object-cover border border-amber-300/70 shrink-0" />' +
+              '<div class="min-w-0">' +
+                '<div class="text-xs font-extrabold text-amber-100 truncate">' + (i + 1) + '. ' + t.title + '</div>' +
+                '<div class="text-[10px] text-amber-300/80 truncate">' + t.sub + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              '<button type="button" onclick="window.dmPlayRealMp3Track(' + i + ')" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[11px] active:scale-95">▶</button>' +
+              '<a href="' + t.src + '" download="' + t.file + '" class="px-2 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-extrabold text-[11px] active:scale-95">⬇️</a>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      }
+
+      window.dmPlayRealMp3Track = function (idx) {
+        dmMp3QueueIdx = ((idx % REAL_MP3_BHAJANS.length) + REAL_MP3_BHAJANS.length) % REAL_MP3_BHAJANS.length;
+        const tr = REAL_MP3_BHAJANS[dmMp3QueueIdx];
+        // Stop exact-sync voice reader so nothing overlaps
+        if (typeof mjStopExactSync === 'function') mjStopExactSync();
+        if (typeof mjStopSoftTanpura === 'function') mjStopSoftTanpura();
+        const box = document.getElementById('dmRealMp3NowPlaying');
+        const au = document.getElementById('dmRealMp3AudioEl');
+        const ttl = document.getElementById('dmRealMp3Title');
+        if (box) box.classList.remove('hidden');
+        if (ttl) ttl.textContent = '🎵 चल रहा है: ' + tr.title;
+        if (au) {
+          au.src = tr.src;
+          au.volume = 1.0;
+          try { au.load(); } catch (e) {}
+          au.onended = () => {
+            if (typeof dmAutoNextOn === 'undefined' || dmAutoNextOn) {
+              window.dmPlayRealMp3Track(dmMp3QueueIdx + 1);
+            }
+          };
+          const pr = au.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+        }
+        if (typeof showToast === 'function') showToast('🎵 ' + tr.title + ' — MP3 चल रहा है!');
+      };
+
+      window.dmPlayAllRealMp3 = function () {
+        window.dmPlayRealMp3Track(0);
+      };
+
+      window.dmStopRealMp3 = function () {
+        const au = document.getElementById('dmRealMp3AudioEl');
+        if (au) { try { au.pause(); au.onended = null; } catch (e) {} }
+      };
+
+      // Also stop MP3 library if user hits global Stop All Audio
+      const origStopV45 = window.dmStopAllAudio;
+      window.dmStopAllAudio = function () {
+        window.dmStopRealMp3();
+        if (typeof origStopV45 === 'function') origStopV45();
+      };
+
+      setTimeout(dmRenderRealMp3Library, 150);
 
 </script>
 
