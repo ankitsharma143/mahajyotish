@@ -381,6 +381,52 @@
   .dm-fest-diwali { border-color: #fde047 !important; box-shadow: 0 0 36px rgba(253,224,71,0.58) !important; }
   .dm-fest-ramnavami { border-color: #fb923c !important; box-shadow: 0 0 32px rgba(251,146,60,0.48) !important; }
 
+
+  /* === v4.7.0 GUARANTEED ANDROID APK FULLSCREEN FOR TRATAK === */
+  .tratak-fake-fs {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-height: none !important;
+    max-width: none !important;
+    z-index: 99999 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: #020108 !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .tratak-fake-fs #tratakCanvas {
+    width: min(94vw, 82vh) !important;
+    height: min(94vw, 82vh) !important;
+  }
+  .dm-lyric-line-v47 {
+    display: block;
+    padding: 6px 12px;
+    margin: 3px 0;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+  }
+  .dm-lyric-line-v47.is-speaking {
+    background: linear-gradient(90deg, rgba(251,191,36,0.42), rgba(249,115,22,0.22)) !important;
+    color: #fef08a !important;
+    font-weight: 800 !important;
+    border-left: 4px solid #fde047 !important;
+    box-shadow: 0 0 18px rgba(251,191,36,0.35);
+    transform: translateX(4px);
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -4354,6 +4400,7 @@
         <!-- LIVE 60FPS SACRED OPTICAL ILLUSION CANVAS -->
         <div id="tratakStageBox" class="relative w-full aspect-square max-h-[360px] mx-auto rounded-3xl overflow-hidden border-2 border-amber-400/70 bg-black shadow-[0_0_40px_rgba(139,92,246,0.45)] flex items-center justify-center">
           <canvas id="tratakCanvas" width="420" height="420" class="w-full h-full block"></canvas>
+          <button type="button" id="tratakExitFsBtn" onclick="window.tratakToggleFullscreen && window.tratakToggleFullscreen()" class="hidden fixed top-4 right-4 z-[100001] px-4 py-2 rounded-full bg-rose-600/90 border-2 border-amber-200 text-white text-xs font-extrabold shadow-2xl active:scale-95">✕ बाहर निकलें</button>
           <div id="tratakActiveLabel" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/65 border border-amber-300/50 text-[10px] font-extrabold text-amber-200 pointer-events-none">🕯️ ज्योति त्राटक</div>
           <div id="tratakFreqBadge" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/70 border border-violet-400/55 text-[10px] font-bold text-violet-100 pointer-events-none whitespace-nowrap">🔇 साउंड शुरू करने के लिए नीचे टैप करें</div>
         </div>
@@ -26432,6 +26479,362 @@
           setTimeout(() => window.dmLoadCloudBhajansForDeity(v46ActiveDeityId), 60);
         }
       };
+
+
+
+      // ============================================================
+      // v4.7.0 MASTER FIXES:
+      // 1. Guaranteed Fullscreen Tratak on Android APK / WebView
+      // 2. STRICT 1-to-1 Exact Written Line Reader + Highlight + Auto-Scroll
+      //    (Stops ALL other audio first, reads EXACT text of highlighted span!)
+      // ============================================================
+
+      // --- FIX 1: ANDROID APK GUARANTEED TRATAK FULLSCREEN ---
+      let tratakFsActive = false;
+      window.tratakToggleFullscreen = function () {
+        const box = document.getElementById('tratakStageBox');
+        const exitBtn = document.getElementById('tratakExitFsBtn');
+        if (!box) return;
+        tratakFsActive = !tratakFsActive;
+        if (tratakFsActive) {
+          box.classList.add('tratak-fake-fs');
+          if (exitBtn) exitBtn.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          // Also try native fullscreen softly as bonus (ignore errors on WebView)
+          try { if (box.requestFullscreen) box.requestFullscreen().catch(() => {}); } catch (e) {}
+          if (typeof window.tratakInit === 'function') window.tratakInit();
+        } else {
+          box.classList.remove('tratak-fake-fs');
+          if (exitBtn) exitBtn.classList.add('hidden');
+          document.body.style.overflow = '';
+          try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
+        }
+      };
+
+      // --- FIX 2: STRICT 1-TO-1 WORD-FOR-WORD LINE SYNC READER ---
+      let strictSyncToken = 0;
+      let strictDroneCtx = null;
+      let strictDroneNodes = [];
+
+      function strictKillAllOtherAudio() {
+        strictSyncToken++;
+        if (typeof mjSyncToken !== 'undefined') mjSyncToken++;
+        if (typeof mjTtsRunToken !== 'undefined') mjTtsRunToken++;
+        if (typeof mjHighlightTimer !== 'undefined' && mjHighlightTimer) {
+          try { clearInterval(mjHighlightTimer); } catch (e) {}
+          mjHighlightTimer = null;
+        }
+        ['dmVoiceTtsPlayer', 'dmStudioBhajanPlayer', 'dmRealMp3AudioEl', 'dmShrineUploadedAudio'].forEach((id) => {
+          const elA = document.getElementById(id);
+          if (elA) {
+            try { elA.pause(); elA.onended = null; elA.onerror = null; } catch (e) {}
+          }
+        });
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        document.querySelectorAll('.dm-lyric-line-v47.is-speaking, .dm-lyric-line.dm-lyric-active').forEach((n) => {
+          n.classList.remove('is-speaking', 'dm-lyric-active');
+        });
+      }
+
+      function strictStartGentleTanpura() {
+        if (strictDroneNodes.length) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!strictDroneCtx) strictDroneCtx = new AC();
+          if (strictDroneCtx.state === 'suspended' && strictDroneCtx.resume) strictDroneCtx.resume().catch(() => {});
+          const master = strictDroneCtx.createGain();
+          master.gain.value = 0.038;
+          master.connect(strictDroneCtx.destination);
+          // Warm Sa-Pa-Sa tanpura harmony (pure peaceful sound, zero vocals)
+          [136.1, 204.15, 272.2].forEach((freq) => {
+            const osc = strictDroneCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            osc.connect(master);
+            osc.start();
+            strictDroneNodes.push(osc);
+          });
+          strictDroneNodes.push(master);
+        } catch (e) {}
+      }
+
+      function strictStopGentleTanpura() {
+        strictDroneNodes.forEach((n) => {
+          try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {}
+        });
+        strictDroneNodes = [];
+      }
+
+      function strictFormatContainerLines(targetDiv) {
+        if (!targetDiv) return [];
+        const existing = targetDiv.querySelectorAll('.dm-lyric-line-v47');
+        if (existing && existing.length > 0) return Array.from(existing);
+        const raw = String(targetDiv.innerText || targetDiv.textContent || '');
+        const lines = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        if (!lines.length) return [];
+        targetDiv.innerHTML = lines.map((ln, idx) =>
+          '<span class="dm-lyric-line-v47" data-v47i="' + idx + '" onclick="window.dmStrictJumpLine && window.dmStrictJumpLine(' + idx + ')">' +
+            ln.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+          '</span>'
+        ).join('');
+        return Array.from(targetDiv.querySelectorAll('.dm-lyric-line-v47'));
+      }
+
+      let strictActiveNodes = [];
+      let strictActiveLabel = 'पाठ';
+
+      window.dmStrictJumpLine = function (startIdx) {
+        if (!strictActiveNodes || !strictActiveNodes.length) return;
+        window.dmStrictRunFrom(startIdx);
+      };
+
+      window.dmStrictRunFrom = function (startIdx) {
+        strictKillAllOtherAudio();
+        const myToken = strictSyncToken;
+        if (!strictActiveNodes || !strictActiveNodes.length) return;
+
+        strictStartGentleTanpura();
+        const pill = document.getElementById('dmAudioStatusPill');
+        const bar = document.getElementById('dmRealAudioBar');
+        const ttl = document.getElementById('dmRealAudioTitle');
+        if (bar) bar.classList.remove('hidden');
+
+        const vp = document.getElementById('dmVoiceTtsPlayer');
+        let idx = Math.max(0, Math.min(strictActiveNodes.length - 1, startIdx || 0));
+        let forceWebSpeech = false;
+
+        function playLine() {
+          if (myToken !== strictSyncToken) return;
+          if (idx >= strictActiveNodes.length) {
+            strictStopGentleTanpura();
+            if (pill) pill.textContent = '✅ पाठ पूर्ण: ' + strictActiveLabel;
+            if (ttl) ttl.textContent = '✅ पाठ पूर्ण: ' + strictActiveLabel;
+            return;
+          }
+          // 1. Highlight ONLY this exact DOM node & scroll smoothly into view
+          strictActiveNodes.forEach((n, i) => {
+            if (i === idx) {
+              n.classList.add('is-speaking');
+              if (typeof n.scrollIntoView === 'function') {
+                try { n.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+              }
+            } else {
+              n.classList.remove('is-speaking');
+            }
+          });
+
+          // 2. Read the EXACT written Hindi words from this exact DOM node!
+          const nodeEl = strictActiveNodes[idx];
+          const exactWords = String((nodeEl && (nodeEl.innerText || nodeEl.textContent)) || '')
+            .replace(/[॥|]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          if (!exactWords) {
+            idx++;
+            playLine();
+            return;
+          }
+          if (pill) pill.textContent = '🔊 ' + strictActiveLabel + ' (' + (idx + 1) + '/' + strictActiveNodes.length + ')';
+          if (ttl) ttl.textContent = '🔊 ' + exactWords;
+
+          const nextLine = () => {
+            if (myToken !== strictSyncToken) return;
+            idx++;
+            setTimeout(playLine, 140);
+          };
+
+          const speakViaBrowser = () => {
+            if (myToken !== strictSyncToken) return;
+            if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+              // No TTS available on this device — stay clearly on the line for user reading pace
+              if (pill) pill.textContent = '📖 इंटरनेट चालू करें (स्पष्ट आवाज़ हेतु): ' + (idx + 1) + '/' + strictActiveNodes.length;
+              return;
+            }
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(exactWords);
+              u.lang = 'hi-IN';
+              u.rate = 0.85;
+              u.pitch = 1.0;
+              u.onend = nextLine;
+              u.onerror = () => {};
+              window.speechSynthesis.speak(u);
+            } catch (e) {}
+          };
+
+          if (!vp || forceWebSpeech) {
+            speakViaBrowser();
+            return;
+          }
+
+          // Stream exact Hindi line pronunciation via /api/hindi-tts
+          const ttsUrl = '/api/hindi-tts?text=' + encodeURIComponent(exactWords.slice(0, 195));
+          vp.onended = nextLine;
+          vp.onerror = () => {
+            if (myToken !== strictSyncToken) return;
+            forceWebSpeech = true;
+            speakViaBrowser();
+          };
+          try {
+            vp.src = ttsUrl;
+            vp.volume = 1.0;
+            vp.load();
+            const pr = vp.play();
+            if (pr && typeof pr.catch === 'function') {
+              pr.catch(() => {
+                if (myToken !== strictSyncToken) return;
+                forceWebSpeech = true;
+                speakViaBrowser();
+              });
+            }
+          } catch (e) {
+            forceWebSpeech = true;
+            speakViaBrowser();
+          }
+        }
+        playLine();
+      };
+
+      // Wire Shrine Chalisa / Aarti / Bhajans button to STRICT 1-to-1 sync
+      window.dmPlayShrineMusicalAudio = function (kind) {
+        if (typeof window.dmSwitchShrineSub === 'function' && (kind === 'chalisa' || kind === 'aarti' || kind === 'bhajans')) {
+          window.dmSwitchShrineSub(kind);
+        }
+        if (kind === 'aarti' && document.getElementById('dmAartiThaliOverlay')) {
+          document.getElementById('dmAartiThaliOverlay').classList.remove('hidden');
+        }
+        setTimeout(() => {
+          const box = document.getElementById('dmShrineContentBox');
+          if (!box) return;
+          const rawDiv = box.querySelector('.whitespace-pre-line') || box.querySelector('.mj-sync-lines-wrap');
+          const dName = (document.getElementById('dmShrineName') && document.getElementById('dmShrineName').textContent) || 'पाठ';
+          strictActiveLabel = dName + (kind === 'chalisa' ? ' चालीसा' : (kind === 'aarti' ? ' आरती' : ' भजन'));
+          strictActiveNodes = strictFormatContainerLines(rawDiv || box);
+          window.dmStrictRunFrom(0);
+        }, 120);
+      };
+
+      // Wire 15-Aarti Sangrah to STRICT 1-to-1 sync
+      window.dmPlaySelectedAartiAudio = function () {
+        if (typeof window.dmPlayBell === 'function') window.dmPlayBell();
+        const box = document.getElementById('dmAartiPdfArea') || document.getElementById('dmPanel_aartis');
+        if (!box) return;
+        const rawDiv = box.querySelector('.whitespace-pre-line') || box;
+        strictActiveLabel = 'संपूर्ण आरती';
+        strictActiveNodes = strictFormatContainerLines(rawDiv);
+        window.dmStrictRunFrom(0);
+      };
+
+      // Global stop stops EVERY audio + tanpura + highlight cleanly
+      window.dmStopAllAudio = function () {
+        strictKillAllOtherAudio();
+        strictStopGentleTanpura();
+        const pill = document.getElementById('dmAudioStatusPill');
+        if (pill) pill.textContent = '⏹ ऑडियो रोका गया';
+      };
+
+      // Disable old mismatched click handlers
+      window.dmStartLyricHighlight = function () {};
+      window.dmPlayRealStudioBhajan = function () { window.dmPlayShrineMusicalAudio('chalisa'); };
+
+      // --- FIX 3: STEP-BY-STEP BACK NAVIGATION STACK + ANDROID HARDWARE BACK ---
+      const mjNavStack = ['dashboard'];
+      let mjIsSteppingBack = false;
+
+      function mjUpdateBackBtnVisibility() {
+        const b = document.getElementById('mjGlobalStepBackBtn');
+        if (!b) return;
+        if (mjNavStack.length > 1) b.classList.remove('hidden');
+        else b.classList.add('hidden');
+      }
+
+      // Inject persistent compact floating Back button at top-left below header (visible whenever stack > 1)
+      setTimeout(() => {
+        if (!document.getElementById('mjGlobalStepBackBtn') && document.body && document.body.appendChild) {
+          const btn = document.createElement('button');
+          btn.id = 'mjGlobalStepBackBtn';
+          btn.type = 'button';
+          btn.className = 'hidden fixed top-[62px] left-2.5 z-[9990] px-3 py-1.5 rounded-full bg-amber-400/95 text-slate-950 border-2 border-amber-100 text-xs font-extrabold shadow-xl active:scale-95';
+          btn.textContent = '← पीछे जाएँ';
+          btn.onclick = () => window.mjStepBack();
+          document.body.appendChild(btn);
+        }
+        mjUpdateBackBtnVisibility();
+      }, 200);
+
+      const origSwitchTabV47 = window.switchPrimaryTab;
+      window.switchPrimaryTab = function (tab) {
+        const target = String(tab || 'dashboard');
+        if (!mjIsSteppingBack && mjNavStack[mjNavStack.length - 1] !== target) {
+          mjNavStack.push(target);
+          if (mjNavStack.length > 30) mjNavStack.shift();
+          try { if (history && history.pushState) history.pushState({ mjStep: target }, ''); } catch (e) {}
+        }
+        if (typeof origSwitchTabV47 === 'function') origSwitchTabV47(target);
+        mjUpdateBackBtnVisibility();
+      };
+
+      // Also track entering a Deity Shrine inside Divya Mandir as a sub-step!
+      const origOpenDeityV47 = window.dmOpenDeity;
+      window.dmOpenDeity = function (id) {
+        if (!mjIsSteppingBack) {
+          const tok = 'dm_shrine:' + id;
+          if (mjNavStack[mjNavStack.length - 1] !== tok) {
+            mjNavStack.push(tok);
+            try { if (history && history.pushState) history.pushState({ mjStep: tok }, ''); } catch (e) {}
+          }
+        }
+        if (typeof origOpenDeityV47 === 'function') origOpenDeityV47(id);
+        mjUpdateBackBtnVisibility();
+      };
+
+      window.mjStepBack = function () {
+        // 1. If Tratak fullscreen is open, exit fullscreen first!
+        if (typeof tratakFsActive !== 'undefined' && tratakFsActive) {
+          window.tratakToggleFullscreen();
+          return;
+        }
+        // 2. If any modal is open, close it first!
+        const openModals = document.querySelectorAll('[id$="Modal"]:not(.hidden)');
+        if (openModals && openModals.length > 0) {
+          openModals[openModals.length - 1].classList.add('hidden');
+          return;
+        }
+        // 3. Pop current step & navigate strictly to previous step!
+        mjIsSteppingBack = true;
+        try {
+          if (mjNavStack.length > 1) {
+            const cur = mjNavStack.pop();
+            const prev = mjNavStack[mjNavStack.length - 1] || 'dashboard';
+            if (cur && cur.startsWith('dm_shrine:')) {
+              if (typeof window.dmBackToGrid === 'function') window.dmBackToGrid();
+            } else if (prev.startsWith('dm_shrine:')) {
+              if (typeof origSwitchTabV47 === 'function') origSwitchTabV47('divyamandir');
+              if (typeof origOpenDeityV47 === 'function') origOpenDeityV47(prev.split(':')[1]);
+            } else {
+              if (typeof window.dmStopAllAudio === 'function') window.dmStopAllAudio();
+              if (typeof origSwitchTabV47 === 'function') origSwitchTabV47(prev);
+            }
+          } else {
+            if (typeof origSwitchTabV47 === 'function') origSwitchTabV47('dashboard');
+          }
+        } finally {
+          mjIsSteppingBack = false;
+          mjUpdateBackBtnVisibility();
+        }
+      };
+
+      // Wire Android Hardware Back / Gesture Back (popstate) to step-by-step mjStepBack!
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('popstate', () => {
+          if (mjNavStack.length > 1 || (typeof tratakFsActive !== 'undefined' && tratakFsActive)) {
+            window.mjStepBack();
+          }
+        });
+      }
+
 
 </script>
 
