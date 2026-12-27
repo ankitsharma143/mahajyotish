@@ -429,6 +429,65 @@
     transform: translateX(4px);
   }
 
+
+  /* === v4.9.0 ZERO-OVERFLOW LOCKED DARBAR + EXACT 2px GAP === */
+  #dmShrineWrap:not(.hidden) {
+    position: fixed !important;
+    top: 58px !important;
+    left: 6px !important;
+    right: 6px !important;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 45 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #0d051a;
+  }
+  #dmShrineWrap > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  #dmShrineWrap .dm-sticky-darbar {
+    position: relative !important;
+    top: 0 !important;
+    flex: 0 0 auto !important;
+    z-index: 2 !important;
+    margin: 0 !important;
+    border-bottom-left-radius: 18px !important;
+    border-bottom-right-radius: 18px !important;
+  }
+  #dmShrineWrap .dm-unique-scroll {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin-top: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    padding-top: 8px !important;
+    padding-bottom: 20px !important;
+    border-top-left-radius: 18px !important;
+    border-top-right-radius: 18px !important;
+  }
+  #dmShrineWrap .dm-sub-tab {
+    white-space: nowrap !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  body.dm-shrine-locked {
+    overflow: hidden !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -26866,6 +26925,33 @@
         setTimeout(dmFitScrollHeightToBottom, 260);
       };
       setTimeout(dmFitScrollHeightToBottom, 300);
+
+
+
+      // v4.9.0 LOCK BODY SCROLL IN SHRINE & KEEP EXACT 2px GAP (NO MANUAL HEIGHT OVERFLOW)
+      dmFitScrollHeightToBottom = function () {
+        const sc = document.getElementById('dmUniqueScrollBody');
+        if (sc) {
+          sc.style.height = '';
+          sc.style.maxHeight = '';
+        }
+      };
+      const origOpenV49 = window.dmOpenDeity;
+      window.dmOpenDeity = function (id) {
+        if (typeof origOpenV49 === 'function') origOpenV49(id);
+        if (document.body) document.body.classList.add('dm-shrine-locked');
+        try { window.scrollTo(0, 0); } catch (e) {}
+      };
+      const origBackGridV49 = window.dmBackToGrid;
+      window.dmBackToGrid = function () {
+        if (document.body) document.body.classList.remove('dm-shrine-locked');
+        if (typeof origBackGridV49 === 'function') origBackGridV49();
+      };
+      const origSwitchTabV49 = window.switchPrimaryTab;
+      window.switchPrimaryTab = function (tab) {
+        if (tab !== 'divyamandir' && document.body) document.body.classList.remove('dm-shrine-locked');
+        if (typeof origSwitchTabV49 === 'function') origSwitchTabV49(tab);
+      };
 
 </script>
 
