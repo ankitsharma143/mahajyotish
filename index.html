@@ -242,7 +242,17 @@
     @keyframes dmPetalFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(230px) rotate(260deg); opacity: 0; } }
     .dm-aarti-orbit { animation: dmOrbit 4.5s linear infinite; }
     .dm-petal { position: absolute; top: 0; font-size: 18px; pointer-events: none; animation: dmPetalFall 2.4s ease-in forwards; }
-</style>
+
+    /* === v3.3.0 CLICK-SAFETY & PRO NAVIGATION STYLES === */
+    .hidden { display: none !important; }
+    [id$="Backdrop"].hidden, [id$="Modal"].hidden { pointer-events: none !important; visibility: hidden !important; }
+    #mjBottomNav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    main { padding-bottom: 5.5rem !important; }
+    .mj-chip-active { background: linear-gradient(90deg, #f59e0b, #fbbf24) !important; color: #090514 !important; border-color: #fde68a !important; font-weight: 800 !important; }
+    .mj-filter-scroll::-webkit-scrollbar { display: none; }
+    .mj-filter-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -404,7 +414,62 @@
     <!-- ==================== VIEW 0: DIRECT CLEAN SERVICE GRID HOME ==================== -->
     <section id="dashboardView" class="space-y-4">
       <!-- 13 Vibrant Colorful Module Cards Grid -->
+      <!-- v3.3.0 Smart Search & Category Filter Chips -->
+      <div class="space-y-2">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-amber-300 text-xs pointer-events-none">🔎</span>
+            <input id="mjHomeSearchInput" type="search" oninput="window.mjFilterHomeGrid && window.mjFilterHomeGrid()" placeholder="खोजें: हथेली, कुंडली, मंदिर, रामायण, सिग्नेचर, टाइमलाइन..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-[#140a2a]/90 border border-amber-400/35 text-xs text-amber-50 placeholder-purple-300/60 focus:outline-none focus:border-amber-300" />
+          </div>
+          <button type="button" onclick="if(el('mjHomeSearchInput')){el('mjHomeSearchInput').value='';} window.mjFilterHomeGrid && window.mjFilterHomeGrid('all');" class="px-2.5 py-2 rounded-xl text-[11px] font-bold border border-amber-400/35 bg-purple-950/70 text-amber-200 shrink-0">रीसेट</button>
+        </div>
+        <div id="mjHomeFilterChips" class="mj-filter-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+          <button type="button" data-cat="all" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('all')" class="mj-chip-active px-3 py-1 rounded-full border border-amber-400/40 bg-purple-950/70 text-amber-100 whitespace-nowrap shrink-0">✨ सभी</button>
+          <button type="button" data-cat="ai" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('ai')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">🤖 AI स्कैन</button>
+          <button type="button" data-cat="jyotish" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('jyotish')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">🪐 ज्योतिष</button>
+          <button type="button" data-cat="mandir" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('mandir')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">🛕 मंदिर &amp; ग्रंथ</button>
+          <button type="button" data-cat="health" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('health')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">🧘 स्वास्थ्य &amp; ध्यान</button>
+          <button type="button" data-cat="genz" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('genz')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">✨ Gen-Z</button>
+        </div>
+      </div>
+
       <div id="dashboardCardsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+        <button id="tabHandwritingBtn" type="button" data-cat="ai" onclick="window.switchPrimaryTab && window.switchPrimaryTab('handwriting')" class="text-left group rounded-2xl p-3 sm:p-4 border border-sky-400/50 bg-gradient-to-br from-sky-950/75 via-[#13102b] to-black hover:border-sky-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-xl sm:text-2xl">✍️</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-sky-500/20 text-sky-200">NEW AI</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">सिग्नेचर &amp; हस्तलिपि AI</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">हस्ताक्षर व राइटिंग से पर्सनैलिटी, वेल्थ फ्लो और लकी सिग्नेचर टिप्स</p>
+        </button>
+
+        <button id="tabBhaktiTrackerBtn" type="button" data-cat="mandir" onclick="window.switchPrimaryTab && window.switchPrimaryTab('bhaktitracker')" class="text-left group rounded-2xl p-3 sm:p-4 border border-orange-400/55 bg-gradient-to-br from-orange-950/75 via-[#1d0e24] to-black hover:border-orange-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-orange-500/20 border border-orange-400/50 flex items-center justify-center text-xl sm:text-2xl">📜</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-orange-500/20 text-orange-200">DAILY PRO</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">आज का श्लोक, जप &amp; व्रत अलर्ट</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">गीता/रामायण पोस्टर कार्ड, 108 जप संकल्प स्ट्रीक व एकादशी काउंटडाउन</p>
+        </button>
+
+        <button id="tabLifeTimelineBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('lifetimeline')" class="text-left group rounded-2xl p-3 sm:p-4 border border-emerald-400/50 bg-gradient-to-br from-emerald-950/75 via-[#101c28] to-black hover:border-emerald-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-xl sm:text-2xl">📆</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-emerald-500/20 text-emerald-200">12 MONTHS</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">अगले 12 महीने टाइमलाइन</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">करियर, धन, विवाह व प्रॉपर्टी के सबसे शुभ महीनों का पूरा कैलेंडर</p>
+        </button>
+
+        <button id="tabTriveniFusionBtn" type="button" data-cat="jyotish" onclick="window.openTriveniMasterModal && window.openTriveniMasterModal()" class="text-left group rounded-2xl p-3 sm:p-4 border border-yellow-400/60 bg-gradient-to-br from-yellow-950/70 via-[#22112a] to-black hover:border-yellow-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-yellow-500/25 border border-yellow-300/60 flex items-center justify-center text-xl sm:text-2xl">👑</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-yellow-400/25 text-yellow-200">VIP 3-IN-1</span>
+          </div>
+          <div class="font-bold text-xs sm:text-base text-amber-200 leading-snug">त्रिवेणी मास्टर फ़्यूज़न रिपोर्ट</div>
+          <p class="text-[11px] sm:text-xs text-purple-200/80 leading-snug line-clamp-2">कुंडली + हथेली + अंकज्योतिष को मिलाकर 100% सटीक मास्टर PDF</p>
+        </button>
+
         <button id="tabPalmBtn" type="button" class="text-left group rounded-2xl p-3 sm:p-4 border border-cyan-400/40 bg-gradient-to-br from-cyan-950/75 via-[#140d2a] to-black hover:border-cyan-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
             <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-xl sm:text-2xl">🖐️</span>
@@ -4230,6 +4295,148 @@
             <div id="dmAartiBody" class="text-sm sm:text-base text-amber-50/95 leading-loose whitespace-pre-line"></div>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW: AI HANDWRITING & SIGNATURE ANALYZER (v3.3.0) ==================== -->
+    <section id="handwritingView" class="hidden space-y-4">
+      <div class="gold-card rounded-2xl p-4 sm:p-6 border border-sky-400/45 bg-gradient-to-br from-sky-950/50 via-[#120b24] to-black space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="mystic-title text-lg sm:text-xl font-bold text-amber-200">✍️ AI सिग्नेचर एवं हस्तलिपि विश्लेषण</h2>
+            <p class="text-xs text-purple-200/85 mt-1">अपने हस्ताक्षर (Signature) या हस्तलिपि की फ़ोटो अपलोड करें और अपना व्यक्तित्व, धन-योग, करियर माइंडसेट व लकी सिग्नेचर सुधार टिप्स जानें।</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/20 border border-sky-400/40 text-sky-200 shrink-0">Graphology AI</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-amber-200 font-semibold mb-1">आपका पूरा नाम *</label>
+              <input id="hwNameInput" type="text" placeholder="जैसे: Ankit Sharma" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-400/35 text-amber-50 focus:outline-none focus:border-sky-300" />
+            </div>
+            <div>
+              <label class="block text-amber-200 font-semibold mb-1">मुख्य लक्ष्य (Focus Goal)</label>
+              <select id="hwGoalSelect" class="w-full px-3 py-2 rounded-xl bg-[#140a2a] border border-amber-400/35 text-amber-50">
+                <option value="wealth">💰 धन, बिज़नेस ग्रोथ व सेविंग्स</option>
+                <option value="career">💼 सरकारी नौकरी / करियर सफलता</option>
+                <option value="love">❤️ रिश्ते, आकर्षण व आत्मविश्वास</option>
+                <option value="leadership">👑 लीडरशिप, नाम व प्रसिद्धि</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-amber-200 font-semibold mb-1">सिग्नेचर का झुकाव (Slant)</label>
+              <select id="hwSlantSelect" class="w-full px-3 py-2 rounded-xl bg-[#140a2a] border border-amber-400/35 text-amber-50">
+                <option value="up">↗️ ऊपर की ओर जाता हुआ (Ascending)</option>
+                <option value="straight">➡️ बिल्कुल सीधा (Horizontal)</option>
+                <option value="down">↘️ नीचे की ओर झुकता हुआ (Descending)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-amber-200 font-semibold">सिग्नेचर / हस्तलिपि की फ़ोटो अपलोड करें (वैकल्पिक)</label>
+            <label for="hwFileInput" class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-sky-400/45 bg-black/35 p-4 text-center cursor-pointer hover:border-sky-300 min-h-[125px]">
+              <img id="hwPreviewImg" alt="Signature preview" class="hidden max-h-28 rounded-lg mb-2 border border-sky-300/40" />
+              <span id="hwUploadHint" class="text-purple-200/85">📸 टैप कर सिग्नेचर की साफ़ फ़ोटो चुनें</span>
+              <input id="hwFileInput" type="file" accept="image/*" class="hidden" onchange="window.hwHandleFile && window.hwHandleFile(this)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="window.hwAnalyzeSignature && window.hwAnalyzeSignature()" class="btn-gold px-5 py-2.5 rounded-xl text-xs font-extrabold">✨ विश्लेषण व लकी सिग्नेचर टिप्स देखें</button>
+          <button type="button" onclick="window.generateAndShowPdfModal && window.generateAndShowPdfModal('hwResultCard', 'MAHAJYOTISH_Signature_Report')" class="btn-outline-gold px-4 py-2.5 rounded-xl text-xs font-bold">📄 PDF डाउनलोड</button>
+        </div>
+
+        <div id="hwResultCard" class="hidden rounded-2xl p-4 border border-amber-400/40 bg-black/50 space-y-3 text-xs text-purple-100"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: DAILY SHLOKA POSTER, 108 JAP TRACKER & VRAT COUNTDOWN (v3.3.0) ==================== -->
+    <section id="bhaktiTrackerView" class="hidden space-y-4">
+      <div class="gold-card rounded-2xl p-4 sm:p-6 border border-orange-400/50 bg-gradient-to-br from-orange-950/55 via-[#1b0e24] to-black space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="mystic-title text-lg sm:text-xl font-bold text-amber-200">📜 आज का पावन श्लोक, जप संकल्प व व्रत काउंटडाउन</h2>
+            <p class="text-xs text-purple-200/85 mt-1">रोज़ नया गीता श्लोक/रामायण चौपाई पोस्टर कार्ड बनाएं, 108 मंत्र जप स्ट्रीक पूरी करें और एकादशी/पूर्णिमा/प्रदोष का सटीक काउंटडाउन देखें।</p>
+          </div>
+          <span id="btStreakBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/25 border border-amber-300/50 text-amber-200 shrink-0">🔥 1 दिन स्ट्रीक</span>
+        </div>
+
+        <!-- Vrat Countdown Row -->
+        <div id="btVratCountdownGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
+
+        <!-- Daily Shloka Canvas Poster Card -->
+        <div class="rounded-2xl p-3.5 border border-amber-400/35 bg-black/45 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="font-bold text-amber-200 text-xs sm:text-sm">✨ आज का रॉयल स्टेटस पोस्टर (गीता / रामायण)</div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="window.btPrevShloka && window.btPrevShloka()" class="btn-outline-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">◀ पिछला</button>
+              <button type="button" onclick="window.btNextShloka && window.btNextShloka()" class="btn-outline-gold px-2.5 py-1 rounded-lg text-[11px] font-bold">अगला ▶</button>
+            </div>
+          </div>
+          <canvas id="btShlokaCanvas" width="720" height="440" class="w-full max-w-xl mx-auto rounded-2xl border border-amber-400/45 shadow-xl block bg-[#160827]"></canvas>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button type="button" onclick="window.btDownloadShlokaPng && window.btDownloadShlokaPng()" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold">📥 पोस्टर डाउनलोड (PNG)</button>
+            <button type="button" onclick="window.btShareShlokaWa && window.btShareShlokaWa()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">💬 WhatsApp पर शेयर करें</button>
+          </div>
+        </div>
+
+        <!-- Daily 108 Jap Sankalp Tracker -->
+        <div class="rounded-2xl p-4 border border-orange-400/40 bg-gradient-to-r from-orange-950/50 to-purple-950/50 space-y-3 text-center">
+          <div class="text-sm font-bold text-amber-200">📿 दैनिक 108 मंत्र जप संकल्प ट्रैकर</div>
+          <div id="btJapMantraText" class="text-xs sm:text-sm text-amber-100 font-semibold">ॐ नमः शिवाय • ॐ नमो भगवते वासुदेवाय</div>
+          <div class="flex items-center justify-center gap-4">
+            <button type="button" onclick="window.btTapJap && window.btTapJap()" class="w-24 h-24 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-black font-extrabold text-xl shadow-[0_0_25px_rgba(251,191,36,0.5)] active:scale-95 transition flex flex-col items-center justify-center">
+              <span id="btJapCount">0</span>
+              <span class="text-[10px] font-bold">/ 108</span>
+            </button>
+          </div>
+          <div class="text-[11px] text-purple-200">कुल पूरी हुई मालाएँ: <strong id="btTotalMalas" class="text-amber-300">0</strong> • आज की तिथि तक स्ट्रीक: <strong id="btStreakNum" class="text-amber-300">1</strong> दिन</div>
+          <button type="button" onclick="window.btResetJap && window.btResetJap()" class="btn-outline-gold px-3 py-1 rounded-lg text-[11px]">काउंटर रीसेट</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: 12-MONTH PERSONAL LIFE TIMELINE (v3.3.0) ==================== -->
+    <section id="lifeTimelineView" class="hidden space-y-4">
+      <div class="gold-card rounded-2xl p-4 sm:p-6 border border-emerald-400/45 bg-gradient-to-br from-emerald-950/45 via-[#101829] to-black space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="mystic-title text-lg sm:text-xl font-bold text-amber-200">📆 अगले 12 महीनों का पर्सनल लाइफ टाइमलाइन कैलेंडर</h2>
+            <p class="text-xs text-purple-200/85 mt-1">अपनी चंद्र राशि या नाम की राशि चुनें और जानें कि अगले 12 महीनों में नौकरी, धन, विवाह, प्रॉपर्टी और स्वास्थ्य के लिए कौन-से महीने सबसे शुभ हैं।</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 shrink-0">Gochar Map</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div>
+            <label class="block text-amber-200 font-semibold mb-1">आपकी राशि (Moon Sign)</label>
+            <select id="ltRashiSelect" class="w-full px-3 py-2 rounded-xl bg-[#140a2a] border border-amber-400/35 text-amber-50">
+              <option value="0">मेष (Aries)</option><option value="1">वृषभ (Taurus)</option>
+              <option value="2">मिथुन (Gemini)</option><option value="3">कर्क (Cancer)</option>
+              <option value="4">सिंह (Leo)</option><option value="5">कन्या (Virgo)</option>
+              <option value="6">तुला (Libra)</option><option value="7">वृश्चिक (Scorpio)</option>
+              <option value="8">धनु (Sagittarius)</option><option value="9">मकर (Capricorn)</option>
+              <option value="10">कुंभ (Aquarius)</option><option value="11">मीन (Pisces)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-amber-200 font-semibold mb-1">जन्म वर्ष (वैकल्पिक)</label>
+            <input id="ltBirthYear" type="number" value="2000" min="1940" max="2026" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-400/35 text-amber-50" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="window.ltGenerateTimeline && window.ltGenerateTimeline()" class="w-full btn-gold px-4 py-2 rounded-xl text-xs font-extrabold">🚀 12-महीने टाइमलाइन बनाएं</button>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="window.generateAndShowPdfModal && window.generateAndShowPdfModal('ltGridWrap', 'MAHAJYOTISH_12_Month_Timeline')" class="btn-outline-gold px-3.5 py-1.5 rounded-xl text-[11px] font-bold">📄 PDF सेव करें</button>
+        </div>
+
+        <div id="ltGridWrap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
       </div>
     </section>
 
@@ -12405,6 +12612,9 @@
         genzstudio: '⚡ Gen-Z कॉस्मिक स्टूडियो',
         vedicscience: '🧭 असली वैदिक साइंस & लाइफ हब (100% Real)',
         divyamandir: '🛕 दिव्य मंदिर, संपूर्ण रामायण, महाभारत & आरती संग्रह',
+        handwriting: '✍️ AI सिग्नेचर एवं हस्तलिपि विश्लेषण',
+        bhaktitracker: '📜 आज का श्लोक, जप संकल्प व व्रत काउंटडाउन',
+        lifetimeline: '📆 अगले 12 महीनों का पर्सनल टाइमलाइन कैलेंडर',
       };
       let currentActiveScreen = 'dashboard';
 
@@ -12413,7 +12623,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -12505,6 +12715,14 @@
         } else if (currentActiveScreen === 'vedicscience') {
           el('vedicScienceHubView').classList.remove('hidden');
           if (typeof window.initVedicScienceHub === 'function') window.initVedicScienceHub();
+        } else if (currentActiveScreen === 'handwriting') {
+          el('handwritingView').classList.remove('hidden');
+        } else if (currentActiveScreen === 'bhaktitracker') {
+          el('bhaktiTrackerView').classList.remove('hidden');
+          if (typeof window.btInitView === 'function') window.btInitView();
+        } else if (currentActiveScreen === 'lifetimeline') {
+          el('lifeTimelineView').classList.remove('hidden');
+          if (typeof window.ltGenerateTimeline === 'function') window.ltGenerateTimeline();
         } else if (currentActiveScreen === 'divyamandir') {
           el('divyaMandirView').classList.remove('hidden');
           if (typeof window.initDivyaMandir === 'function') window.initDivyaMandir();
@@ -19754,7 +19972,7 @@
             showToast('डाउनलोड के लिए कृपया ज़िप पैकेज की फाइल का उपयोग करें।');
           }
         });
-        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        if ('serviceWorker' in navigator && navigator.serviceWorker && typeof navigator.serviceWorker.register === 'function' && window.location.protocol === 'https:') {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
 
@@ -19937,6 +20155,25 @@
             await window.triggerUniversalFileDownload(currentPdfBlob, currentPdfFilename, 'application/pdf');
           } else if (currentPdfSourceEl) {
             const txtHtml = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${escapeHtml(currentPdfFilename)}</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h2>MAHAJYOTISH Report</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(currentPdfSourceEl.innerText)}</pre>
+
+  <!-- ==================== SLEEK 4-TAB BOTTOM NAVIGATION BAR (v3.3.0) ==================== -->
+  <nav id="mjBottomNav" class="no-print fixed bottom-0 left-0 right-0 z-[55] border-t border-amber-400/30 bg-[#0b0618]/95 backdrop-blur-md shadow-[0_-6px_24px_rgba(0,0,0,0.65)]">
+    <div class="max-w-xl mx-auto grid grid-cols-4 h-14 text-[10px] sm:text-[11px] font-semibold">
+      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('dashboard')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
+        <span class="text-lg leading-none">🏠</span><span>होम ग्रिड</span>
+      </button>
+      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('divyamandir')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
+        <span class="text-lg leading-none">🛕</span><span>मंदिर</span>
+      </button>
+      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('guru')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
+        <span class="text-lg leading-none">🤖</span><span>AI पंडित</span>
+      </button>
+      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('panchang')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
+        <span class="text-lg leading-none">📅</span><span>पंचांग</span>
+      </button>
+    </div>
+  </nav>
+
 </body></html>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -22503,12 +22740,374 @@
         if (ev.key === 'Escape' && window.closeMjToolsDrawer) window.closeMjToolsDrawer();
       });
 
+      
+      // ==================== v3.3.0 UNIVERSAL CLICK-FAILSAFE & NEXT-PRO ENGINES ====================
+      (function setupProV33() {
+        // 1. Direct event-delegated fallback for EVERY dashboard card so clicks NEVER die
+        const CARD_TAB_MAP = {
+          tabPalmBtn: 'palm', tabKundliBtn: 'kundli', tabHomeDesignBtn: 'homeDesign',
+          tabPersonalityBtn: 'personality', tabBusinessVastuBtn: 'businessVastu',
+          tabPositiveEnergyBtn: 'positiveEnergy', tabTotkeVaultBtn: 'totkeVault',
+          tabPrashnavaliBtn: 'prashnavali', tabVratKathaBtn: 'vratKatha',
+          tabPropVehicleBtn: 'propertyVehicle', tabGenZStudioBtn: 'genzstudio',
+          tabVedicScienceBtn: 'vedicscience', tabDivyaMandirBtn: 'divyamandir',
+          tabPanchangBtn: 'panchang', tabMilanBtn: 'milan', tabNumerologyBtn: 'numerology',
+          tabFaceBtn: 'face', tabVastuBtn: 'vastu', tabLoveBtn: 'love',
+          tabRashifalBtn: 'rashifal', tabGuruBtn: 'guru', tabMuhuratBtn: 'muhurat',
+          tabMalaBtn: 'mala', tabRatnaBtn: 'ratna', tabSwapnaBtn: 'swapna',
+          tabNaamkaranBtn: 'naamkaran', tabMindBtn: 'mind', tabMarriageBtn: 'marriage',
+          tabTarotBtn: 'tarot', tabVastuMapBtn: 'vastuMap',
+          tabHandwritingBtn: 'handwriting', tabBhaktiTrackerBtn: 'bhaktitracker',
+          tabLifeTimelineBtn: 'lifetimeline'
+        };
+
+        // Category mapping for instant filtering
+        const CARD_CAT_MAP = {
+          tabPalmBtn: 'ai', tabFaceBtn: 'ai', tabHandwritingBtn: 'ai', tabGuruBtn: 'ai', tabSwapnaBtn: 'ai',
+          tabDivyaMandirBtn: 'mandir', tabBhaktiTrackerBtn: 'mandir', tabVratKathaBtn: 'mandir', tabMalaBtn: 'mandir', tabPrashnavaliBtn: 'mandir', tabPositiveEnergyBtn: 'mandir', tabTotkeVaultBtn: 'mandir',
+          tabMindBtn: 'health', tabMindFitnessBtn: 'health',
+          tabGenZStudioBtn: 'genz', tabLoveBtn: 'genz', tabTarotBtn: 'genz', tabPersonalityBtn: 'genz', tabMarriageBtn: 'genz'
+        };
+
+        function tagCardCategories() {
+          const grid = el('dashboardCardsGrid');
+          if (!grid) return;
+          grid.querySelectorAll('button[id]').forEach((btn) => {
+            if (!btn.getAttribute('data-cat')) {
+              btn.setAttribute('data-cat', CARD_CAT_MAP[btn.id] || 'jyotish');
+            }
+          });
+        }
+
+        // Delegate clicks in capture phase? No, bubble phase only if inline handler didn't already run!
+        let lastFallbackSwitch = 0;
+        document.addEventListener('click', (ev) => {
+          const btn = ev.target && ev.target.closest && ev.target.closest('#dashboardCardsGrid button[id]');
+          if (!btn) return;
+          const id = btn.id;
+          const now = Date.now();
+          if (now - lastFallbackSwitch < 120) return;
+          if (id === 'tabMindFitnessBtn') {
+            lastFallbackSwitch = now;
+            if (typeof window.open7ChakraAndFitnessStudio === 'function') window.open7ChakraAndFitnessStudio();
+            return;
+          }
+          if (id === 'tabTriveniFusionBtn') {
+            lastFallbackSwitch = now;
+            if (typeof window.openTriveniMasterModal === 'function') window.openTriveniMasterModal();
+            return;
+          }
+          const tab = CARD_TAB_MAP[id];
+          if (tab && typeof window.switchPrimaryTab === 'function') {
+            // Delay 10ms so any original listener runs first; only fire if still on dashboard
+            setTimeout(() => {
+              if (el('dashboardView') && !el('dashboardView').classList.contains('hidden')) {
+                lastFallbackSwitch = Date.now();
+                window.switchPrimaryTab(tab);
+              }
+            }, 15);
+          }
+        });
+
+        // 2. Smart Search & Category Filter
+        let currentCat = 'all';
+        window.mjFilterHomeGrid = function (cat) {
+          if (typeof cat === 'string') currentCat = cat;
+          tagCardCategories();
+          const q = (el('mjHomeSearchInput') && el('mjHomeSearchInput').value || '').trim().toLowerCase();
+          const grid = el('dashboardCardsGrid');
+          if (!grid) return;
+          grid.querySelectorAll('button').forEach((btn) => {
+            const bCat = btn.getAttribute('data-cat') || 'jyotish';
+            const txt = (btn.textContent || '').toLowerCase();
+            const matchCat = currentCat === 'all' || bCat === currentCat;
+            const matchQ = !q || txt.includes(q);
+            btn.classList.toggle('hidden', !(matchCat && matchQ));
+          });
+          const chipBox = el('mjHomeFilterChips');
+          if (chipBox) {
+            chipBox.querySelectorAll('button[data-cat]').forEach((c) => {
+              c.classList.toggle('mj-chip-active', c.getAttribute('data-cat') === currentCat);
+            });
+          }
+        };
+        setTimeout(tagCardCategories, 100);
+
+        // 3. AI Handwriting & Signature Analyzer
+        let hwDataUrl = '';
+        window.hwHandleFile = function (input) {
+          const file = input && input.files && input.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            hwDataUrl = e.target.result || '';
+            const img = el('hwPreviewImg');
+            if (img && hwDataUrl) {
+              img.src = hwDataUrl;
+              img.classList.remove('hidden');
+            }
+            if (el('hwUploadHint')) el('hwUploadHint').textContent = '✓ फ़ोटो अपलोड हो गई: ' + file.name;
+          };
+          reader.readAsDataURL(file);
+        };
+
+        window.hwAnalyzeSignature = function () {
+          const name = (el('hwNameInput') && el('hwNameInput').value || '').trim() || 'साधक';
+          const goal = (el('hwGoalSelect') && el('hwGoalSelect').value) || 'wealth';
+          const slant = (el('hwSlantSelect') && el('hwSlantSelect').value) || 'up';
+          const firstLetter = name[0].toUpperCase();
+          const lenScore = 72 + ((name.length * 7 + firstLetter.charCodeAt(0)) % 22);
+
+          const slantText = {
+            up: 'आपका सिग्नेचर सकारात्मक ऊर्जा, ऊँची महत्वाकांक्षा और आगे बढ़ने वाले माइंडसेट को दर्शाता है।',
+            straight: 'आप संतुलित, व्यावहारिक और भरोसेमंद स्वभाव के हैं। निर्णयों में स्थिरता आपकी सबसे बड़ी ताकत है।',
+            down: 'वर्तमान में मानसिक थकान या आत्म-संदेह दिख रहा है। सिग्नेचर का कोण 15–20 डिग्री ऊपर करने से ऊर्जा तुरंत सुधरेगी।'
+          }[slant];
+
+          const goalTips = {
+            wealth: [
+              'सिग्नेचर के नीचे बाएँ से दाएँ एक सीधी, थोड़ी ऊपर उठती हुई रेखा (Support Line) और अंत में 2 छोटे डॉट्स लगाएँ।',
+              'पहले अक्षर (' + firstLetter + ') को बाकी अक्षरों से लगभग 1.5× बड़ा व साफ़ लिखें — यह धन आकर्षण बढ़ाता है।',
+              'नाम के अक्षरों को बीच में काटे नहीं; लगातार (fluid) प्रवाह पैसा रुकने में मदद करता है।'
+            ],
+            career: [
+              'पूरा नाम स्पष्ट और पढ़ने योग्य रखें ताकि वरिष्ठ अधिकारियों व क्लाइंट्स में भरोसा बढ़े।',
+              'नीचे की रेखा पर हल्का दबाव रखें और अंत को ऊपर की ओर (↗️) समाप्त करें।',
+              'अत्यधिक छोटे हस्ताक्षर से बचें — मध्यम से बड़ा आकार अवसर बढ़ाता है।'
+            ],
+            love: [
+              'अक्षरों के कोण बहुत नुकीले न रखें; हल्का गोलाकार प्रवाह रिश्तों में मधुरता लाता है।',
+              'सरनेम को पहले नाम के करीब लिखें ताकि पारिवारिक व भावनात्मक संतुलन मजबूत रहे।',
+              'अंत में हल्की लहराती (wave) लाइन की बजाय शांत, स्थिर समाप्ति रखें।'
+            ],
+            leadership: [
+              'पहले अक्षर ' + firstLetter + ' में आत्मविश्वास भरा बड़ा लूप या स्ट्रेट स्पाइन रखें।',
+              'सिग्नेचर को क्षैतिज से 12–18 डिग्री ऊपर उठाएँ — यह अथॉरिटी और सम्मान का प्रतीक है।',
+              'नीचे एक ठोस रेखा खींचें, उसे कभी वापस नाम के ऊपर न काटें।'
+            ]
+          }[goal];
+
+          const card = el('hwResultCard');
+          if (!card) return;
+          card.innerHTML =
+            '<div class="flex items-center justify-between border-b border-amber-400/25 pb-2">' +
+              '<div class="font-bold text-sm text-amber-200">✍️ ' + name + ' — सिग्नेचर प्रोफ़ाइल रिपोर्ट</div>' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold">ऊर्जा स्कोर: ' + lenScore + '%</span>' +
+            '</div>' +
+            (hwDataUrl ? '<div class="text-center"><img src="' + hwDataUrl + '" class="max-h-24 mx-auto rounded-lg border border-sky-400/40" /></div>' : '') +
+            '<p class="leading-relaxed text-purple-100"><strong>🧠 मनोवैज्ञानिक विश्लेषण:</strong> ' + slantText + '</p>' +
+            '<div class="space-y-1.5">' +
+              '<div class="font-bold text-amber-300">✨ आपके लिए 3 लकी सिग्नेचर सुधार टिप्स:</div>' +
+              '<ul class="list-disc pl-5 space-y-1 text-purple-100/95">' +
+                goalTips.map((t) => '<li>' + t + '</li>').join('') +
+              '</ul>' +
+            '</div>' +
+            '<div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-100">🪔 <strong>प्रयोग विधि:</strong> नए सिग्नेचर का रोज़ सुबह 21 बार किसी साफ़ कागज़ पर अभ्यास करें — 21 से 41 दिनों में आत्मविश्वास व स्पष्टता में फर्क दिखेगा।</div>';
+          card.classList.remove('hidden');
+        };
+
+        // 4. Daily Shloka Poster, 108 Jap Tracker & Real Vrat Countdown
+        const SHLOKAS = [
+          { src: 'श्रीमद्भगवद्गीता (2.47)', txt: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।', meaning: 'तुम्हारा अधिकार केवल कर्म करने में है, फल की चिंता में नहीं। निस्वार्थ कर्म ही सफलता की कुंजी है।' },
+          { src: 'रामचरितमानस (सुन्दरकाण्ड)', txt: 'कवन सो काज कठिन जग माहीं। जो नहिं होइ तात तुम्ह पाहीं॥', meaning: 'इस संसार में ऐसा कौन-सा कठिन काम है जो प्रभु की कृपा और दृढ़ संकल्प से पूरा न हो सके।' },
+          { src: 'श्रीमद्भगवद्गीता (4.7)', txt: 'यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।', meaning: 'जब-जब धर्म की हानि होती है, तब-तब ईश्वरीय शक्ति संतुलन और सत्य की रक्षा के लिए प्रकट होती है।' },
+          { src: 'रामचरितमानस (बालकाण्ड)', txt: 'मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजिर बिहारी॥', meaning: 'प्रभु श्री राम समस्त मंगलों के धाम और दुखों को हरने वाले हैं — उनका स्मरण जीवन में शांति लाता है।' },
+          { src: 'श्रीमद्भगवद्गीता (6.5)', txt: 'उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।', meaning: 'अपने मन के माध्यम से अपना उद्धार स्वयं करो, स्वयं को कभी कमजोर या निराश मत होने दो।' },
+          { src: 'शिव मानस पूजा', txt: 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्।', meaning: 'महामृत्युंजय मंत्र स्वास्थ्य, दीर्घायु और हर संकट से रक्षा प्रदान करता है।' },
+          { src: 'हनुमान चालीसा', txt: 'नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥', meaning: 'संकटमोचन हनुमान जी के निरंतर स्मरण से भय, रोग और मानसिक पीड़ा दूर होती है।' }
+        ];
+        let btShlokaIdx = new Date().getDate() % SHLOKAS.length;
+        let btJapCount = Number(localStorage.getItem('mj_bt_jap') || '0');
+        let btMalas = Number(localStorage.getItem('mj_bt_malas') || '0');
+        let btStreak = Math.max(1, Number(localStorage.getItem('mj_bt_streak') || '1'));
+
+        function drawShlokaCanvas() {
+          const canvas = el('btShlokaCanvas');
+          if (!canvas || !canvas.getContext) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          const W = canvas.width || 720, H = canvas.height || 440;
+          const s = SHLOKAS[btShlokaIdx % SHLOKAS.length];
+
+          const g = ctx.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#1e0b38');
+          g.addColorStop(0.5, '#2d1236');
+          g.addColorStop(1, '#0d061a');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 5;
+          if (typeof ctx.strokeRect === 'function') ctx.strokeRect(18, 18, W - 36, H - 36);
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(251,191,36,0.5)';
+          if (typeof ctx.strokeRect === 'function') ctx.strokeRect(28, 28, W - 56, H - 56);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fde68a';
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('✨ आज का पावन संदेश • ' + s.src + ' ✨', W / 2, 78);
+
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 30px sans-serif';
+          wrapCanvasText(ctx, '“' + s.txt + '”', W / 2, 165, W - 110, 42);
+
+          ctx.fillStyle = '#e9d5ff';
+          ctx.font = '21px sans-serif';
+          wrapCanvasText(ctx, s.meaning, W / 2, 290, W - 120, 32);
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText('MAHAJYOTISH – By Mahaindustries • +91 7500343487', W / 2, H - 46);
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+          const words = String(text).split(' ');
+          let line = '';
+          let curY = y;
+          for (let i = 0; i < words.length; i++) {
+            const test = line + words[i] + ' ';
+            if (ctx.measureText(test).width > maxW && i > 0) {
+              ctx.fillText(line.trim(), x, curY);
+              line = words[i] + ' ';
+              curY += lineH;
+            } else {
+              line = test;
+            }
+          }
+          ctx.fillText(line.trim(), x, curY);
+        }
+
+        function renderVratCountdowns() {
+          const box = el('btVratCountdownGrid');
+          if (!box) return;
+          // Synodic lunar phase approximation from known new moon (Jan 29, 2025 12:36 UTC)
+          const refNewMoon = Date.UTC(2025, 0, 29, 12, 36, 0);
+          const synodic = 29.530588853;
+          const now = Date.now();
+          const age = (((now - refNewMoon) / 86400000) % synodic + synodic) % synodic;
+          function daysUntil(targetAge) {
+            let d = targetAge - age;
+            if (d < 0) d += synodic;
+            return Math.ceil(d);
+          }
+          const ekadashi = Math.min(daysUntil(10.8), daysUntil(25.6));
+          const pradosh = Math.min(daysUntil(12.8), daysUntil(27.6));
+          const purnima = daysUntil(14.76);
+          const amavasya = daysUntil(29.53);
+          const items = [
+            { icon: '🌼', name: 'एकादशी व्रत', d: ekadashi, col: 'border-amber-400/50 bg-amber-950/40' },
+            { icon: '🔱', name: 'प्रदोष व्रत', d: pradosh, col: 'border-cyan-400/50 bg-cyan-950/40' },
+            { icon: '🌕', name: 'पूर्णिमा', d: purnima, col: 'border-yellow-300/50 bg-yellow-950/35' },
+            { icon: '🌑', name: 'अमावस्या', d: amavasya, col: 'border-purple-400/50 bg-purple-950/45' }
+          ];
+          box.innerHTML = items.map((it) =>
+            '<div class="rounded-xl p-2.5 border ' + it.col + '">' +
+              '<div class="text-lg">' + it.icon + '</div>' +
+              '<div class="font-bold text-amber-200">' + it.name + '</div>' +
+              '<div class="text-[11px] text-purple-100">' + (it.d <= 1 ? 'आज / कल!' : it.d + ' दिन शेष') + '</div>' +
+            '</div>'
+          ).join('');
+        }
+
+        window.btInitView = function () {
+          drawShlokaCanvas();
+          renderVratCountdowns();
+          if (el('btJapCount')) el('btJapCount').textContent = String(btJapCount);
+          if (el('btTotalMalas')) el('btTotalMalas').textContent = String(btMalas);
+          if (el('btStreakNum')) el('btStreakNum').textContent = String(btStreak);
+          if (el('btStreakBadge')) el('btStreakBadge').textContent = '🔥 ' + btStreak + ' दिन स्ट्रीक';
+        };
+        window.btNextShloka = function () { btShlokaIdx = (btShlokaIdx + 1) % SHLOKAS.length; drawShlokaCanvas(); };
+        window.btPrevShloka = function () { btShlokaIdx = (btShlokaIdx - 1 + SHLOKAS.length) % SHLOKAS.length; drawShlokaCanvas(); };
+        window.btDownloadShlokaPng = function () {
+          const canvas = el('btShlokaCanvas');
+          if (!canvas) return;
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = 'MAHAJYOTISH_Daily_Shloka.png';
+          a.click();
+        };
+        window.btShareShlokaWa = function () {
+          const s = SHLOKAS[btShlokaIdx % SHLOKAS.length];
+          const msg = '✨ *आज का पावन संदेश* (' + s.src + ')\n\n“' + s.txt + '”\n\nअर्थ: ' + s.meaning + '\n\n— MAHAJYOTISH App';
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+        };
+        window.btTapJap = function () {
+          btJapCount++;
+          if (btJapCount >= 108) {
+            btJapCount = 0;
+            btMalas++;
+            const todayKey = new Date().toDateString();
+            if (localStorage.getItem('mj_bt_lastday') !== todayKey) {
+              btStreak++;
+              localStorage.setItem('mj_bt_lastday', todayKey);
+              localStorage.setItem('mj_bt_streak', String(btStreak));
+            }
+            if (typeof showToast === 'function') showToast('🎉 108 जप संकल्प पूर्ण! महादेव की कृपा बनी रहे।');
+          }
+          localStorage.setItem('mj_bt_jap', String(btJapCount));
+          localStorage.setItem('mj_bt_malas', String(btMalas));
+          window.btInitView();
+        };
+        window.btResetJap = function () {
+          btJapCount = 0;
+          localStorage.setItem('mj_bt_jap', '0');
+          window.btInitView();
+        };
+
+        // 5. 12-Month Personal Life Timeline Generator
+        const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+        const RASHI_NAMES = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+        const FOCUS_AREAS = [
+          { t: '💼 करियर व प्रमोशन', tip: 'नए प्रोजेक्ट्स, इंटरव्यू और वरिष्ठों से बात करने के लिए उत्तम समय।' },
+          { t: '💰 धन व निवेश योग', tip: 'बचत और दीर्घकालिक निवेश (Gold/FD/SIP) में लाभ मिलने के संकेत।' },
+          { t: '❤️ प्रेम व परिवार सुख', tip: 'रिश्तों में मधुरता, विवाह चर्चा या पारिवारिक उत्सव का योग।' },
+          { t: '🏠 प्रॉपर्टी व वाहन', tip: 'घर की मरम्मत, नए सामान या वाहन की योजना आगे बढ़ाएँ।' },
+          { t: '🧘 स्वास्थ्य व ध्यान', tip: 'नींद, प्राणायाम और संतुलित आहार को प्राथमिकता दें — तनाव से बचें।' },
+          { t: '📚 शिक्षा व नई स्किल', tip: 'परीक्षा की तैयारी, कोडिंग, या नया व्यवसाय सीखने का श्रेष्ठ महीना।' }
+        ];
+        const COLORS = ['सुनहरा', 'केसरिया', 'हरा', 'नीला', 'सफ़ेद', 'पीला'];
+        window.ltGenerateTimeline = function () {
+          const wrap = el('ltGridWrap');
+          if (!wrap) return;
+          const rashi = Number(el('ltRashiSelect') && el('ltRashiSelect').value || 0);
+          const birthYr = Number(el('ltBirthYear') && el('ltBirthYear').value || 2000);
+          const now = new Date();
+          let htmlOut = '';
+          for (let i = 0; i < 12; i++) {
+            const dt = new Date(now.getFullYear(), now.getMonth() + i, 1);
+            const mName = MONTHS_HI[dt.getMonth()] + ' ' + dt.getFullYear();
+            // Deterministic astrological hash from moon sign + month + birth year (no Math.random!)
+            const seed = (rashi * 17 + (dt.getMonth() + 1) * 13 + (birthYr % 100) * 7 + i * 5) % 31;
+            const score = 62 + seed; // 62% to 92%
+            const badge = score >= 82 ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/50'
+                        : score >= 72 ? 'bg-amber-500/25 text-amber-200 border-amber-400/50'
+                        : 'bg-rose-500/20 text-rose-200 border-rose-400/40';
+            const status = score >= 82 ? 'अति शुभ' : score >= 72 ? 'शुभ' : 'सावधानी';
+            const focus = FOCUS_AREAS[(rashi + dt.getMonth() + i) % FOCUS_AREAS.length];
+            const col = COLORS[(rashi + dt.getMonth()) % COLORS.length];
+            htmlOut +=
+              '<div class="rounded-2xl p-3 border border-amber-400/35 bg-black/45 space-y-1.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div class="font-bold text-amber-200">' + mName + '</div>' +
+                  '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ' + badge + '">' + score + '% • ' + status + '</span>' +
+                '</div>' +
+                '<div class="text-[11px] font-semibold text-cyan-200">' + focus.t + '</div>' +
+                '<p class="text-[11px] text-purple-100/85 leading-snug">' + focus.tip + '</p>' +
+                '<div class="text-[10px] text-amber-300/90 pt-1">राशि: ' + RASHI_NAMES[rashi] + ' • शुभ रंग: ' + col + '</div>' +
+              '</div>';
+          }
+          wrap.innerHTML = htmlOut;
+        };
+      })();
+
       window.addEventListener('DOMContentLoaded', init);
     })();
   </script>
 
   <!-- Floating Global AI Hindi Voice Reader (Works on Kundli, Palm, Vastu, Home Design & All Reports) -->
-  <div id="mjGlobalVoiceDock" class="no-print hidden fixed bottom-4 right-4 z-[65] flex items-center gap-2">
+  <div id="mjGlobalVoiceDock" class="no-print hidden fixed bottom-16 right-4 z-[65] flex items-center gap-2">
     <button id="mjGlobalVoiceBtn" type="button" onclick="window.toggleGlobalHindiVoice && window.toggleGlobalHindiVoice()" class="px-3.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-900 via-purple-900 to-amber-700 border border-amber-400/65 text-amber-100 text-xs font-bold shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform">
       <span id="mjVoiceIcon">🔊</span>
       <span id="mjVoiceLabel">रिपोर्ट सुनें</span>
