@@ -302,6 +302,43 @@ export default {
       });
     }
 
+    
+    // 1c. Cross-Device User Cloud Sync (Cloudflare KV with graceful in-memory fallback)
+    if (path === '/api/cloud-sync/save' && request.method === 'POST') {
+      try {
+        const body = await request.json();
+        const sid = String(body.syncId || '').trim().toLowerCase().slice(0, 64);
+        if (!sid || !body.payload) return jsonRes({ ok: false, error: 'Missing syncId or payload' }, 400);
+        const key = 'mj_sync_' + sid;
+        if (env && env.USER_SYNC_KV && typeof env.USER_SYNC_KV.put === 'function') {
+          await env.USER_SYNC_KV.put(key, JSON.stringify(body.payload));
+          return jsonRes({ ok: true, storage: 'Cloudflare KV' });
+        }
+        globalThis.__MJ_MEM_SYNC = globalThis.__MJ_MEM_SYNC || {};
+        globalThis.__MJ_MEM_SYNC[key] = body.payload;
+        return jsonRes({ ok: true, storage: 'Edge Memory Sync' });
+      } catch (e) {
+        return jsonRes({ ok: false, error: String(e.message || e) }, 500);
+      }
+    }
+
+    if (path === '/api/cloud-sync/load' && request.method === 'GET') {
+      try {
+        const sid = String(url.searchParams.get('syncId') || '').trim().toLowerCase().slice(0, 64);
+        if (!sid) return jsonRes({ ok: false, error: 'Missing syncId' }, 400);
+        const key = 'mj_sync_' + sid;
+        if (env && env.USER_SYNC_KV && typeof env.USER_SYNC_KV.get === 'function') {
+          const raw = await env.USER_SYNC_KV.get(key);
+          if (raw) return jsonRes({ ok: true, payload: JSON.parse(raw), storage: 'Cloudflare KV' });
+        }
+        const mem = globalThis.__MJ_MEM_SYNC && globalThis.__MJ_MEM_SYNC[key];
+        if (mem) return jsonRes({ ok: true, payload: mem, storage: 'Edge Memory Sync' });
+        return jsonRes({ ok: false, error: 'Not found' }, 404);
+      } catch (e) {
+        return jsonRes({ ok: false, error: String(e.message || e) }, 500);
+      }
+    }
+
     if (path === '/api/health' && request.method === 'GET') {
       return jsonRes({
         status: 'ok',
