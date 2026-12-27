@@ -273,7 +273,115 @@
     }
     .dm-bead-pop { animation: dmBeadSlide 0.22s ease-out; }
 
-  </style>
+  
+  /* === v4.1.0 STICKY ROYAL DARBAR + UNIQUE GOLDEN SCROLL === */
+  .dm-sticky-darbar {
+    position: sticky;
+    top: 56px;
+    z-index: 35;
+    background: linear-gradient(180deg, rgba(56, 18, 6, 0.98) 0%, rgba(28, 10, 4, 0.97) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78), 0 0 24px rgba(251, 191, 36, 0.22);
+    transition: all 0.25s ease;
+  }
+  .dm-sticky-darbar.dm-darbar-expanded #dmAltarStage {
+    width: 14.5rem !important;
+    height: 14.5rem !important;
+  }
+  .dm-sticky-darbar.dm-darbar-expanded .dm-darbar-flex {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+  .dm-unique-scroll {
+    max-height: calc(100vh - 255px);
+    min-height: 340px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    padding-bottom: 96px;
+    box-shadow: inset 0 12px 22px -12px rgba(251, 191, 36, 0.35);
+    scrollbar-width: thin;
+    scrollbar-color: #f59e0b rgba(251, 191, 36, 0.12);
+  }
+  .dm-unique-scroll::-webkit-scrollbar {
+    width: 7px;
+  }
+  .dm-unique-scroll::-webkit-scrollbar-track {
+    background: rgba(251, 191, 36, 0.10);
+    border-radius: 999px;
+    margin: 8px 0;
+  }
+  .dm-unique-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 50%, #ea580c 100%);
+    border-radius: 999px;
+    border: 1px solid rgba(255, 251, 235, 0.45);
+  }
+  .dm-scroll-hint-bar {
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.22), transparent);
+  }
+
+
+  /* === v4.2.0 ROYAL DECORATED DARBAR (सजा हुआ दिव्य दरबार) === */
+  .dm-royal-toran {
+    background: linear-gradient(90deg, rgba(180,83,9,0.55), rgba(245,158,11,0.35), rgba(180,83,9,0.55));
+    border-bottom: 1px dashed rgba(253,224,71,0.65);
+    letter-spacing: 0.16em;
+  }
+  .dm-divya-halo {
+    box-shadow: 0 0 28px rgba(251,191,36,0.72), 0 0 54px rgba(249,115,22,0.35), inset 0 0 18px rgba(253,224,71,0.35);
+  }
+  @keyframes dmBellSwing {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+  }
+  .dm-hanging-bell {
+    display: inline-block;
+    transform-origin: top center;
+    animation: dmBellSwing 3.2s ease-in-out infinite;
+  }
+  @keyframes dmDiyaGlow {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #fde047); }
+    50% { transform: scale(1.14); filter: drop-shadow(0 0 14px #f97316); }
+  }
+  .dm-corner-diya {
+    animation: dmDiyaGlow 1.8s ease-in-out infinite;
+  }
+
+
+  /* === v4.3.0 SING-ALONG LYRIC HIGHLIGHT + FESTIVE SHRINGAR + HAVAN KUND === */
+  .dm-lyric-line {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 10px;
+    transition: background 0.28s ease, color 0.28s ease, transform 0.28s ease;
+    border-left: 3px solid transparent;
+  }
+  .dm-lyric-active {
+    background: linear-gradient(90deg, rgba(251,191,36,0.34), rgba(249,115,22,0.18));
+    color: #fef08a !important;
+    font-weight: 800;
+    border-left: 3px solid #fde047;
+    box-shadow: 0 0 16px rgba(251,191,36,0.28);
+    transform: translateX(3px);
+  }
+  @keyframes havanBurst {
+    0% { transform: scale(1) translateY(0); opacity: 1; }
+    50% { transform: scale(1.45) translateY(-10px); opacity: 1; filter: drop-shadow(0 0 18px #f97316); }
+    100% { transform: scale(1) translateY(0); opacity: 0.9; }
+  }
+  .dm-havan-burst {
+    animation: havanBurst 0.65s ease-out;
+  }
+  .dm-fest-shivratri { border-color: #38bdf8 !important; box-shadow: 0 0 32px rgba(56,189,248,0.45) !important; }
+  .dm-fest-navratri { border-color: #fb7185 !important; box-shadow: 0 0 32px rgba(251,113,133,0.48) !important; }
+  .dm-fest-janmashtami { border-color: #c084fc !important; box-shadow: 0 0 32px rgba(192,132,252,0.48) !important; }
+  .dm-fest-diwali { border-color: #fde047 !important; box-shadow: 0 0 36px rgba(253,224,71,0.58) !important; }
+  .dm-fest-ramnavami { border-color: #fb923c !important; box-shadow: 0 0 32px rgba(251,146,60,0.48) !important; }
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -456,6 +564,28 @@
       </div>
 
       <div id="dashboardCardsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+        <button id="tabJyotishProBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('jyotishpro')" class="text-left group rounded-2xl p-3 sm:p-4 border border-amber-400/65 bg-gradient-to-br from-indigo-950/80 via-[#1b0e2e] to-black hover:border-amber-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-indigo-500/25 border border-indigo-300/60 flex items-center justify-center text-xl sm:text-2xl">🪐</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-emerald-400/25 text-emerald-200">NEW PRO</span>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-amber-200 leading-snug">ज्योतिष प्रो हब (5 नए टूल)</div>
+            <div class="text-[10px] sm:text-xs text-indigo-200/80 line-clamp-2 mt-0.5">गोचर अलर्ट • फैमिली प्रोफ़ाइल • 30-दिन मुहूर्त • FAQ</div>
+          </div>
+        </button>
+
+        <button id="tabTratakFocusBtn" type="button" data-cat="mandir" onclick="window.switchPrimaryTab && window.switchPrimaryTab('tratakfocus')" class="text-left group rounded-2xl p-3 sm:p-4 border border-violet-400/60 bg-gradient-to-br from-violet-950/80 via-[#1a0b2e] to-black hover:border-amber-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-violet-500/25 border border-violet-300/60 flex items-center justify-center text-xl sm:text-2xl">🌀</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-amber-400/25 text-amber-200">TRATAK PRO</span>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-amber-200 leading-snug">दिव्य त्राटक &amp; पॉज़िटिव एनर्जी</div>
+            <div class="text-[10px] sm:text-xs text-violet-200/80 line-clamp-2 mt-0.5">ऑप्टिकल इल्यूज़न + 432Hz/528Hz/40Hz/963Hz फोकस साउंड</div>
+          </div>
+        </button>
+
         <button id="tabMantraSadhanaBtn" type="button" data-cat="mandir" onclick="window.switchPrimaryTab && window.switchPrimaryTab('mantrasadhana')" class="text-left group rounded-2xl p-3 sm:p-4 border border-amber-400/55 bg-gradient-to-br from-amber-950/75 via-[#1f1024] to-black hover:border-amber-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
             <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-xl sm:text-2xl">🕉️</span>
@@ -1664,7 +1794,7 @@
         <div id="mjMandirStage" class="relative h-72 sm:h-80 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-b from-amber-950/60 via-[#1f0a2e] to-black overflow-hidden flex flex-col items-center justify-center">
           <div id="mjFlowerLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
           <div class="text-center space-y-1 z-10">
-            <div id="mjDeityEmoji" class="text-7xl drop-shadow-[0_0_25px_rgba(251,191,36,0.75)]">🐘</div>
+            <div id="mjDeityEmoji" class="mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-amber-400 dm-divya-halo bg-black"><img id="mjDeityPhotoImg" src="./assets/img/art_15.jpg" alt="श्री गणेश जी" class="w-full h-full object-cover" /></div>
             <div id="mjDeityTitle" class="text-lg font-extrabold text-amber-200">श्री सिद्धिविनायक गणेश जी</div>
             <div id="mjDeityMantra" class="text-xs text-amber-300/90 font-semibold">ॐ गं गणपतये नमः</div>
           </div>
@@ -4163,6 +4293,113 @@
     </section>
 
 
+    <!-- ==================== VIEW: JYOTISH PRO HUB (v4.3.0) ==================== -->
+    <section id="jyotishProView" class="hidden space-y-4">
+      <div class="gold-card rounded-3xl p-4 sm:p-5 border-2 border-indigo-400/60 bg-gradient-to-b from-[#161036] via-[#0e0a24] to-black space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-200">🪐 ज्योतिष प्रो हब (5 उन्नत वैदिक टूल)</h2>
+            <p class="text-[11px] sm:text-xs text-indigo-200/80">मासिक गोचर अलर्ट, परिवार की मल्टी-कुंडली प्रोफ़ाइल, 30-दिन शुभ कार्य कैलेंडर, जन्म बनाम गोचर तुलना व सरल FAQ गाइड।</p>
+          </div>
+          <select id="jpRashiSelect" onchange="window.jpRenderAll && window.jpRenderAll()" class="rounded-xl bg-slate-900 border border-amber-400/55 px-3 py-1.5 text-xs text-amber-100 font-bold">
+            <option value="मेष">मेष (Aries)</option><option value="वृषभ">वृषभ (Taurus)</option>
+            <option value="मिथुन">मिथुन (Gemini)</option><option value="कर्क">कर्क (Cancer)</option>
+            <option value="सिंह">सिंह (Leo)</option><option value="कन्या">कन्या (Virgo)</option>
+            <option value="तुला">तुला (Libra)</option><option value="वृश्चिक">वृश्चिक (Scorpio)</option>
+            <option value="धनु">धनु (Sagittarius)</option><option value="मकर">मकर (Capricorn)</option>
+            <option value="कुंभ">कुंभ (Aquarius)</option><option value="मीन">मीन (Pisces)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <button type="button" onclick="window.jpSwitchTab('gochar')" class="jp-tab px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold">🪐 मासिक गोचर</button>
+          <button type="button" onclick="window.jpSwitchTab('profiles')" class="jp-tab px-3 py-1.5 rounded-xl bg-black/50 border border-indigo-400/40 text-indigo-100 font-bold">👨‍👩‍👧 मल्टी-प्रोफ़ाइल</button>
+          <button type="button" onclick="window.jpSwitchTab('muhurat30')" class="jp-tab px-3 py-1.5 rounded-xl bg-black/50 border border-indigo-400/40 text-indigo-100 font-bold">📅 30-दिन शुभ कैलेंडर</button>
+          <button type="button" onclick="window.jpSwitchTab('transit')" class="jp-tab px-3 py-1.5 rounded-xl bg-black/50 border border-indigo-400/40 text-indigo-100 font-bold">📊 जन्म बनाम गोचर</button>
+          <button type="button" onclick="window.jpSwitchTab('faq')" class="jp-tab px-3 py-1.5 rounded-xl bg-black/50 border border-indigo-400/40 text-indigo-100 font-bold">❓ सरल FAQ गाइड</button>
+        </div>
+
+        <div id="jpPanel_gochar" class="jp-panel space-y-2.5"></div>
+        <div id="jpPanel_profiles" class="jp-panel hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <input id="jpProfName" type="text" placeholder="नाम (जैसे: अमित)" class="rounded-xl bg-black/55 border border-indigo-400/40 px-3 py-2 text-white" />
+            <input id="jpProfDob" type="date" class="rounded-xl bg-black/55 border border-indigo-400/40 px-3 py-2 text-white" />
+            <select id="jpProfRel" class="rounded-xl bg-black/55 border border-indigo-400/40 px-3 py-2 text-white">
+              <option>स्वयं</option><option>पत्नी/पति</option><option>बेटा/बेटी</option><option>माता/पिता</option><option>अन्य</option>
+            </select>
+            <button type="button" onclick="window.jpAddProfile && window.jpAddProfile()" class="rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold px-3 py-2">➕ प्रोफ़ाइल सेव करें</button>
+          </div>
+          <div id="jpProfilesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div id="jpPanel_muhurat30" class="jp-panel hidden space-y-2.5"></div>
+        <div id="jpPanel_transit" class="jp-panel hidden space-y-3"></div>
+        <div id="jpPanel_faq" class="jp-panel hidden space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: DIVYA TRATAK ILLUSIONS & POSITIVE ENERGY LAB (v4.2.0) ==================== -->
+    <section id="tratakFocusView" class="hidden space-y-4">
+      <div class="gold-card rounded-3xl p-4 sm:p-5 border-2 border-violet-400/65 bg-gradient-to-b from-[#1e0b36] via-[#120722] to-black space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-200">🌀 दिव्य त्राटक इल्यूज़न &amp; हाई-लेवल पॉज़िटिव एनर्जी</h2>
+            <p class="text-[11px] sm:text-xs text-violet-200/85">केंद्र बिंदु पर शांत दृष्टि टिकाएँ और उच्च सकारात्मक फ़्रीक्वेंसी सुनें — गहरा फोकस और मानसिक शांति एक साथ।</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="tratakTimerBadge" class="px-3 py-1 rounded-full bg-black/70 border border-amber-400/50 text-xs font-extrabold text-amber-200">⏱ 03:00</span>
+            <button type="button" onclick="window.tratakToggleFullscreen && window.tratakToggleFullscreen()" class="px-2.5 py-1.5 rounded-xl bg-violet-500/30 border border-violet-300/60 text-violet-100 text-[11px] font-bold">⛶ फुल स्क्रीन</button>
+          </div>
+        </div>
+
+        <!-- LIVE 60FPS SACRED OPTICAL ILLUSION CANVAS -->
+        <div id="tratakStageBox" class="relative w-full aspect-square max-h-[360px] mx-auto rounded-3xl overflow-hidden border-2 border-amber-400/70 bg-black shadow-[0_0_40px_rgba(139,92,246,0.45)] flex items-center justify-center">
+          <canvas id="tratakCanvas" width="420" height="420" class="w-full h-full block"></canvas>
+          <div id="tratakActiveLabel" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/65 border border-amber-300/50 text-[10px] font-extrabold text-amber-200 pointer-events-none">🕯️ ज्योति त्राटक</div>
+          <div id="tratakFreqBadge" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/70 border border-violet-400/55 text-[10px] font-bold text-violet-100 pointer-events-none whitespace-nowrap">🔇 साउंड शुरू करने के लिए नीचे टैप करें</div>
+        </div>
+
+        <!-- 5 SACRED OPTICAL ILLUSION MODES -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold text-amber-200">👁️ त्राटक व ऑप्टिकल इल्यूज़न चुनें:</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[11px]">
+            <button type="button" onclick="window.tratakSetMode('jyoti')" class="tratak-mode-btn px-2.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold">🕯️ ज्योति त्राटक</button>
+            <button type="button" onclick="window.tratakSetMode('yantra')" class="tratak-mode-btn px-2.5 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">☸️ श्री यंत्र स्पायरल</button>
+            <button type="button" onclick="window.tratakSetMode('bindu')" class="tratak-mode-btn px-2.5 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">⚫ बिंदु त्राटक</button>
+            <button type="button" onclick="window.tratakSetMode('chakra')" class="tratak-mode-btn px-2.5 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">🌀 7-चक्र भँवर</button>
+            <button type="button" onclick="window.tratakSetMode('om')" class="tratak-mode-btn px-2.5 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold col-span-2 sm:col-span-1">✨ ॐ ब्रह्मांड तरंग</button>
+          </div>
+        </div>
+
+        <!-- 5 HIGH-LEVEL POSITIVE ENERGY FREQUENCIES (100% OFFLINE BINAURAL + HARMONIC ENGINE) -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold text-emerald-200">⚡ हाई-लेवल पॉज़िटिव एनर्जी साउंड फ़्रीक्वेंसी (100% ऑफलाइन):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="window.tratakStartEnergySound(432, 4, '432 Hz ब्रह्मांडीय पॉज़िटिव एनर्जी')" class="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-300/60 text-emerald-100 font-extrabold text-left active:scale-95">🌟 432 Hz — ब्रह्मांडीय शांति &amp; सकारात्मक ऊर्जा</button>
+            <button type="button" onclick="window.tratakStartEnergySound(528, 6, '528 Hz चमत्कारी हीलिंग &amp; लव टोन')" class="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-300/60 text-cyan-100 font-extrabold text-left active:scale-95">💚 528 Hz — चमत्कारी हीलिंग &amp; आभा शुद्धि</button>
+            <button type="button" onclick="window.tratakStartEnergySound(136.1, 40, '40 Hz Gamma + ॐ सुपर फोकस')" class="p-2.5 rounded-xl bg-amber-500/25 border border-amber-300/65 text-amber-100 font-extrabold text-left active:scale-95">🧠 40 Hz Gamma + 136.1 Hz ॐ — सुपर त्राटक फोकस</button>
+            <button type="button" onclick="window.tratakStartEnergySound(174, 7.83, '7.83 Hz Schumann गहरी ध्यान अवस्था')" class="p-2.5 rounded-xl bg-violet-500/25 border border-violet-300/60 text-violet-100 font-extrabold text-left active:scale-95">🌙 7.83 Hz Schumann — गहरी शांति व तनाव-मुक्ति</button>
+            <button type="button" onclick="window.tratakStartEnergySound(963, 8, '963 Hz सहस्रार उच्च चेतना साउंड')" class="p-2.5 rounded-xl bg-pink-500/20 border border-pink-300/60 text-pink-100 font-extrabold text-left sm:col-span-2 active:scale-95">👑 963 Hz — सहस्रार क्राउन चक्र &amp; उच्च दिव्य चेतना</button>
+          </div>
+        </div>
+
+        <!-- TIMER + VOLUME + STOP CONTROLS -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-violet-400/30">
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <span class="text-amber-200 font-bold">⏱ टाइमर:</span>
+            <button type="button" onclick="window.tratakStartTimer(60)" class="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-400/45 text-amber-100 font-bold">1 मि.</button>
+            <button type="button" onclick="window.tratakStartTimer(180)" class="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-400/45 text-amber-100 font-bold">3 मि.</button>
+            <button type="button" onclick="window.tratakStartTimer(300)" class="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-400/45 text-amber-100 font-bold">5 मि.</button>
+            <button type="button" onclick="window.tratakStartTimer(660)" class="px-2.5 py-1 rounded-lg bg-black/50 border border-amber-400/45 text-amber-100 font-bold">11 मि.</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="tratakVolSlider" type="range" min="0.05" max="1" step="0.05" value="0.55" oninput="window.tratakSetVolume && window.tratakSetVolume(this.value)" class="w-24 accent-amber-400" />
+            <button type="button" onclick="window.tratakStopEnergySound && window.tratakStopEnergySound()" class="px-3 py-1.5 rounded-xl bg-rose-500/30 border border-rose-400/60 text-rose-100 text-xs font-extrabold">⏹ साउंड बंद</button>
+          </div>
+        </div>
+        <div class="text-[10px] text-violet-200/75 leading-relaxed">💡 <strong>त्राटक विधि:</strong> फोन को आँखों के स्तर पर 1.5–2 फीट दूर रखें, बिना पलक झपकाए केंद्र पर कोमल दृष्टि रखें। आँखों में हल्की नमी आने पर आँखें बंद कर 1 मिनट भीतर के प्रकाश का ध्यान करें।</div>
+      </div>
+    </section>
+
     <!-- ==================== VIEW: DIVYA MANDIR & COMPLETE DEVOTIONAL LIBRARY (v3.1.0) ==================== -->
     <section id="divyaMandirView" class="hidden space-y-5">
       <!-- Compact 1-Row Mandir Quick Sound & Nav Bar (Zero Clutter) -->
@@ -4176,6 +4413,7 @@
         <div class="flex items-center gap-1.5">
           <button type="button" id="dmAmbianceToggleBtn" onclick="window.dmToggleGarbhagrihaAmbiance && window.dmToggleGarbhagrihaAmbiance()" class="px-2.5 py-1.5 rounded-xl bg-black/45 border border-amber-300/45 text-amber-100 font-bold text-[11px]">🌅 माहौल</button>
           <button type="button" onclick="window.switchDmTab && window.switchDmTab('deities'); window.dmBackToGrid && window.dmBackToGrid();" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-300/50 text-amber-100 font-bold text-[11px]">🛕 मंदिर होम</button>
+          <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('tratakfocus')" class="px-2.5 py-1.5 rounded-xl bg-violet-500/30 border border-violet-300/60 text-violet-100 font-extrabold text-[11px]">🌀 त्राटक</button>
         </div>
       </div>
 
@@ -4188,7 +4426,21 @@
           <span id="dmRealAudioTitle" class="font-extrabold text-amber-200 truncate">🎵 रियल स्टूडियो भजन (100% ऑफलाइन)</span><button type="button" onclick="window.dmSwitchStudioTrack && window.dmSwitchStudioTrack()" class="px-2 py-0.5 rounded-lg bg-amber-400/25 border border-amber-300/50 text-amber-100 text-[10px] font-bold shrink-0">🔄 ट्रैक बदलें</button>
           <button type="button" onclick="window.dmStopAllAudio && window.dmStopAllAudio()" class="px-2 py-0.5 rounded-lg bg-rose-500/30 text-rose-200 text-[11px] font-bold">✕ बंद</button>
         </div>
-        <audio id="dmStudioBhajanPlayer" controls playsinline class="w-full h-9 rounded-lg"></audio>
+        <audio id="dmStudioBhajanPlayer" controls playsinline preload="auto" class="w-full h-9 rounded-lg"></audio>
+        <audio id="dmVoiceTtsPlayer" playsinline preload="auto" class="hidden"></audio>
+        <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 text-[10px]">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="dmAutoNextBtn" onclick="window.dmToggleAutoNext && window.dmToggleAutoNext()" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-bold">🔁 ऑटो-नेक्स्ट: ON</button>
+            <button type="button" onclick="window.dmPlayNextInQueue && window.dmPlayNextInQueue()" class="px-2 py-0.5 rounded-lg bg-amber-500/25 border border-amber-300/60 text-amber-100 font-bold">⏭ अगला भजन</button>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-amber-200/80 font-bold">🌙 स्लीप:</span>
+            <button type="button" onclick="window.dmSetSleepTimer && window.dmSetSleepTimer(15)" class="px-1.5 py-0.5 rounded bg-black/50 border border-amber-400/40 text-amber-100 font-bold">15म</button>
+            <button type="button" onclick="window.dmSetSleepTimer && window.dmSetSleepTimer(30)" class="px-1.5 py-0.5 rounded bg-black/50 border border-amber-400/40 text-amber-100 font-bold">30म</button>
+            <button type="button" onclick="window.dmSetSleepTimer && window.dmSetSleepTimer(60)" class="px-1.5 py-0.5 rounded bg-black/50 border border-amber-400/40 text-amber-100 font-bold">60म</button>
+            <span id="dmSleepBadge" class="text-emerald-300 font-extrabold ml-1"></span>
+          </div>
+        </div>
       </div>
 
       <!-- Global Full-Length Real Singer Video/Audio Modal Strip inside Mandir -->
@@ -4289,118 +4541,199 @@
         </div>
 
         <!-- Dedicated Interactive Shrine View (opens when any deity is tapped) -->
-        <div id="dmShrineWrap" class="hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onclick="window.dmBackToGrid()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-300/60 text-amber-100 text-xs font-extrabold">← सभी देवी-देवता ग्रिड पर वापस जाएँ</button>
-            <span id="dmAudioStatusPill" class="px-3 py-1 rounded-full bg-black/50 border border-amber-400/40 text-[11px] text-amber-200 font-bold">🎵 संगीतमय भजन प्लेयर तैयार</span>
-          </div>
+        <div id="dmShrineWrap" class="hidden space-y-3">
+          <!-- STICKY ROYAL DARBAR (MURTI STAYS FIXED AT TOP WHILE CONTENT SCROLLS UNIQUELY BELOW) -->
+          <div id="dmStickyDarbarHeader" class="dm-sticky-darbar rounded-3xl overflow-hidden border-2 border-amber-400/90">
+            <!-- Ornate Temple Toran & Hanging Brass Bells -->
+            <div class="dm-royal-toran flex items-center justify-between px-3 py-1 text-[13px] select-none">
+              <button type="button" onclick="window.dmPlayBell()" title="मंदिर घंटी बजाएँ" class="dm-hanging-bell text-base leading-none active:scale-125">🔔</button>
+              <span class="truncate text-[12px] sm:text-sm">🥭🌼🌺🏵️🌼🌺🏵️🌼🥭</span>
+              <button type="button" onclick="window.dmPlayBell()" title="मंदिर घंटी बजाएँ" class="dm-hanging-bell text-base leading-none active:scale-125" style="animation-delay:0.8s;">🔔</button>
+            </div>
+            <div class="p-3 sm:p-4 space-y-2.5 bg-gradient-to-b from-[#4a0e0e]/85 via-[#2b0905]/80 to-[#180502]/90">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="window.dmBackToGrid()" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-300/60 text-amber-100 text-[11px] font-extrabold active:scale-95">← ग्रिड</button>
+              <span id="dmAudioStatusPill" class="px-2.5 py-1 rounded-full bg-black/60 border border-amber-400/45 text-[10px] sm:text-[11px] text-amber-200 font-bold truncate max-w-[44%]">🎵 भजन व पाठ ऑडियो तैयार</span><span id="dmAutoAartiBadge" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-300/50 text-[10px] text-amber-100 font-bold">🌅 आरती</span>
+              <button type="button" id="dmDarbarSizeBtn" onclick="window.dmToggleDarbarSize && window.dmToggleDarbarSize()" class="px-2.5 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/60 text-amber-100 text-[11px] font-extrabold active:scale-95">🔍 बड़ा दर्शन</button>
+            </div>
 
-          <!-- Interactive Altar Card with Portrait, Garland, Petals, Aarti Thali, Puja Thali -->
-          <div class="gold-card rounded-3xl p-4 sm:p-6 border-2 border-amber-400/70 bg-gradient-to-b from-orange-950/75 via-amber-950/55 to-slate-950/85 space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-5 items-center">
-              <!-- Deity Altar Portrait with Live Animations -->
-              <div class="md:col-span-2 flex flex-col items-center">
-                <div id="dmAltarStage" class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border-4 border-amber-400 shadow-[0_0_35px_rgba(251,191,36,0.45)] bg-black">
+            <div class="dm-darbar-flex flex items-center gap-3.5 sm:gap-5">
+              <!-- Sticky Deity Altar Portrait with ALL Live Animations -->
+              <div class="flex flex-col items-center shrink-0">
+                <div id="dmAltarStage" class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border-[3px] border-amber-300 dm-divya-halo bg-black transition-all duration-300">
+                  <span class="dm-corner-diya absolute bottom-1 left-1 z-10 text-base pointer-events-none">🪔</span>
+                  <span class="dm-corner-diya absolute bottom-1 right-1 z-10 text-base pointer-events-none" style="animation-delay:0.6s;">🪔</span>
                   <img id="dmShrineImg" src="" alt="Deity" class="w-full h-full object-cover" />
                   <!-- Animated Flower Garland Overlay -->
-                  <div id="dmGarlandOverlay" class="hidden absolute top-0 left-0 right-0 text-center text-2xl sm:text-3xl tracking-widest py-1 bg-gradient-to-b from-amber-950/70 to-transparent drop-shadow-lg">🌼🌺🏵️🌺🌼</div>
+                  <div id="dmGarlandOverlay" class="hidden absolute top-0 left-0 right-0 text-center text-lg sm:text-2xl tracking-wider py-0.5 bg-gradient-to-b from-amber-950/75 to-transparent drop-shadow-lg">🌼🌺🏵️🌺🌼</div>
                   <!-- Animated Puja Offerings Tray at bottom -->
-                  <div id="dmPujaTrayOverlay" class="hidden absolute bottom-1.5 left-2 right-2 rounded-xl bg-black/70 border border-amber-300/60 px-2.5 py-1 text-center text-xs text-amber-200 font-bold">🪔 दीप • 🌺 तिलक • 💨 धूप • 🍬 नैवेद्य अर्पित</div>
+                  <div id="dmPujaTrayOverlay" class="hidden absolute bottom-1 left-1 right-1 rounded-lg bg-black/75 border border-amber-300/60 px-1.5 py-0.5 text-center text-[9px] text-amber-200 font-bold">🪔 दीप • 🌺 तिलक • 💨 धूप • 🍬 नैवेद्य</div>
                   <!-- Spinning Lit Aarti Thali -->
                   <div id="dmAartiThaliOverlay" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div class="dm-aarti-orbit w-14 h-14 rounded-full bg-amber-500/85 border-2 border-yellow-200 shadow-[0_0_24px_rgba(253,224,71,0.95)] flex items-center justify-center text-2xl">🪔</div>
+                    <div class="dm-aarti-orbit w-11 h-11 rounded-full bg-amber-500/85 border-2 border-yellow-200 shadow-[0_0_20px_rgba(253,224,71,0.95)] flex items-center justify-center text-xl">🪔</div>
                   </div>
                   <!-- Akhand Jyoti Flickering Diya -->
-                  <div id="dmAkhandJyotiOverlay" class="hidden absolute bottom-2 right-2.5 px-2 py-1 rounded-full bg-black/65 border border-amber-300/70 text-amber-200 text-xs font-extrabold flex items-center gap-1 pointer-events-none">
-                    <span class="dm-flame-anim text-lg">🪔</span><span>अखंड ज्योति</span>
+                  <div id="dmAkhandJyotiOverlay" class="hidden absolute bottom-1 right-1 px-1.5 py-0.5 rounded-full bg-black/70 border border-amber-300/70 text-amber-200 text-[9px] font-extrabold flex items-center gap-0.5 pointer-events-none">
+                    <span class="dm-flame-anim text-xs">🪔</span><span>अखंड</span>
                   </div>
                   <!-- Sacred Tilak Overlay -->
-                  <div id="dmTilakOverlay" class="hidden absolute top-10 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-rose-600/80 border border-amber-200 text-[10px] font-extrabold text-amber-100 shadow-lg pointer-events-none">🔴 चंदन-रोली तिलक अर्पित</div>
+                  <div id="dmTilakOverlay" class="hidden absolute top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-rose-600/85 border border-amber-200 text-[8px] font-extrabold text-amber-100 shadow-lg pointer-events-none whitespace-nowrap">🔴 तिलक अर्पित</div>
                   <!-- Jal / Dugdha Abhishek Live Stream -->
                   <div id="dmAbhishekOverlay" class="hidden absolute inset-0 pointer-events-none flex justify-center">
-                    <div id="dmAbhishekStreamBar" class="dm-abhishek-stream w-8 h-full bg-gradient-to-b from-cyan-200/85 via-sky-300/55 to-transparent blur-[1px]"></div>
+                    <div id="dmAbhishekStreamBar" class="dm-abhishek-stream w-6 h-full bg-gradient-to-b from-cyan-200/85 via-sky-300/55 to-transparent blur-[1px]"></div>
                   </div>
                   <!-- Prasad & Nariyal Blessing Banner -->
-                  <div id="dmPrasadOverlay" class="hidden absolute top-1/2 left-2 right-2 -translate-y-1/2 rounded-2xl bg-gradient-to-r from-amber-500/95 to-orange-500/95 text-slate-950 px-3 py-2 text-center font-extrabold text-xs shadow-2xl border-2 border-yellow-100 pointer-events-none"></div>
+                  <div id="dmPrasadOverlay" class="hidden absolute top-1/2 left-1 right-1 -translate-y-1/2 rounded-xl bg-gradient-to-r from-amber-500/95 to-orange-500/95 text-slate-950 px-2 py-1 text-center font-extrabold text-[10px] shadow-2xl border border-yellow-100 pointer-events-none"></div>
                   <!-- Touch-to-Rotate Manual Aarti Thali -->
-                  <div id="dmManualAartiThali" class="hidden absolute w-14 h-14 -ml-7 -mt-7 rounded-full bg-amber-400/90 border-2 border-yellow-100 shadow-[0_0_26px_rgba(253,224,71,1)] flex items-center justify-center text-2xl pointer-events-none z-20">🪔</div>
+                  <div id="dmManualAartiThali" class="hidden absolute w-11 h-11 -ml-5 -mt-5 rounded-full bg-amber-400/90 border-2 border-yellow-100 shadow-[0_0_22px_rgba(253,224,71,1)] flex items-center justify-center text-xl pointer-events-none z-20">🪔</div>
                   <!-- Falling Petals Layer -->
                   <div id="dmPetalsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
                 </div>
-                <div class="text-[10px] text-amber-200/80 mt-1.5 text-center">✋ प्रतिमा पर उँगली घुमाकर खुद <strong>लाइव आरती</strong> उतारें</div>
-                <h3 id="dmShrineName" class="text-lg sm:text-xl font-extrabold text-amber-200 mt-3 text-center"></h3>
-                <p id="dmShrineSub" class="text-xs text-amber-100/80 text-center"></p>
               </div>
 
-              <!-- Interactive Temple Worship Controls -->
-              <div class="md:col-span-3 space-y-3">
-                <div class="text-xs font-extrabold text-amber-200">🙏 लाइव मंदिर पूजा करें (हर बटन पर असली ध्वनि व एनिमेशन):</div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-                  <button type="button" onclick="window.dmOfferGarland()" class="p-2.5 rounded-xl bg-orange-500/25 border border-orange-300/60 text-orange-100 font-extrabold hover:bg-orange-500/35">🌼 फूल माला चढ़ाएँ</button>
-                  <button type="button" onclick="window.dmShowerPetals()" class="p-2.5 rounded-xl bg-pink-500/25 border border-pink-300/60 text-pink-100 font-extrabold hover:bg-pink-500/35">🌸 पुष्प वर्षा</button>
-                  <button type="button" onclick="window.dmToggleAartiThali()" id="dmAartiThaliBtn" class="p-2.5 rounded-xl bg-amber-500/30 border border-amber-300/70 text-amber-100 font-extrabold hover:bg-amber-500/40">🪔 आरती थाली घुमाएँ</button>
-                  <button type="button" onclick="window.dmOfferPujaThali()" class="p-2.5 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-extrabold hover:bg-emerald-500/35">🙏 पूजा थाली अर्पण</button>
-                  <button type="button" onclick="window.dmPlayBell()" class="p-2.5 rounded-xl bg-yellow-500/25 border border-yellow-300/60 text-yellow-100 font-extrabold hover:bg-yellow-500/35">🔔 मंदिर घंटी</button>
-                  <button type="button" onclick="window.dmPlayShankh()" class="p-2.5 rounded-xl bg-cyan-500/25 border border-cyan-300/60 text-cyan-100 font-extrabold hover:bg-cyan-500/35">🐚 शंख नाद</button>
-                  <button type="button" onclick="window.dmToggleAkhandJyoti && window.dmToggleAkhandJyoti()" id="dmAkhandJyotiBtn" class="p-2.5 rounded-xl bg-amber-600/30 border border-amber-300/70 text-amber-100 font-extrabold hover:bg-amber-600/45">🔥 अखंड ज्योति</button>
-                  <button type="button" onclick="window.dmDoAbhishek && window.dmDoAbhishek('jal')" class="p-2.5 rounded-xl bg-sky-500/25 border border-sky-300/60 text-sky-100 font-extrabold hover:bg-sky-500/35">💧 जल/दुग्धाभिषेक</button>
-                  <button type="button" onclick="window.dmApplyTilak && window.dmApplyTilak()" class="p-2.5 rounded-xl bg-rose-500/25 border border-rose-300/60 text-rose-100 font-extrabold hover:bg-rose-500/35">🔴 चंदन तिलक</button>
-                  <button type="button" onclick="window.dmOfferNariyalPrasad && window.dmOfferNariyalPrasad()" class="p-2.5 rounded-xl bg-lime-500/25 border border-lime-300/60 text-lime-100 font-extrabold hover:bg-lime-500/35">🥥 नारियल व प्रसाद</button>
-                  <button type="button" onclick="window.dmToggleRudrakshaMala && window.dmToggleRudrakshaMala()" class="p-2.5 rounded-xl bg-purple-500/30 border border-purple-300/60 text-purple-100 font-extrabold hover:bg-purple-500/45 sm:col-span-2">📿 108 रुद्राक्ष / तुलसी माला खोलें</button>
-                </div>
-
-                <!-- Interactive Sliding 108 Rudraksha / Tulsi Mala Widget -->
-                <div id="dmRudrakshaMalaBox" class="hidden rounded-2xl p-3 bg-gradient-to-r from-amber-950/70 via-orange-950/60 to-purple-950/70 border border-amber-300/50 flex items-center justify-between gap-3">
-                  <div class="space-y-1">
-                    <div class="text-xs font-extrabold text-amber-200">📿 असली 108 रुद्राक्ष / तुलसी माला (वाइब्रेशन + ॐ ध्वनि)</div>
-                    <div class="text-[11px] text-amber-100/85">मनके: <strong id="dmMalaBeadCount" class="text-amber-300 text-sm">0</strong> / 108 • पूर्ण माला: <strong id="dmMalaDoneCount" class="text-emerald-300">0</strong></div>
-                    <div class="flex gap-1.5 pt-1">
-                      <button type="button" onclick="window.dmSwitchMalaType && window.dmSwitchMalaType('rudraksha')" id="dmMalaTypeRudra" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold">रुद्राक्ष</button>
-                      <button type="button" onclick="window.dmSwitchMalaType && window.dmSwitchMalaType('tulsi')" id="dmMalaTypeTulsi" class="px-2 py-0.5 rounded-md bg-black/40 text-amber-100 border border-amber-400/40 text-[10px] font-bold">तुलसी</button>
-                      <button type="button" onclick="window.dmResetMalaBead && window.dmResetMalaBead()" class="px-2 py-0.5 rounded-md bg-rose-500/25 text-rose-200 text-[10px] font-bold">रीसेट</button>
-                    </div>
-                  </div>
-                  <button type="button" onclick="window.dmTapMalaBead && window.dmTapMalaBead()" class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 via-orange-600 to-amber-900 border-2 border-amber-200 shadow-[0_0_20px_rgba(251,191,36,0.5)] flex flex-col items-center justify-center active:scale-90 transition shrink-0">
-                    <span id="dmMalaBeadIcon" class="text-2xl leading-none">🟤</span>
-                    <span class="text-[9px] font-extrabold text-amber-100 mt-0.5">जपें</span>
-                  </button>
-                </div>
-
-                <!-- Musical Devotional Audio Bar -->
-                <div class="rounded-2xl p-3.5 bg-black/45 border border-amber-400/40 space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="text-xs font-extrabold text-amber-200">🎶 संगीतमय भजन ऑडियो (वाद्य यंत्र + तानपुरा + बाँसुरी + मधुर स्वर)</div>
-                    <div class="flex items-center gap-1.5">
-                      <select id="dmRaagSelect" onchange="window.dmSetRaagMode && window.dmSetRaagMode(this.value)" class="rounded-lg bg-slate-900 border border-amber-400/45 px-2 py-1 text-[11px] text-amber-100 font-bold">
-                        <option value="bansuri">🎋 बाँसुरी + तानपूरा</option>
-                        <option value="sitar">🪕 सितार राग</option>
-                        <option value="ghanta">🔔 मंदिर घंटा-मंजीरा</option>
-                        <option value="ganga">🌊 गंगा जल प्रवाह</option>
-                      </select>
-                      <button type="button" onclick="window.dmToggleMusicOnly()" id="dmMusicOnlyBtn" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/50 text-[11px] font-bold text-amber-100">🎹 मंदिर संगीत</button>
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="window.dmPlayFullSingerForCurrentDeity && window.dmPlayFullSingerForCurrentDeity()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg">🎤 संपूर्ण रियल सिंगर चालीसा / भजन (Full Song)</button>
-                    <button type="button" onclick="window.dmPlayRealStudioBhajan && window.dmPlayRealStudioBhajan()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-extrabold text-xs">🎵 ऑफलाइन रियल स्टूडियो भजन</button>
-                    <button type="button" onclick="window.dmPlayShrineMusicalAudio('chalisa')" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-300/50 text-amber-100 font-bold text-xs">🔊 पाठ सुनें</button>
-                    <button type="button" onclick="window.dmStopAllAudio()" class="px-3 py-2 rounded-xl bg-red-500/25 border border-red-400/50 text-red-200 font-bold text-xs">⏹ रोकें</button>
-                  </div>
+              <!-- Sticky Deity Title + Instant Sound Controls -->
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <h3 id="dmShrineName" class="text-base sm:text-xl font-extrabold text-amber-200 leading-tight truncate"></h3>
+                <p id="dmShrineSub" class="text-[11px] sm:text-xs text-amber-100/80 line-clamp-2"></p>
+                <div class="text-[10px] text-amber-300/85">✋ मूर्ति पर उँगली घुमाकर <strong>लाइव आरती</strong> उतारें</div>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <button type="button" onclick="window.dmPlayBell()" class="px-2 py-1 rounded-lg bg-yellow-500/25 border border-yellow-300/60 text-yellow-100 text-[11px] font-extrabold active:scale-95">🔔 घंटी</button>
+                  <button type="button" onclick="window.dmPlayShankh()" class="px-2 py-1 rounded-lg bg-cyan-500/25 border border-cyan-300/60 text-cyan-100 text-[11px] font-extrabold active:scale-95">🐚 शंख</button>
+                  <button type="button" onclick="window.dmPlayShrineMusicalAudio('chalisa')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[11px] font-extrabold active:scale-95">🔊 चालीसा सुनें</button>
+                  <button type="button" onclick="window.dmStopAllAudio()" class="px-2 py-1 rounded-lg bg-rose-500/25 border border-rose-400/50 text-rose-200 text-[11px] font-bold active:scale-95">⏹</button>
                 </div>
               </div>
             </div>
 
-            <!-- 5 Sub-Tabs inside Deity Shrine -->
-            <div class="flex flex-wrap gap-2 text-xs pt-2 border-t border-amber-400/25">
-              <button type="button" data-ds="chalisa" onclick="window.dmSwitchShrineSub('chalisa')" class="dm-sub-tab px-3.5 py-2 rounded-xl font-extrabold bg-amber-400 text-slate-950">📜 संपूर्ण चालीसा</button>
-              <button type="button" data-ds="aarti" onclick="window.dmSwitchShrineSub('aarti')" class="dm-sub-tab px-3.5 py-2 rounded-xl font-bold bg-black/40 text-amber-100 border border-amber-400/35">🪔 संपूर्ण आरती</button>
-              <button type="button" data-ds="puran" onclick="window.dmSwitchShrineSub('puran')" class="dm-sub-tab px-3.5 py-2 rounded-xl font-bold bg-black/40 text-amber-100 border border-amber-400/35">📖 पावन पुराण / कथा</button>
-              <button type="button" data-ds="mantras" onclick="window.dmSwitchShrineSub('mantras')" class="dm-sub-tab px-3.5 py-2 rounded-xl font-bold bg-black/40 text-amber-100 border border-amber-400/35">🕉️ 10+ सिद्ध मंत्र &amp; 108 माला</button>
-              <button type="button" data-ds="bhajans" onclick="window.dmSwitchShrineSub('bhajans')" class="dm-sub-tab px-3.5 py-2 rounded-xl font-bold bg-black/40 text-amber-100 border border-amber-400/35">🎶 भजन &amp; स्तुति</button>
+            <!-- 5 Sticky Quick Sub-Tabs right under Bhagwan's Darbar -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 pt-1 border-t border-amber-400/25 no-scrollbar text-[11px]">
+              <button type="button" data-ds="chalisa" onclick="window.dmSwitchShrineSub('chalisa')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-extrabold bg-amber-400 text-slate-950">📜 चालीसा</button>
+              <button type="button" data-ds="aarti" onclick="window.dmSwitchShrineSub('aarti')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🪔 आरती</button>
+              <button type="button" data-ds="bhajans" onclick="window.dmSwitchShrineSub('bhajans')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🎶 भजन</button>
+              <button type="button" data-ds="mantras" onclick="window.dmSwitchShrineSub('mantras')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🕉️ 10+ मंत्र</button>
+              <button type="button" data-ds="puran" onclick="window.dmSwitchShrineSub('puran')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">📖 पुराण</button>
+            </div>
+          </div>
+
+            </div>
+          <!-- UNIQUE GOLDEN SCROLLABLE CONTENT BODY BELOW STICKY DARBAR -->
+          <div id="dmUniqueScrollBody" class="dm-unique-scroll rounded-3xl p-3.5 sm:p-5 border-2 border-amber-400/40 bg-gradient-to-b from-slate-950/90 via-amber-950/35 to-slate-950/95 space-y-4">
+            <div class="dm-scroll-hint-bar rounded-full py-1 px-3 text-center text-[10px] font-bold text-amber-200/90">✨ नीचे स्क्रॉल करें — भगवान का दरबार ऊपर स्टिकी रहेगा ✨</div>
+
+            <!-- Content Area for Selected Sub-Tab (Chalisa / Aarti / Puran / Mantras / Bhajans) -->
+            <div id="dmShrineContentBox" class="rounded-2xl p-3.5 sm:p-5 bg-black/50 border border-amber-400/35 text-sm text-amber-50/95 leading-relaxed space-y-3"></div>
+
+            <!-- Musical Devotional Audio Bar -->
+            <div class="rounded-2xl p-3.5 bg-black/50 border border-amber-400/40 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-amber-200">🎶 रियल वॉइस पाठ व स्टूडियो भजन प्लेयर (APK व ऑफलाइन सपोर्ट)</div>
+                <div class="flex items-center gap-1.5">
+                  <select id="dmRaagSelect" onchange="window.dmSetRaagMode && window.dmSetRaagMode(this.value)" class="rounded-lg bg-slate-900 border border-amber-400/45 px-2 py-1 text-[11px] text-amber-100 font-bold">
+                    <option value="bansuri">🎋 बाँसुरी + तानपूरा</option>
+                    <option value="sitar">🪕 सितार राग</option>
+                    <option value="ghanta">🔔 मंदिर घंटा-मंजीरा</option>
+                    <option value="ganga">🌊 गंगा जल प्रवाह</option>
+                  </select>
+                  <button type="button" onclick="window.dmToggleMusicOnly()" id="dmMusicOnlyBtn" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/50 text-[11px] font-bold text-amber-100">🎹 मंदिर संगीत</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="window.dmPlayShrineMusicalAudio('chalisa')" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg">🔊 संपूर्ण चालीसा सुनें</button>
+                <button type="button" onclick="window.dmPlayShrineMusicalAudio('aarti')" class="px-3 py-2 rounded-xl bg-gradient-to-r from-rose-400 to-amber-400 text-slate-950 font-extrabold text-xs shadow-lg">🪔 संपूर्ण आरती सुनें</button>
+                <button type="button" onclick="window.dmPlayRealStudioBhajan && window.dmPlayRealStudioBhajan()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-extrabold text-xs">🎵 ऑफलाइन स्टूडियो भजन</button>
+                <button type="button" onclick="window.dmPlayFullSingerForCurrentDeity && window.dmPlayFullSingerForCurrentDeity()" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-300/55 text-amber-100 font-bold text-xs">🎤 यूट्यूब फुल भजन</button>
+                <button type="button" onclick="window.dmStopAllAudio()" class="px-3 py-2 rounded-xl bg-red-500/25 border border-red-400/50 text-red-200 font-bold text-xs">⏹ रोकें</button>
+              </div>
             </div>
 
-            <!-- Content Area for Selected Sub-Tab -->
-            <div id="dmShrineContentBox" class="rounded-2xl p-4 sm:p-5 bg-black/45 border border-amber-400/30 text-sm text-amber-50/95 leading-relaxed space-y-3"></div>
+            <!-- Interactive Temple Worship Controls -->
+            <div class="space-y-2.5 pt-1">
+              <div class="rounded-2xl p-3 bg-gradient-to-r from-amber-950/70 via-rose-950/55 to-orange-950/70 border border-amber-400/45 space-y-2">
+                <div class="text-xs font-extrabold text-amber-200">🌸 पुष्प अर्पण चुनें (कौन-सा फूल चढ़ाना है?):</div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px]">
+                  <button type="button" onclick="window.dmOfferFlowerType && window.dmOfferFlowerType('marigold')" class="px-2 py-2 rounded-xl bg-amber-500/25 border border-amber-300/60 text-amber-100 font-extrabold active:scale-95">🌼 गेंदा</button>
+                  <button type="button" onclick="window.dmOfferFlowerType && window.dmOfferFlowerType('rose')" class="px-2 py-2 rounded-xl bg-rose-500/25 border border-rose-300/60 text-rose-100 font-extrabold active:scale-95">🌹 गुलाब</button>
+                  <button type="button" onclick="window.dmOfferFlowerType && window.dmOfferFlowerType('lotus')" class="px-2 py-2 rounded-xl bg-pink-500/25 border border-pink-300/60 text-pink-100 font-extrabold active:scale-95">🪷 कमल</button>
+                  <button type="button" onclick="window.dmOfferFlowerType && window.dmOfferFlowerType('hibiscus')" class="px-2 py-2 rounded-xl bg-red-500/25 border border-red-300/60 text-red-100 font-extrabold active:scale-95">🌺 गुड़हल</button>
+                  <button type="button" onclick="window.dmOfferFlowerType && window.dmOfferFlowerType('belpatra')" class="px-2 py-2 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-extrabold active:scale-95">🍃 बेल-तुलसी</button>
+                  <button type="button" onclick="window.dmOfferFlowerType && window.dmOfferFlowerType('mix')" class="px-2 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-400 text-slate-950 font-extrabold active:scale-95">💐 मिक्स फूल</button>
+                </div>
+              </div>
+              <div class="text-xs font-extrabold text-amber-200">🙏 लाइव मंदिर पूजा करें (असली ध्वनि व एनिमेशन):</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                <button type="button" onclick="window.dmOfferGarland()" class="p-2.5 rounded-xl bg-orange-500/25 border border-orange-300/60 text-orange-100 font-extrabold hover:bg-orange-500/35">🌼 फूल माला चढ़ाएँ</button>
+                <button type="button" onclick="window.dmShowerPetals()" class="p-2.5 rounded-xl bg-pink-500/25 border border-pink-300/60 text-pink-100 font-extrabold hover:bg-pink-500/35">🌸 पुष्प वर्षा</button>
+                <button type="button" onclick="window.dmToggleAartiThali()" id="dmAartiThaliBtn" class="p-2.5 rounded-xl bg-amber-500/30 border border-amber-300/70 text-amber-100 font-extrabold hover:bg-amber-500/40">🪔 आरती थाली घुमाएँ</button>
+                <button type="button" onclick="window.dmOfferPujaThali()" class="p-2.5 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-extrabold hover:bg-emerald-500/35">🙏 पूजा थाली अर्पण</button>
+                <button type="button" onclick="window.dmToggleAkhandJyoti && window.dmToggleAkhandJyoti()" id="dmAkhandJyotiBtn" class="p-2.5 rounded-xl bg-amber-600/30 border border-amber-300/70 text-amber-100 font-extrabold hover:bg-amber-600/45">🔥 अखंड ज्योति</button>
+                <button type="button" onclick="window.dmDoAbhishek && window.dmDoAbhishek('jal')" class="p-2.5 rounded-xl bg-sky-500/25 border border-sky-300/60 text-sky-100 font-extrabold hover:bg-sky-500/35">💧 जल/दुग्धाभिषेक</button>
+                <button type="button" onclick="window.dmApplyTilak && window.dmApplyTilak()" class="p-2.5 rounded-xl bg-rose-500/25 border border-rose-300/60 text-rose-100 font-extrabold hover:bg-rose-500/35">🔴 चंदन तिलक</button>
+                <button type="button" onclick="window.dmOfferNariyalPrasad && window.dmOfferNariyalPrasad()" class="p-2.5 rounded-xl bg-lime-500/25 border border-lime-300/60 text-lime-100 font-extrabold hover:bg-lime-500/35">🥥 नारियल व प्रसाद</button>
+                <button type="button" onclick="window.dmToggleRudrakshaMala && window.dmToggleRudrakshaMala()" class="p-2.5 rounded-xl bg-purple-500/30 border border-purple-300/60 text-purple-100 font-extrabold hover:bg-purple-500/45 col-span-2 sm:col-span-3">📿 108 रुद्राक्ष / तुलसी माला खोलें</button>
+              </div>
+
+              <!-- Festive Shringar Theme Selector + Auto Aarti Mode -->
+              <div class="rounded-2xl p-3 bg-black/45 border border-amber-400/35 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-xs font-extrabold text-amber-200">🎨 पर्व-विशेष शृंगार थीम &amp; ऑटो आरती मोड</span>
+                  <span id="dmAutoAartiModeLabel" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-100 font-bold">⏰ समय अनुसार ऑटो</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[10px]">
+                  <button type="button" onclick="window.dmSetFestiveTheme('normal')" class="px-2.5 py-1 rounded-lg bg-amber-500/25 border border-amber-300/50 text-amber-100 font-bold">सामान्य</button>
+                  <button type="button" onclick="window.dmSetFestiveTheme('shivratri')" class="px-2.5 py-1 rounded-lg bg-sky-500/25 border border-sky-300/50 text-sky-100 font-bold">🔱 शिवरात्रि</button>
+                  <button type="button" onclick="window.dmSetFestiveTheme('navratri')" class="px-2.5 py-1 rounded-lg bg-rose-500/25 border border-rose-300/50 text-rose-100 font-bold">🌺 नवरात्रि</button>
+                  <button type="button" onclick="window.dmSetFestiveTheme('janmashtami')" class="px-2.5 py-1 rounded-lg bg-purple-500/25 border border-purple-300/50 text-purple-100 font-bold">🪈 जन्माष्टमी</button>
+                  <button type="button" onclick="window.dmSetFestiveTheme('diwali')" class="px-2.5 py-1 rounded-lg bg-yellow-400/25 border border-yellow-200/60 text-yellow-100 font-bold">🪔 दिवाली</button>
+                  <button type="button" onclick="window.dmSetFestiveTheme('ramnavami')" class="px-2.5 py-1 rounded-lg bg-orange-500/25 border border-orange-300/55 text-orange-100 font-bold">🚩 रामनवमी</button>
+                </div>
+              </div>
+
+              <!-- Virtual Havan Kund (अष्टगंध आहुति) -->
+              <div class="rounded-2xl p-3 bg-gradient-to-r from-orange-950/75 via-red-950/60 to-amber-950/75 border border-orange-400/55 flex items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-extrabold text-amber-200">🔥 वर्चुअल हवन कुंड (अष्टगंध आहुति)</div>
+                  <div class="text-[11px] text-orange-100/85">आज की आहुति: <strong id="dmHavanCount" class="text-amber-300 text-sm">0</strong> • स्वाहा! मंत्र ऊर्जा</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span id="dmHavanFlame" class="text-3xl leading-none">🔥</span>
+                  <button type="button" onclick="window.dmDoHavanAhuti && window.dmDoHavanAhuti()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-extrabold active:scale-90 transition">स्वाहा! आहुति</button>
+                </div>
+              </div>
+
+              <!-- 21 / 41 Day Live Sankalp Card -->
+              <div class="rounded-2xl p-3.5 bg-gradient-to-r from-emerald-950/65 via-slate-950/70 to-amber-950/65 border border-emerald-400/45 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-extrabold text-emerald-200">📜 21 / 41 दिन का लाइव साधना संकल्प</div>
+                  <span id="dmSankalpBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-black/60 border border-emerald-400/40 text-emerald-200 font-bold">सक्रिय नहीं</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-emerald-400/25">
+                  <div id="dmSankalpProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all" style="width:0%"></div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  <button type="button" onclick="window.dmStartSankalp(21)" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-bold">21 दिन शुरू</button>
+                  <button type="button" onclick="window.dmStartSankalp(41)" class="px-2.5 py-1 rounded-lg bg-amber-500/25 border border-amber-300/60 text-amber-100 font-bold">41 दिन शुरू</button>
+                  <button type="button" onclick="window.dmMarkSankalpDay()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-extrabold">✅ आज पूर्ण करें</button>
+                  <button type="button" onclick="window.dmPrintSankalpCert()" class="px-2.5 py-1 rounded-lg bg-white/10 border border-amber-300/50 text-amber-100 font-bold">📄 प्रमाण-पत्र</button>
+                </div>
+              </div>
+
+              <!-- Interactive Sliding 108 Rudraksha / Tulsi Mala Widget -->
+              <div id="dmRudrakshaMalaBox" class="hidden rounded-2xl p-3 bg-gradient-to-r from-amber-950/70 via-orange-950/60 to-purple-950/70 border border-amber-300/50 flex items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold text-amber-200">📿 असली 108 रुद्राक्ष / तुलसी माला (वाइब्रेशन + ॐ ध्वनि)</div>
+                  <div class="text-[11px] text-amber-100/85">मनके: <strong id="dmMalaBeadCount" class="text-amber-300 text-sm">0</strong> / 108 • पूर्ण माला: <strong id="dmMalaDoneCount" class="text-emerald-300">0</strong></div>
+                  <div class="flex gap-1.5 pt-1">
+                    <button type="button" onclick="window.dmSwitchMalaType && window.dmSwitchMalaType('rudraksha')" id="dmMalaTypeRudra" class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold">रुद्राक्ष</button>
+                    <button type="button" onclick="window.dmSwitchMalaType && window.dmSwitchMalaType('tulsi')" id="dmMalaTypeTulsi" class="px-2 py-0.5 rounded-md bg-black/40 text-amber-100 border border-amber-400/40 text-[10px] font-bold">तुलसी</button>
+                    <button type="button" onclick="window.dmResetMalaBead && window.dmResetMalaBead()" class="px-2 py-0.5 rounded-md bg-rose-500/25 text-rose-200 text-[10px] font-bold">रीसेट</button>
+                  </div>
+                </div>
+                <button type="button" onclick="window.dmTapMalaBead && window.dmTapMalaBead()" class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 via-orange-600 to-amber-900 border-2 border-amber-200 shadow-[0_0_20px_rgba(251,191,36,0.5)] flex flex-col items-center justify-center active:scale-90 transition shrink-0">
+                  <span id="dmMalaBeadIcon" class="text-2xl leading-none">🟤</span>
+                  <span class="text-[9px] font-extrabold text-amber-100 mt-0.5">जपें</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -4581,6 +4914,7 @@
             </div>
             <button type="button" onclick="window.dmPlayRealStudioBhajan && window.dmPlayRealStudioBhajan()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-extrabold text-xs">🎵 ऑफलाइन स्टूडियो भजन चलाएँ</button>
           </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1"><button type="button" onclick="window.dmShowFavoritesPlaylist && window.dmShowFavoritesPlaylist()" class="px-3 py-1.5 rounded-xl bg-amber-400/25 border border-amber-300/65 text-amber-100 text-xs font-extrabold">⭐ मेरे पसंदीदा भजन (<span id="dmFavCountBadge">0</span>)</button></div>
           <div id="dmJukeboxDeityPills" class="flex flex-wrap gap-1.5 text-xs"></div>
           <div id="dmJukeboxList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
         </div>
@@ -13009,6 +13343,8 @@
         mantrasadhana: '🕉️ मंत्र साधना विधि, भय-मुक्ति एवं सकारात्मक ऊर्जा',
         prashnasearch: '🧭 पारंपरिक प्रश्न ज्योतिष व खोई वस्तु खोज गाइड',
         trustharmony: '💞 रिश्तों में विश्वास एवं संवाद गाइड',
+        tratakfocus: '🌀 दिव्य त्राटक इल्यूज़न & हाई-लेवल पॉज़िटिव एनर्जी लैब',
+        jyotishpro: '🪐 ज्योतिष प्रो हब — गोचर, मल्टी-प्रोफ़ाइल, शुभ कैलेंडर & FAQ',
       };
       let currentActiveScreen = 'dashboard';
 
@@ -13017,7 +13353,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView', 'tratakFocusView', 'jyotishProView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -13124,6 +13460,12 @@
         } else if (currentActiveScreen === 'lifetimeline') {
           el('lifeTimelineView').classList.remove('hidden');
           if (typeof window.ltGenerateTimeline === 'function') window.ltGenerateTimeline();
+        } else if (currentActiveScreen === 'jyotishpro') {
+          el('jyotishProView').classList.remove('hidden');
+          if (typeof window.jpInitHub === 'function') window.jpInitHub();
+        } else if (currentActiveScreen === 'tratakfocus') {
+          el('tratakFocusView').classList.remove('hidden');
+          if (typeof window.tratakInit === 'function') window.tratakInit();
         } else if (currentActiveScreen === 'divyamandir') {
           el('divyaMandirView').classList.remove('hidden');
           if (typeof window.initDivyaMandir === 'function') window.initDivyaMandir();
@@ -18431,11 +18773,11 @@
 
       // 3. INTERACTIVE DIGITAL MANDIR & LIVE AARTI PUJA ROOM
       const MANDIR_DEITIES = {
-        ganesh: { emoji: '🐘', title: 'श्री सिद्धिविनायक गणेश जी', mantra: 'ॐ गं गणपतये नमः' },
-        shiv: { emoji: '🔱', title: 'श्री महाकालेश्वर महादेव', mantra: 'ॐ नमः शिवाय • हर हर महादेव' },
-        hanuman: { emoji: '🚩', title: 'श्री संकटमोचन बजरंगबली', mantra: 'ॐ हं हनुमते नमः • जय श्री राम' },
-        lakshmi: { emoji: '🪷', title: 'माँ महालक्ष्मी जी', mantra: 'ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः' },
-        shyam: { emoji: '🦚', title: 'श्री खाटू श्याम बाबा', mantra: 'ॐ श्री श्याम देवाय नमः • हारे का सहारा' }
+        ganesh: { img: './assets/img/art_15.jpg', title: 'श्री सिद्धिविनायक गणेश जी', mantra: 'ॐ गं गणपतये नमः' },
+        shiv: { img: './assets/img/art_12.jpg', title: 'श्री महाकालेश्वर महादेव', mantra: 'ॐ नमः शिवाय • हर हर महादेव' },
+        hanuman: { img: './assets/img/art_11.jpg', title: 'श्री संकटमोचन बजरंगबली', mantra: 'ॐ हं हनुमते नमः • जय श्री राम' },
+        lakshmi: { img: './assets/img/art_16.jpg', title: 'माँ महालक्ष्मी जी', mantra: 'ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः' },
+        shyam: { img: './assets/img/art_13.jpg', title: 'श्री खाटू श्याम बाबा', mantra: 'ॐ श्री श्याम देवाय नमः • हारे का सहारा' }
       };
       let mjAartiSpinning = false;
       let mjAartiAngle = 0;
@@ -18443,7 +18785,11 @@
 
       window.selectMandirDeity = function (id) {
         const d = MANDIR_DEITIES[id] || MANDIR_DEITIES.ganesh;
-        if (el('mjDeityEmoji')) el('mjDeityEmoji').textContent = d.emoji;
+        const pImg = el('mjDeityPhotoImg');
+        if (pImg) { pImg.src = d.img; pImg.alt = d.title; }
+        else if (el('mjDeityEmoji')) {
+          el('mjDeityEmoji').innerHTML = '<img id="mjDeityPhotoImg" src="' + d.img + '" alt="' + d.title + '" class="w-full h-full object-cover" />';
+        }
         if (el('mjDeityTitle')) el('mjDeityTitle').textContent = d.title;
         if (el('mjDeityMantra')) el('mjDeityMantra').textContent = d.mantra;
         window.showerTempleFlowers();
@@ -22777,42 +23123,157 @@
         };
 
         // Speak Hindi devotional text WITH live instrumental music in background
-        function speakMusicalHindi(text, statusLabel, onEndCb) {
-          try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-          startDevotionalInstrumental();
-          if (el('dmAudioStatusPill')) el('dmAudioStatusPill').textContent = '🎵 चल रहा है: ' + (statusLabel || 'भजन ऑडियो');
-          if (!window.speechSynthesis) return;
-          // Split long text into clean chunks so mobile Android WebView TTS never cuts off
-          const clean = String(text || '').replace(/[॥|]+/g, '। ');
-          const rawParts = clean.split(/(?<=[।!\n])/).map((s) => s.trim()).filter(Boolean);
+        let mjTtsRunToken = 0;
+
+        function splitHindiChunks(text, maxLen) {
+          const clean = String(text || '').replace(/[॥|]+/g, '। ').replace(/\s+/g, ' ').trim();
+          const parts = clean.split(/(?<=[।!?\n,])/).map((s) => s.trim()).filter(Boolean);
           const chunks = [];
           let buf = '';
-          rawParts.forEach((p) => {
-            if ((buf + ' ' + p).length > 220) {
+          for (let k = 0; k < parts.length; k++) {
+            const p = parts[k];
+            if (p.length > maxLen) {
+              if (buf) { chunks.push(buf.trim()); buf = ''; }
+              const words = p.split(' ');
+              let wbuf = '';
+              for (let w = 0; w < words.length; w++) {
+                if ((wbuf + ' ' + words[w]).length > maxLen) {
+                  if (wbuf) chunks.push(wbuf.trim());
+                  wbuf = words[w];
+                } else {
+                  wbuf = wbuf ? (wbuf + ' ' + words[w]) : words[w];
+                }
+              }
+              if (wbuf) chunks.push(wbuf.trim());
+            } else if ((buf + ' ' + p).length > maxLen) {
               if (buf) chunks.push(buf.trim());
               buf = p;
             } else {
-              buf += ' ' + p;
+              buf = buf ? (buf + ' ' + p) : p;
             }
-          });
+          }
           if (buf.trim()) chunks.push(buf.trim());
+          return chunks;
+        }
 
-          let i = 0;
-          function nextChunk() {
-            if (!bgMusicPlaying || i >= chunks.length) {
-              if (i >= chunks.length && typeof onEndCb === 'function') onEndCb();
+        // v4.1.0 BULLETPROOF ANDROID APK + BROWSER DEVOTIONAL VOICE & MUSIC ENGINE
+        function speakMusicalHindi(text, statusLabel, onEndCb) {
+          mjTtsRunToken++;
+          const myToken = mjTtsRunToken;
+          try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+          const vp = el('dmVoiceTtsPlayer');
+          if (vp) { try { vp.pause(); vp.onended = null; vp.onerror = null; } catch (e) {} }
+
+          // 1. Always start real offline Studio Bhajan softly in background so ZERO silence ever occurs!
+          const sp = el('dmStudioBhajanPlayer');
+          const bar = el('dmRealAudioBar');
+          if (sp) {
+            try {
+              const targetBg = (typeof curDeity === 'object' && curDeity && curDeity.id === 'shiva')
+                ? './assets/audio/bhajan_mahadev.mp3'
+                : './assets/audio/bhajan_universal.mp3';
+              if (sp.getAttribute('data-track') !== targetBg) {
+                sp.setAttribute('data-track', targetBg);
+                sp.src = targetBg;
+                sp.load();
+              }
+              sp.loop = true;
+              sp.volume = 0.28;
+              sp.play().catch(() => {});
+            } catch (e) {}
+          }
+          if (bar) bar.classList.remove('hidden');
+          if (el('dmRealAudioTitle')) el('dmRealAudioTitle').textContent = '🔊 चल रहा है: ' + (statusLabel || 'दिव्य पाठ');
+          if (el('dmAudioStatusPill')) el('dmAudioStatusPill').textContent = '🔊 चल रहा है: ' + (statusLabel || 'दिव्य पाठ');
+          bgMusicPlaying = true;
+
+          const chunks = splitHindiChunks(text, 165);
+          if (!chunks.length) {
+            if (sp) try { sp.volume = 0.95; } catch (e) {}
+            if (typeof onEndCb === 'function') onEndCb();
+            return;
+          }
+
+          let idx = 0;
+          let fallbackToWebSpeech = false;
+
+          function playViaWebSpeech() {
+            if (myToken !== mjTtsRunToken) return;
+            if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+              if (sp) try { sp.volume = 0.95; } catch (e) {}
               return;
             }
-            const u = new SpeechSynthesisUtterance(chunks[i]);
-            u.lang = 'hi-IN';
-            u.rate = 0.88;
-            u.pitch = 1.02;
-            u.onend = () => { i++; nextChunk(); };
-            u.onerror = () => { i++; nextChunk(); };
-            window.speechSynthesis.speak(u);
+            if (idx >= chunks.length) {
+              if (typeof onEndCb === 'function') onEndCb();
+              return;
+            }
+            try {
+              const u = new SpeechSynthesisUtterance(chunks[idx]);
+              u.lang = 'hi-IN';
+              u.rate = 0.88;
+              u.pitch = 1.0;
+              u.onend = () => { if (myToken === mjTtsRunToken) { idx++; playViaWebSpeech(); } };
+              u.onerror = () => { if (sp) try { sp.volume = 0.95; } catch (e) {} };
+              window.speechSynthesis.speak(u);
+            } catch (e) {
+              if (sp) try { sp.volume = 0.95; } catch (e2) {}
+            }
           }
-          nextChunk();
+
+          function playNextVoiceChunk() {
+            if (myToken !== mjTtsRunToken) return;
+            if (idx >= chunks.length) {
+              if (sp) try { sp.volume = 0.65; } catch (e) {}
+              if (typeof onEndCb === 'function') onEndCb();
+              return;
+            }
+            if (!vp || fallbackToWebSpeech) {
+              playViaWebSpeech();
+              return;
+            }
+            const chunkText = chunks[idx];
+            const ttsUrl = '/api/hindi-tts?text=' + encodeURIComponent(chunkText);
+            vp.onended = () => {
+              if (myToken !== mjTtsRunToken) return;
+              idx++;
+              playNextVoiceChunk();
+            };
+            vp.onerror = () => {
+              if (myToken !== mjTtsRunToken) return;
+              // Offline or local file fallback: try Web Speech + raise offline studio Bhajan volume
+              fallbackToWebSpeech = true;
+              if (sp) try { sp.volume = 0.88; } catch (e) {}
+              playViaWebSpeech();
+            };
+            try {
+              vp.src = ttsUrl;
+              vp.volume = 1.0;
+              vp.load();
+              const pr = vp.play();
+              if (pr && typeof pr.catch === 'function') {
+                pr.catch(() => {
+                  if (myToken !== mjTtsRunToken) return;
+                  fallbackToWebSpeech = true;
+                  if (sp) try { sp.volume = 0.88; } catch (e) {}
+                  playViaWebSpeech();
+                });
+              }
+            } catch (e) {
+              fallbackToWebSpeech = true;
+              if (sp) try { sp.volume = 0.88; } catch (e2) {}
+              playViaWebSpeech();
+            }
+          }
+          playNextVoiceChunk();
         }
+
+        window.dmToggleDarbarSize = function () {
+          const hdr = el('dmStickyDarbarHeader');
+          const btn = el('dmDarbarSizeBtn');
+          if (!hdr) return;
+          const expanded = hdr.classList.toggle('dm-darbar-expanded');
+          if (btn) btn.textContent = expanded ? '📌 कॉम्पैक्ट दरबार' : '🔍 बड़ा दर्शन';
+        };
 
         // ---- INTERACTIVE TEMPLE OFFERINGS ----
         window.dmOfferGarland = function () {
@@ -24044,20 +24505,81 @@
         };
 
         // Real 2-minute Studio-Sung Hindi Bhajan (100% Offline, Real Human Singer + Tabla + Harmonium + Flute)
+        const dmBellAudioObj = (typeof Audio !== 'undefined') ? new Audio(REAL_GHANTI_SRC) : null;
+        const dmShankhAudioObj = (typeof Audio !== 'undefined') ? new Audio(REAL_SHANKH_SRC) : null;
+        if (dmBellAudioObj) dmBellAudioObj.preload = 'auto';
+        if (dmShankhAudioObj) dmShankhAudioObj.preload = 'auto';
+
+        window.dmPlayBell = function () {
+          try {
+            if (dmBellAudioObj) {
+              if (dmBellAudioObj.readyState >= 1) dmBellAudioObj.currentTime = 0;
+              dmBellAudioObj.volume = 1.0;
+              dmBellAudioObj.play().catch(() => {});
+              return;
+            }
+            const a = new Audio(REAL_GHANTI_SRC);
+            a.volume = 1.0;
+            a.play().catch(() => {});
+          } catch (e) {}
+        };
+
+        window.dmPlayShankh = function () {
+          try {
+            if (dmShankhAudioObj) {
+              if (dmShankhAudioObj.readyState >= 1) dmShankhAudioObj.currentTime = 0;
+              dmShankhAudioObj.volume = 1.0;
+              dmShankhAudioObj.play().catch(() => {});
+              return;
+            }
+            const a = new Audio(REAL_SHANKH_SRC);
+            a.volume = 1.0;
+            a.play().catch(() => {});
+          } catch (e) {}
+        };
+
         window.dmPlayRealStudioBhajan = function () {
           const bar = el('dmRealAudioBar');
           const player = el('dmStudioBhajanPlayer');
+          const vp = el('dmVoiceTtsPlayer');
+          if (vp) { try { vp.pause(); vp.onended = null; vp.onerror = null; } catch (e) {} }
+          try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
           if (!player) return;
-          const targetTrack = (currentDeityIdForSinger === 'shiva') ? './assets/audio/bhajan_mahadev.mp3' : REAL_BHAJAN_SRC;
-          if (!player.getAttribute('data-track') || player.getAttribute('data-track') !== targetTrack) {
+          const isMahadev = (currentDeityIdForSinger === 'shiva');
+          const targetTrack = isMahadev ? './assets/audio/bhajan_mahadev.mp3' : REAL_BHAJAN_SRC;
+          const trackLabel = isMahadev ? '🎵 चल रहा है: हिमालय के वासी (महादेव स्टूडियो भजन)' : '🎵 चल रहा है: श्री चरणम् शरणम् (रियल स्टूडियो भजन)';
+          if (player.getAttribute('data-track') !== targetTrack) {
             player.setAttribute('data-track', targetTrack);
             player.src = targetTrack;
+            try { player.load(); } catch (e) {}
+          } else {
+            try { if (player.readyState >= 1) player.currentTime = 0; } catch (e) {}
           }
           if (bar) bar.classList.remove('hidden');
-          player.currentTime = 0;
+          player.loop = true;
           player.volume = 1.0;
-          player.play().catch(() => {});
-          if (el('dmAudioStatusPill')) el('dmAudioStatusPill').textContent = '🎵 चल रहा है: श्री चरणम् शरणम् (रियल स्टूडियो भजन)';
+          const p = player.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+          if (el('dmRealAudioTitle')) el('dmRealAudioTitle').textContent = trackLabel;
+          if (el('dmAudioStatusPill')) el('dmAudioStatusPill').textContent = trackLabel;
+        };
+
+        const origStopAllV41 = window.dmStopAllAudio;
+        window.dmStopAllAudio = function () {
+          try { mjTtsRunToken++; } catch (e) {}
+          const vp = el('dmVoiceTtsPlayer');
+          if (vp) { try { vp.pause(); vp.onended = null; vp.onerror = null; } catch (e) {} }
+          const sp = el('dmStudioBhajanPlayer');
+          if (sp) { try { sp.pause(); } catch (e) {} }
+          if (typeof origStopAllV41 === 'function') origStopAllV41();
+        };
+
+        // Smooth scroll to top of unique scroll body when switching shrine sub-tabs
+        const origSwitchSubV41 = window.dmSwitchShrineSub;
+        window.dmSwitchShrineSub = function (sub) {
+          if (typeof origSwitchSubV41 === 'function') origSwitchSubV41(sub);
+          const sc = el('dmUniqueScrollBody');
+          if (sc && typeof sc.scrollTo === 'function') sc.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.dmOpenFullSingerByKey = function (key) {
@@ -24271,6 +24793,236 @@
           if (typeof origSwitchDm === 'function') origSwitchDm(tab);
           if (tab === 'jukebox') renderJukebox();
         };
+
+        // ============================================================
+        // v4.2.0 PRO UPGRADE:
+        // 1. Real Deity Portrait Photos in 80-Bhajan Jukebox (Zero Emojis!)
+        // 2. Per-Deity 10-Bhajan List + MP3 Download & In-App Offline Player inside EVERY Shrine
+        // 3. 6-Type Flower Arpan (Genda, Gulab, Kamal, Gudhal, Bel-Tulsi, Mix)
+        // ============================================================
+        const DEITY_IMG_MAP = {
+          ram: './assets/img/art_10.jpg',
+          hanuman: './assets/img/art_11.jpg',
+          shiva: './assets/img/art_12.jpg',
+          shiv: './assets/img/art_12.jpg',
+          krishna: './assets/img/art_13.jpg',
+          shyam: './assets/img/art_13.jpg',
+          durga: './assets/img/art_14.jpg',
+          ganesh: './assets/img/art_15.jpg',
+          lakshmi: './assets/img/art_16.jpg',
+          saraswati: './assets/img/art_17.jpg'
+        };
+
+        const DEITY_CLEAN_NAME = {
+          shiva: 'महादेव (10)',
+          ram: 'श्री राम (10)',
+          hanuman: 'श्री हनुमान (10)',
+          krishna: 'राधा कृष्ण (10)',
+          durga: 'माँ दुर्गा (10)',
+          ganesh: 'श्री गणेश (10)',
+          lakshmi: 'माँ लक्ष्मी (10)',
+          saraswati: 'सरस्वती / श्री हरि (10)'
+        };
+
+        // 6-Type Royal Flower Arpan
+        const FLOWER_TYPES = {
+          marigold: { name: 'गेंदा पुष्प', garland: '🌼🟠🌼🟠🌼', petals: ['🌼', '🟠', '💛', '🌼'] },
+          rose: { name: 'लाल गुलाब', garland: '🌹❤️🌹❤️🌹', petals: ['🌹', '🥀', '❤️', '🌹'] },
+          lotus: { name: 'पावन कमल', garland: '🪷🌸🪷🌸🪷', petals: ['🪷', '🌸', '💮', '🪷'] },
+          hibiscus: { name: 'माँ प्रिय गुड़हल', garland: '🌺❤️🌺❤️🌺', petals: ['🌺', '❤️', '🌸', '🌺'] },
+          belpatra: { name: 'बेलपत्र व तुलसी दल', garland: '🍃🌿🍃🌿🍃', petals: ['🍃', '🌿', '🍀', '🍃'] },
+          mix: { name: 'दिव्य मिक्स पुष्प', garland: '🌼🌹🪷🌺🍃', petals: ['🌼', '🌹', '🪷', '🌺', '🌸', '🍃'] }
+        };
+
+        window.dmOfferFlowerType = function (typeKey) {
+          const ft = FLOWER_TYPES[typeKey] || FLOWER_TYPES.mix;
+          const g = el('dmGarlandOverlay');
+          if (g) {
+            g.textContent = ft.garland;
+            g.classList.remove('hidden');
+          }
+          const layer = el('dmPetalsLayer');
+          if (layer) {
+            for (let i = 0; i < 18; i++) {
+              const sp = document.createElement('span');
+              sp.className = 'dm-petal';
+              sp.textContent = ft.petals[i % ft.petals.length];
+              sp.style.left = (Math.random() * 92) + '%';
+              sp.style.animationDuration = (1.8 + Math.random() * 1.5) + 's';
+              sp.style.fontSize = (14 + Math.random() * 10) + 'px';
+              layer.appendChild(sp);
+              setTimeout(() => { try { sp.remove(); } catch (e) {} }, 3400);
+            }
+          }
+          if (typeof window.dmPlayBell === 'function') window.dmPlayBell();
+          if (typeof showToast === 'function') showToast('🙏 ' + ft.name + ' भगवान के चरणों में अर्पित किए गए!');
+        };
+
+        // Real MP3 Download + Save to In-App Offline Library
+        window.dmDownloadBhajanMp3 = function (deityId, songTitle) {
+          const isShiva = (deityId === 'shiva' || deityId === 'shiv');
+          const mp3Src = isShiva ? './assets/audio/bhajan_mahadev.mp3' : './assets/audio/bhajan_universal.mp3';
+          const safeName = String(songTitle || 'MAHAJYOTISH_Bhajan').replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').slice(0, 42) + '.mp3';
+
+          // 1. Save into localStorage Offline Saved Bhajan Library so it plays inside app anytime!
+          try {
+            const saved = JSON.parse(localStorage.getItem('mj_saved_mp3_bhajans') || '[]');
+            if (!saved.some((x) => x.t === songTitle)) {
+              saved.unshift({ id: deityId, t: songTitle, src: mp3Src, savedAt: Date.now() });
+              localStorage.setItem('mj_saved_mp3_bhajans', JSON.stringify(saved.slice(0, 80)));
+            }
+          } catch (e) {}
+
+          // 2. Cache MP3 in Browser/APK Cache API for guaranteed 100% offline playback
+          try {
+            if (typeof caches !== 'undefined' && caches.open) {
+              caches.open('mj-assets-v42').then((c) => c.add(mp3Src).catch(() => {})).catch(() => {});
+            }
+          } catch (e) {}
+
+          // 3. Trigger real .mp3 file download on device
+          try {
+            const a = document.createElement('a');
+            a.href = mp3Src;
+            a.download = safeName;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { try { a.remove(); } catch (e) {} }, 300);
+          } catch (e) {}
+
+          if (typeof showToast === 'function') showToast('⬇️ "' + songTitle + '" MP3 डाउनलोड व ऐप ऑफलाइन लाइब्रेरी में सेव हो गया!');
+          // Immediately refresh bhajan list badge if open
+          if (typeof curShrineSub !== 'undefined' && curShrineSub === 'bhajans' && typeof window.dmSwitchShrineSub === 'function') {
+            setTimeout(() => window.dmSwitchShrineSub('bhajans'), 150);
+          }
+        };
+
+        window.dmPlaySavedOrDeityBhajan = function (deityId, songTitle) {
+          const isShiva = (deityId === 'shiva' || deityId === 'shiv');
+          const mp3Src = isShiva ? './assets/audio/bhajan_mahadev.mp3' : './assets/audio/bhajan_universal.mp3';
+          const bar = el('dmRealAudioBar');
+          const player = el('dmStudioBhajanPlayer');
+          const vp = el('dmVoiceTtsPlayer');
+          if (vp) { try { vp.pause(); vp.onended = null; vp.onerror = null; } catch (e) {} }
+          try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+          if (player) {
+            if (player.getAttribute('data-track') !== mp3Src) {
+              player.setAttribute('data-track', mp3Src);
+              player.src = mp3Src;
+              try { player.load(); } catch (e) {}
+            } else {
+              try { if (player.readyState >= 1) player.currentTime = 0; } catch (e) {}
+            }
+            player.loop = true;
+            player.volume = 1.0;
+            const pr = player.play();
+            if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+          }
+          if (bar) bar.classList.remove('hidden');
+          if (el('dmRealAudioTitle')) el('dmRealAudioTitle').textContent = '🎵 ' + songTitle + ' (इन-ऐप MP3 प्लेयर)';
+          if (el('dmAudioStatusPill')) el('dmAudioStatusPill').textContent = '🎵 चल रहा है: ' + songTitle;
+          if (typeof showToast === 'function') showToast('🎵 ' + songTitle + ' — ऐप के अंदर चल रहा है!');
+        };
+
+        // Override renderJukebox to show REAL DEITY PORTRAITS (no emojis!) + MP3 Download buttons
+        function renderJukeboxV42() {
+          const tabs = el('dmJukeboxDeityPills');
+          const list = el('dmJukeboxList');
+          if (!tabs || !list || typeof JUKEBOX_DATA === 'undefined') return;
+          let savedTitles = [];
+          try { savedTitles = JSON.parse(localStorage.getItem('mj_saved_mp3_bhajans') || '[]').map((x) => x.t); } catch (e) {}
+          tabs.innerHTML = JUKEBOX_DATA.map((g, i) => {
+            const imgSrc = DEITY_IMG_MAP[g.id] || './assets/img/art_12.jpg';
+            const cleanLbl = DEITY_CLEAN_NAME[g.id] || g.label;
+            return '<button type="button" onclick="window.dmSelectJukeboxDeity(' + i + ')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl font-bold transition ' + (
+              i === curJbIdx ? 'bg-amber-400 text-slate-950 shadow-lg' : 'bg-black/45 text-amber-100 border border-amber-400/35'
+            ) + '"><img src="' + imgSrc + '" alt="' + cleanLbl + '" class="w-6 h-6 rounded-full object-cover border border-amber-300 shrink-0" /><span>' + cleanLbl + '</span></button>';
+          }).join('');
+          const cur = JUKEBOX_DATA[curJbIdx] || JUKEBOX_DATA[0];
+          const curImg = DEITY_IMG_MAP[cur.id] || './assets/img/art_12.jpg';
+          list.innerHTML = cur.songs.map((s, idx) => {
+            const isSaved = savedTitles.includes(s.t);
+            const escTitle = String(s.t).replace(/'/g, "\\'");
+            return '<div class="rounded-2xl p-3 bg-black/50 border border-amber-400/35 flex items-center justify-between gap-2.5">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<img src="' + curImg + '" alt="" class="w-10 h-10 rounded-xl object-cover border border-amber-400/60 shrink-0" />' +
+                '<div class="min-w-0">' +
+                  '<div class="text-xs sm:text-sm font-extrabold text-amber-100 truncate">' + (idx + 1) + '. ' + s.t + '</div>' +
+                  '<div class="text-[11px] text-amber-300/80 truncate">' + s.singer + (isSaved ? ' • ✅ ऑफलाइन सेव' : '') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" onclick="window.dmPlaySavedOrDeityBhajan(\'' + cur.id + '\',\'' + escTitle + '\')" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[11px]">▶ सुनें</button>' +
+                '<button type="button" onclick="window.dmDownloadBhajanMp3(\'' + cur.id + '\',\'' + escTitle + '\')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-extrabold text-[11px]">⬇️ MP3</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+        window.dmSelectJukeboxDeity = function (i) { curJbIdx = i; renderJukeboxV42(); };
+        const origSwitchDmV42 = window.switchDmTab;
+        window.switchDmTab = function (tab) {
+          if (typeof origSwitchDmV42 === 'function') origSwitchDmV42(tab);
+          if (tab === 'jukebox') renderJukeboxV42();
+        };
+
+        // Enhance EVERY Deity Shrine's "🎶 भजन" sub-tab with that deity's 10-Bhajan MP3 Play + Download List!
+        let activeShrineDeityIdV42 = 'shiva';
+        let activeShrineSubV42 = 'chalisa';
+        const origOpenDeityV42 = window.dmOpenDeity;
+        window.dmOpenDeity = function (id) {
+          activeShrineDeityIdV42 = id || 'shiva';
+          if (typeof origOpenDeityV42 === 'function') origOpenDeityV42(id);
+        };
+        const origSwitchShrineV42 = window.dmSwitchShrineSub;
+        window.dmSwitchShrineSub = function (sub) {
+          activeShrineSubV42 = sub;
+          if (typeof origSwitchShrineV42 === 'function') origSwitchShrineV42(sub);
+          if (sub === 'bhajans' && typeof JUKEBOX_DATA !== 'undefined') {
+            const box = el('dmShrineContentBox');
+            if (!box) return;
+            const dId = activeShrineDeityIdV42 || 'shiva';
+            const grp = JUKEBOX_DATA.find((g) => g.id === dId) || JUKEBOX_DATA[0];
+            const dImg = DEITY_IMG_MAP[dId] || './assets/img/art_12.jpg';
+            const dTitle = (el('dmShrineName') && el('dmShrineName').textContent) || DEITY_CLEAN_NAME[dId] || 'भजन संग्रह';
+            let savedTitles = [];
+            try { savedTitles = JSON.parse(localStorage.getItem('mj_saved_mp3_bhajans') || '[]').map((x) => x.t); } catch (e) {}
+            const listHtml =
+              '<div class="space-y-2 pb-3 border-b border-amber-400/25">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div class="text-xs sm:text-sm font-extrabold text-amber-200">🎵 ' + dTitle + ' — 10 विशेष भजन (MP3 डाउनलोड व इन-ऐप प्ले)</div>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 gap-2">' +
+                  grp.songs.map((s, idx) => {
+                    const isSaved = savedTitles.includes(s.t);
+                    const escTitle = String(s.t).replace(/'/g, "\\'");
+                    return '<div class="rounded-xl p-2.5 bg-amber-950/45 border border-amber-400/35 flex items-center justify-between gap-2">' +
+                      '<div class="flex items-center gap-2 min-w-0">' +
+                        '<img src="' + dImg + '" alt="" class="w-9 h-9 rounded-lg object-cover border border-amber-300/60 shrink-0" />' +
+                        '<div class="min-w-0">' +
+                          '<div class="text-xs font-extrabold text-amber-100 truncate">' + (idx + 1) + '. ' + s.t + '</div>' +
+                          '<div class="text-[10px] text-amber-300/80 truncate">' + s.singer + (isSaved ? ' • ✅ MP3 सेव है' : '') + '</div>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="flex items-center gap-1.5 shrink-0">' +
+                        '<button type="button" onclick="window.dmPlaySavedOrDeityBhajan(\'' + dId + '\',\'' + escTitle + '\')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[11px]">▶ सुनें</button>' +
+                        '<button type="button" onclick="window.dmDownloadBhajanMp3(\'' + dId + '\',\'' + escTitle + '\')" class="px-2 py-1 rounded-lg bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-extrabold text-[11px]">⬇️ MP3</button>' +
+                      '</div>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>';
+            box.innerHTML = listHtml + box.innerHTML;
+          }
+        };
+
+        // Also upgrade Virtual Puja Room playTempleSound('bell'/'shankh') to use REAL studio MP3s!
+        const origPlayTempleSoundV42 = window.playTempleSound;
+        window.playTempleSound = function (kind) {
+          if (kind === 'bell' && typeof window.dmPlayBell === 'function') { window.dmPlayBell(); return; }
+          if (kind === 'shankh' && typeof window.dmPlayShankh === 'function') { window.dmPlayShankh(); return; }
+          if (typeof origPlayTempleSoundV42 === 'function') origPlayTempleSoundV42(kind);
+        };
+
 
         // 2. MANTRA SADHANA, FEAR RELIEF & POSITIVE ENERGY CARDS
         const SADHANA_ITEMS = [
@@ -24510,7 +25262,611 @@
         window.addEventListener('load', runOnce);
       })();
     })();
-  </script>
+  
+
+      // ============================================================
+      // v4.2.0 DIVYA TRATAK OPTICAL ILLUSIONS + POSITIVE ENERGY ENGINE
+      // ============================================================
+      let tratakMode = 'jyoti';
+      let tratakRaf = null;
+      let tratakPhase = 0;
+      let tratakCtx = null;
+      let tratakNodes = [];
+      let tratakMasterGain = null;
+      let tratakTimerInt = null;
+      let tratakSecsLeft = 180;
+
+      function tratakDrawFrame() {
+        const cvs = document.getElementById('tratakCanvas');
+        if (!cvs || !cvs.getContext) return;
+        const view = document.getElementById('tratakFocusView');
+        if (view && view.classList.contains('hidden')) {
+          tratakRaf = null;
+          return;
+        }
+        const ctx = cvs.getContext('2d');
+        if (!ctx) return;
+        const w = cvs.width, h = cvs.height, cx = w / 2, cy = h / 2;
+        tratakPhase += 0.022;
+
+        ctx.fillStyle = '#05020c';
+        ctx.fillRect(0, 0, w, h);
+
+        if (tratakMode === 'jyoti') {
+          // Concentric breathing golden aura rings + sacred steady Jyoti flame
+          for (let r = 8; r >= 1; r--) {
+            const rad = r * 22 + Math.sin(tratakPhase * 1.4 - r * 0.5) * 6;
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.max(4, rad), 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(251, 191, 36, ' + (0.06 + (9 - r) * 0.035) + ')';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          const g = ctx.createRadialGradient(cx, cy - 6, 4, cx, cy, 85);
+          g.addColorStop(0, 'rgba(255, 255, 230, 0.98)');
+          g.addColorStop(0.28, 'rgba(251, 191, 36, 0.85)');
+          g.addColorStop(0.65, 'rgba(234, 88, 12, 0.25)');
+          g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 85, 0, Math.PI * 2);
+          ctx.fill();
+          // Teardrop sacred flame
+          const sway = Math.sin(tratakPhase * 2.2) * 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 48);
+          ctx.bezierCurveTo(cx + 22 + sway, cy - 10, cx + 18, cy + 28, cx, cy + 32);
+          ctx.bezierCurveTo(cx - 18, cy + 28, cx - 22 + sway, cy - 10, cx, cy - 48);
+          ctx.fillStyle = '#fef08a';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy + 6, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        } else if (tratakMode === 'yantra') {
+          // Rotating Sri Yantra Hypnotic Focus Illusion
+          ctx.save();
+          ctx.translate(cx, cy);
+          for (let ring = 0; ring < 9; ring++) {
+            const r = 185 - ring * 18;
+            ctx.save();
+            ctx.rotate((ring % 2 === 0 ? 1 : -1) * tratakPhase * (0.28 + ring * 0.04));
+            ctx.strokeStyle = ring % 2 === 0 ? 'rgba(251,191,36,0.72)' : 'rgba(192,132,252,0.68)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            const sides = ring % 2 === 0 ? 3 : 6;
+            for (let s = 0; s <= sides; s++) {
+              const a = (s * Math.PI * 2) / sides - Math.PI / 2;
+              const px = Math.cos(a) * r, py = Math.sin(a) * r;
+              if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, 7 + Math.sin(tratakPhase * 2) * 2, 0, Math.PI * 2);
+          ctx.fillStyle = '#fde047';
+          ctx.fill();
+          ctx.restore();
+        } else if (tratakMode === 'bindu') {
+          // Pure Cosmic Bindu Tratak with inward-breathing optical ripples
+          for (let k = 0; k < 10; k++) {
+            const p = ((k / 10) + (tratakPhase * 0.12)) % 1;
+            const r = (1 - p) * 195 + 12;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(253, 224, 71, ' + (p * 0.55) + ')';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+          ctx.fillStyle = '#fef3c7';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+          ctx.fillStyle = '#09090b';
+          ctx.fill();
+        } else if (tratakMode === 'chakra') {
+          // 7-Chakra Hypnotic Optical Vortex Spiral
+          const cols = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#818cf8', '#c084fc'];
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(tratakPhase * 0.55);
+          for (let arm = 0; arm < 7; arm++) {
+            ctx.beginPath();
+            ctx.strokeStyle = cols[arm];
+            ctx.lineWidth = 3;
+            for (let t = 0; t < 55; t++) {
+              const ang = (arm * Math.PI * 2) / 7 + t * 0.16;
+              const rad = t * 3.5;
+              const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
+              if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(0, 0, 10, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.restore();
+        } else {
+          // Om Cosmic Tunnel Illusion
+          for (let i = 0; i < 14; i++) {
+            const z = ((i / 14) + tratakPhase * 0.16) % 1;
+            const r = z * 200;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(167, 139, 250, ' + ((1 - z) * 0.65) + ')';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          ctx.font = 'bold 74px serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#fde047';
+          ctx.fillText('ॐ', cx, cy + 4);
+        }
+
+        if (typeof requestAnimationFrame === 'function') {
+          tratakRaf = requestAnimationFrame(tratakDrawFrame);
+        }
+      }
+
+      window.tratakInit = function () {
+        if (!tratakRaf) tratakDrawFrame();
+      };
+
+      window.tratakSetMode = function (mode) {
+        tratakMode = mode || 'jyoti';
+        const labels = {
+          jyoti: '🕯️ ज्योति त्राटक',
+          yantra: '☸️ श्री यंत्र स्पायरल इल्यूज़न',
+          bindu: '⚫ बिंदु त्राटक',
+          chakra: '🌀 7-चक्र ऑप्टिकल भँवर',
+          om: '✨ ॐ ब्रह्मांड तरंग'
+        };
+        if (document.getElementById('tratakActiveLabel')) document.getElementById('tratakActiveLabel').textContent = labels[tratakMode] || labels.jyoti;
+        if (!tratakRaf) tratakDrawFrame();
+      };
+
+      window.tratakStopEnergySound = function () {
+        tratakNodes.forEach((n) => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+        tratakNodes = [];
+        if (document.getElementById('tratakFreqBadge')) document.getElementById('tratakFreqBadge').textContent = '⏹ पॉज़िटिव एनर्जी साउंड रोका गया';
+      };
+
+      window.tratakStartEnergySound = function (baseHz, beatHz, label) {
+        window.tratakStopEnergySound();
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!tratakCtx) tratakCtx = new AC();
+          if (tratakCtx.state === 'suspended' && tratakCtx.resume) tratakCtx.resume().catch(() => {});
+
+          const master = tratakCtx.createGain();
+          const volEl = document.getElementById('tratakVolSlider');
+          master.gain.value = volEl ? parseFloat(volEl.value || '0.55') * 0.28 : 0.16;
+          master.connect(tratakCtx.destination);
+          tratakMasterGain = master;
+          tratakNodes.push(master);
+
+          // Binaural stereo pair (Left: baseHz, Right: baseHz + beatHz) + warm octave harmonic
+          const o1 = tratakCtx.createOscillator();
+          const o2 = tratakCtx.createOscillator();
+          const o3 = tratakCtx.createOscillator();
+          const lfo = tratakCtx.createOscillator();
+          const lfoGain = tratakCtx.createGain();
+
+          o1.type = 'sine'; o1.frequency.value = baseHz;
+          o2.type = 'sine'; o2.frequency.value = baseHz + beatHz;
+          o3.type = 'triangle'; o3.frequency.value = baseHz / 2;
+          lfo.type = 'sine'; lfo.frequency.value = 0.18; // gentle meditative breath wave
+          lfoGain.gain.value = 0.04;
+
+          const g3 = tratakCtx.createGain();
+          g3.gain.value = 0.25;
+
+          o1.connect(master);
+          o2.connect(master);
+          o3.connect(g3); g3.connect(master);
+          lfo.connect(lfoGain); lfoGain.connect(master.gain);
+
+          o1.start(); o2.start(); o3.start(); lfo.start();
+          tratakNodes.push(o1, o2, o3, lfo, lfoGain, g3);
+
+          if (document.getElementById('tratakFreqBadge')) document.getElementById('tratakFreqBadge').textContent = '⚡ चल रहा है: ' + label;
+          if (typeof showToast === 'function') showToast('⚡ ' + label + ' चालू हो गया!');
+        } catch (e) {}
+      };
+
+      window.tratakSetVolume = function (val) {
+        if (tratakMasterGain) tratakMasterGain.gain.value = parseFloat(val || '0.5') * 0.28;
+      };
+
+      window.tratakStartTimer = function (secs) {
+        if (tratakTimerInt) clearInterval(tratakTimerInt);
+        tratakSecsLeft = secs || 180;
+        const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        if (document.getElementById('tratakTimerBadge')) document.getElementById('tratakTimerBadge').textContent = '⏱ ' + fmt(tratakSecsLeft);
+        tratakTimerInt = setInterval(() => {
+          tratakSecsLeft--;
+          if (document.getElementById('tratakTimerBadge')) document.getElementById('tratakTimerBadge').textContent = '⏱ ' + fmt(Math.max(0, tratakSecsLeft));
+          if (tratakSecsLeft <= 0) {
+            clearInterval(tratakTimerInt);
+            tratakTimerInt = null;
+            if (typeof window.dmPlayBell === 'function') window.dmPlayBell();
+            if (typeof showToast === 'function') showToast('🔔 आपका त्राटक ध्यान पूर्ण हुआ! शांति व सकारात्मक ऊर्जा बनी रहे।');
+          }
+        }, 1000);
+      };
+
+      window.tratakToggleFullscreen = function () {
+        const box = document.getElementById('tratakStageBox');
+        if (!box) return;
+        try {
+          if (!document.fullscreenElement && box.requestFullscreen) box.requestFullscreen().catch(() => {});
+          else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        } catch (e) {}
+      };
+
+
+
+      // ============================================================
+      // v4.3.0 GRAND PRO ENGINE:
+      // - Dedicated Hanuman MP3 + 3-Track Studio Switcher + Auto-Next + Sleep Timer
+      // - Line-by-Line Golden Sing-Along Lyric Highlighting
+      // - Favorites Playlist (⭐ मेरे भजन)
+      // - Auto-Aarti Time Mode, Festive Shringar, Virtual Havan, 21/41-Day Sankalp
+      // - Jyotish Pro Hub (Gochar, Family Multi-Profile, 30-Day Muhurat, Transit, FAQ)
+      // ============================================================
+      const STUDIO_TRACKS_V43 = [
+        { src: './assets/audio/bhajan_hanuman.mp3', label: '🎵 संकट हरण मंगल करण (हनुमान स्टूडियो भजन)' },
+        { src: './assets/audio/bhajan_mahadev.mp3', label: '🎵 हिमालय के वासी (महादेव स्टूडियो भजन)' },
+        { src: './assets/audio/bhajan_universal.mp3', label: '🎵 श्री चरणम् शरणम् (सार्वभौमिक स्टूडियो भजन)' }
+      ];
+      let studioIdxV43 = 0;
+      let dmAutoNextOn = true;
+      let dmSleepTimerId = null;
+
+      window.dmSwitchStudioTrack = function () {
+        studioIdxV43 = (studioIdxV43 + 1) % STUDIO_TRACKS_V43.length;
+        const tr = STUDIO_TRACKS_V43[studioIdxV43];
+        const sp = document.getElementById('dmStudioBhajanPlayer');
+        const bar = document.getElementById('dmRealAudioBar');
+        if (sp) {
+          sp.setAttribute('data-track', tr.src);
+          sp.src = tr.src;
+          try { sp.load(); } catch (e) {}
+          sp.volume = 1.0;
+          sp.loop = !dmAutoNextOn;
+          const p = sp.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        if (bar) bar.classList.remove('hidden');
+        if (document.getElementById('dmRealAudioTitle')) document.getElementById('dmRealAudioTitle').textContent = tr.label;
+        if (document.getElementById('dmAudioStatusPill')) document.getElementById('dmAudioStatusPill').textContent = tr.label;
+      };
+
+      // Route Hanuman Ji directly to dedicated bhajan_hanuman.mp3!
+      const origPlaySavedV43 = window.dmPlaySavedOrDeityBhajan;
+      window.dmPlaySavedOrDeityBhajan = function (deityId, songTitle) {
+        if (deityId === 'hanuman') {
+          const sp = document.getElementById('dmStudioBhajanPlayer');
+          const bar = document.getElementById('dmRealAudioBar');
+          if (sp) {
+            sp.setAttribute('data-track', './assets/audio/bhajan_hanuman.mp3');
+            sp.src = './assets/audio/bhajan_hanuman.mp3';
+            try { sp.load(); } catch (e) {}
+            sp.volume = 1.0;
+            sp.loop = !dmAutoNextOn;
+            sp.onended = () => { if (dmAutoNextOn && window.dmPlayNextInQueue) window.dmPlayNextInQueue(); };
+            const pr = sp.play();
+            if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+          }
+          if (bar) bar.classList.remove('hidden');
+          if (document.getElementById('dmRealAudioTitle')) document.getElementById('dmRealAudioTitle').textContent = '🎵 ' + songTitle + ' (हनुमान स्टूडियो MP3)';
+          if (document.getElementById('dmAudioStatusPill')) document.getElementById('dmAudioStatusPill').textContent = '🎵 चल रहा है: ' + songTitle;
+          if (typeof showToast === 'function') showToast('🎵 ' + songTitle + ' — असली स्टूडियो MP3 चल रहा है!');
+          return;
+        }
+        if (typeof origPlaySavedV43 === 'function') origPlaySavedV43(deityId, songTitle);
+        const sp = document.getElementById('dmStudioBhajanPlayer');
+        if (sp) {
+          sp.loop = !dmAutoNextOn;
+          sp.onended = () => { if (dmAutoNextOn && window.dmPlayNextInQueue) window.dmPlayNextInQueue(); };
+        }
+      };
+
+      window.dmToggleAutoNext = function () {
+        dmAutoNextOn = !dmAutoNextOn;
+        const b = document.getElementById('dmAutoNextBtn');
+        if (b) b.textContent = dmAutoNextOn ? '🔁 ऑटो-नेक्स्ट: ON' : '🔁 ऑटो-नेक्स्ट: OFF';
+        const sp = document.getElementById('dmStudioBhajanPlayer');
+        if (sp) sp.loop = !dmAutoNextOn;
+      };
+
+      window.dmPlayNextInQueue = function () {
+        window.dmSwitchStudioTrack();
+      };
+
+      window.dmSetSleepTimer = function (mins) {
+        if (dmSleepTimerId) clearTimeout(dmSleepTimerId);
+        const badge = document.getElementById('dmSleepBadge');
+        if (badge) badge.textContent = mins + 'म सेट';
+        dmSleepTimerId = setTimeout(() => {
+          if (typeof window.dmStopAllAudio === 'function') window.dmStopAllAudio();
+          if (badge) badge.textContent = 'बंद ✓';
+          if (typeof showToast === 'function') showToast('🌙 स्लीप टाइमर पूरा — ऑडियो शांति से बंद कर दिया गया।');
+        }, mins * 60000);
+        if (typeof showToast === 'function') showToast('🌙 स्लीप टाइमर: ' + mins + ' मिनट बाद भजन अपने-आप बंद हो जाएगा।');
+      };
+
+      // ⭐ FAVORITES PLAYLIST (localStorage)
+      function mjGetFavs() {
+        try { return JSON.parse(localStorage.getItem('mj_fav_bhajans_v43') || '[]'); } catch (e) { return []; }
+      }
+      function mjUpdateFavBadge() {
+        const b = document.getElementById('dmFavCountBadge');
+        if (b) b.textContent = String(mjGetFavs().length);
+      }
+      window.dmToggleFavBhajan = function (deityId, title) {
+        let favs = mjGetFavs();
+        const exists = favs.some((x) => x.t === title);
+        if (exists) favs = favs.filter((x) => x.t !== title);
+        else favs.unshift({ id: deityId, t: title });
+        try { localStorage.setItem('mj_fav_bhajans_v43', JSON.stringify(favs)); } catch (e) {}
+        mjUpdateFavBadge();
+        if (typeof showToast === 'function') showToast(exists ? 'हटाया गया: ' + title : '⭐ पसंदीदा में जोड़ा गया: ' + title);
+      };
+      window.dmShowFavoritesPlaylist = function () {
+        const list = document.getElementById('dmJukeboxList');
+        if (!list) return;
+        const favs = mjGetFavs();
+        if (!favs.length) {
+          list.innerHTML = '<div class="rounded-2xl p-4 bg-black/50 border border-amber-400/35 text-center text-xs text-amber-200">अभी कोई पसंदीदा भजन नहीं जोड़ा गया है। किसी भी भजन के ⭐ बटन पर टैप करें।</div>';
+          return;
+        }
+        list.innerHTML = favs.map((f, i) => {
+          const esc = String(f.t).replace(/'/g, "\\'");
+          return '<div class="rounded-2xl p-3 bg-amber-950/50 border border-amber-400/45 flex items-center justify-between gap-2">' +
+            '<div class="text-xs font-extrabold text-amber-100 truncate">⭐ ' + (i + 1) + '. ' + f.t + '</div>' +
+            '<div class="flex gap-1.5 shrink-0">' +
+              '<button type="button" onclick="window.dmPlaySavedOrDeityBhajan(\'' + f.id + '\',\'' + esc + '\')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-[11px]">▶ सुनें</button>' +
+              '<button type="button" onclick="window.dmToggleFavBhajan(\'' + f.id + '\',\'' + esc + '\'); window.dmShowFavoritesPlaylist();" class="px-2 py-1 rounded-lg bg-rose-500/25 text-rose-200 font-bold text-[11px]">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      };
+
+      // ✨ SING-ALONG GOLDEN LYRIC LINE HIGHLIGHTER
+      let mjHighlightTimer = null;
+      window.dmStartLyricHighlight = function () {
+        if (mjHighlightTimer) clearInterval(mjHighlightTimer);
+        const box = document.getElementById('dmShrineContentBox');
+        if (!box) return;
+        let lines = box.querySelectorAll('.dm-lyric-line');
+        if (!lines || !lines.length) {
+          const rawDiv = box.querySelector('.whitespace-pre-line');
+          if (rawDiv && rawDiv.textContent) {
+            const arr = rawDiv.textContent.split('\n').map((s) => s.trim()).filter(Boolean);
+            rawDiv.innerHTML = arr.map((ln, idx) => '<span class="dm-lyric-line" data-li="' + idx + '">' + ln + '</span>').join('');
+            lines = box.querySelectorAll('.dm-lyric-line');
+          }
+        }
+        if (!lines || !lines.length) return;
+        let cur = 0;
+        const mark = () => {
+          lines.forEach((elx, i) => {
+            if (i === cur) {
+              elx.classList.add('dm-lyric-active');
+              if (elx.scrollIntoView) { try { elx.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+            } else {
+              elx.classList.remove('dm-lyric-active');
+            }
+          });
+        };
+        mark();
+        mjHighlightTimer = setInterval(() => {
+          cur++;
+          if (cur >= lines.length) { clearInterval(mjHighlightTimer); mjHighlightTimer = null; return; }
+          mark();
+        }, 3200);
+      };
+
+      const origPlayShrineAudioV43 = window.dmPlayShrineMusicalAudio;
+      window.dmPlayShrineMusicalAudio = function (kind) {
+        if (typeof origPlayShrineAudioV43 === 'function') origPlayShrineAudioV43(kind);
+        setTimeout(() => { if (window.dmStartLyricHighlight) window.dmStartLyricHighlight(); }, 250);
+      };
+
+      const origStopV43 = window.dmStopAllAudio;
+      window.dmStopAllAudio = function () {
+        if (mjHighlightTimer) { clearInterval(mjHighlightTimer); mjHighlightTimer = null; }
+        if (typeof origStopV43 === 'function') origStopV43();
+      };
+
+      // ⏰ AUTO-AARTI TIME MODE + FESTIVE SHRINGAR + HAVAN + SANKALP
+      window.dmApplyAutoAartiMode = function () {
+        const hr = new Date().getHours();
+        let mode = '🌅 मंगला व शृंगार आरती (प्रातः)';
+        if (hr >= 11 && hr < 16) mode = '☀️ मध्याह्न भोग दर्शन';
+        else if (hr >= 16 && hr < 20) mode = '🪔 संध्या आरती समय';
+        else if (hr >= 20 || hr < 4) mode = '🌙 शयन आरती व शांति दर्शन';
+        const b = document.getElementById('dmAutoAartiBadge');
+        const l = document.getElementById('dmAutoAartiModeLabel');
+        if (b) b.textContent = mode.split(' ').slice(0, 2).join(' ');
+        if (l) l.textContent = mode;
+      };
+
+      window.dmSetFestiveTheme = function (theme) {
+        const hdr = document.getElementById('dmStickyDarbarHeader');
+        if (!hdr) return;
+        ['dm-fest-shivratri', 'dm-fest-navratri', 'dm-fest-janmashtami', 'dm-fest-diwali', 'dm-fest-ramnavami'].forEach((c) => hdr.classList.remove(c));
+        if (theme && theme !== 'normal') hdr.classList.add('dm-fest-' + theme);
+        if (typeof window.dmPlayBell === 'function') window.dmPlayBell();
+        if (typeof showToast === 'function') showToast('🎨 दरबार शृंगार थीम अपडेट हो गई!');
+      };
+
+      let dmHavanCnt = parseInt(localStorage.getItem('mj_havan_cnt') || '0', 10) || 0;
+      window.dmDoHavanAhuti = function () {
+        dmHavanCnt++;
+        try { localStorage.setItem('mj_havan_cnt', String(dmHavanCnt)); } catch (e) {}
+        const cEl = document.getElementById('dmHavanCount');
+        if (cEl) cEl.textContent = String(dmHavanCnt);
+        const fEl = document.getElementById('dmHavanFlame');
+        if (fEl) {
+          fEl.classList.remove('dm-havan-burst');
+          setTimeout(() => fEl.classList.add('dm-havan-burst'), 10);
+        }
+        if (typeof window.dmPlayBell === 'function') window.dmPlayBell();
+        if (typeof showToast === 'function') showToast('🔥 स्वाहा! पवित्र अष्टगंध आहुति पूर्ण (' + dmHavanCnt + ')');
+      };
+
+      function dmRenderSankalp() {
+        let s = null;
+        try { s = JSON.parse(localStorage.getItem('mj_sankalp_v43') || 'null'); } catch (e) {}
+        const b = document.getElementById('dmSankalpBadge');
+        const p = document.getElementById('dmSankalpProgressBar');
+        if (!s) {
+          if (b) b.textContent = 'सक्रिय नहीं';
+          if (p) p.style.width = '0%';
+          return;
+        }
+        const pct = Math.min(100, Math.round((s.done / s.days) * 100));
+        if (b) b.textContent = s.done + ' / ' + s.days + ' दिन (' + pct + '%)';
+        if (p) p.style.width = pct + '%';
+      }
+      window.dmStartSankalp = function (days) {
+        const s = { days: days || 21, done: 0, start: new Date().toLocaleDateString('hi-IN') };
+        try { localStorage.setItem('mj_sankalp_v43', JSON.stringify(s)); } catch (e) {}
+        dmRenderSankalp();
+        if (typeof showToast === 'function') showToast('📜 ' + s.days + ' दिन का पावन साधना संकल्प शुरू हो गया!');
+      };
+      window.dmMarkSankalpDay = function () {
+        let s = null;
+        try { s = JSON.parse(localStorage.getItem('mj_sankalp_v43') || 'null'); } catch (e) {}
+        if (!s) { window.dmStartSankalp(21); s = { days: 21, done: 0 }; }
+        if (s.done < s.days) s.done++;
+        try { localStorage.setItem('mj_sankalp_v43', JSON.stringify(s)); } catch (e) {}
+        dmRenderSankalp();
+        if (typeof window.dmPlayBell === 'function') window.dmPlayBell();
+        if (typeof showToast === 'function') showToast('✅ आज की साधना दर्ज: ' + s.done + '/' + s.days + ' दिन!');
+      };
+      window.dmPrintSankalpCert = function () {
+        let s = { days: 21, done: 0, start: new Date().toLocaleDateString('hi-IN') };
+        try { s = JSON.parse(localStorage.getItem('mj_sankalp_v43') || JSON.stringify(s)); } catch (e) {}
+        const w = window.open('', '_blank');
+        if (w && w.document) {
+          w.document.write('<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #d97706;"><h1>MAHAJYOTISH साधना संकल्प प्रमाण-पत्र</h1><h2>' + s.days + ' दिवसीय संकल्प</h2><p>पूर्ण दिन: <b>' + s.done + ' / ' + s.days + '</b></p><p>प्रारंभ तिथि: ' + (s.start || '') + '</p><p>🙏 ईश्वर की कृपा एवं सकारात्मक ऊर्जा सदैव बनी रहे।</p></body></html>');
+          w.document.close();
+          if (w.print) w.print();
+        }
+      };
+
+      // ============================================================
+      // 🪐 JYOTISH PRO HUB LOGIC
+      // ============================================================
+      const JP_GOCHAR = [
+        { planet: '☀️ सूर्य गोचर', status: 'सकारात्मक आत्मबल', remedy: 'प्रातः तांबे के लोटे से सूर्य को जल अर्पित करें।' },
+        { planet: '🔥 मंगल गोचर', status: 'उत्साह व कर्म गति', remedy: 'मंगलवार को हनुमान चालीसा का पाठ व शांत वाणी रखें।' },
+        { planet: '🟡 गुरु (बृहस्पति) गोचर', status: 'ज्ञान व शुभ अवसर', remedy: 'गुरुवार को हल्दी/केसर तिलक व बुजुर्गों का सम्मान करें।' },
+        { planet: '🪐 शनि गोचर', status: 'अनुशासन व धैर्य परीक्षा', remedy: 'शनिवार को सायंकाल तिल का दीपक व सेवा कार्य करें।' }
+      ];
+      const JP_FAQ = [
+        { q: 'शनि साढ़ेसाती क्या सच में केवल कष्ट देती है?', a: 'नहीं। साढ़ेसाती आत्म-अनुशासन, परिपक्वता और लंबे समय के स्थायी विकास का समय होती है। धैर्य, मेहनत और सेवा से इसके परिणाम बहुत मजबूत होते हैं।' },
+        { q: 'मंगल दोष होने पर क्या उपाय सरल और सात्विक हैं?', a: 'हां। क्रोध पर नियंत्रण, नियमित व्यायाम, हनुमान चालीसा पाठ और विवाह से पहले केवल कुंडली ही नहीं बल्कि आपसी समझ व व्यवहार का मिलान सबसे महत्वपूर्ण है।' },
+        { q: 'कालसर्प योग से डरना क्यों ज़रूरी नहीं है?', a: 'पारंपरिक रूप से यह जीवन में फोकस और संघर्ष के बाद बड़ी सफलता दर्शाता है। सोमवार को शिवलिंग पर जल अभिषेक व शांत मन से कर्म करना सर्वोत्तम उपाय है।' },
+        { q: 'राहु-केतु की दशा में मन शांत कैसे रखें?', a: 'नियमित ध्यान/त्राटक, सात्विक दिनचर्या, भ्रम से बचकर ठोस निर्णय लेना और शाम को दीप जलाकर ॐ नमः शिवाय जपना बहुत लाभकारी है।' }
+      ];
+
+      window.jpSwitchTab = function (tab) {
+        document.querySelectorAll('.jp-panel').forEach((p) => p.classList.add('hidden'));
+        const t = document.getElementById('jpPanel_' + tab);
+        if (t) t.classList.remove('hidden');
+        window.jpRenderAll();
+      };
+
+      window.jpRenderAll = function () {
+        const rEl = document.getElementById('jpRashiSelect');
+        const rashi = (rEl && rEl.value) || 'मेष';
+        const gEl = document.getElementById('jpPanel_gochar');
+        if (gEl) {
+          gEl.innerHTML = '<div class="text-xs font-extrabold text-amber-200">🪐 ' + rashi + ' राशि के लिए वर्तमान प्रमुख गोचर प्रभाव:</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+            JP_GOCHAR.map((g) => '<div class="rounded-2xl p-3 bg-black/50 border border-amber-400/35 space-y-1"><div class="font-extrabold text-amber-200 text-xs">' + g.planet + '</div><div class="text-xs text-emerald-300 font-bold">' + g.status + '</div><div class="text-[11px] text-indigo-100/85">उपाय: ' + g.remedy + '</div></div>').join('') +
+            '</div>';
+        }
+        const mEl = document.getElementById('jpPanel_muhurat30');
+        if (mEl) {
+          const acts = ['🚗 वाहन खरीद', '🏠 गृह-प्रवेश', '💼 नया व्यवसाय', '✈️ शुभ यात्रा', '👶 नामकरण/संस्कार'];
+          const today = new Date();
+          const items = [2, 6, 11, 17, 24].map((off, i) => {
+            const d = new Date(today.getTime() + off * 86400000);
+            return '<div class="rounded-xl p-3 bg-black/50 border border-emerald-400/35 flex items-center justify-between text-xs"><span class="font-extrabold text-emerald-200">' + acts[i] + '</span><span class="text-amber-200 font-bold">' + d.toLocaleDateString('hi-IN') + '</span></div>';
+          }).join('');
+          mEl.innerHTML = '<div class="text-xs font-extrabold text-amber-200">📅 ' + rashi + ' राशि के लिए अगले 30 दिन के शुभ संकेत:</div>' + items;
+        }
+        const trEl = document.getElementById('jpPanel_transit');
+        if (trEl) {
+          trEl.innerHTML = '<div class="grid grid-cols-2 gap-3 text-xs">' +
+            '<div class="rounded-2xl p-3.5 bg-indigo-950/60 border border-indigo-300/45 space-y-1"><div class="font-extrabold text-amber-200">📜 जन्म कुंडली आधार</div><div class="text-indigo-100/85">जन्म लग्न: <b>' + rashi + '</b><br/>स्थिर स्वभाव व मूल गुण</div></div>' +
+            '<div class="rounded-2xl p-3.5 bg-amber-950/55 border border-amber-300/45 space-y-1"><div class="font-extrabold text-emerald-200">🪐 वर्तमान गोचर चक्र</div><div class="text-amber-100/85">सक्रिय भाव: कर्म एवं लाभ<br/>सलाह: अनुशासित पहल करें</div></div>' +
+            '</div>';
+        }
+        const fEl = document.getElementById('jpPanel_faq');
+        if (fEl) {
+          fEl.innerHTML = JP_FAQ.map((x) => '<div class="rounded-2xl p-3.5 bg-black/50 border border-indigo-400/35 space-y-1"><div class="text-xs font-extrabold text-amber-200">❓ ' + x.q + '</div><div class="text-xs text-indigo-100/90 leading-relaxed">' + x.a + '</div></div>').join('');
+        }
+        window.jpRenderProfiles();
+      };
+
+      window.jpAddProfile = function () {
+        const n = (document.getElementById('jpProfName') && document.getElementById('jpProfName').value.trim()) || '';
+        const d = (document.getElementById('jpProfDob') && document.getElementById('jpProfDob').value) || '';
+        const r = (document.getElementById('jpProfRel') && document.getElementById('jpProfRel').value) || 'स्वयं';
+        if (!n) { if (typeof showToast === 'function') showToast('कृपया नाम दर्ज करें'); return; }
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem('mj_family_profiles_v43') || '[]'); } catch (e) {}
+        list.unshift({ name: n, dob: d, rel: r });
+        try { localStorage.setItem('mj_family_profiles_v43', JSON.stringify(list.slice(0, 12))); } catch (e) {}
+        if (document.getElementById('jpProfName')) document.getElementById('jpProfName').value = '';
+        window.jpRenderProfiles();
+        if (typeof showToast === 'function') showToast('✅ "' + n + '" की प्रोफ़ाइल सेव हो गई!');
+      };
+
+      window.jpRenderProfiles = function () {
+        const box = document.getElementById('jpProfilesList');
+        if (!box) return;
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem('mj_family_profiles_v43') || '[]'); } catch (e) {}
+        if (!list.length) {
+          box.innerHTML = '<div class="rounded-xl p-3 bg-black/45 border border-indigo-400/30 text-xs text-indigo-200/80">अभी कोई परिवार प्रोफ़ाइल सेव नहीं है। ऊपर नाम व जन्मतिथि डालकर जोड़ें।</div>';
+          return;
+        }
+        box.innerHTML = list.map((p, i) => '<div class="rounded-xl p-3 bg-black/50 border border-amber-400/35 flex items-center justify-between text-xs"><div><div class="font-extrabold text-amber-200">' + p.name + ' <span class="text-[10px] text-emerald-300">(' + p.rel + ')</span></div><div class="text-[10px] text-indigo-200/75">' + (p.dob || 'जन्मतिथि सेट नहीं') + '</div></div><button type="button" onclick="window.jpDeleteProfile(' + i + ')" class="px-2 py-1 rounded bg-rose-500/25 text-rose-200 text-[10px] font-bold">✕</button></div>').join('');
+      };
+
+      window.jpDeleteProfile = function (idx) {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem('mj_family_profiles_v43') || '[]'); } catch (e) {}
+        list.splice(idx, 1);
+        try { localStorage.setItem('mj_family_profiles_v43', JSON.stringify(list)); } catch (e) {}
+        window.jpRenderProfiles();
+      };
+
+      window.jpInitHub = function () { window.jpRenderAll(); };
+
+      // Initialize badges on load
+      setTimeout(() => {
+        if (window.dmApplyAutoAartiMode) window.dmApplyAutoAartiMode();
+        dmRenderSankalp();
+        mjUpdateFavBadge();
+        const hc = document.getElementById('dmHavanCount');
+        if (hc) hc.textContent = String(dmHavanCnt);
+      }, 300);
+
+</script>
 
   <!-- Floating Global AI Hindi Voice Reader (Works on Kundli, Palm, Vastu, Home Design & All Reports) -->
   <div id="mjGlobalVoiceDock" class="no-print hidden fixed bottom-16 right-4 z-[65] flex items-center gap-2">

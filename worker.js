@@ -339,6 +339,36 @@ export default {
       }
     }
 
+    
+    // --- v4.1.0 REAL HINDI VOICE TTS PROXY (Works 100% natively in Android WebView <audio>!) ---
+    if (path === '/api/hindi-tts' && request.method === 'GET') {
+      try {
+        const rawText = (url.searchParams.get('text') || '').trim().slice(0, 200);
+        if (!rawText) return jsonRes({ ok: false, error: 'Missing text' }, 400);
+        const ttsUrl = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q=' + encodeURIComponent(rawText);
+        const upstream = await fetch(ttsUrl, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+            'Referer': 'https://translate.google.com/'
+          }
+        });
+        if (!upstream.ok) {
+          return new Response('TTS upstream error', { status: 502, headers: corsHeaders });
+        }
+        const audioBuf = await upstream.arrayBuffer();
+        return new Response(audioBuf, {
+          status: 200,
+          headers: {
+            ...corsHeaders,
+            'Content-Type': 'audio/mpeg',
+            'Cache-Control': 'public, max-age=86400'
+          }
+        });
+      } catch (e) {
+        return new Response('TTS failed', { status: 500, headers: corsHeaders });
+      }
+    }
+
     if (path === '/api/health' && request.method === 'GET') {
       return jsonRes({
         status: 'ok',
