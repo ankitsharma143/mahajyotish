@@ -530,6 +530,29 @@ export default {
       }
     }
 
+    
+    // --- v5.1.0 REAL HD TEMPLE PHOTO RESOLVER (Wikipedia Commons + 7-day Cache) ---
+    if (path === '/api/temple-photo' && request.method === 'GET') {
+      try {
+        const q = (url.searchParams.get('q') || '').trim().slice(0, 120);
+        if (!q) return jsonRes({ ok: false, photo: '' }, 400);
+        const searchUrl = 'https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(q + ' temple India') + '&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*';
+        const r = await fetch(searchUrl, {
+          headers: { 'User-Agent': 'MAHAJYOTISH-App/5.1 (https://mahajyotish.ankitbhartiya143.workers.dev)' }
+        });
+        if (!r.ok) return jsonRes({ ok: false, photo: '' }, 200);
+        const data = await r.json();
+        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+        const thumb = pages.length && pages[0].thumbnail && pages[0].thumbnail.source ? pages[0].thumbnail.source : '';
+        return new Response(JSON.stringify({ ok: Boolean(thumb), photo: thumb }), {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' }
+        });
+      } catch (e) {
+        return jsonRes({ ok: false, photo: '' }, 200);
+      }
+    }
+
     if (path === '/api/health' && request.method === 'GET') {
       return jsonRes({
         status: 'ok',

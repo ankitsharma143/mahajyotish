@@ -488,6 +488,47 @@
     height: 100dvh !important;
   }
 
+
+  /* === v5.1.0 LUXURY 3D GARBHAGRIHA (DHOOP SMOKE, SWAYING GARLAND, PARIKRAMA ORBIT) === */
+  @keyframes dmDhoopRise {
+    0% { transform: translateY(16px) translateX(0) scale(0.7); opacity: 0; }
+    30% { opacity: 0.45; }
+    70% { transform: translateY(-28px) translateX(6px) scale(1.25); opacity: 0.25; }
+    100% { transform: translateY(-64px) translateX(-5px) scale(1.65); opacity: 0; }
+  }
+  .dm-dhoop-wisp {
+    position: absolute;
+    bottom: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(255,248,220,0.65) 0%, rgba(251,191,36,0.18) 55%, transparent 100%);
+    filter: blur(4px);
+    pointer-events: none;
+    animation: dmDhoopRise 3.8s ease-out infinite;
+  }
+  @keyframes dmGarlandBreeze {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(2px) rotate(1.2deg); }
+  }
+  #dmGarlandOverlay {
+    animation: dmGarlandBreeze 3.6s ease-in-out infinite;
+  }
+  @keyframes dmParikramaRing {
+    0% { transform: rotate(0deg); opacity: 1; }
+    100% { transform: rotate(360deg); opacity: 0.2; }
+  }
+  .dm-parikrama-active {
+    position: absolute;
+    inset: 4px;
+    border-radius: 16px;
+    border: 3px dashed #fde047;
+    box-shadow: 0 0 22px rgba(253,224,71,0.85);
+    pointer-events: none;
+    animation: dmParikramaRing 1.1s linear 1;
+    z-index: 25;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -4422,6 +4463,15 @@
           <span id="btourCountBadge" class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-xs font-extrabold text-emerald-200">512 तीर्थ</span>
         </div>
 
+        <!-- 3 Luxury Bhakti Tourism Modes -->
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <button type="button" onclick="window.btourSwitchMode('explore')" class="btour-mode-tab px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold">🧭 512 तीर्थ दर्शन</button>
+          <button type="button" onclick="window.btourSwitchMode('planner')" class="btour-mode-tab px-3 py-1.5 rounded-xl bg-black/55 border border-amber-400/45 text-amber-100 font-bold">🧳 ट्रिप प्लानर (<span id="btourPlanCount">0</span>)</button>
+          <button type="button" onclick="window.btourSwitchMode('diary')" class="btour-mode-tab px-3 py-1.5 rounded-xl bg-black/55 border border-amber-400/45 text-amber-100 font-bold">📖 मेरी दर्शन डायरी (<span id="btourVisitedCount">0</span>)</button>
+        </div>
+
+        <!-- PANEL 1: EXPLORE 512 TEMPLES -->
+        <div id="btourMode_explore" class="space-y-3">
         <input id="btourSearchInput" type="search" oninput="window.btourApplyFilters && window.btourApplyFilters(true)" placeholder="🔍 मंदिर, शहर, राज्य या देवता खोजें (जैसे: काशी, शिव, अयोध्या, गुजरात...)" class="w-full rounded-2xl bg-black/60 border border-amber-400/50 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-amber-200/55" />
 
         <div id="btourCatChips" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] no-scrollbar">
@@ -4438,6 +4488,47 @@
         <div id="btourCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         <div class="text-center pt-1">
           <button id="btourLoadMoreBtn" type="button" onclick="window.btourLoadMore && window.btourLoadMore()" class="hidden px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg active:scale-95">➕ और तीर्थ स्थल देखें</button>
+        </div>
+        </div>
+
+        <!-- PANEL 2: MULTI-STOP YATRA TRIP PLANNER & BUDGET -->
+        <div id="btourMode_planner" class="hidden space-y-3">
+          <div class="rounded-2xl p-3.5 bg-black/55 border border-amber-400/45 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-amber-200">🧳 मेरी तीर्थ यात्रा प्लानर &amp; रूट मैप</div>
+              <div class="flex items-center gap-1.5 text-xs">
+                <select id="btourBudgetTier" onchange="window.btourRenderPlanner && window.btourRenderPlanner()" class="rounded-lg bg-slate-900 border border-amber-400/45 px-2 py-1 text-amber-100 font-bold">
+                  <option value="eco">बजट (₹1,500/दिन)</option>
+                  <option value="std" selected>आरामदायक (₹3,500/दिन)</option>
+                  <option value="lux">लग्ज़री (₹7,500/दिन)</option>
+                </select>
+                <button type="button" onclick="window.btourClearPlan && window.btourClearPlan()" class="px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-200 font-bold">साफ़ करें</button>
+              </div>
+            </div>
+            <div id="btourPlannerList" class="space-y-2"></div>
+            <div id="btourPlannerSummary" class="rounded-xl p-3 bg-emerald-950/45 border border-emerald-400/40 text-xs text-emerald-100 space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: MERI DARSHAN DIARY (PHOTOS + NOTES + BADGES) -->
+        <div id="btourMode_diary" class="hidden space-y-3">
+          <div id="btourBadgeStrip" class="rounded-2xl p-3 bg-gradient-to-r from-amber-950/75 to-purple-950/65 border border-amber-400/50 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+          <div class="rounded-2xl p-3.5 bg-black/55 border border-amber-400/40 space-y-2 text-xs">
+            <div class="font-extrabold text-amber-200">✍️ नया दर्शन अनुभव व यादगार फ़ोटो जोड़ें</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="btourDiaryPlace" type="text" placeholder="तीर्थ का नाम (जैसे: महाकालेश्वर उज्जैन)" class="rounded-xl bg-slate-900 border border-amber-400/40 px-3 py-2 text-white" />
+              <input id="btourDiaryDate" type="date" class="rounded-xl bg-slate-900 border border-amber-400/40 px-3 py-2 text-white" />
+            </div>
+            <textarea id="btourDiaryNote" rows="2" placeholder="अपना दर्शन अनुभव, आरती का समय या खास याद लिखें..." class="w-full rounded-xl bg-slate-900 border border-amber-400/40 px-3 py-2 text-white"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input id="btourDiaryPhoto" type="file" accept="image/*" class="text-[11px] text-amber-100 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-extrabold" />
+              <div class="flex gap-1.5">
+                <button type="button" onclick="window.btourSaveDiaryEntry && window.btourSaveDiaryEntry()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-extrabold">💾 डायरी में सेव</button>
+                <button type="button" onclick="window.btourPrintDiary && window.btourPrintDiary()" class="px-3 py-2 rounded-xl bg-amber-500/25 border border-amber-300/60 text-amber-100 font-bold">📄 प्रिंट</button>
+              </div>
+            </div>
+          </div>
+          <div id="btourDiaryEntries" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
     </section>
@@ -4760,6 +4851,13 @@
                   <!-- Touch-to-Rotate Manual Aarti Thali -->
                   <div id="dmManualAartiThali" class="hidden absolute w-11 h-11 -ml-5 -mt-5 rounded-full bg-amber-400/90 border-2 border-yellow-100 shadow-[0_0_22px_rgba(253,224,71,1)] flex items-center justify-center text-xl pointer-events-none z-20">🪔</div>
                   <!-- Falling Petals Layer -->
+                  <!-- 3D Sacred Dhoop Incense Smoke Wisps -->
+                  <div class="dm-dhoop-wisp" style="left:16%;"></div>
+                  <div class="dm-dhoop-wisp" style="left:24%; animation-delay:1.4s;"></div>
+                  <div class="dm-dhoop-wisp" style="right:16%; animation-delay:0.7s;"></div>
+                  <div class="dm-dhoop-wisp" style="right:24%; animation-delay:2.2s;"></div>
+                  <!-- Parikrama Glowing Orbit Ring -->
+                  <div id="dmParikramaOrbitRing" class="hidden"></div>
                   <div id="dmPetalsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
                 </div>
               </div>
@@ -4859,6 +4957,15 @@
                   <button type="button" onclick="window.dmSetFestiveTheme('diwali')" class="px-2.5 py-1 rounded-lg bg-yellow-400/25 border border-yellow-200/60 text-yellow-100 font-bold">🪔 दिवाली</button>
                   <button type="button" onclick="window.dmSetFestiveTheme('ramnavami')" class="px-2.5 py-1 rounded-lg bg-orange-500/25 border border-orange-300/55 text-orange-100 font-bold">🚩 रामनवमी</button>
                 </div>
+              </div>
+
+              <!-- 108 Luxury Parikrama Counter (गर्भगृह परिक्रमा) -->
+              <div class="rounded-2xl p-3 bg-gradient-to-r from-amber-950/75 via-yellow-950/55 to-orange-950/75 border border-amber-300/60 flex items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-extrabold text-amber-200">🔄 दिव्य 108 परिक्रमा (गर्भगृह प्रदक्षिणा)</div>
+                  <div class="text-[11px] text-amber-100/85">पूर्ण परिक्रमा: <strong id="dmParikramaCount" class="text-amber-300 text-sm">0</strong> / 108 • 3D धूप-दीप आभा सक्रिय</div>
+                </div>
+                <button type="button" onclick="window.dmDoParikrama && window.dmDoParikrama()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400 text-slate-950 text-xs font-extrabold active:scale-90 transition shrink-0">🔄 1 परिक्रमा</button>
               </div>
 
               <!-- Virtual Havan Kund (अष्टगंध आहुति) -->
@@ -27097,6 +27204,298 @@
           }
         }
       };
+
+
+
+      // ============================================================
+      // v5.1.0 LUXURY MANDIR & BHAKTI TOURISM PRO UPGRADES:
+      // 1. 108 Parikrama Counter with 3D Orbit Ring & Real Bell Chime
+      // 2. Real HD Temple Photo Auto-Upgrader (/api/temple-photo)
+      // 3. Multi-Stop Bhakti Trip Planner, Day-wise Plan, Budget & Google Maps Route
+      // 4. Meri Darshan Diary (Experience Notes + Local Photo + Visited Badges)
+      // ============================================================
+
+      // 1. 108 PARIKRAMA COUNTER
+      let dmParikramaCnt = parseInt(localStorage.getItem('mj_parikrama_cnt') || '0', 10) || 0;
+      window.dmDoParikrama = function () {
+        dmParikramaCnt++;
+        if (dmParikramaCnt > 108) dmParikramaCnt = 1;
+        try { localStorage.setItem('mj_parikrama_cnt', String(dmParikramaCnt)); } catch (e) {}
+        const cEl = document.getElementById('dmParikramaCount');
+        if (cEl) cEl.textContent = String(dmParikramaCnt);
+        const ring = document.getElementById('dmParikramaOrbitRing');
+        if (ring) {
+          ring.className = 'hidden';
+          setTimeout(() => { ring.className = 'dm-parikrama-active'; }, 10);
+          setTimeout(() => { ring.className = 'hidden'; }, 1200);
+        }
+        try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+        if ([7, 11, 21, 51, 108].includes(dmParikramaCnt) && typeof window.dmPlayBell === 'function') {
+          window.dmPlayBell();
+        }
+        if (typeof showToast === 'function') showToast('🔄 ' + dmParikramaCnt + ' / 108 पावन परिक्रमा पूर्ण!');
+      };
+
+      // 2. BHAKTI TOURISM MODE SWITCHER + TRIP PLANNER + DARSHAN DIARY + REAL HD PHOTOS
+      function btGetPlan() { try { return JSON.parse(localStorage.getItem('mj_btour_plan_v51') || '[]'); } catch (e) { return []; } }
+      function btSavePlan(arr) { try { localStorage.setItem('mj_btour_plan_v51', JSON.stringify(arr)); } catch (e) {} }
+      function btGetVisited() { try { return JSON.parse(localStorage.getItem('mj_btour_visited_v51') || '[]'); } catch (e) { return []; } }
+      function btSaveVisited(arr) { try { localStorage.setItem('mj_btour_visited_v51', JSON.stringify(arr)); } catch (e) {} }
+      function btGetDiary() { try { return JSON.parse(localStorage.getItem('mj_btour_diary_v51') || '[]'); } catch (e) { return []; } }
+      function btSaveDiary(arr) { try { localStorage.setItem('mj_btour_diary_v51', JSON.stringify(arr)); } catch (e) {} }
+      const btPhotoCache = {};
+
+      function btUpdateCounters() {
+        const pc = document.getElementById('btourPlanCount');
+        const vc = document.getElementById('btourVisitedCount');
+        if (pc) pc.textContent = String(btGetPlan().length);
+        if (vc) vc.textContent = String(btGetVisited().length);
+      }
+
+      window.btourSwitchMode = function (mode) {
+        ['explore', 'planner', 'diary'].forEach((m) => {
+          const panel = document.getElementById('btourMode_' + m);
+          if (panel) panel.classList.toggle('hidden', m !== mode);
+        });
+        document.querySelectorAll('.btour-mode-tab').forEach((btn, idx) => {
+          const keys = ['explore', 'planner', 'diary'];
+          if (keys[idx] === mode) {
+            btn.className = 'btour-mode-tab px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold';
+          } else {
+            btn.className = 'btour-mode-tab px-3 py-1.5 rounded-xl bg-black/55 border border-amber-400/45 text-amber-100 font-bold';
+          }
+        });
+        if (mode === 'planner') window.btourRenderPlanner();
+        if (mode === 'diary') window.btourRenderDiary();
+      };
+
+      window.btourTogglePlan = function (id) {
+        const item = (typeof btourAll !== 'undefined' ? btourAll : []).find((x) => x.id === id);
+        if (!item) return;
+        let plan = btGetPlan();
+        const exists = plan.some((x) => x.id === id);
+        if (exists) plan = plan.filter((x) => x.id !== id);
+        else plan.push({ id: item.id, n: item.n, l: item.l, d: item.d, nb: item.nb });
+        btSavePlan(plan);
+        btUpdateCounters();
+        if (typeof showToast === 'function') showToast(exists ? 'यात्रा प्लान से हटाया गया' : '🧳 "' + item.n + '" यात्रा प्लान में जोड़ा गया!');
+        if (typeof window.btourRenderGrid === 'function') window.btourRenderGrid();
+      };
+
+      window.btourToggleVisited = function (id) {
+        const item = (typeof btourAll !== 'undefined' ? btourAll : []).find((x) => x.id === id);
+        if (!item) return;
+        let vis = btGetVisited();
+        const exists = vis.includes(id);
+        if (exists) vis = vis.filter((x) => x !== id);
+        else vis.push(id);
+        btSaveVisited(vis);
+        btUpdateCounters();
+        if (typeof showToast === 'function') showToast(exists ? 'दर्शन सूची से हटाया गया' : '✅ "' + item.n + '" दर्शन पूर्ण दर्ज!');
+        if (typeof window.btourRenderGrid === 'function') window.btourRenderGrid();
+      };
+
+      window.btourClearPlan = function () {
+        btSavePlan([]);
+        btUpdateCounters();
+        window.btourRenderPlanner();
+      };
+
+      window.btourRenderPlanner = function () {
+        const listEl = document.getElementById('btourPlannerList');
+        const sumEl = document.getElementById('btourPlannerSummary');
+        if (!listEl || !sumEl) return;
+        const plan = btGetPlan();
+        if (!plan.length) {
+          listEl.innerHTML = '<div class="text-xs text-amber-200/80 py-3 text-center">अभी यात्रा प्लान खाली है। "🧭 512 तीर्थ दर्शन" में किसी भी मंदिर पर <b>➕ यात्रा</b> दबाकर 2–5 तीर्थ जोड़ें।</div>';
+          sumEl.innerHTML = '💡 कम से कम 2 तीर्थ जोड़ने पर दिन-वार प्लान, बजट अनुमान और 1-टैप मल्टी-स्टॉप गूगल मैप रूट अपने-आप बनेगा।';
+          return;
+        }
+        const tier = (document.getElementById('btourBudgetTier') && document.getElementById('btourBudgetTier').value) || 'std';
+        const perDay = tier === 'eco' ? 1500 : (tier === 'lux' ? 7500 : 3500);
+        const estDays = Math.max(1, plan.length);
+        const estTotal = estDays * perDay;
+
+        listEl.innerHTML = plan.map((p, idx) =>
+          '<div class="rounded-xl p-2.5 bg-amber-950/45 border border-amber-400/35 flex items-center justify-between gap-2 text-xs">' +
+            '<div class="min-w-0">' +
+              '<div class="font-extrabold text-amber-200">दिन ' + (idx + 1) + ': ' + p.n + '</div>' +
+              '<div class="text-[10px] text-amber-100/80">📍 ' + p.l + ' • प्रातः दर्शन → आस-पास: ' + (p.nb || 'मुख्य घाट') + ' → संध्या आरती</div>' +
+            '</div>' +
+            '<button type="button" onclick="window.btourTogglePlan(' + p.id + '); window.btourRenderPlanner();" class="px-2 py-1 rounded-lg bg-rose-500/25 text-rose-200 font-bold text-[10px] shrink-0">✕</button>' +
+          '</div>'
+        ).join('');
+
+        const routeParts = plan.map((p) => encodeURIComponent(p.n + ', ' + p.l)).join('/');
+        const routeUrl = 'https://www.google.com/maps/dir/' + routeParts;
+        sumEl.innerHTML =
+          '<div class="font-extrabold text-amber-200">📊 यात्रा सारांश: ' + plan.length + ' तीर्थ • अनुमानित ' + estDays + ' दिन • कुल अनुमानित बजट: ₹' + estTotal.toLocaleString('en-IN') + ' / व्यक्ति</div>' +
+          '<a href="' + routeUrl + '" target="_blank" rel="noopener" class="inline-block mt-1 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-xs">🗺️ पूरा मल्टी-स्टॉप रूट मैप खोलें</a>';
+      };
+
+      window.btourSaveDiaryEntry = function () {
+        const place = (document.getElementById('btourDiaryPlace') && document.getElementById('btourDiaryPlace').value.trim()) || '';
+        const date = (document.getElementById('btourDiaryDate') && document.getElementById('btourDiaryDate').value) || new Date().toISOString().slice(0, 10);
+        const note = (document.getElementById('btourDiaryNote') && document.getElementById('btourDiaryNote').value.trim()) || '';
+        const fileEl = document.getElementById('btourDiaryPhoto');
+        if (!place) { if (typeof showToast === 'function') showToast('कृपया तीर्थ का नाम लिखें'); return; }
+
+        const finishSave = (photoData) => {
+          const arr = btGetDiary();
+          arr.unshift({ place, date, note: note || 'पावन दर्शन एवं आरती अनुभव।', photo: photoData || '' });
+          btSaveDiary(arr.slice(0, 30));
+          if (document.getElementById('btourDiaryPlace')) document.getElementById('btourDiaryPlace').value = '';
+          if (document.getElementById('btourDiaryNote')) document.getElementById('btourDiaryNote').value = '';
+          if (fileEl) fileEl.value = '';
+          window.btourRenderDiary();
+          if (typeof showToast === 'function') showToast('📖 दर्शन अनुभव आपकी निजी डायरी में सेव हो गया!');
+        };
+
+        const f = fileEl && fileEl.files && fileEl.files[0];
+        if (f && typeof FileReader !== 'undefined') {
+          const rd = new FileReader();
+          rd.onload = () => {
+            // Compress image via tiny canvas so localStorage stays fast
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const c = document.createElement('canvas');
+                const scale = Math.min(1, 360 / Math.max(img.width, img.height));
+                c.width = Math.max(1, Math.round(img.width * scale));
+                c.height = Math.max(1, Math.round(img.height * scale));
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                finishSave(c.toDataURL('image/jpeg', 0.65));
+              } catch (e) { finishSave(''); }
+            };
+            img.onerror = () => finishSave('');
+            img.src = rd.result;
+          };
+          rd.readAsDataURL(f);
+        } else {
+          finishSave('');
+        }
+      };
+
+      window.btourDeleteDiary = function (idx) {
+        const arr = btGetDiary();
+        arr.splice(idx, 1);
+        btSaveDiary(arr);
+        window.btourRenderDiary();
+      };
+
+      window.btourRenderDiary = function () {
+        const badgeEl = document.getElementById('btourBadgeStrip');
+        const listEl = document.getElementById('btourDiaryEntries');
+        const vCnt = btGetVisited().length;
+        let rank = '🌱 यात्रा प्रारंभ';
+        if (vCnt >= 25) rank = '👑 भारत तीर्थ सम्राट (25+)';
+        else if (vCnt >= 12) rank = '🥇 द्वादश ज्योतिर्लिंग भक्त (12+)';
+        else if (vCnt >= 5) rank = '🥈 सप्तपुरी साधक (5+)';
+        else if (vCnt >= 1) rank = '🥉 प्रथम तीर्थ यात्री (1+)';
+        if (badgeEl) {
+          badgeEl.innerHTML = '<div><div class="font-extrabold text-amber-200">🏆 आपका तीर्थ सम्मान बैज: ' + rank + '</div><div class="text-[11px] text-amber-100/80">पूर्ण किए गए तीर्थ: <b>' + vCnt + '</b> / 512</div></div>';
+        }
+        if (!listEl) return;
+        const arr = btGetDiary();
+        if (!arr.length) {
+          listEl.innerHTML = '<div class="col-span-full rounded-xl p-3 bg-black/45 border border-amber-400/30 text-xs text-amber-200/80 text-center">अभी आपकी दर्शन डायरी खाली है। ऊपर अपना पहला तीर्थ अनुभव और फ़ोटो सेव करें।</div>';
+          return;
+        }
+        listEl.innerHTML = arr.map((e, i) =>
+          '<div class="rounded-2xl overflow-hidden border border-amber-400/40 bg-black/60 flex flex-col">' +
+            (e.photo ? '<img src="' + e.photo + '" alt="" class="w-full h-36 object-cover" />' : '') +
+            '<div class="p-3 space-y-1 text-xs">' +
+              '<div class="flex items-center justify-between gap-2"><span class="font-extrabold text-amber-200">' + e.place + '</span><button type="button" onclick="window.btourDeleteDiary(' + i + ')" class="text-rose-300 font-bold text-[10px]">✕</button></div>' +
+              '<div class="text-[10px] text-emerald-300">📅 ' + e.date + '</div>' +
+              '<div class="text-amber-50/90 leading-relaxed">' + e.note + '</div>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      };
+
+      window.btourPrintDiary = function () {
+        const arr = btGetDiary();
+        const w = window.open('', '_blank');
+        if (w && w.document) {
+          w.document.write('<html><body style="font-family:sans-serif;padding:24px;"><h1>📖 मेरी पावन दर्शन डायरी (MAHAJYOTISH)</h1>' +
+            arr.map((e) => '<div style="border:1px solid #d97706;padding:12px;margin:10px 0;border-radius:10px;"><h3>' + e.place + ' (' + e.date + ')</h3><p>' + e.note + '</p></div>').join('') +
+            '</body></html>');
+          w.document.close();
+          if (w.print) w.print();
+        }
+      };
+
+      // Upgrade btourRenderGrid to include ➕ यात्रा, ✅ दर्शन पूर्ण, AND automatic Real HD Wikipedia Temple Photo loading!
+      window.btourRenderGrid = function () {
+        const grid = document.getElementById('btourCardsGrid');
+        const moreBtn = document.getElementById('btourLoadMoreBtn');
+        if (!grid) return;
+        const planIds = btGetPlan().map((x) => x.id);
+        const visIds = btGetVisited();
+        const slice = (typeof btourFiltered !== 'undefined' ? btourFiltered : []).slice(0, typeof btourLimit !== 'undefined' ? btourLimit : 24);
+        if (!slice.length) {
+          grid.innerHTML = '<div class="col-span-full text-center text-xs text-amber-200 py-6">कोई मिलता-जुलता तीर्थ नहीं मिला। दूसरा शब्द खोजें।</div>';
+          if (moreBtn) moreBtn.classList.add('hidden');
+          return;
+        }
+        grid.innerHTML = slice.map((p) => {
+          const inPlan = planIds.includes(p.id);
+          const isVis = visIds.includes(p.id);
+          const mapQ = encodeURIComponent(p.n + ' ' + p.l);
+          const nearQ = encodeURIComponent('places to visit near ' + p.n + ' ' + p.l);
+          const cachedPhoto = btPhotoCache[p.id] || p.i;
+          return '<div class="rounded-2xl overflow-hidden border border-amber-400/45 bg-gradient-to-b from-amber-950/50 to-black/90 flex flex-col shadow-lg">' +
+            '<div class="relative h-36 bg-black overflow-hidden">' +
+              '<img id="btImg_' + p.id + '" src="' + cachedPhoto + '" alt="' + p.n + '" loading="lazy" class="w-full h-full object-cover" />' +
+              '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/75 border border-amber-300/60 text-[10px] font-bold text-amber-200">' + p.c + '</span>' +
+              '<span class="absolute bottom-1.5 right-2 px-2 py-0.5 rounded-full bg-black/75 text-[10px] font-bold text-emerald-200">🙏 ' + p.d + '</span>' +
+            '</div>' +
+            '<div class="p-3 space-y-1.5 flex-1 flex flex-col">' +
+              '<div class="text-sm font-extrabold text-amber-200 leading-snug">' + p.n + '</div>' +
+              '<div class="text-[11px] font-bold text-orange-300">📍 ' + p.l + '</div>' +
+              '<div class="text-[11px] text-amber-50/90 leading-relaxed"><b>क्यों प्रसिद्ध:</b> ' + p.f + '</div>' +
+              '<div class="text-[10px] text-emerald-200/90 leading-relaxed"><b>आस-पास के स्थल:</b> ' + p.nb + '</div>' +
+              '<div class="grid grid-cols-2 gap-1.5 pt-1.5 mt-auto">' +
+                '<button type="button" onclick="window.btourTogglePlan(' + p.id + ')" class="px-2 py-1.5 rounded-xl font-extrabold text-[10px] ' + (inPlan ? 'bg-emerald-400 text-slate-950' : 'bg-amber-500/25 border border-amber-300/60 text-amber-100') + '">' + (inPlan ? '✓ यात्रा में जुड़ा' : '➕ यात्रा में जोड़ें') + '</button>' +
+                '<button type="button" onclick="window.btourToggleVisited(' + p.id + ')" class="px-2 py-1.5 rounded-xl font-extrabold text-[10px] ' + (isVis ? 'bg-purple-400 text-slate-950' : 'bg-purple-500/20 border border-purple-300/50 text-purple-100') + '">' + (isVis ? '✅ दर्शन पूर्ण' : '☑️ दर्शन मार्क') + '</button>' +
+                '<a href="https://www.google.com/maps/search/?api=1&query=' + mapQ + '" target="_blank" rel="noopener" class="text-center px-2 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[10px]">🗺️ मैप &amp; फोटो</a>' +
+                '<a href="https://www.google.com/maps/search/?api=1&query=' + nearQ + '" target="_blank" rel="noopener" class="text-center px-2 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-bold text-[10px]">📸 आस-पास</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Lazily upgrade first 12 visible cards to REAL Wikipedia HD temple photos (cached in memory + Cloudflare Edge)
+        slice.slice(0, 12).forEach((p) => {
+          if (btPhotoCache[p.id]) return;
+          fetch('/api/temple-photo?q=' + encodeURIComponent(p.n + ' ' + p.l))
+            .then((r) => r.json())
+            .then((d) => {
+              if (d && d.ok && d.photo) {
+                btPhotoCache[p.id] = d.photo;
+                const im = document.getElementById('btImg_' + p.id);
+                if (im) im.src = d.photo;
+              }
+            }).catch(() => {});
+        });
+
+        if (moreBtn) {
+          if (btourFiltered.length > btourLimit) {
+            moreBtn.classList.remove('hidden');
+            moreBtn.textContent = '➕ और तीर्थ देखें (' + (btourFiltered.length - btourLimit) + ' बाकी)';
+          } else {
+            moreBtn.classList.add('hidden');
+          }
+        }
+        btUpdateCounters();
+      };
+
+      setTimeout(() => {
+        const pc = document.getElementById('dmParikramaCount');
+        if (pc) pc.textContent = String(dmParikramaCnt);
+        btUpdateCounters();
+      }, 250);
 
 </script>
 
