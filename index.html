@@ -294,14 +294,16 @@
     text-align: center !important;
   }
   .dm-unique-scroll {
-    max-height: calc(100vh - 255px);
-    min-height: 340px;
+    height: calc(100vh - 155px);
+    height: calc(100dvh - 155px);
+    max-height: calc(100dvh - 155px);
+    min-height: 460px;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     scroll-behavior: smooth;
-    padding-bottom: 96px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     box-shadow: inset 0 12px 22px -12px rgba(251, 191, 36, 0.35);
     scrollbar-width: thin;
     scrollbar-color: #f59e0b rgba(251, 191, 36, 0.12);
@@ -4677,11 +4679,11 @@
 
             <!-- 5 Sticky Quick Sub-Tabs right under Bhagwan's Darbar -->
             <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 pt-1 border-t border-amber-400/25 no-scrollbar text-[11px]">
-              <button type="button" data-ds="chalisa" onclick="window.dmSwitchShrineSub('chalisa')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-extrabold bg-amber-400 text-slate-950">📜 चालीसा</button>
-              <button type="button" data-ds="aarti" onclick="window.dmSwitchShrineSub('aarti')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🪔 आरती</button>
-              <button type="button" data-ds="bhajans" onclick="window.dmSwitchShrineSub('bhajans')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🎶 भजन</button>
-              <button type="button" data-ds="mantras" onclick="window.dmSwitchShrineSub('mantras')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🕉️ 10+ मंत्र</button>
-              <button type="button" data-ds="puran" onclick="window.dmSwitchShrineSub('puran')" class="dm-sub-tab shrink-0 px-3 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">📖 पुराण</button>
+              <button type="button" data-ds="chalisa" onclick="window.dmSwitchShrineSub('chalisa')" class="dm-sub-tab shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl font-extrabold bg-amber-400 text-slate-950">📜 चालीसा</button>
+              <button type="button" data-ds="aarti" onclick="window.dmSwitchShrineSub('aarti')" class="dm-sub-tab shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🪔 आरती</button>
+              <button type="button" data-ds="bhajans" onclick="window.dmSwitchShrineSub('bhajans')" class="dm-sub-tab shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🎶 भजन</button>
+              <button type="button" data-ds="mantras" onclick="window.dmSwitchShrineSub('mantras')" class="dm-sub-tab shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">🕉️ मंत्र</button>
+              <button type="button" data-ds="puran" onclick="window.dmSwitchShrineSub('puran')" class="dm-sub-tab shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl font-bold bg-black/45 text-amber-100 border border-amber-400/35">📖 पुराण</button>
             </div>
           </div>
 
@@ -26835,6 +26837,35 @@
         });
       }
 
+
+
+
+      // v4.8.0 PIXEL-PERFECT FULL-HEIGHT SCROLL FITTER
+      function dmFitScrollHeightToBottom() {
+        const sc = document.getElementById('dmUniqueScrollBody');
+        if (!sc) return;
+        const rect = sc.getBoundingClientRect();
+        if (rect && rect.top >= 0 && rect.top < window.innerHeight - 180) {
+          const avail = Math.max(380, Math.floor(window.innerHeight - rect.top - 10));
+          sc.style.height = avail + 'px';
+          sc.style.maxHeight = avail + 'px';
+        }
+      }
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('resize', dmFitScrollHeightToBottom);
+      }
+      const origOpenDeityV48 = window.dmOpenDeity;
+      window.dmOpenDeity = function (id) {
+        if (typeof origOpenDeityV48 === 'function') origOpenDeityV48(id);
+        setTimeout(dmFitScrollHeightToBottom, 60);
+        setTimeout(dmFitScrollHeightToBottom, 260);
+      };
+      const origToggleSizeV48 = window.dmToggleDarbarSize;
+      window.dmToggleDarbarSize = function () {
+        if (typeof origToggleSizeV48 === 'function') origToggleSizeV48();
+        setTimeout(dmFitScrollHeightToBottom, 260);
+      };
+      setTimeout(dmFitScrollHeightToBottom, 300);
 
 </script>
 
