@@ -671,6 +671,17 @@
       </div>
 
       <div id="dashboardCardsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+        <button id="tabBhaktiTourismBtn" type="button" data-cat="mandir" onclick="window.switchPrimaryTab && window.switchPrimaryTab('bhaktitourism')" class="text-left group rounded-2xl p-3 sm:p-4 border border-amber-400/65 bg-gradient-to-br from-orange-950/85 via-[#240f1a] to-black hover:border-amber-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-orange-500/25 border border-orange-300/60 flex items-center justify-center text-xl sm:text-2xl">🧭</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-emerald-400/25 text-emerald-200">500+ तीर्थ</span>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-amber-200 leading-snug">भक्ति टूरिज़्म (भारत दर्शन)</div>
+            <div class="text-[10px] sm:text-xs text-orange-200/80 line-clamp-2 mt-0.5">500+ मंदिर • फोटो • क्यों प्रसिद्ध • नज़दीकी जगहें &amp; मैप</div>
+          </div>
+        </button>
+
         <button id="tabJyotishProBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('jyotishpro')" class="text-left group rounded-2xl p-3 sm:p-4 border border-amber-400/65 bg-gradient-to-br from-indigo-950/80 via-[#1b0e2e] to-black hover:border-amber-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
             <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-indigo-500/25 border border-indigo-300/60 flex items-center justify-center text-xl sm:text-2xl">🪐</span>
@@ -4399,6 +4410,37 @@
       </div>
     </section>
 
+
+    <!-- ==================== VIEW: BHAKTI TOURISM 500+ INDIA PILGRIMAGE GUIDE (v5.0.0) ==================== -->
+    <section id="bhaktiTourismView" class="hidden space-y-4">
+      <div class="gold-card rounded-3xl p-4 sm:p-5 border-2 border-amber-400/70 bg-gradient-to-b from-[#2b0f0a] via-[#17091e] to-black space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-200">🧭 भक्ति टूरिज़्म — भारत के 500+ पावन तीर्थ स्थल</h2>
+            <p class="text-[11px] sm:text-xs text-amber-100/80">मंदिर फोटो, देवता, क्यों प्रसिद्ध है, क्या ख़ास है, आस-पास के दर्शनीय स्थल और 1-टैप असली लाइव मैप &amp; व्यू।</p>
+          </div>
+          <span id="btourCountBadge" class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-xs font-extrabold text-emerald-200">512 तीर्थ</span>
+        </div>
+
+        <input id="btourSearchInput" type="search" oninput="window.btourApplyFilters && window.btourApplyFilters(true)" placeholder="🔍 मंदिर, शहर, राज्य या देवता खोजें (जैसे: काशी, शिव, अयोध्या, गुजरात...)" class="w-full rounded-2xl bg-black/60 border border-amber-400/50 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-amber-200/55" />
+
+        <div id="btourCatChips" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] no-scrollbar">
+          <button type="button" onclick="window.btourSetCat('ALL')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold">सभी (500+)</button>
+          <button type="button" onclick="window.btourSetCat('चार धाम')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">चार धाम</button>
+          <button type="button" onclick="window.btourSetCat('12 ज्योतिर्लिंग')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">12 ज्योतिर्लिंग</button>
+          <button type="button" onclick="window.btourSetCat('शक्तिपीठ')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">शक्तिपीठ</button>
+          <button type="button" onclick="window.btourSetCat('राम व हनुमान धाम')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">राम &amp; हनुमान</button>
+          <button type="button" onclick="window.btourSetCat('कृष्ण धाम')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">कृष्ण धाम</button>
+          <button type="button" onclick="window.btourSetCat('गणेश व सूर्य')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">गणेश &amp; सूर्य</button>
+          <button type="button" onclick="window.btourSetCat('प्रमुख मंदिर')" class="btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold">प्रमुख मंदिर</button>
+        </div>
+
+        <div id="btourCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div class="text-center pt-1">
+          <button id="btourLoadMoreBtn" type="button" onclick="window.btourLoadMore && window.btourLoadMore()" class="hidden px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg active:scale-95">➕ और तीर्थ स्थल देखें</button>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== VIEW: JYOTISH PRO HUB (v4.3.0) ==================== -->
     <section id="jyotishProView" class="hidden space-y-4">
@@ -13476,6 +13518,7 @@
         trustharmony: '💞 रिश्तों में विश्वास एवं संवाद गाइड',
         tratakfocus: '🌀 दिव्य त्राटक इल्यूज़न & हाई-लेवल पॉज़िटिव एनर्जी लैब',
         jyotishpro: '🪐 ज्योतिष प्रो हब — गोचर, मल्टी-प्रोफ़ाइल, शुभ कैलेंडर & FAQ',
+        bhaktitourism: '🧭 भक्ति टूरिज़्म — भारत के 500+ पावन तीर्थ, फोटो & नज़दीकी दर्शन',
       };
       let currentActiveScreen = 'dashboard';
 
@@ -13484,7 +13527,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView', 'tratakFocusView', 'jyotishProView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView', 'tratakFocusView', 'jyotishProView', 'bhaktiTourismView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -13591,6 +13634,9 @@
         } else if (currentActiveScreen === 'lifetimeline') {
           el('lifeTimelineView').classList.remove('hidden');
           if (typeof window.ltGenerateTimeline === 'function') window.ltGenerateTimeline();
+        } else if (currentActiveScreen === 'bhaktitourism') {
+          el('bhaktiTourismView').classList.remove('hidden');
+          if (typeof window.btourInit === 'function') window.btourInit();
         } else if (currentActiveScreen === 'jyotishpro') {
           el('jyotishProView').classList.remove('hidden');
           if (typeof window.jpInitHub === 'function') window.jpInitHub();
@@ -26951,6 +26997,105 @@
       window.switchPrimaryTab = function (tab) {
         if (tab !== 'divyamandir' && document.body) document.body.classList.remove('dm-shrine-locked');
         if (typeof origSwitchTabV49 === 'function') origSwitchTabV49(tab);
+      };
+
+
+
+      // ============================================================
+      // v5.0.0 BHAKTI TOURISM 500+ INDIA PILGRIMAGE DIRECTORY
+      // ============================================================
+      let btourAll = [];
+      let btourFiltered = [];
+      let btourCat = 'ALL';
+      let btourLimit = 24;
+
+      window.btourInit = async function () {
+        if (!btourAll.length) {
+          const grid = document.getElementById('btourCardsGrid');
+          if (grid) grid.innerHTML = '<div class="col-span-full text-center text-xs text-amber-200 py-4">⏳ 500+ पावन तीर्थ लोड हो रहे हैं...</div>';
+          try {
+            const res = await fetch('./assets/data/bhakti_tourism_500.json');
+            btourAll = await res.json();
+          } catch (e) {
+            if (grid) grid.innerHTML = '<div class="col-span-full text-center text-xs text-rose-200 py-4">तीर्थ सूची लोड नहीं हो सकी।</div>';
+            return;
+          }
+        }
+        window.btourApplyFilters(true);
+      };
+
+      window.btourSetCat = function (cat) {
+        btourCat = cat || 'ALL';
+        document.querySelectorAll('.btour-chip').forEach((b) => {
+          const isMatch = (cat === 'ALL' && b.textContent.includes('सभी')) || b.textContent.trim().startsWith(cat.split(' ')[0]);
+          if (isMatch) {
+            b.className = 'btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold';
+          } else {
+            b.className = 'btour-chip shrink-0 px-3 py-1.5 rounded-xl bg-black/50 border border-amber-400/40 text-amber-100 font-bold';
+          }
+        });
+        window.btourApplyFilters(true);
+      };
+
+      window.btourApplyFilters = function (resetLimit) {
+        if (resetLimit) btourLimit = 24;
+        const qEl = document.getElementById('btourSearchInput');
+        const q = ((qEl && qEl.value) || '').trim().toLowerCase();
+        btourFiltered = btourAll.filter((p) => {
+          const okCat = (btourCat === 'ALL') || (p.c === btourCat);
+          if (!okCat) return false;
+          if (!q) return true;
+          return (p.n + ' ' + p.l + ' ' + p.d + ' ' + p.c + ' ' + p.f + ' ' + p.nb).toLowerCase().includes(q);
+        });
+        const badge = document.getElementById('btourCountBadge');
+        if (badge) badge.textContent = btourFiltered.length + ' तीर्थ';
+        window.btourRenderGrid();
+      };
+
+      window.btourLoadMore = function () {
+        btourLimit += 24;
+        window.btourRenderGrid();
+      };
+
+      window.btourRenderGrid = function () {
+        const grid = document.getElementById('btourCardsGrid');
+        const moreBtn = document.getElementById('btourLoadMoreBtn');
+        if (!grid) return;
+        const slice = btourFiltered.slice(0, btourLimit);
+        if (!slice.length) {
+          grid.innerHTML = '<div class="col-span-full text-center text-xs text-amber-200 py-6">कोई मिलता-जुलता तीर्थ नहीं मिला। दूसरा शब्द खोजें।</div>';
+          if (moreBtn) moreBtn.classList.add('hidden');
+          return;
+        }
+        grid.innerHTML = slice.map((p) => {
+          const mapQ = encodeURIComponent(p.n + ' ' + p.l);
+          const nearQ = encodeURIComponent('places to visit near ' + p.n + ' ' + p.l);
+          return '<div class="rounded-2xl overflow-hidden border border-amber-400/45 bg-gradient-to-b from-amber-950/50 to-black/90 flex flex-col shadow-lg">' +
+            '<div class="relative h-36 bg-black overflow-hidden">' +
+              '<img src="' + p.i + '" alt="' + p.n + '" loading="lazy" class="w-full h-full object-cover" />' +
+              '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/75 border border-amber-300/60 text-[10px] font-bold text-amber-200">' + p.c + '</span>' +
+              '<span class="absolute bottom-1.5 right-2 px-2 py-0.5 rounded-full bg-black/75 text-[10px] font-bold text-emerald-200">🙏 ' + p.d + '</span>' +
+            '</div>' +
+            '<div class="p-3 space-y-1.5 flex-1 flex flex-col">' +
+              '<div class="text-sm font-extrabold text-amber-200 leading-snug">' + p.n + '</div>' +
+              '<div class="text-[11px] font-bold text-orange-300">📍 ' + p.l + '</div>' +
+              '<div class="text-[11px] text-amber-50/90 leading-relaxed"><b>क्यों प्रसिद्ध:</b> ' + p.f + '</div>' +
+              '<div class="text-[10px] text-emerald-200/90 leading-relaxed"><b>आस-पास के दर्शनीय स्थल:</b> ' + p.nb + '</div>' +
+              '<div class="flex gap-1.5 pt-2 mt-auto">' +
+                '<a href="https://www.google.com/maps/search/?api=1&query=' + mapQ + '" target="_blank" rel="noopener" class="flex-1 text-center px-2 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-[10px]">🗺️ मैप व असली फोटो</a>' +
+                '<a href="https://www.google.com/maps/search/?api=1&query=' + nearQ + '" target="_blank" rel="noopener" class="flex-1 text-center px-2 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-300/60 text-emerald-100 font-bold text-[10px]">📸 आस-पास देखें</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        if (moreBtn) {
+          if (btourFiltered.length > btourLimit) {
+            moreBtn.classList.remove('hidden');
+            moreBtn.textContent = '➕ और तीर्थ देखें (' + (btourFiltered.length - btourLimit) + ' बाकी)';
+          } else {
+            moreBtn.classList.add('hidden');
+          }
+        }
       };
 
 </script>

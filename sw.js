@@ -1,11 +1,12 @@
-// MAHAJYOTISH v4.9.0 Smart Offline Service Worker
-const ASSET_CACHE = 'mj-assets-v49';
+// MAHAJYOTISH v5.0.0 Smart Offline Service Worker
+const ASSET_CACHE = 'mj-assets-v50';
 const PRECACHE = [
   "./assets/audio/bhajan_ram.mp3",
   "./assets/audio/bhajan_hanuman.mp3",
   "./assets/audio/bhajan_mahadev.mp3",
   "./assets/audio/bhajan_universal.mp3",
   "./assets/audio/temple_sanctum.mp3",
+  "./assets/data/bhakti_tourism_500.json",
   "./assets/audio/ghanti.mp3",
   "./assets/audio/shankh.mp3",
   "./assets/gif/ex_01.gif",
