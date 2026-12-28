@@ -779,6 +779,88 @@
     border: 2px solid #140826;
   }
 
+
+  /* === MAHAJYOTISH v7.4.0: EXECUTIVE LUXURY INTERFACE POLISH === */
+  header {
+    background: rgba(9, 5, 18, .92) !important;
+    border-bottom: 1px solid rgba(251, 191, 36, .18) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+  }
+  .mj-pro-hero {
+    background: linear-gradient(155deg, rgba(36, 17, 56, .92) 0%, rgba(15, 8, 28, .96) 58%, rgba(8, 5, 14, .98) 100%);
+    border: 1px solid rgba(251, 191, 36, .28);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(251, 191, 36, .22);
+  }
+  .mj-bento-card {
+    padding: 13px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(10, 6, 18, .72));
+    border: 1px solid rgba(251, 191, 36, .22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .32);
+    transition: transform .16s ease, border-color .16s ease, background .16s ease;
+  }
+  .mj-bento-card:hover {
+    border-color: rgba(251, 191, 36, .52);
+    background: linear-gradient(160deg, rgba(251, 191, 36, .09), rgba(16, 9, 28, .85));
+  }
+  .mj-bento-card:active { transform: scale(.97); }
+  .mj-bento-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    background: rgba(251, 191, 36, .12);
+    border: 1px solid rgba(251, 191, 36, .28);
+  }
+
+  /* Harmonize all 40+ dashboard grid cards to one calm, cohesive obsidian-gold luxury aesthetic */
+  #dashboardCardsGrid {
+    gap: 10px !important;
+  }
+  #dashboardCardsGrid > button {
+    background: linear-gradient(160deg, rgba(24, 13, 38, .86), rgba(10, 6, 18, .94)) !important;
+    border: 1px solid rgba(251, 191, 36, .22) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .04) !important;
+    transition: transform .16s ease, border-color .16s ease !important;
+  }
+  #dashboardCardsGrid > button:hover {
+    border-color: rgba(251, 191, 36, .55) !important;
+  }
+  #dashboardCardsGrid > button:active {
+    transform: scale(.98) !important;
+  }
+
+  /* Flush, ultra-clean native bottom navigation bar */
+  #mjLuxuryBottomDock {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    max-width: 100% !important;
+    border-radius: 20px 20px 0 0 !important;
+    border: none !important;
+    border-top: 1px solid rgba(251, 191, 36, .28) !important;
+    background: rgba(10, 6, 18, .94) !important;
+    padding: 7px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, .55) !important;
+  }
+  .mj-dock-btn {
+    border-radius: 14px !important;
+    padding: 5px 4px !important;
+    font-size: 10px !important;
+    color: rgba(226, 214, 245, .65) !important;
+  }
+  .mj-dock-btn.active {
+    background: rgba(251, 191, 36, .14) !important;
+    border: 1px solid rgba(251, 191, 36, .35) !important;
+    color: #fde68a !important;
+    transform: none !important;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -786,6 +868,11 @@
   <!-- TOP NAVIGATION BAR (CLEAN SINGLE-ROW APP BAR) -->
   <header class="no-print sticky top-0 z-40 border-b border-amber-400/20 bg-[#090514]/95 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Native Header Back Button (v7.4.0 — zero content overlap) -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="mjGlobalStepBackBtn" type="button" onclick="window.mjStepBack && window.mjStepBack()" aria-label="पीछे जाएँ" title="पीछे जाएँ" class="hidden w-9 h-9 rounded-xl bg-amber-400/12 hover:bg-amber-400/22 border border-amber-400/40 text-amber-200 flex items-center justify-center shrink-0 active:scale-95 transition shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="window.switchPrimaryTab && window.switchPrimaryTab('dashboard')">
         <img src="./assets/img/art_01.jpg" alt="MAHAJYOTISH Logo" class="w-9 h-9 rounded-xl border border-amber-400/60 shadow-[0_0_14px_rgba(245,158,11,0.35)] object-cover shrink-0 bg-[#080a0e]" />
@@ -793,6 +880,8 @@
           <h1 class="mystic-title text-sm sm:text-base font-bold text-amber-300 leading-tight truncate">MAHAJYOTISH</h1>
           <p id="brandSubtitle" class="text-[10px] sm:text-[11px] text-purple-200/75 truncate">By Mahaindustries • आपका भविष्य आपके हाथों में</p>
         </div>
+      </div>
+
       </div>
 
       <!-- Compact Right Controls: Language + Three-Dot Tools Menu -->
@@ -961,37 +1050,66 @@
         </div>
       </div>
 
-            <!-- v7.1.0 ROYAL LUXURY HERO RIBBON & 4-CARD QUICK LAUNCH -->
-      <div id="mjRoyalHeroRibbon" class="gold-card rounded-3xl p-3.5 sm:p-4 border border-amber-400/55 bg-gradient-to-br from-[#2a1142]/90 via-[#150924]/95 to-black/95 space-y-3 mb-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div id="mjRoyalGreeting" class="text-sm sm:text-base font-extrabold text-amber-200">🌅 शुभ प्रभात</div>
-            <div class="text-[10.5px] text-purple-200/80">आज का दिन आपके लिए मंगलमय हो • <span class="mj-royal-title text-amber-300 font-bold">MAHAJYOTISH PRO</span></div>
+            <!-- v7.4.0 EXECUTIVE LUXURY HOME HERO & 2x2 BENTO -->
+      <div id="mjRoyalHeroRibbon" class="mj-pro-hero rounded-3xl p-4 sm:p-5 space-y-4 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="space-y-0.5">
+            <div class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase text-amber-300/90">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="mj-royal-title">MAHAJYOTISH PRO</span>
+            </div>
+            <div id="mjRoyalGreeting" class="text-lg sm:text-xl font-extrabold text-amber-50 leading-tight">🌅 शुभ प्रभात</div>
+            <div class="text-[11px] text-purple-200/75">वैदिक ज्योतिष • दिव्य मंदिर • 512 पावन तीर्थ</div>
           </div>
-          <div class="flex items-center gap-1.5 overflow-x-auto">
-            <button id="mjThBtn_gold" type="button" onclick="window.mjSetLuxuryTheme('gold')" class="mj-theme-chip active">👑 स्वर्ण</button>
-            <button id="mjThBtn_saffron" type="button" onclick="window.mjSetLuxuryTheme('saffron')" class="mj-theme-chip">🧡 केसरिया</button>
-            <button id="mjThBtn_sapphire" type="button" onclick="window.mjSetLuxuryTheme('sapphire')" class="mj-theme-chip">🌌 नीलम</button>
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-black/45 border border-amber-400/25">
+            <button id="mjThBtn_gold" type="button" onclick="window.mjSetLuxuryTheme('gold')" class="mj-theme-chip active">स्वर्ण</button>
+            <button id="mjThBtn_saffron" type="button" onclick="window.mjSetLuxuryTheme('saffron')" class="mj-theme-chip">केसरिया</button>
+            <button id="mjThBtn_sapphire" type="button" onclick="window.mjSetLuxuryTheme('sapphire')" class="mj-theme-chip">नीलम</button>
           </div>
         </div>
-        <div class="grid grid-cols-4 gap-2">
-          <button type="button" onclick="window.mjDockGo('dailysuperhub')" class="rounded-2xl p-2 text-center bg-emerald-950/55 border border-emerald-400/45 hover:border-amber-300 active:scale-95 transition">
-            <div class="text-xl">🌅</div>
-            <div class="text-[10px] font-extrabold text-emerald-100 mt-0.5">पंचांग/VIP</div>
+
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <button type="button" onclick="window.mjDockGo('divyamandir')" class="mj-bento-card text-left">
+            <div class="flex items-center justify-between">
+              <span class="mj-bento-ico">🛕</span>
+              <span class="text-[9.5px] font-bold text-amber-300/80">लाइव आरती</span>
+            </div>
+            <div class="text-sm font-extrabold text-amber-100 mt-2">दिव्य मंदिर</div>
+            <div class="text-[10.5px] text-purple-200/75 leading-snug mt-0.5">दर्शन, चालीसा, MP3 भजन व 108 परिक्रमा</div>
           </button>
-          <button type="button" onclick="window.mjDockGo('divyamandir')" class="rounded-2xl p-2 text-center bg-orange-950/55 border border-amber-400/45 hover:border-amber-300 active:scale-95 transition">
-            <div class="text-xl">🛕</div>
-            <div class="text-[10px] font-extrabold text-amber-100 mt-0.5">दिव्य मंदिर</div>
+
+          <button type="button" onclick="window.mjDockGo('astromahakosh')" class="mj-bento-card text-left">
+            <div class="flex items-center justify-between">
+              <span class="mj-bento-ico">🏛️</span>
+              <span class="text-[9.5px] font-bold text-amber-300/80">5,000 साल</span>
+            </div>
+            <div class="text-sm font-extrabold text-amber-100 mt-2">ज्योतिष महाकोश</div>
+            <div class="text-[10.5px] text-purple-200/75 leading-snug mt-0.5">16 वर्ग, लाल किताब, KP, विश्व ज्योतिष व वास्तु</div>
           </button>
-          <button type="button" onclick="window.mjDockGo('astromahakosh')" class="rounded-2xl p-2 text-center bg-purple-950/60 border border-amber-400/45 hover:border-amber-300 active:scale-95 transition">
-            <div class="text-xl">🏛️</div>
-            <div class="text-[10px] font-extrabold text-amber-100 mt-0.5">महाकोश</div>
+
+          <button type="button" onclick="window.mjDockGo('dailysuperhub')" class="mj-bento-card text-left">
+            <div class="flex items-center justify-between">
+              <span class="mj-bento-ico">🌅</span>
+              <span class="text-[9.5px] font-bold text-emerald-300/90">आज का दिन</span>
+            </div>
+            <div class="text-sm font-extrabold text-amber-100 mt-2">दैनिक पंचांग व VIP</div>
+            <div class="text-[10.5px] text-purple-200/75 leading-snug mt-0.5">राहुकाल, चौघड़िया, AI गुरु व शेयर कार्ड</div>
           </button>
-          <button type="button" onclick="window.mjDockGo('bhaktitourism')" class="rounded-2xl p-2 text-center bg-rose-950/55 border border-amber-400/45 hover:border-amber-300 active:scale-95 transition">
-            <div class="text-xl">🧭</div>
-            <div class="text-[10px] font-extrabold text-amber-100 mt-0.5">512 तीर्थ</div>
+
+          <button type="button" onclick="window.mjDockGo('bhaktitourism')" class="mj-bento-card text-left">
+            <div class="flex items-center justify-between">
+              <span class="mj-bento-ico">🧭</span>
+              <span class="text-[9.5px] font-bold text-amber-300/80">512 स्थान</span>
+            </div>
+            <div class="text-sm font-extrabold text-amber-100 mt-2">भक्ति टूरिज़्म</div>
+            <div class="text-[10.5px] text-purple-200/75 leading-snug mt-0.5">असली HD मंदिर फ़ोटो, लाइव मैप व यात्रा प्लानर</div>
           </button>
         </div>
+      </div>
+
+      <div class="flex items-center justify-between px-1 mb-2">
+        <h3 class="text-xs font-extrabold tracking-wide text-amber-200/90 uppercase">सभी ज्योतिष एवं आध्यात्मिक सेवाएँ</h3>
+        <span class="text-[10px] text-purple-200/65">टैप कर खोलें</span>
       </div>
 
       <div id="dashboardCardsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
@@ -14072,7 +14190,7 @@
 
         const isDash = currentActiveScreen === 'dashboard';
         el('moduleScreenBar').classList.toggle('hidden', isDash);
-        if (el('mjGlobalVoiceDock')) el('mjGlobalVoiceDock').classList.toggle('hidden', isDash || currentActiveScreen === 'divyamandir');
+        if (el('mjGlobalVoiceDock')) el('mjGlobalVoiceDock').classList.toggle('hidden', isDash || currentActiveScreen === 'divyamandir' || currentActiveScreen === 'bhaktitourism' || currentActiveScreen === 'dailysuperhub');
         if (!isDash) {
           el('moduleScreenTitle').textContent = SCREEN_TITLES[currentActiveScreen] || 'MAHAJYOTISH';
         }
@@ -27927,7 +28045,7 @@
 </script>
 
   <!-- Floating Global AI Hindi Voice Reader (Works on Kundli, Palm, Vastu, Home Design & All Reports) -->
-  <div id="mjGlobalVoiceDock" class="no-print hidden fixed bottom-16 right-4 z-[65] flex items-center gap-2">
+  <div id="mjGlobalVoiceDock" class="no-print hidden fixed bottom-[82px] right-3 z-[65] flex items-center gap-1.5 opacity-95">
     <button id="mjGlobalVoiceBtn" type="button" onclick="window.toggleGlobalHindiVoice && window.toggleGlobalHindiVoice()" class="px-3.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-900 via-purple-900 to-amber-700 border border-amber-400/65 text-amber-100 text-xs font-bold shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform">
       <span id="mjVoiceIcon">🔊</span>
       <span id="mjVoiceLabel">रिपोर्ट सुनें</span>
