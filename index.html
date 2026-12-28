@@ -611,6 +611,37 @@
     padding-left: 14px;
   }
 
+
+  /* === MAHAJYOTISH v7.0.0: DAILY PANCHANG, SHARE CARD, AI GURU & VIP HUB === */
+  .dsh-pill {
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid rgba(251,191,36,.38);
+    background: rgba(255,255,255,.05);
+    color: #fde68a;
+    white-space: nowrap;
+    transition: all .18s ease;
+  }
+  .dsh-pill.active {
+    background: linear-gradient(135deg,#f59e0b,#fbbf24,#d97706);
+    color: #0b0714;
+    border-color: #fef3c7;
+    box-shadow: 0 0 14px rgba(245,158,11,.45);
+  }
+  .dsh-card {
+    background: linear-gradient(160deg, rgba(35,18,52,.92), rgba(11,7,20,.96));
+    border: 1px solid rgba(251,191,36,.28);
+    border-radius: 18px;
+    padding: 13px;
+  }
+  .dsh-chogh-active {
+    border-color: #34d399 !important;
+    background: rgba(6,78,59,.45) !important;
+    box-shadow: 0 0 10px rgba(52,211,153,.3);
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -794,7 +825,18 @@
       </div>
 
       <div id="dashboardCardsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
-                <button id="tabAstroMahakoshBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('astromahakosh')" class="text-left group rounded-2xl p-3 sm:p-4 border-2 border-amber-300/80 bg-gradient-to-br from-amber-950/85 via-[#210d35] to-black hover:border-amber-200 hover:-translate-y-0.5 transition shadow-xl space-y-2">
+                        <button id="tabDailySuperHubBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('dailysuperhub')" class="text-left group rounded-2xl p-3 sm:p-4 border-2 border-emerald-300/80 bg-gradient-to-br from-emerald-950/85 via-[#18102e] to-black hover:border-amber-200 hover:-translate-y-0.5 transition shadow-xl space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl">🌅</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-400 text-slate-950">v7.0 • सुपर</span>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-extrabold text-amber-200 group-hover:text-amber-100">दैनिक पंचांग व VIP</div>
+            <div class="text-[10.5px] sm:text-xs text-emerald-100/85 leading-snug mt-0.5">लाइव राहुकाल, चौघड़िया, आज की पूजा, WhatsApp शेयर कार्ड, AI गुरु व VIP रिपोर्ट</div>
+          </div>
+        </button>
+
+        <button id="tabAstroMahakoshBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('astromahakosh')" class="text-left group rounded-2xl p-3 sm:p-4 border-2 border-amber-300/80 bg-gradient-to-br from-amber-950/85 via-[#210d35] to-black hover:border-amber-200 hover:-translate-y-0.5 transition shadow-xl space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-2xl">🏛️</span>
             <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-400 text-slate-950">v6.0 • नया</span>
@@ -4545,7 +4587,47 @@
     </section>
 
 
-        <!-- ==================== VIEW: MAHAJYOTISH v6.0.0 ASTROLOGY MAHAKOSH ==================== -->
+            <!-- ==================== VIEW: MAHAJYOTISH v7.0.0 DAILY PANCHANG, SHARE, AI GURU & VIP HUB ==================== -->
+    <section id="dailySuperHubView" class="hidden space-y-3.5 pb-6">
+      <div class="gold-card rounded-3xl p-4 sm:p-5 border-2 border-emerald-400/70 bg-gradient-to-b from-[#0b2e26] via-[#130a24] to-black space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-200">🌅 दैनिक पंचांग, AI गुरु व VIP हब <span class="text-xs font-bold text-emerald-300">(v7.0)</span></h2>
+            <p class="text-[11px] sm:text-xs text-purple-200/85 mt-0.5">ऑटो पंचांग • राहुकाल अलर्ट • WhatsApp गोल्डन कार्ड • कुंडली-अवेयर AI गुरु • UPI प्रो रिपोर्ट</p>
+          </div>
+          <div class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[10.5px] font-extrabold">🔥 स्ट्रीक: <span id="dshStreakBadge">1</span> दिन</div>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto pb-1">
+          <button id="dshTabBtn_panchang" type="button" onclick="window.dshSwitchTab('panchang')" class="dsh-pill active">📅 लाइव पंचांग व पूजा</button>
+          <button id="dshTabBtn_share" type="button" onclick="window.dshSwitchTab('share')" class="dsh-pill">📤 WhatsApp शेयर कार्ड</button>
+          <button id="dshTabBtn_guru" type="button" onclick="window.dshSwitchTab('guru')" class="dsh-pill">🤖 कुंडली AI गुरु</button>
+          <button id="dshTabBtn_vip" type="button" onclick="window.dshSwitchTab('vip')" class="dsh-pill">👑 VIP, रिपोर्ट व स्टोर</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LIVE PANCHANG & AAJ KI POOJA -->
+      <div id="dshPanel_panchang" class="space-y-3">
+        <div id="dshPanchangBody" class="dsh-card space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: WHATSAPP SHARE CARD GENERATOR -->
+      <div id="dshPanel_share" class="hidden space-y-3">
+        <div id="dshShareBody" class="dsh-card space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: KUNDLI-AWARE AI GURU -->
+      <div id="dshPanel_guru" class="hidden space-y-3">
+        <div id="dshGuruBody" class="dsh-card space-y-3"></div>
+      </div>
+
+      <!-- TAB 4: VIP, PDF REPORTS & STORE -->
+      <div id="dshPanel_vip" class="hidden space-y-3">
+        <div id="dshVipBody" class="dsh-card space-y-3"></div>
+      </div>
+    </section>
+
+<!-- ==================== VIEW: MAHAJYOTISH v6.0.0 ASTROLOGY MAHAKOSH ==================== -->
     <section id="astroMahakoshView" class="hidden space-y-3.5 pb-6">
       <div class="gold-card rounded-3xl p-4 sm:p-5 border-2 border-amber-400/75 bg-gradient-to-b from-[#2a1242] via-[#120820] to-black space-y-3">
         <!-- Header -->
@@ -13812,7 +13894,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView', 'tratakFocusView', 'jyotishProView', 'bhaktiTourismView', 'astroMahakoshView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView', 'tratakFocusView', 'jyotishProView', 'bhaktiTourismView', 'astroMahakoshView', 'dailySuperHubView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -13925,6 +14007,9 @@
         } else if (currentActiveScreen === 'astromahakosh') {
           el('astroMahakoshView').classList.remove('hidden');
           if (typeof window.amkInit === 'function') window.amkInit();
+        } else if (currentActiveScreen === 'dailysuperhub') {
+          el('dailySuperHubView').classList.remove('hidden');
+          if (typeof window.dshInit === 'function') window.dshInit();
         } else if (currentActiveScreen === 'jyotishpro') {
           el('jyotishProView').classList.remove('hidden');
           if (typeof window.jpInitHub === 'function') window.jpInitHub();
@@ -28511,6 +28596,368 @@
     window.addEventListener('offline', updateOfflinePill);
   }
   setTimeout(updateOfflinePill, 600);
+})();
+</script>
+
+
+<script>
+// ==================== MAHAJYOTISH v7.0.0: PANCHANG, SHARE CARD, AI GURU & VIP HUB ====================
+(function(){
+  const CITIES = [
+    { name:'लखनऊ', lat:26.85, lon:80.95 }, { name:'दिल्ली', lat:28.61, lon:77.21 },
+    { name:'वाराणसी', lat:25.32, lon:82.97 }, { name:'अयोध्या', lat:26.79, lon:82.20 },
+    { name:'मुंबई', lat:19.08, lon:72.88 }, { name:'कोलकाता', lat:22.57, lon:88.36 },
+    { name:'जयपुर', lat:26.91, lon:75.79 }, { name:'उज्जैन', lat:23.18, lon:75.78 },
+    { name:'बेंगलुरु', lat:12.97, lon:77.59 }, { name:'चेन्नई', lat:13.08, lon:80.27 },
+    { name:'हैदराबाद', lat:17.39, lon:78.49 }, { name:'पटना', lat:25.59, lon:85.14 }
+  ];
+  const VARS = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+  const VAR_DEITY = [
+    ['सूर्यदेव','ॐ घृणि सूर्याय नमः','राम/सूर्य आराधना व तांबे के लोटे से अर्घ्य'],
+    ['भगवान शिव','ॐ नमः शिवाय','महादेव पर जल/बेलपत्र अर्पण व शिव चालीसा'],
+    ['श्री हनुमान जी','ॐ हं हनुमते नमः','हनुमान चालीसा पाठ व चमेली का दीपक'],
+    ['श्री गणेश जी','ॐ गं गणपतये नमः','दूर्वा अर्पण, गणपति अथर्वशीर्ष व बुद्धि साधना'],
+    ['भगवान विष्णु','ॐ नमो भगवते वासुदेवाय','पीले पुष्प, तुलसी जल व विष्णु सहस्रनाम'],
+    ['माँ लक्ष्मी / दुर्गा','ॐ श्रीं ह्रीं महालक्ष्म्यै नमः','श्रीसूक्त या दुर्गा चालीसा व घी का दीपक'],
+    ['शनिदेव / बजरंगबली','ॐ शं शनैश्चराय नमः','सरसों के तेल का दीपक व सुंदरकांड पाठ']
+  ];
+  const TITHIS = ['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','अमावस्या'];
+  const NAK = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपद','उत्तराभाद्रपद','रेवती'];
+  const YOGAS = ['विष्कुंभ','प्रीति','आयुष्मान','सौभाग्य','शोभन','अतिगंड','सुकर्मा','धृति','शूल','गंड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','इंद्र','वैधृति'];
+  const CHOGH_DAY_SEQ = [
+    ['उद्वेग','चर','लाभ','अमृत','काल','शुभ','रोग','उद्वेग'],
+    ['अमृत','काल','शुभ','रोग','उद्वेग','चर','लाभ','अमृत'],
+    ['रोग','उद्वेग','चर','लाभ','अमृत','काल','शुभ','रोग'],
+    ['लाभ','अमृत','काल','शुभ','रोग','उद्वेग','चर','लाभ'],
+    ['शुभ','रोग','उद्वेग','चर','लाभ','अमृत','काल','शुभ'],
+    ['चर','लाभ','अमृत','काल','शुभ','रोग','उद्वेग','चर'],
+    ['काल','शुभ','रोग','उद्वेग','चर','लाभ','अमृत','काल']
+  ];
+  const CHOGH_COLOR = { 'अमृत':'text-emerald-300','शुभ':'text-amber-200','लाभ':'text-sky-300','चर':'text-purple-200','उद्वेग':'text-rose-300','रोग':'text-rose-400','काल':'text-red-400' };
+  const HORA_ORDER = ['सूर्य','शुक्र','बुध','चंद्र','शनि','गुरु','मंगल'];
+  const RAHU_SLOT = [7,1,6,4,5,3,2]; // 0-indexed 1/8th slot of day
+
+  let dshState = { tab:'panchang', cityIdx:0, shareTpl:'panchang', guruHistory:[], streak:1, lastStreakDate:'' };
+  try {
+    const s = JSON.parse(localStorage.getItem('mj_dsh_state') || '{}');
+    if (typeof s.cityIdx === 'number') dshState.cityIdx = s.cityIdx;
+    if (s.streak) dshState.streak = s.streak;
+    if (s.lastStreakDate) dshState.lastStreakDate = s.lastStreakDate;
+  } catch(e){}
+
+  function saveState() {
+    try { localStorage.setItem('mj_dsh_state', JSON.stringify({ cityIdx:dshState.cityIdx, streak:dshState.streak, lastStreakDate:dshState.lastStreakDate })); } catch(e){}
+  }
+
+  function fmtHM(totalMin) {
+    const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+    const hh = Math.floor(m / 60), mm = m % 60;
+    const ap = hh >= 12 ? 'PM' : 'AM';
+    const h12 = hh % 12 || 12;
+    return `${h12}:${String(mm).padStart(2,'0')} ${ap}`;
+  }
+
+  function computePanchang(now, city) {
+    const day = now.getDay();
+    const jd = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0) / 86400000) + 2440587.5;
+    const d = jd - 2451545.0;
+    const ayan = 23.85 + (d / 365.2425) * 0.013969;
+    const mod360 = x => ((x % 360) + 360) % 360;
+    const sunLon = mod360(280.460 + 0.9856474 * d + 1.915 * Math.sin((357.528 + 0.9856003 * d) * Math.PI/180));
+    const moonLon = mod360(218.316 + 13.176396 * d + 6.289 * Math.sin((134.963 + 13.064993 * d) * Math.PI/180));
+    const diff = mod360(moonLon - sunLon);
+    const tithiIdx = Math.floor(diff / 12) % 30;
+    const paksha = tithiIdx < 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+    const nakIdx = Math.floor(mod360(moonLon - ayan) / (360/27)) % 27;
+    const yogaIdx = Math.floor(mod360(sunLon + moonLon - 2*ayan) / (360/27)) % 27;
+
+    // Approximate sunrise/sunset adjusted by longitude relative to IST 82.5°E & day-of-year
+    const startOfYear = new Date(now.getFullYear(), 0, 0);
+    const doy = Math.floor((now - startOfYear) / 86400000);
+    const seasonal = Math.cos(((doy - 172) / 365) * 2 * Math.PI);
+    const lonOffsetMin = (82.5 - city.lon) * 4;
+    const sunriseMin = 360 + seasonal * -42 + lonOffsetMin;
+    const sunsetMin = 1080 + seasonal * 42 + lonOffsetMin;
+    const dayLen = sunsetMin - sunriseMin;
+    const slotLen = dayLen / 8;
+
+    const rahuStart = sunriseMin + RAHU_SLOT[day] * slotLen;
+    const rahuEnd = rahuStart + slotLen;
+    const abhiStart = sunriseMin + dayLen/2 - 24;
+    const abhiEnd = sunriseMin + dayLen/2 + 24;
+
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const isRahuNow = nowMin >= rahuStart && nowMin <= rahuEnd;
+    const curSlot = (nowMin >= sunriseMin && nowMin < sunsetMin) ? Math.min(7, Math.floor((nowMin - sunriseMin)/slotLen)) : -1;
+    const dayLordOffset = [0,3,6,2,5,1,4][day];
+    const hoursSinceRise = Math.max(0, Math.floor((nowMin - sunriseMin) / 60));
+    const horaLord = HORA_ORDER[(dayLordOffset + hoursSinceRise) % 7];
+
+    const chogh = CHOGH_DAY_SEQ[day].map((name, i) => ({
+      name, start: fmtHM(sunriseMin + i * slotLen), end: fmtHM(sunriseMin + (i+1) * slotLen), active: i === curSlot
+    }));
+
+    return {
+      varName: VARS[day], deity: VAR_DEITY[day], tithi: TITHIS[tithiIdx], tithiIdx, paksha,
+      nak: NAK[nakIdx], yoga: YOGAS[yogaIdx],
+      sunrise: fmtHM(sunriseMin), sunset: fmtHM(sunsetMin),
+      rahuStart: fmtHM(rahuStart), rahuEnd: fmtHM(rahuEnd), isRahuNow,
+      abhiStart: fmtHM(abhiStart), abhiEnd: fmtHM(abhiEnd),
+      horaLord, chogh, cityName: city.name
+    };
+  }
+
+  function updateStreakBadge() {
+    const b = document.getElementById('dshStreakBadge');
+    if (b) b.textContent = String(dshState.streak || 1);
+  }
+
+  window.dshMarkPoojaDone = function() {
+    const today = new Date().toISOString().slice(0,10);
+    if (dshState.lastStreakDate !== today) {
+      dshState.streak = (dshState.lastStreakDate ? dshState.streak + 1 : Math.max(1, dshState.streak));
+      dshState.lastStreakDate = today;
+      saveState();
+      updateStreakBadge();
+    }
+    const msg = document.getElementById('dshPoojaMsg');
+    if (msg) msg.innerHTML = `✅ शाबाश! आज की पूजा पूरी हुई। आपकी दैनिक स्ट्रीक: <b>${dshState.streak} दिन</b> 🔥`;
+  };
+
+  window.dshEnableAlerts = function() {
+    const msg = document.getElementById('dshPoojaMsg');
+    if (typeof Notification !== 'undefined' && Notification.requestPermission) {
+      Notification.requestPermission().then(res => {
+        if (msg) msg.textContent = res === 'granted' ? '🔔 दैनिक पंचांग व राहुकाल अलर्ट चालू हो गया!' : 'ℹ️ नोटिफिकेशन की अनुमति ब्राउज़र से दें।';
+      }).catch(()=>{});
+    } else if (msg) {
+      msg.textContent = 'ℹ️ इस डिवाइस पर इन-ऐप अलर्ट सक्रिय रहेगा।';
+    }
+  };
+
+  window.dshSetCity = function(idx) {
+    dshState.cityIdx = parseInt(idx, 10) || 0;
+    saveState();
+    renderPanchang();
+  };
+
+  function renderPanchang() {
+    const box = document.getElementById('dshPanchangBody'); if (!box) return;
+    const city = CITIES[dshState.cityIdx] || CITIES[0];
+    const p = computePanchang(new Date(), city);
+    const cityOpts = CITIES.map((c,i) => `<option value="${i}" ${i===dshState.cityIdx?'selected':''}>📍 ${c.name}</option>`).join('');
+    const chHtml = p.chogh.map(c => `<div class="p-2 rounded-xl border border-amber-400/20 bg-black/40 text-center ${c.active?'dsh-chogh-active':''}"><div class="text-xs font-extrabold ${CHOGH_COLOR[c.name]||'text-amber-200'}">${c.name}${c.active?' • अभी':''}</div><div class="text-[9.5px] text-purple-200/80">${c.start}–${c.end}</div></div>`).join('');
+    box.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-amber-200">📅 ${p.varName} • ${p.paksha} ${p.tithi}</h3>
+          <p class="text-[11px] text-purple-200/80">नक्षत्र: <b>${p.nak}</b> | योग: <b>${p.yoga}</b> | वर्तमान होरा: <b class="text-emerald-300">${p.horaLord}</b></p>
+        </div>
+        <select onchange="window.dshSetCity(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-xs">${cityOpts}</select>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+        <div class="p-2.5 rounded-xl bg-amber-950/35 border border-amber-400/30"><div class="text-[10px] text-amber-300">🌅 सूर्योदय</div><div class="font-extrabold text-white">${p.sunrise}</div></div>
+        <div class="p-2.5 rounded-xl bg-orange-950/35 border border-orange-400/30"><div class="text-[10px] text-orange-300">🌇 सूर्यास्त</div><div class="font-extrabold text-white">${p.sunset}</div></div>
+        <div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-400/35"><div class="text-[10px] text-emerald-300">✨ अभिजीत मुहूर्त</div><div class="font-extrabold text-emerald-100">${p.abhiStart}–${p.abhiEnd}</div></div>
+        <div class="p-2.5 rounded-xl ${p.isRahuNow?'bg-red-900/60 border-red-400':'bg-rose-950/35 border-rose-400/30'} border"><div class="text-[10px] text-rose-300">⚠️ राहुकाल ${p.isRahuNow?'(चालू!)':''}</div><div class="font-extrabold text-rose-100">${p.rahuStart}–${p.rahuEnd}</div></div>
+      </div>
+      <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-950/55 via-purple-950/45 to-black border border-amber-400/45 space-y-2">
+        <div class="text-xs font-extrabold text-amber-300">🪔 आज की पूजा: ${p.deity[0]}</div>
+        <div class="text-sm font-extrabold text-white">${p.deity[1]}</div>
+        <div class="text-[11px] text-purple-100/90">${p.deity[2]}</div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('divyamandir')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px]">🛕 मंदिर दर्शन करें</button>
+          <button type="button" onclick="window.dshMarkPoojaDone()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px]">✅ आज की पूजा पूर्ण</button>
+          <button type="button" onclick="window.dshEnableAlerts()" class="px-3 py-1.5 rounded-xl border border-amber-400/45 text-amber-200 font-bold text-[11px]">🔔 अलर्ट चालू</button>
+        </div>
+        <div id="dshPoojaMsg" class="text-[11px] text-emerald-300 font-bold"></div>
+      </div>
+      <div>
+        <div class="text-xs font-extrabold text-amber-300 mb-1.5">🕒 आज के दिन के चौघड़िया (${p.cityName})</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${chHtml}</div>
+      </div>`;
+  }
+
+  function renderShare() {
+    const box = document.getElementById('dshShareBody'); if (!box) return;
+    box.innerHTML = `
+      <h3 class="text-sm font-extrabold text-amber-200">📤 WhatsApp स्टेटस व गोल्डन शेयर कार्ड</h3>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="window.dshDrawShareCard('panchang')" class="dsh-pill ${dshState.shareTpl==='panchang'?'active':''}">🌅 आज का पंचांग</button>
+        <button type="button" onclick="window.dshDrawShareCard('milan')" class="dsh-pill ${dshState.shareTpl==='milan'?'active':''}">💞 विवाह मिलान</button>
+        <button type="button" onclick="window.dshDrawShareCard('darshan')" class="dsh-pill ${dshState.shareTpl==='darshan'?'active':''}">🛕 तीर्थ दर्शन बैज</button>
+        <button type="button" onclick="window.dshDrawShareCard('streak')" class="dsh-pill ${dshState.shareTpl==='streak'?'active':''}">🔥 जाप/पूजा स्ट्रीक</button>
+      </div>
+      <canvas id="dshShareCanvas" width="540" height="680" class="w-full max-w-[300px] mx-auto rounded-2xl border-2 border-amber-400/60 shadow-2xl block"></canvas>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button type="button" onclick="window.dshDownloadShare()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs">⬇️ HD कार्ड सेव करें</button>
+        <button type="button" onclick="window.dshShareWhatsApp()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">📲 WhatsApp पर शेयर करें</button>
+      </div>`;
+    window.dshDrawShareCard(dshState.shareTpl);
+  }
+
+  window.dshDrawShareCard = function(tpl) {
+    dshState.shareTpl = tpl || 'panchang';
+    const cv = document.getElementById('dshShareCanvas');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const p = computePanchang(new Date(), CITIES[dshState.cityIdx] || CITIES[0]);
+    let visited = 0; try { visited = JSON.parse(localStorage.getItem('mj_btour_visited')||'[]').length; } catch(e){}
+    let parikrama = 0; try { parikrama = parseInt(localStorage.getItem('mj_parikrama_cnt')||'0',10)||0; } catch(e){}
+
+    // Royal dark-gold poster
+    ctx.fillStyle = '#140826'; ctx.fillRect(0, 0, 540, 680);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 504, 644);
+    ctx.lineWidth = 1.5; ctx.strokeRect(30, 30, 480, 620);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 28px sans-serif';
+    ctx.fillText('MAHAJYOTISH', 270, 88);
+    ctx.fillStyle = '#e9d5ff'; ctx.font = '15px sans-serif';
+    ctx.fillText('संपूर्ण वैदिक ज्योतिष व दिव्य मंदिर', 270, 116);
+
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 24px sans-serif';
+    let lines = [];
+    if (tpl === 'panchang') {
+      ctx.fillText('आज का शुभ पंचांग', 270, 195);
+      lines = [p.varName + ' • ' + p.paksha + ' ' + p.tithi, 'नक्षत्र: ' + p.nak, 'सूर्योदय: ' + p.sunrise + ' | सूर्यास्त: ' + p.sunset, 'अभिजीत: ' + p.abhiStart + '–' + p.abhiEnd, 'राहुकाल: ' + p.rahuStart + '–' + p.rahuEnd, '', 'आज का मंत्र:', p.deity[1]];
+    } else if (tpl === 'milan') {
+      ctx.fillText('शुभ विवाह मिलान प्रमाण', 270, 195);
+      lines = ['अष्टकूट वैदिक मिलान', '36 में से उत्तम गुण योग', 'मंगल, नाड़ी व भकूट संतुलन', '', 'मंगलमय दांपत्य की शुभकामनाएँ'];
+    } else if (tpl === 'darshan') {
+      ctx.fillText('तीर्थ दर्शन यात्रा सम्मान', 270, 195);
+      lines = ['कुल पूर्ण दर्शन: ' + visited + ' पावन तीर्थ', 'कुल परिक्रमा: ' + parikrama, '', 'हर हर महादेव • जय श्री राम'];
+    } else {
+      ctx.fillText('दैनिक साधना संकल्प', 270, 195);
+      lines = ['मेरी पूजा स्ट्रीक: ' + dshState.streak + ' दिन', 'कुल परिक्रमा: ' + parikrama, '', 'नियमित भक्ति से जीवन मंगलमय'];
+    }
+
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif';
+    lines.forEach((ln, i) => ctx.fillText(ln, 270, 265 + i * 40));
+
+    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('mahajyotish.ankitbhartiya143.workers.dev', 270, 622);
+  };
+
+  window.dshDownloadShare = function() {
+    const cv = document.getElementById('dshShareCanvas');
+    if (!cv || !cv.toDataURL) return;
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/png');
+    a.download = `MAHAJYOTISH_${dshState.shareTpl}_card.png`;
+    if (a.click) a.click();
+  };
+
+  window.dshShareWhatsApp = function() {
+    const p = computePanchang(new Date(), CITIES[dshState.cityIdx] || CITIES[0]);
+    const txt = `🕉️ *MAHAJYOTISH आज का पंचांग*
+${p.varName} • ${p.paksha} ${p.tithi}
+नक्षत्र: ${p.nak}
+अभिजीत मुहूर्त: ${p.abhiStart}–${p.abhiEnd}
+राहुकाल: ${p.rahuStart}–${p.rahuEnd}
+मंत्र: ${p.deity[1]}`;
+    if (typeof window.open === 'function') window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  };
+
+  function getSavedProfile() {
+    try { return JSON.parse(localStorage.getItem('mj_amk_profile') || '{}'); } catch(e){ return {}; }
+  }
+
+  function renderGuru() {
+    const box = document.getElementById('dshGuruBody'); if (!box) return;
+    const prof = getSavedProfile();
+    const who = prof.name ? `${prof.name} (${prof.dob || ''})` : 'अतिथि (प्रोफ़ाइल जोड़ने पर और सटीक उत्तर)';
+    const chips = ['आज मेरा दिन कैसा रहेगा?','करियर व नौकरी का योग','धन व व्यापार उपाय','विवाह व संबंध सलाह','आज का शुभ मंत्र'].map(q =>
+      `<button type="button" onclick="window.dshAskGuru('${q}')" class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-[10.5px] font-bold">${q}</button>`
+    ).join('');
+    box.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-extrabold text-amber-200">🤖 कुंडली-अवेयर AI ज्योतिष गुरु</h3>
+        <span class="text-[10px] text-emerald-300 font-bold">प्रोफ़ाइल: ${who}</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">${chips}</div>
+      <div class="flex gap-2">
+        <input id="dshGuruInput" type="text" placeholder="अपना सवाल हिंदी या Hinglish में पूछें..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-xs outline-none" />
+        <button type="button" onclick="window.dshAskGuru()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs">पूछें</button>
+      </div>
+      <div id="dshGuruOut" class="space-y-2 max-h-[300px] overflow-y-auto">
+        <div class="p-3 rounded-xl bg-black/45 border border-amber-400/25 text-xs text-purple-100">नमस्ते! मैं आपकी सहेजी गई कुंडली और आज के पंचांग को ध्यान में रखकर मार्गदर्शन दूँगा। कोई भी सवाल पूछें।</div>
+      </div>`;
+  }
+
+  window.dshAskGuru = async function(preset) {
+    const inp = document.getElementById('dshGuruInput');
+    const out = document.getElementById('dshGuruOut');
+    const q = (preset || (inp && inp.value) || '').trim();
+    if (!q || !out) return;
+    if (inp) inp.value = '';
+    const prof = getSavedProfile();
+    const p = computePanchang(new Date(), CITIES[dshState.cityIdx] || CITIES[0]);
+    let reply = '';
+    try {
+      if (typeof fetch === 'function') {
+        const res = await fetch('/api/ai-jyotish', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q, profile: prof, panchang: `${p.varName} ${p.paksha} ${p.tithi} ${p.nak}` })
+        });
+        if (res && res.ok) {
+          const data = await res.json();
+          reply = data.answer || data.reply || data.text || '';
+        }
+      }
+    } catch(e){}
+    if (!reply) {
+      reply = `${prof.name ? prof.name + ' जी, ' : ''}आज ${p.varName} (${p.paksha} ${p.tithi}, नक्षत्र ${p.nak}) है। आपके प्रश्न "${q}" के लिए सलाह: अभिजीत मुहूर्त (${p.abhiStart}–${p.abhiEnd}) में महत्वपूर्ण निर्णय लें, राहुकाल (${p.rahuStart}–${p.rahuEnd}) में बड़े लेन-देन टालें, और "${p.deity[1]}" का 11 बार जप करें।`;
+    }
+    out.innerHTML = `<div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-400/35 text-xs text-amber-100"><b>आप:</b> ${q}</div><div class="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-400/35 text-xs text-emerald-100"><b>AI गुरु:</b> ${reply}</div>` + out.innerHTML;
+  };
+
+  function renderVip() {
+    const box = document.getElementById('dshVipBody'); if (!box) return;
+    const packs = [
+      ['📄 मिनी राशिफल व पंचांग रिपोर्ट', '₹49', '49', 'आज की दशा, शुभ रंग व 3 सटीक उपाय।'],
+      ['📜 संपूर्ण जन्मकुंडली PDF बुकलैट', '₹99', '99', 'D-1, D-9, लाल किताब, KP व करियर विश्लेषण।'],
+      ['👑 वार्षिक VIP प्रो मेम्बरशिप', '₹999/वर्ष', '999', 'विज्ञापन-मुक्त ऐप, अनलिमिटेड AI गुरु व क्लाउड बैकअप।']
+    ];
+    const store = [
+      ['5 मुखी नेपाल रुद्राक्ष', 'स्वास्थ्य व मन शांति हेतु सबके लिए उत्तम'],
+      ['शुद्ध स्फटिक माला (108 मनके)', 'जाप व सकारात्मक ऊर्जा हेतु'],
+      ['गोमती चक्र व पीली कौड़ी किट', 'तिजोरी व लक्ष्मी कृपा हेतु'],
+      ['दिव्य हवन धूप व कपूर सेट', 'घर की शुद्धि व आरती हेतु']
+    ];
+    box.innerHTML = `
+      <h3 class="text-sm font-extrabold text-amber-200">👑 VIP प्लान, प्रो रिपोर्ट (UPI) व पूजा स्टोर</h3>
+      <div class="grid sm:grid-cols-3 gap-2.5">${packs.map(pk => `
+        <div class="p-3 rounded-2xl bg-black/50 border border-amber-400/35 space-y-1.5 flex flex-col justify-between">
+          <div><div class="text-xs font-extrabold text-amber-200">${pk[0]}</div><div class="text-lg font-extrabold text-emerald-300">${pk[1]}</div><p class="text-[10.5px] text-purple-200/85">${pk[3]}</p></div>
+          <a href="upi://pay?pa=7500343487@ybl&pn=MAHAJYOTISH&am=${pk[2]}&cu=INR&tn=${encodeURIComponent(pk[0])}" class="block text-center py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-[11px]">💳 UPI से ऑर्डर करें</a>
+        </div>`).join('')}</div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="window.print && window.print()" class="px-3.5 py-2 rounded-xl border border-amber-400/45 text-amber-200 font-bold text-xs">🖨️ आज का रिपोर्ट कार्ड प्रिंट करें</button>
+        <a href="https://wa.me/917500343487?text=${encodeURIComponent('नमस्ते Ankit जी, मैंने MAHAJYOTISH प्रो रिपोर्ट/VIP के लिए संपर्क किया है।')}" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">💬 WhatsApp सहायता</a>
+      </div>
+      <div class="text-xs font-extrabold text-amber-300 pt-1">🛍️ भरोसेमंद पूजा व रत्न स्टोर</div>
+      <div class="grid grid-cols-2 gap-2">${store.map(st => `<div class="p-2.5 rounded-xl bg-purple-950/35 border border-purple-400/30 text-[11px] flex flex-col justify-between gap-1.5"><div><b class="text-amber-200">${st[0]}</b><div class="text-purple-200/80">${st[1]}</div></div><a href="https://wa.me/917500343487?text=${encodeURIComponent('मुझे ' + st[0] + ' के बारे में जानकारी चाहिए।')}" target="_blank" class="text-emerald-300 font-bold underline">ऑर्डर पूछताछ →</a></div>`).join('')}</div>`;
+  }
+
+  window.dshSwitchTab = function(tab) {
+    dshState.tab = tab;
+    ['panchang','share','guru','vip'].forEach(t => {
+      const p = document.getElementById('dshPanel_' + t);
+      const b = document.getElementById('dshTabBtn_' + t);
+      if (p) p.classList.toggle('hidden', t !== tab);
+      if (b) b.classList.toggle('active', t === tab);
+    });
+    if (tab === 'panchang') renderPanchang();
+    else if (tab === 'share') renderShare();
+    else if (tab === 'guru') renderGuru();
+    else if (tab === 'vip') renderVip();
+  };
+
+  window.dshInit = function() {
+    updateStreakBadge();
+    window.dshSwitchTab(dshState.tab || 'panchang');
+  };
 })();
 </script>
 
