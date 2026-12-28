@@ -8,5 +8,11 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS"
-  }
+  },
+  "r2_buckets": [
+    {
+      "binding": "BHAJAN_BUCKET",
+      "bucket_name": "mahajyotish-bhajans"
+    }
+  ]
 }
