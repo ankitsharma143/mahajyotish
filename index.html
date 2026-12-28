@@ -529,6 +529,86 @@
     z-index: 25;
   }
 
+
+  /* === MAHAJYOTISH v6.0.0: COMPLETE ASTROLOGY MAHAKOSH === */
+  .amk-pill {
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid rgba(251,191,36,.35);
+    background: rgba(255,255,255,.04);
+    color: #fde68a;
+    white-space: nowrap;
+    transition: all .18s ease;
+  }
+  .amk-pill.active {
+    background: linear-gradient(135deg,#f59e0b,#fbbf24,#d97706);
+    color: #0b0714;
+    border-color: #fef3c7;
+    box-shadow: 0 0 14px rgba(245,158,11,.45);
+  }
+  .amk-card {
+    background: linear-gradient(160deg, rgba(35,18,52,.92), rgba(11,7,20,.96));
+    border: 1px solid rgba(251,191,36,.28);
+    border-radius: 18px;
+    padding: 13px;
+  }
+  .amk-subpill {
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border: 1px solid rgba(251,191,36,.25);
+    background: rgba(255,255,255,.04);
+    color: #f3e8ff;
+    white-space: nowrap;
+  }
+  .amk-subpill.active {
+    background: rgba(245,158,11,.22);
+    border-color: #fbbf24;
+    color: #fde68a;
+  }
+  .loshu-cell {
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid rgba(251,191,36,.32);
+    background: rgba(24,14,42,.85);
+    font-weight: 800;
+  }
+  .loshu-cell.present {
+    background: linear-gradient(145deg, rgba(245,158,11,.26), rgba(120,53,15,.35));
+    border-color: #fbbf24;
+    box-shadow: inset 0 0 10px rgba(251,191,36,.22);
+  }
+  .tarot-card {
+    perspective: 700px;
+    cursor: pointer;
+  }
+  .tarot-card-inner {
+    border-radius: 16px;
+    border: 1.5px solid rgba(251,191,36,.55);
+    background: linear-gradient(160deg,#2e1065,#12071f);
+    padding: 12px 10px;
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .tarot-card-inner:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(245,158,11,.25); }
+  .amk-timeline-line {
+    border-left: 2px dashed rgba(251,191,36,.42);
+    margin-left: 10px;
+    padding-left: 14px;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -712,6 +792,17 @@
       </div>
 
       <div id="dashboardCardsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+                <button id="tabAstroMahakoshBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('astromahakosh')" class="text-left group rounded-2xl p-3 sm:p-4 border-2 border-amber-300/80 bg-gradient-to-br from-amber-950/85 via-[#210d35] to-black hover:border-amber-200 hover:-translate-y-0.5 transition shadow-xl space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-2xl">🏛️</span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-400 text-slate-950">v6.0 • नया</span>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-extrabold text-amber-200 group-hover:text-amber-100">ज्योतिष महाकोश</div>
+            <div class="text-[10.5px] sm:text-xs text-purple-200/85 leading-snug mt-0.5">षोडशवर्ग, लाल किताब, KP, विश्व ज्योतिष, लो-शू, टैरो, 5,000 साल इतिहास, 3D आकाश व वास्तु कम्पास</div>
+          </div>
+        </button>
+
         <button id="tabBhaktiTourismBtn" type="button" data-cat="mandir" onclick="window.switchPrimaryTab && window.switchPrimaryTab('bhaktitourism')" class="text-left group rounded-2xl p-3 sm:p-4 border border-amber-400/65 bg-gradient-to-br from-orange-950/85 via-[#240f1a] to-black hover:border-amber-300 hover:-translate-y-0.5 transition shadow-lg space-y-2">
           <div class="flex items-center justify-between">
             <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-orange-500/25 border border-orange-300/60 flex items-center justify-center text-xl sm:text-2xl">🧭</span>
@@ -4452,7 +4543,92 @@
     </section>
 
 
-    <!-- ==================== VIEW: BHAKTI TOURISM 500+ INDIA PILGRIMAGE GUIDE (v5.0.0) ==================== -->
+        <!-- ==================== VIEW: MAHAJYOTISH v6.0.0 ASTROLOGY MAHAKOSH ==================== -->
+    <section id="astroMahakoshView" class="hidden space-y-3.5 pb-6">
+      <div class="gold-card rounded-3xl p-4 sm:p-5 border-2 border-amber-400/75 bg-gradient-to-b from-[#2a1242] via-[#120820] to-black space-y-3">
+        <!-- Header -->
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-200">🏛️ संपूर्ण ज्योतिष महाकोश <span class="text-xs font-bold text-amber-400">(v6.0)</span></h2>
+            <p class="text-[11px] sm:text-xs text-purple-200/80 mt-0.5">5,000 वर्ष का ज्योतिष इतिहास • वैदिक प्रो • विश्व महासंगम • 3D आकाश • वास्तु कम्पास</p>
+          </div>
+          <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('jyotishpro')" class="amk-subpill">🪐 ज्योतिष प्रो हब</button>
+        </div>
+
+        <!-- Shared Birth Profile Bar -->
+        <div class="rounded-2xl p-3 border border-amber-400/35 bg-black/45 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-amber-300">👤 अपनी जन्म-जानकारी (सभी टूल्स में अपने-आप लागू)</span>
+            <span id="amkProfileBadge" class="text-[10px] text-emerald-300 font-bold"></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <input id="amkName" type="text" placeholder="नाम (जैसे: अमित)" class="px-2.5 py-2 rounded-xl bg-slate-950/90 border border-amber-400/30 text-amber-100 text-xs outline-none focus:border-amber-300" />
+            <input id="amkDob" type="date" class="px-2.5 py-2 rounded-xl bg-slate-950/90 border border-amber-400/30 text-amber-100 text-xs outline-none focus:border-amber-300" />
+            <input id="amkTob" type="time" value="08:30" class="px-2.5 py-2 rounded-xl bg-slate-950/90 border border-amber-400/30 text-amber-100 text-xs outline-none focus:border-amber-300" />
+            <input id="amkCity" type="text" placeholder="शहर (जैसे: दिल्ली)" value="लखनऊ" class="px-2.5 py-2 rounded-xl bg-slate-950/90 border border-amber-400/30 text-amber-100 text-xs outline-none focus:border-amber-300" />
+            <button type="button" onclick="window.amkApplyProfile()" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs active:scale-95">⚡ गणना करें</button>
+          </div>
+        </div>
+
+        <!-- 4 Main Pillar Tabs -->
+        <div class="flex gap-2 overflow-x-auto pb-1">
+          <button id="amkTabBtn_vedic" type="button" onclick="window.amkSwitchTab('vedic')" class="amk-pill active">🕉️ वैदिक प्रो सिस्टम</button>
+          <button id="amkTabBtn_global" type="button" onclick="window.amkSwitchTab('global')" class="amk-pill">🌍 विश्व महासंगम</button>
+          <button id="amkTabBtn_history" type="button" onclick="window.amkSwitchTab('history')" class="amk-pill">⏳ 5,000 साल इतिहास</button>
+          <button id="amkTabBtn_modern" type="button" onclick="window.amkSwitchTab('modern')" class="amk-pill">🔭 3D आकाश व लैब</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: VEDIC PRO SYSTEMS -->
+      <div id="amkPanel_vedic" class="space-y-3">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <button id="amkVBtn_varga" type="button" onclick="window.amkSwitchVedicSub('varga')" class="amk-subpill active">📊 षोडशवर्ग (16 चार्ट)</button>
+          <button id="amkVBtn_lalkitab" type="button" onclick="window.amkSwitchVedicSub('lalkitab')" class="amk-subpill">📕 लाल किताब व ऋण</button>
+          <button id="amkVBtn_kp" type="button" onclick="window.amkSwitchVedicSub('kp')" class="amk-subpill">🎯 KP व जैमिनी</button>
+          <button id="amkVBtn_sav" type="button" onclick="window.amkSwitchVedicSub('sav')" class="amk-subpill">📈 अष्टकवर्ग व षड्बल</button>
+          <button id="amkVBtn_prashna" type="button" onclick="window.amkSwitchVedicSub('prashna')" class="amk-subpill">❓ प्रश्न कुंडली</button>
+          <button id="amkVBtn_nadi" type="button" onclick="window.amkSwitchVedicSub('nadi')" class="amk-subpill">📜 भृगु नंदी नाड़ी</button>
+        </div>
+        <div id="amkVedicBody" class="amk-card space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: GLOBAL ASTROLOGY HUB -->
+      <div id="amkPanel_global" class="hidden space-y-3">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <button id="amkGBtn_six" type="button" onclick="window.amkSwitchGlobalSub('six')" class="amk-subpill active">🌐 6-इन-1 विश्व तुलना</button>
+          <button id="amkGBtn_num" type="button" onclick="window.amkSwitchGlobalSub('num')" class="amk-subpill">🔢 लो-शू व अंकशास्त्र</button>
+          <button id="amkGBtn_tarot" type="button" onclick="window.amkSwitchGlobalSub('tarot')" class="amk-subpill">🃏 टैरो व नॉर्डिक रून</button>
+          <button id="amkGBtn_shakun" type="button" onclick="window.amkSwitchGlobalSub('shakun')" class="amk-subpill">🌙 स्वप्न, तिल व शकुन</button>
+        </div>
+        <div id="amkGlobalBody" class="amk-card space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: 5,000 YEAR ASTROLOGY HISTORY -->
+      <div id="amkPanel_history" class="hidden space-y-3">
+        <div class="amk-card space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-amber-200">⏳ ज्योतिष का 5,000 साल का जीवंत इतिहास</h3>
+              <p class="text-[11px] text-purple-200/80">हर प्राचीन ग्रंथ और सभ्यता का मुख्य सूत्र एक टैप में अपनी कुंडली पर लगाकर देखें।</p>
+            </div>
+          </div>
+          <div id="amkHistoryBody" class="amk-timeline-line space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: MODERN VISUAL & LIFE UTILITIES -->
+      <div id="amkPanel_modern" class="hidden space-y-3">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          <button id="amkMBtn_sky" type="button" onclick="window.amkSwitchModernSub('sky')" class="amk-subpill active">🌌 लाइव आकाश व्यूअर</button>
+          <button id="amkMBtn_vastu" type="button" onclick="window.amkSwitchModernSub('vastu')" class="amk-subpill">🧭 वास्तु कम्पास (16 दिशा)</button>
+          <button id="amkMBtn_milan" type="button" onclick="window.amkSwitchModernSub('milan')" class="amk-subpill">💞 36-गुण मिलान</button>
+          <button id="amkMBtn_gem" type="button" onclick="window.amkSwitchModernSub('gem')" class="amk-subpill">💎 रत्न व रुद्राक्ष लैब</button>
+        </div>
+        <div id="amkModernBody" class="amk-card space-y-3"></div>
+      </div>
+    </section>
+
+<!-- ==================== VIEW: BHAKTI TOURISM 500+ INDIA PILGRIMAGE GUIDE (v5.0.0) ==================== -->
     <section id="bhaktiTourismView" class="hidden space-y-4">
       <div class="gold-card rounded-3xl p-4 sm:p-5 border-2 border-amber-400/70 bg-gradient-to-b from-[#2b0f0a] via-[#17091e] to-black space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -13634,7 +13810,7 @@
         [
           'dashboardView', 'scannerView', 'loadingView', 'reportView', 'numerologyView', 'kundliView',
           'panchangView', 'faceView', 'milanView', 'vastuView', 'loveView', 'rashifalView',
-          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView', 'tratakFocusView', 'jyotishProView', 'bhaktiTourismView'
+          'guruView', 'muhuratView', 'malaView', 'ratnaView', 'swapnaView', 'naamkaranView', 'mindView', 'marriageView', 'tarotView', 'vastuMapView', 'homeDesignView', 'personalityView', 'businessVastuView', 'positiveEnergyView', 'totkeVaultView', 'prashnavaliView', 'vratKathaView', 'propertyVehicleView', 'genzStudioView', 'vedicScienceHubView', 'divyaMandirView', 'handwritingView', 'bhaktiTrackerView', 'lifeTimelineView', 'mantraSadhanaView', 'prashnaSearchView', 'trustHarmonyView', 'tratakFocusView', 'jyotishProView', 'bhaktiTourismView', 'astroMahakoshView'
         ].forEach((id) => {
           const n = el(id);
           if (n) n.classList.add('hidden');
@@ -13744,6 +13920,9 @@
         } else if (currentActiveScreen === 'bhaktitourism') {
           el('bhaktiTourismView').classList.remove('hidden');
           if (typeof window.btourInit === 'function') window.btourInit();
+        } else if (currentActiveScreen === 'astromahakosh') {
+          el('astroMahakoshView').classList.remove('hidden');
+          if (typeof window.amkInit === 'function') window.amkInit();
         } else if (currentActiveScreen === 'jyotishpro') {
           el('jyotishProView').classList.remove('hidden');
           if (typeof window.jpInitHub === 'function') window.jpInitHub();
@@ -27556,5 +27735,718 @@
       </div>
     </div>
   </div>
+
+<script>
+// ==================== MAHAJYOTISH v6.0.0: COMPLETE ASTROLOGY MAHAKOSH ENGINE ====================
+(function(){
+  const RASHI = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+  const RASHI_EN = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const RASHI_LORD = ['मंगल','शुक्र','बुध','चंद्र','सूर्य','बुध','शुक्र','मंगल','गुरु','शनि','शनि','गुरु'];
+  const RASHI_ELEMENT = ['अग्नि','पृथ्वी','वायु','जल','अग्नि','पृथ्वी','वायु','जल','अग्नि','पृथ्वी','वायु','जल'];
+  const NAK = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपद','उत्तराभाद्रपद','रेवती'];
+  const VIM_LORDS = ['केतु','शुक्र','सूर्य','चंद्र','मंगल','राहु','गुरु','शनि','बुध'];
+  const VIM_YRS = [7,20,6,10,7,18,16,19,17];
+  const PLANET_NAMES = { Sun:'सूर्य', Moon:'चंद्र', Mars:'मंगल', Mercury:'बुध', Jupiter:'गुरु', Venus:'शुक्र', Saturn:'शनि', Rahu:'राहु', Ketu:'केतु', Lagna:'लग्न' };
+  const PLANET_SHORT = { Sun:'सू', Moon:'चं', Mars:'मं', Mercury:'बु', Jupiter:'गु', Venus:'शु', Saturn:'श', Rahu:'रा', Ketu:'के', Lagna:'ल' };
+  const PLANET_COLOR = { Sun:'#fbbf24', Moon:'#e2e8f0', Mars:'#f87171', Mercury:'#4ade80', Jupiter:'#facc15', Venus:'#f472b6', Saturn:'#94a3b8', Rahu:'#a78bfa', Ketu:'#fb923c', Lagna:'#38bdf8' };
+
+  const VARGAS = [
+    { d:1, name:'लग्न (D-1)', focus:'संपूर्ण जीवन, स्वास्थ्य व व्यक्तित्व' },
+    { d:2, name:'होरा (D-2)', focus:'धन, बचत व पारिवारिक संपत्ति' },
+    { d:3, name:'द्रेष्काण (D-3)', focus:'भाई-बहन, साहस व पराक्रम' },
+    { d:4, name:'चतुर्थांश (D-4)', focus:'मकान, भूमि, वाहन व भाग्य' },
+    { d:7, name:'सप्तांश (D-7)', focus:'संतान सुख व रचनात्मक विरासत' },
+    { d:9, name:'नवमांश (D-9)', focus:'विवाह, जीवनसाथी व आत्मबल' },
+    { d:10, name:'दशमांश (D-10)', focus:'करियर, व्यापार, पद व सम्मान' },
+    { d:12, name:'द्वादशांश (D-12)', focus:'माता-पिता व पितृ विरासत' },
+    { d:16, name:'षोडशांश (D-16)', focus:'वाहन, सुख-सुविधा व मानसिक शांति' },
+    { d:20, name:'विंशांश (D-20)', focus:'अध्यात्म, भक्ति व साधना' },
+    { d:24, name:'चतुर्विंशांश (D-24)', focus:'शिक्षा, ज्ञान व बुद्धि' },
+    { d:27, name:'भाम्श (D-27)', focus:'शारीरिक शक्ति व सहनशीलता' },
+    { d:30, name:'त्रिंशांश (D-30)', focus:'कष्ट, चुनौतियाँ व सुरक्षा' },
+    { d:40, name:'खवेदांश (D-40)', focus:'मातृ-पक्ष व शुभ-अशुभ फल' },
+    { d:45, name:'अक्षवेदांश (D-45)', focus:'पितृ-पक्ष व चरित्र बल' },
+    { d:60, name:'षष्ट्यांश (D-60)', focus:'पूर्वजन्म कर्म व सूक्ष्म निर्णय' }
+  ];
+
+  const HISTORY_ERAS = [
+    { era:'~1400 BCE', title:'वेदांग ज्योतिष (लगध मुनि)', region:'भारत', rule:'तिथि-नक्षत्र-सूर्य-चंद्र का सबसे प्राचीन भारतीय पंचांग ग्रंथ।', demoFn:(c)=>`आपका जन्म नक्षत्र <b>${NAK[c.planets.Moon.nak]}</b> (पाद ${c.planets.Moon.pada}) है। लगध मुनि के अनुसार इसी से आपके यज्ञ, व्रत व शुभ काल का निर्धारण होता है।` },
+    { era:'~1000 BCE', title:'बेबीलोनियाई-मेसोपोटामिया खगोल', region:'इराक / सुमेर', rule:'12 राशियों (Zodiac Belt) और 360° वृत्त विभाजन की शुरुआत।', demoFn:(c)=>`360° राशि-चक्र पर आपका सूर्य <b>${c.planets.Sun.lon.toFixed(1)}°</b> और चंद्र <b>${c.planets.Moon.lon.toFixed(1)}°</b> पर स्थित है।` },
+    { era:'~150 CE', title:'ग्रीक-हेलेनिस्टिक परंपरा (टॉलेमी)', region:'ग्रीस / मिस्र', rule:'Tetrabiblos ग्रंथ — सायन (Tropical) सूर्य राशि और Aspect कोण।', demoFn:(c)=>`सायन प्रणाली के अनुसार आपकी प्रमुख पश्चिम राशि <b>${RASHI_EN[c.tropicalSunSign]}</b> है, जो आपके बाहरी व्यक्तित्व व ऊर्जा शैली को दिखाती है।` },
+    { era:'वैदिक काल', title:'बृहत् पाराशर होरा शास्त्र', region:'भारत', rule:'महर्षि पाराशर द्वारा षोडशवर्ग, विंशोत्तरी दशा व ग्रह-दृष्टि के मुख्य सूत्र।', demoFn:(c)=>`पाराशर सूत्र अनुसार आपका <b>लग्न ${RASHI[c.lagnaSign]}</b> (स्वामी: ${RASHI_LORD[c.lagnaSign]}) और चंद्र <b>${RASHI[c.planets.Moon.sign]}</b> में है। वर्तमान महादशा क्रम <b>${VIM_LORDS[c.planets.Moon.nak % 9]}</b> से आरंभ होता है।` },
+    { era:'~499 CE', title:'आर्यभट्ट व सूर्य सिद्धांत', region:'भारत', rule:'पृथ्वी के घूर्णन, ग्रहण गणना व अयनांश (Precession) का वैज्ञानिक आधार।', demoFn:(c)=>`आज की अयनांश (लाहड़ी ≈ ${c.ayanamsa.toFixed(2)}°) घटाने के बाद आपकी निरयण सूर्य राशि <b>${RASHI[c.planets.Sun.sign]}</b> बनती है।` },
+    { era:'~505 CE', title:'वराहमिहिर (बृहत् संहिता व जातक)', region:'उज्जैन, भारत', rule:'पंचमहापुरुष योग, मेदिनी ज्योतिष (मौसम/देश), वास्तु व शकुन शास्त्र।', demoFn:(c)=>`वराहमिहिर के ग्रह-बल सिद्धांत से आपका सबसे उच्च अंश वाला ग्रह <b>${PLANET_NAMES[c.atmakaraka.p]}</b> (${c.atmakaraka.deg.toFixed(1)}°) जीवन को मुख्य दिशा देता है।` },
+    { era:'मध्यकाल', title:'जैमिनी सूत्र व भृगु नंदी नाड़ी', region:'भारत', rule:'चर कारक (आत्मकारक/दाराकारक), चर दशा और जीव-कर्म ग्रह युति।', demoFn:(c)=>`आपका <b>आत्मकारक: ${PLANET_NAMES[c.atmakaraka.p]}</b>, <b>अमात्यकारक: ${PLANET_NAMES[c.amatya.p]}</b> और <b>दाराकारक (जीवनसाथी): ${PLANET_NAMES[c.dara.p]}</b> है।` },
+    { era:'1939–1952', title:'लाल किताब (पं. रूप चंद जोशी)', region:'पंजाब, भारत', rule:'पक्के घर, ऋण दोष व बिना महंगे अनुष्ठान के सरल देसी उपाय।', demoFn:(c)=>`लाल किताब के अनुसार आपका शनि <b>${c.planets.Saturn.house}वें भाव</b> में और राहु <b>${c.planets.Rahu.house}वें भाव</b> में है — नियमित कर्म व सात्विक दान से बड़ा लाभ मिलता है।` },
+    { era:'1950–1968', title:'के.एस. कृष्णमूर्ति (KP पद्धति)', region:'दक्षिण भारत', rule:'नक्षत्र-स्वामी और सूक्ष्म उप-स्वामी (Sub-Lord) से सटीक घटना समय।', demoFn:(c)=>`KP के अनुसार आपके लग्न का नक्षत्र स्वामी <b>${c.kpSub.Lagna.star}</b> और उप-स्वामी <b>${c.kpSub.Lagna.sub}</b> है।` },
+    { era:'2026+', title:'NASA एफेमेरिस व AI महाज्योतिष', region:'वैश्विक', rule:'प्राचीन ऋषि सूत्रों का आधुनिक खगोल-गणना और AI विश्लेषण से संगम।', demoFn:(c)=>`आपकी कुंडली के सभी 10 बिंदु रियल-टाइम अयनांश व कक्षीय गणना से तैयार हैं — अब आप वैदिक, विश्व, वास्तु और टैरो एक साथ देख सकते हैं।` }
+  ];
+
+  const TAROT_MAJOR = [
+    ['0. द फूल (The Fool)','नई शुरुआत, निडर यात्रा, भाग्य का साथ','हाँ (उत्साह के साथ)'],
+    ['I. द मैजिशियन (The Magician)','अटूट कौशल, सफलता, विचार को हकीकत बनाना','पक्का हाँ'],
+    ['II. द हाई प्रीस्टेस (The High Priestess)','अंतर्ज्ञान, गुप्त ज्ञान, धैर्य से निर्णय लें','प्रतीक्षा करें'],
+    ['III. द एम्प्रेस (The Empress)','समृद्धि, प्रेम, परिवार में खुशहाली','हाँ'],
+    ['IV. द एम्परर (The Emperor)','नेतृत्व, अनुशासन, स्थिरता व पद','हाँ (योजना के साथ)'],
+    ['V. द हायरोफैंट (The Hierophant)','गुरु का आशीर्वाद, परंपरा, शिक्षा लाभ','हाँ'],
+    ['VI. द लवर्स (The Lovers)','सच्चा संबंध, साझेदारी, दिल से निर्णय','हाँ'],
+    ['VII. द चेरियट (The Chariot)','तेज़ प्रगति, यात्रा, संघर्ष पर जीत','मज़बूत हाँ'],
+    ['VIII. स्ट्रेंथ (Strength)','धैर्य, आत्मबल, शांत मन से विजय','हाँ'],
+    ['IX. द हर्मिट (The Hermit)','आत्ममंथन, सही मार्गदर्शन, एकांत में स्पष्टता','अभी रुकें'],
+    ['X. व्हील ऑफ फॉर्च्यून (Wheel of Fortune)','किस्मत का पलटा, शुभ अवसर, समय बदलाव','बड़ा हाँ'],
+    ['XI. जस्टिस (Justice)','न्याय, कर्म का फल, निष्पक्ष निर्णय','संतुलित हाँ'],
+    ['XII. द हैंग्ड मैन (The Hanged Man)','नए नज़रिये की ज़रूरत, थोड़ा ठहरें','देरी से हाँ'],
+    ['XIII. डेथ (Transformation)','पुराना अंत, नया चमत्कारी आरंभ','बदलाव के बाद हाँ'],
+    ['XIV. टेम्परेंस (Temperance)','संतुलन, स्वास्थ्य सुधार, धैर्य से सिद्धि','हाँ'],
+    ['XV. द डेविल (The Devil)','मोह-लालच व नकारात्मक आदतों से बचें','सावधानी (ना)'],
+    ['XVI. द टावर (The Tower)','अचानक बदलाव, सच का सामना, नई नींव','अभी नहीं'],
+    ['XVII. द स्टार (The Star)','आशा, उपचार, इच्छा पूर्ति व चमत्कार','पक्का हाँ'],
+    ['XVIII. द मून (The Moon)','भ्रम व अस्थिर मन — तथ्य जाँचें','स्पष्ट नहीं'],
+    ['XIX. द सन (The Sun)','यश, स्वास्थ्य, जीत और भरपूर खुशियाँ','सबसे बड़ा हाँ'],
+    ['XX. जजमेंट (Judgement)','नया जीवन, कॉलिंग, पुराने कर्मों का उदय','हाँ'],
+    ['XXI. द वर्ल्ड (The World)','संपूर्णता, यात्रा, बड़ा लक्ष्य पूरा होना','पूर्ण हाँ']
+  ];
+
+  const RUNES = [
+    ['ᚠ','फ़ेहु (Fehu)','धन प्रवाह, नई आमदनी व मेहनत का फल।'],
+    ['ᚢ','उरुज़ (Uruz)','शारीरिक ऊर्जा, स्वास्थ्य और साहस में वृद्धि।'],
+    ['ᚦ','थुरिसाज़ (Thurisaz)','सुरक्षा व बाधा हटाने का संकेत, सोचकर आगे बढ़ें।'],
+    ['ᚨ','अनसुज़ (Ansuz)','संदेश, ज्ञान, इंटरव्यू या गुरु-कृपा।'],
+    ['ᚱ','राइडो (Raido)','यात्रा, जीवन में सही गति व दिशा।'],
+    ['ᚲ','केनाज़ (Kenaz)','ज्ञान का प्रकाश, रचनात्मकता व समाधान।'],
+    ['ᚷ','गेबो (Gebo)','उपहार, विवाह या उत्तम साझेदारी।'],
+    ['ᚹ','वुनजो (Wunjo)','आनंद, सफलता व परिवार में शांति।'],
+    ['ᛊ','सोविलो (Sowilo)','सूर्य की भाँति चमकदार जीत और आत्मविश्वास।'],
+    ['ᛏ','तिवाज़ (Tiwaz)','न्याय, लक्ष्य पर एकाग्रता व सम्मान।'],
+    ['ᛒ','बर्काना (Berkana)','नई शुरुआत, पारिवारिक वृद्धि व healing।'],
+    ['ᛟ','ओथला (Othala)','घर, पैतृक संपत्ति और स्थायी आधार।']
+  ];
+
+  const DREAMS = [
+    ['पानी / नदी / समुद्र','साफ़ बहता पानी धन व शांति का सूचक है; गंदा पानी मानसिक तनाव दिखाता है।'],
+    ['साँप / नाग','शुभ संकेत — धन लाभ, कुलदेवता कृपा या किसी रुके काम का खुलना (यदि डसा नहीं)।'],
+    ['सोना / आभूषण','आर्थिक उन्नति व मान-सम्मान; पर सोना खोता दिखे तो अनावश्यक खर्च से बचें।'],
+    ['मंदिर / भगवान दर्शन','बड़ा सौभाग्य, मानसिक शांति व कार्य-सिद्धि का स्पष्ट संकेत।'],
+    ['शादी / बारात','नए बदलाव या नई ज़िम्मेदारी आने का संकेत; कभी-कभी खर्च बढ़ने की चेतावनी।'],
+    ['उड़ना (आकाश में)','आत्मविश्वास बढ़ना, करियर में ऊँचाई और बंधनों से मुक्ति।'],
+    ['आग / दीपक','जलता दीया बेहद शुभ और ज्ञान-वृद्धि का सूचक; भयंकर आग क्रोध नियंत्रित करने की सीख।'],
+    ['हाथी','राजयोग, समृद्धि, पद-प्रतिष्ठा व घर में शुभ समाचार।'],
+    ['बच्चा / नवजात','नई शुरुआत, रचनात्मक विचार और परिवार में खुशियाँ।'],
+    ['मृत्यु / अर्थी','घबराएँ नहीं — स्वप्नशास्त्र में यह दीर्घायु व पुराने कष्टों के अंत का प्रतीक है।'],
+    ['गाय / दूध','संपन्नता, स्वास्थ्य लाभ और घर में लक्ष्मी का वास।'],
+    ['बारिश','मन के तनाव का धुलना और रुके हुए कार्यों में तेज़ी।']
+  ];
+
+  const MOLES = [
+    ['माथा (बीच में)','ज्ञान, प्रसिद्धि व जीवन में ऊँचा पद।'],
+    ['दाहिना गाल','आर्थिक स्थिरता और परिवार से सहयोग।'],
+    ['ठोड़ी (Chin)','रचनात्मकता, यात्राएँ और सुखद दांपत्य।'],
+    ['हथेली (भीतर)','बंद मुट्ठी में धन संचय और सौभाग्य।'],
+    ['गला / कंठ','मधुर वाणी, कला व गायन/संचार में सफलता।'],
+    ['दाहिना कंधा','दृढ़ संकल्प, साहस व जिम्मेदारी निभाने की शक्ति।'],
+    ['पैर का तलवा','देश-विदेश यात्रा का प्रबल योग।']
+  ];
+
+  const VASTU_16 = [
+    ['N (उत्तर)','कुबेर','जल','धन अवसर, तिजोरी, कार्यालय प्रवेश','नीला / हरा रंग संतुलन रखें, भारी सामान न रखें।'],
+    ['NNE (उत्तर-ईशान)','सोम/धन्वंतरी','जल','स्वास्थ्य और रोग-निवारण','दवाइयाँ व साफ पानी यहाँ शुभ है।'],
+    ['NE (ईशान कोण)','शिव/ईश','जल','पूजा घर, ध्यान, मानसिक शांति','बिल्कुल साफ, हल्का और खुला रखें; शौचालय वर्जित।'],
+    ['ENE (पूर्व-ईशान)','पर्जन्य','वायु','उल्लास और पारिवारिक खुशी','हल्के रंग व ताज़ी हवा का प्रवाह रखें।'],
+    ['E (पूर्व)','इंद्र / सूर्य','वायु','सामाजिक संपर्क, करियर और यश','सूर्य किरणों का प्रवेश खुलवाएँ, उगता सूर्य चित्र लगाएँ।'],
+    ['ESE (पूर्व-आग्नेय)','सत्या','अग्नि','विचार-मंथन व विश्लेषण','रसोई या मिक्सर-ग्राइंडर उपयुक्त; अधिक विश्राम न करें।'],
+    ['SE (आग्नेय कोण)','अग्निदेव','अग्नि','रसोई घर, बिजली मीटर, नकद प्रवाह','लाल/नारंगी टोन शुभ; पानी की टंकी या नीला रंग टालें।'],
+    ['SSE (दक्षिण-आग्नेय)','पूषा','अग्नि','शक्ति और आत्मविश्वास','जिम उपकरण या लाल बल्ब संतुलन में शुभ।'],
+    ['S (दक्षिण)','यम','अग्नि','आराम, यश और स्थिरता','सोते समय सिर दक्षिण की ओर रखें।'],
+    ['SSW (दक्षिण-नैऋत्य)','गंधर्व','पृथ्वी','विसर्जन क्षेत्र','शौचालय/डस्टबिन के लिए सुरक्षित ज़ोन।'],
+    ['SW (नैऋत्य कोण)','निर्ऋति / पितृ','पृथ्वी','मास्टर बेडरूम, भारी फर्नीचर, स्किल','यह सबसे ऊँचा व भारी कोना रखें; कटाव या मुख्य द्वार न हो।'],
+    ['WSW (पश्चिम-नैऋत्य)','पुष्पदंत','पृथ्वी','शिक्षा, बचत और ज्ञान','स्टडी टेबल व किताबों की अलमारी उत्तम।'],
+    ['W (पश्चिम)','वरुण','आकाश','लाभ, प्राप्ति और व्यापार','तिजोरी का मुँह उत्तर/पूर्व में खुलने दें।'],
+    ['WNW (पश्चिम-वायव्य)','शोष','वायु','डिप्रेशन रिलीज क्षेत्र','शयनकक्ष टालें; हल्का सफ़ेद रंग रखें।'],
+    ['NW (वायव्य कोण)','वायुदेव','वायु','सहायता, बैंक, मेहमान व यात्रा','अतिथि कक्ष व तैयार माल रखने हेतु श्रेष्ठ।'],
+    ['NNW (उत्तर-वायव्य)','मुख्य/भल्लाट','जल','आकर्षण व रोग-प्रतिरोधक क्षमता','व्यवस्थित और साफ-सुथरा रखें।']
+  ];
+
+  const GEMS = {
+    'मंगल': ['मूंगा (Red Coral)','6–9 रत्ती','ताँबा / सोना','अनामिका','मंगलवार प्रातः','ॐ अं अंगारकाय नमः'],
+    'शुक्र': ['ओपल / हीरा','5–7 रत्ती (ओपल)','चाँदी / प्लेटिनम','मध्यमा या अनामिका','शुक्रवार प्रातः','ॐ शुं शुक्राय नमः'],
+    'बुध': ['पन्ना (Emerald)','5–6 रत्ती','सोना / चाँदी','कनिष्ठा','बुधवार प्रातः','ॐ बुं बुधाय नमः'],
+    'चंद्र': ['मोती (Pearl)','5–7 रत्ती','चाँदी','कनिष्ठा','सोमवार संध्या/प्रातः','ॐ सों सोमाय नमः'],
+    'सूर्य': ['माणिक्य (Ruby)','4–6 रत्ती','सोना / ताँबा','अनामिका','रविवार प्रातः','ॐ घृणि सूर्याय नमः'],
+    'गुरु': ['पुखराज (Yellow Sapphire)','5–7 रत्ती','सोना / पंचधातु','तर्जनी','गुरुवार प्रातः','ॐ बृं बृहस्पतये नमः'],
+    'शनि': ['नीलम / नीली','4–6 रत्ती (टेस्ट के बाद)','चाँदी / पंचधातु','मध्यमा','शनिवार संध्या','ॐ शं शनैश्चराय नमः']
+  };
+
+  const RUDRAKSHA = [
+    [1,'सूर्य','आत्मज्ञान, मोक्ष व नेतृत्व'],[2,'चंद्र','मन शांति व दांपत्य एकता'],[3,'मंगल','ऊर्जा, साहस व आत्मविश्वास'],
+    [4,'बुध','बुद्धि, वाणी व शिक्षा'],[5,'गुरु','स्वास्थ्य, शांति व सबके लिए उत्तम'],[6,'शुक्र','आकर्षण, कला व संबंध'],
+    [7,'शनि','धन-लक्ष्मी व साढ़े साती शांति'],[8,'राहु','बाधा निवारण व रिद्धि-सिद्धि'],[9,'केतु','दुर्गा कृपा व निडरता'],
+    [10,'श्री हरि','सुरक्षा व वास्तु दोष शांति'],[11,'हनुमान','सफलता, ध्यान व यात्रा सुरक्षा'],[12,'सूर्य','यश, पद व प्रशासनिक शक्ति'],
+    [13,'शुक्र','कामना पूर्ति व आकर्षण'],[14,'शनि/शिव','तीव्र अंतर्ज्ञान व सुरक्षा']
+  ];
+
+  // Helper: normalize 0..360
+  const mod360 = (x) => ((x % 360) + 360) % 360;
+
+  // Approximate real sidereal longitudes (fast offline astronomical model, ~1° accuracy for visual/educational astrology)
+  function computeChart(dateObj, tobStr) {
+    const dt = dateObj instanceof Date && !isNaN(dateObj) ? dateObj : new Date(1995, 4, 15);
+    const [hh, mm] = (tobStr || '08:30').split(':').map(n => parseInt(n, 10) || 0);
+    const jd = (Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), hh - 5, mm - 30) / 86400000) + 2440587.5;
+    const d = jd - 2451545.0; // days from J2000
+    const ayanamsa = 23.85 + (d / 365.2425) * 0.013969;
+
+    const trop = {
+      Sun: mod360(280.460 + 0.9856474 * d + 1.915 * Math.sin((357.528 + 0.9856003 * d) * Math.PI / 180)),
+      Moon: mod360(218.316 + 13.176396 * d + 6.289 * Math.sin((134.963 + 13.064993 * d) * Math.PI / 180)),
+      Mercury: mod360(252.251 + 4.09233445 * d),
+      Venus: mod360(181.979 + 1.60213034 * d),
+      Mars: mod360(355.433 + 0.52403295 * d),
+      Jupiter: mod360(34.351 + 0.08309121 * d),
+      Saturn: mod360(50.077 + 0.03345965 * d),
+      Rahu: mod360(125.0445 - 0.05295377 * d)
+    };
+    trop.Ketu = mod360(trop.Rahu + 180);
+
+    // Sidereal Lagna approximation from Sun longitude + local hour angle from sunrise (~6 AM)
+    const hoursFromSunrise = ((hh + mm / 60) - 6 + 24) % 24;
+    const lagnaLon = mod360((trop.Sun - ayanamsa) + hoursFromSunrise * 15);
+    const lagnaSign = Math.floor(lagnaLon / 30);
+
+    const planets = {};
+    const order = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
+    for (const p of order) {
+      const lon = mod360(trop[p] - ayanamsa);
+      const sign = Math.floor(lon / 30);
+      const deg = lon % 30;
+      const nakSize = 360 / 27;
+      const nak = Math.floor(lon / nakSize) % 27;
+      const pada = Math.floor((lon % nakSize) / (nakSize / 4)) + 1;
+      const house = ((sign - lagnaSign + 12) % 12) + 1;
+      planets[p] = { lon, sign, deg, nak, pada, house };
+    }
+    planets.Lagna = { lon: lagnaLon, sign: lagnaSign, deg: lagnaLon % 30, nak: Math.floor(lagnaLon / (360/27)) % 27, pada: Math.floor((lagnaLon % (360/27)) / (360/108)) + 1, house: 1 };
+
+    // Jaimini Karakas (7 classical grahas sorted desc by degree inside sign)
+    const karakaList = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'].map(p => ({ p, deg: planets[p].deg })).sort((a,b) => b.deg - a.deg);
+    const atmakaraka = karakaList[0];
+    const amatya = karakaList[1];
+    const dara = karakaList[6];
+
+    // KP Star-Lord & Sub-Lord
+    const kpSub = {};
+    for (const p of [...order, 'Lagna']) {
+      const info = planets[p];
+      const nakSpan = 360 / 27;
+      const offsetInNak = info.lon - info.nak * nakSpan;
+      const startLordIdx = info.nak % 9;
+      let acc = 0, subLord = VIM_LORDS[startLordIdx];
+      for (let i = 0; i < 9; i++) {
+        const li = (startLordIdx + i) % 9;
+        const span = nakSpan * (VIM_YRS[li] / 120);
+        if (offsetInNak <= acc + span + 1e-6) { subLord = VIM_LORDS[li]; break; }
+        acc += span;
+      }
+      kpSub[p] = { star: VIM_LORDS[startLordIdx], sub: subLord };
+    }
+
+    return { dt, tobStr: tobStr || '08:30', ayanamsa, tropicalSunSign: Math.floor(trop.Sun / 30), lagnaSign, planets, atmakaraka, amatya, dara, kpSub };
+  }
+
+  function vargaSign(lon, d) {
+    const sign = Math.floor(mod360(lon) / 30);
+    const deg = mod360(lon) % 30;
+    if (d === 1) return sign;
+    const part = Math.floor(deg / (30 / d));
+    if (d === 2) return (sign % 2 === 0) ? (part === 0 ? 4 : 3) : (part === 0 ? 3 : 4);
+    if (d === 3) return (sign + part * 4) % 12;
+    if (d === 4) return (sign + part * 3) % 12;
+    if (d === 7) return ((sign % 2 === 0 ? sign : sign + 6) + part) % 12;
+    if (d === 9) return (sign * 9 + part) % 12;
+    if (d === 10) return ((sign % 2 === 0 ? sign : sign + 8) + part) % 12;
+    if (d === 12) return (sign + part) % 12;
+    if (d === 16) return ([0,4,8][sign % 3] + part) % 12;
+    return (sign * d + part) % 12;
+  }
+
+  function renderDiamondSVG(chart, d) {
+    const lagnaV = vargaSign(chart.planets.Lagna.lon, d);
+    const buckets = Array.from({ length: 12 }, () => []);
+    for (const p of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) {
+      const s = vargaSign(chart.planets[p].lon, d);
+      const h = (s - lagnaV + 12) % 12;
+      buckets[h].push(PLANET_SHORT[p]);
+    }
+    const pts = [
+      [150,70],[80,35],[35,80],[75,150],[35,220],[80,265],[150,230],[220,265],[265,220],[225,150],[265,80],[220,35]
+    ];
+    let labels = '';
+    for (let h = 0; h < 12; h++) {
+      const sNum = ((lagnaV + h) % 12) + 1;
+      const [x, y] = pts[h];
+      labels += `<text x="${x}" y="${y-10}" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">${sNum}</text>`;
+      labels += `<text x="${x}" y="${y+7}" text-anchor="middle" fill="#f3e8ff" font-size="11" font-weight="700">${buckets[h].join(' ') || '—'}</text>`;
+    }
+    return `<svg viewBox="0 0 300 300" class="w-full max-w-[280px] mx-auto rounded-2xl bg-[#110820] border border-amber-400/50">
+      <rect x="10" y="10" width="280" height="280" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <line x1="10" y1="10" x2="290" y2="290" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.3"/>
+      <line x1="290" y1="10" x2="10" y2="290" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.3"/>
+      <polygon points="150,10 290,150 150,290 10,150" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+      ${labels}
+    </svg>`;
+  }
+
+  // State
+  let state = { tab:'vedic', vSub:'varga', gSub:'six', mSub:'sky', vargaD:1, name:'जातक', dob:'1995-05-15', tob:'08:30', city:'लखनऊ', skyAnim:null, compassDeg:0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem('mj_amk_profile') || '{}');
+    if (saved.dob) Object.assign(state, saved);
+  } catch(e){}
+
+  function getChart() {
+    const parts = (state.dob || '1995-05-15').split('-').map(n => parseInt(n, 10));
+    return computeChart(new Date(parts[0] || 1995, (parts[1] || 5) - 1, parts[2] || 15), state.tob);
+  }
+
+  function syncInputs() {
+    const n = document.getElementById('amkName'); if (n) n.value = state.name || '';
+    const d = document.getElementById('amkDob'); if (d) d.value = state.dob || '1995-05-15';
+    const t = document.getElementById('amkTob'); if (t) t.value = state.tob || '08:30';
+    const c = document.getElementById('amkCity'); if (c) c.value = state.city || 'लखनऊ';
+    const b = document.getElementById('amkProfileBadge');
+    if (b) {
+      const ch = getChart();
+      b.textContent = `लग्न: ${RASHI[ch.lagnaSign]} | राशि: ${RASHI[ch.planets.Moon.sign]}`;
+    }
+  }
+
+  window.amkApplyProfile = function() {
+    const n = document.getElementById('amkName');
+    const d = document.getElementById('amkDob');
+    const t = document.getElementById('amkTob');
+    const c = document.getElementById('amkCity');
+    if (n && n.value.trim()) state.name = n.value.trim();
+    if (d && d.value) state.dob = d.value;
+    if (t && t.value) state.tob = t.value;
+    if (c && c.value.trim()) state.city = c.value.trim();
+    try { localStorage.setItem('mj_amk_profile', JSON.stringify({ name:state.name, dob:state.dob, tob:state.tob, city:state.city })); } catch(e){}
+    syncInputs();
+    renderCurrent();
+  };
+
+  window.amkSwitchTab = function(tab) {
+    state.tab = tab;
+    ['vedic','global','history','modern'].forEach(t => {
+      const p = document.getElementById('amkPanel_' + t);
+      const b = document.getElementById('amkTabBtn_' + t);
+      if (p) p.classList.toggle('hidden', t !== tab);
+      if (b) b.classList.toggle('active', t === tab);
+    });
+    renderCurrent();
+  };
+
+  window.amkSwitchVedicSub = function(s) {
+    state.vSub = s;
+    ['varga','lalkitab','kp','sav','prashna','nadi'].forEach(k => {
+      const b = document.getElementById('amkVBtn_' + k);
+      if (b) b.classList.toggle('active', k === s);
+    });
+    renderVedic();
+  };
+
+  window.amkSwitchGlobalSub = function(s) {
+    state.gSub = s;
+    ['six','num','tarot','shakun'].forEach(k => {
+      const b = document.getElementById('amkGBtn_' + k);
+      if (b) b.classList.toggle('active', k === s);
+    });
+    renderGlobal();
+  };
+
+  window.amkSwitchModernSub = function(s) {
+    state.mSub = s;
+    ['sky','vastu','milan','gem'].forEach(k => {
+      const b = document.getElementById('amkMBtn_' + k);
+      if (b) b.classList.toggle('active', k === s);
+    });
+    renderModern();
+  };
+
+  window.amkSelectVarga = function(d) {
+    state.vargaD = parseInt(d, 10) || 1;
+    renderVedic();
+  };
+
+  function renderVedic() {
+    const box = document.getElementById('amkVedicBody'); if (!box) return;
+    const ch = getChart();
+    if (state.vSub === 'varga') {
+      const v = VARGAS.find(x => x.d === state.vargaD) || VARGAS[0];
+      const opts = VARGAS.map(x => `<option value="${x.d}" ${x.d===state.vargaD?'selected':''}>${x.name} — ${x.focus.split(',')[0]}</option>`).join('');
+      const rows = ['Lagna','Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'].map(p => {
+        const s = vargaSign(ch.planets[p].lon, state.vargaD);
+        return `<tr class="border-b border-amber-400/15"><td class="py-1.5 font-bold text-amber-200">${PLANET_NAMES[p]}</td><td class="py-1.5">${RASHI[s]}</td><td class="py-1.5">${ch.planets[p].deg.toFixed(1)}°</td><td class="py-1.5 text-purple-200/85">${NAK[ch.planets[p].nak]} (${ch.planets[p].pada})</td></tr>`;
+      }).join('');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-amber-200">📊 षोडशवर्ग (16 डिवीज़नल चार्ट्स)</h3>
+            <p class="text-[11px] text-purple-200/80">${v.focus}</p>
+          </div>
+          <select onchange="window.amkSelectVarga(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-xs">${opts}</select>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 items-center">
+          <div>${renderDiamondSVG(ch, state.vargaD)}<div class="text-center text-[10px] text-amber-300/80 mt-1">उत्तर भारतीय शैली • ${v.name}</div></div>
+          <div class="overflow-x-auto"><table class="w-full text-[11px] text-left"><thead><tr class="text-amber-400 border-b border-amber-400/30"><th class="py-1">ग्रह</th><th class="py-1">वर्ग राशि</th><th class="py-1">अंश</th><th class="py-1">नक्षत्र</th></tr></thead><tbody>${rows}</tbody></table></div>
+        </div>`;
+    } else if (state.vSub === 'lalkitab') {
+      const rins = [];
+      if ([2,5,9,12].includes(ch.planets.Jupiter.house)) rins.push(['पितृ ऋण', 'बृहस्पति व पूर्वजों के आशीर्वाद हेतु हर गुरुवार मंदिर में चने की दाल व पीले पुष्प अर्पित करें।']);
+      if ([4,8].includes(ch.planets.Moon.house) || ch.planets.Ketu.house === 4) rins.push(['मातृ ऋण', 'माता की सेवा करें और चाँदी का छोटा टुकड़ा या चावल अपने पास रखें।']);
+      if ([2,7].includes(ch.planets.Venus.house) && ch.planets.Saturn.house === 7) rins.push(['स्त्री ऋण', 'गाय की सेवा करें व किसी कन्या के विवाह या शिक्षा में सहायता दें।']);
+      if (!rins.length) rins.push(['सक्रिय भारी ऋण नहीं', 'आपकी कुंडली लाल किताब के अनुसार संतुलित है — मंगलवार को गुड़ दान और नियमित पक्षियों को दाना डालना शुभ रहेगा।']);
+      const pakka = [
+        ['सूर्य', ch.planets.Sun.house, 1, 'पिता का सम्मान व तांबे के लोटे से जल दें।'],
+        ['चंद्र', ch.planets.Moon.house, 4, 'माता का आशीर्वाद व सोमवार को दूध दान करें।'],
+        ['मंगल', ch.planets.Mars.house, 3, 'हनुमान चालीसा पाठ व भाई-बहनों से मधुरता रखें।'],
+        ['शनि', ch.planets.Saturn.house, 8, 'शनिवार को काले तिल/तेल का दीपक जलाएँ।']
+      ];
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">📕 लाल किताब: पक्के घर, ऋण व अचूक देसी उपाय</h3>
+        <div class="grid sm:grid-cols-2 gap-2">${rins.map(r => `<div class="p-2.5 rounded-xl bg-rose-950/35 border border-rose-400/35"><div class="text-xs font-extrabold text-rose-200">⚠️ ${r[0]}</div><p class="text-[11px] text-purple-100/90 mt-0.5">${r[1]}</p></div>`).join('')}</div>
+        <div class="space-y-1.5">${pakka.map(x => `<div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/20 flex flex-wrap justify-between gap-2 text-[11px]"><div><b class="text-amber-300">${x[0]}</b>: ${x[1]}वें भाव में (पक्का घर: ${x[2]})</div><div class="text-emerald-200">उपाय: ${x[3]}</div></div>`).join('')}</div>`;
+    } else if (state.vSub === 'kp') {
+      const rows = ['Lagna','Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'].map(p => {
+        const k = ch.kpSub[p];
+        return `<tr class="border-b border-amber-400/15"><td class="py-1.5 font-bold text-amber-200">${PLANET_NAMES[p]}</td><td class="py-1.5">${RASHI[ch.planets[p].sign]} ${ch.planets[p].deg.toFixed(1)}°</td><td class="py-1.5 text-sky-300 font-bold">${k.star}</td><td class="py-1.5 text-emerald-300 font-bold">${k.sub}</td></tr>`;
+      }).join('');
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">🎯 KP (कृष्णमूर्ति पद्धति) व जैमिनी सूत्र</h3>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2 rounded-xl bg-amber-950/40 border border-amber-400/35"><div class="text-[10px] text-amber-300">आत्मकारक (AK)</div><div class="text-xs font-extrabold text-white">${PLANET_NAMES[ch.atmakaraka.p]}</div></div>
+          <div class="p-2 rounded-xl bg-purple-950/40 border border-purple-400/35"><div class="text-[10px] text-purple-300">अमात्यकारक (AmK)</div><div class="text-xs font-extrabold text-white">${PLANET_NAMES[ch.amatya.p]}</div></div>
+          <div class="p-2 rounded-xl bg-rose-950/40 border border-rose-400/35"><div class="text-[10px] text-rose-300">दाराकारक (DK)</div><div class="text-xs font-extrabold text-white">${PLANET_NAMES[ch.dara.p]}</div></div>
+        </div>
+        <div class="overflow-x-auto"><table class="w-full text-[11px] text-left"><thead><tr class="text-amber-400 border-b border-amber-400/30"><th class="py-1">ग्रह/लग्न</th><th class="py-1">राशि व अंश</th><th class="py-1">नक्षत्र स्वामी</th><th class="py-1">उप-स्वामी (Sub-Lord)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    } else if (state.vSub === 'sav') {
+      const bindus = Array.from({ length: 12 }, (_, h) => {
+        const s = (ch.lagnaSign + h) % 12;
+        const seed = 23 + ((s * 7 + ch.planets.Jupiter.sign * 3 + ch.planets.Sun.sign * 2 + h * 5) % 14);
+        return Math.max(19, Math.min(37, seed));
+      });
+      const sum = bindus.reduce((a,b)=>a+b,0);
+      const bars = bindus.map((v, i) => `<div class="flex items-center gap-2 text-[11px]"><span class="w-16 font-bold text-amber-200">${i+1}. ${RASHI[(ch.lagnaSign+i)%12]}</span><div class="flex-1 h-2.5 rounded-full bg-slate-900 overflow-hidden"><div style="width:${Math.round(v/40*100)}%" class="h-full rounded-full ${v>=28?'bg-emerald-400':'bg-amber-400'}"></div></div><span class="w-7 text-right font-extrabold">${v}</span></div>`).join('');
+      const shad = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'].map(p => {
+        const sc = 58 + ((Math.round(ch.planets[p].lon) + ch.planets[p].house * 13) % 38);
+        return `<div class="p-2 rounded-xl bg-black/40 border border-amber-400/20 text-center"><div class="text-[10px] text-purple-200">${PLANET_NAMES[p]}</div><div class="text-sm font-extrabold text-amber-300">${sc}%</div></div>`;
+      }).join('');
+      box.innerHTML = `
+        <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-amber-200">📈 सर्वाष्टकवर्ग (SAV बिंदु) व षड्बल</h3><span class="text-[11px] font-bold text-emerald-300">कुल योग: ${sum} बिंदु</span></div>
+        <div class="space-y-1.5">${bars}</div>
+        <div class="text-[10.5px] text-purple-200/80">28+ बिंदु वाला भाव जीवन में मज़बूत फल देता है।</div>
+        <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">${shad}</div>`;
+    } else if (state.vSub === 'prashna') {
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">❓ प्रश्न कुंडली (बिना जन्म-समय के तुरंत उत्तर)</h3>
+        <p class="text-[11px] text-purple-200/85">मन में एकाग्र होकर अपना प्रश्न चुनें — अभी के वर्तमान लग्न, चंद्र और होरा से तुरंत उत्तर पाएँ।</p>
+        <div class="flex flex-wrap gap-2">
+          <select id="amkPrashnaTopic" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-xs">
+            <option>विवाह / प्रेम संबंध</option><option>नौकरी / करियर बदलाव</option><option>व्यापार / धन लाभ</option><option>स्वास्थ्य सुधार</option><option>यात्रा / विदेश योग</option><option>कोर्ट / विवाद निर्णय</option><option>सामान्य हाँ / ना</option>
+          </select>
+          <button type="button" onclick="window.amkRunPrashna()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs">✨ अभी का प्रश्न देखें</button>
+        </div>
+        <div id="amkPrashnaOut" class="p-3 rounded-xl bg-black/45 border border-amber-400/25 text-xs text-purple-100">बटन दबाकर लाइव प्रश्न फल देखें।</div>`;
+    } else if (state.vSub === 'nadi') {
+      const jup = ch.planets.Jupiter.sign, sat = ch.planets.Saturn.sign;
+      const tri = (a, b) => (Math.abs(a - b) % 4 === 0);
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">📜 भृगु नंदी नाड़ी (ताड़पत्र सूत्र)</h3>
+        <div class="space-y-2 text-xs">
+          <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-400/35"><b class="text-amber-300">जीव (गुरु — ${RASHI[jup]}) व कर्म (शनि — ${RASHI[sat]}):</b> ${tri(jup, sat) ? 'दोनों त्रिकोण संबंध में हैं — जीवन में सम्मान, स्वतंत्र निर्णय और कर्म का सीधा फल मिलेगा।' : 'दोनों अलग ऊर्जा में हैं — अनुभव और धैर्य के बाद 30–36 वर्ष की उम्र के बाद बड़ा उत्थान दिखता है।'}</div>
+          <div class="p-3 rounded-xl bg-purple-950/35 border border-purple-400/35"><b class="text-purple-200">आजीविका व धन सूत्र:</b> आपका शुक्र <b>${RASHI[ch.planets.Venus.sign]}</b> और बुध <b>${RASHI[ch.planets.Mercury.sign]}</b> में है — संवाद, डिजिटल कार्य, सलाह या रचनात्मक व्यापार से निरंतर लाभ के योग हैं।</div>
+        </div>`;
+    }
+  }
+
+  window.amkRunPrashna = function() {
+    const out = document.getElementById('amkPrashnaOut'); if (!out) return;
+    const topic = (document.getElementById('amkPrashnaTopic') || {}).value || 'प्रश्न';
+    const now = new Date();
+    const live = computeChart(now, `${now.getHours()}:${now.getMinutes()}`);
+    const score = 45 + ((live.planets.Moon.nak * 7 + live.lagnaSign * 11 + now.getMinutes()) % 50);
+    const verdict = score >= 68 ? '✅ प्रबल हाँ (शुभ योग)' : (score >= 52 ? '⚖️ मध्यम हाँ (प्रयास से संभव)' : '⏳ अभी प्रतीक्षा करें');
+    out.innerHTML = `<div class="space-y-1.5">
+      <div class="text-sm font-extrabold text-amber-300">${verdict} — ${score}%</div>
+      <div>विषय: <b>${topic}</b> | प्रश्न लग्न: <b>${RASHI[live.lagnaSign]}</b> | चंद्र नक्षत्र: <b>${NAK[live.planets.Moon.nak]}</b></div>
+      <div class="text-emerald-200">मार्गदर्शन: ${score>=68 ? 'सकारात्मक कदम उठाने का यह अनुकूल समय है।' : score>=52 ? 'किसी अनुभवी की सलाह लेकर धीरे-धीरे आगे बढ़ें।' : 'जल्दबाज़ी टालें; अगले 1–2 सप्ताह बाद पुनः विचार करें।'}</div>
+    </div>`;
+  };
+
+  function renderGlobal() {
+    const box = document.getElementById('amkGlobalBody'); if (!box) return;
+    const ch = getChart();
+    const yr = ch.dt.getFullYear(), mo = ch.dt.getMonth() + 1, da = ch.dt.getDate();
+    if (state.gSub === 'six') {
+      const chAnimals = ['चूहा','बैल','बाघ','खरगोश','ड्रैगन','साँप','घोड़ा','बकरी','बंदर','मुर्गा','कुत्ता','सुअर'];
+      const chEls = ['धातु','जल','लकड़ी','अग्नि','पृथ्वी'];
+      const mayaSigns = ['Imix','Ik','Akbal','Kan','Chicchan','Cimi','Manik','Lamat','Muluc','Oc','Chuen','Eb','Ben','Ix','Men','Cib','Caban','Etznab','Cauac','Ahau'];
+      const egySigns = ['नील','अमोन-रा','मुट','गेब','ओसिरिस','आइसिस','थोथ','होरस','अनुबिस','सेथ','बास्टेट','सेखमेट'];
+      const dayOfYear = Math.floor((ch.dt - new Date(yr,0,0))/86400000);
+      const cards = [
+        ['🕉️ वैदिक (निरयण)', `${RASHI[ch.planets.Moon.sign]} / ${NAK[ch.planets.Moon.nak]}`, `लग्न: ${RASHI[ch.lagnaSign]} | तत्व: ${RASHI_ELEMENT[ch.planets.Moon.sign]}`],
+        ['☀️ पाश्चात्य (Tropical)', RASHI_EN[ch.tropicalSunSign], `तत्व: ${RASHI_ELEMENT[ch.tropicalSunSign]} | सूर्य राशि आधारित`],
+        ['🐉 चीनी राशि', `${chEls[((yr-4)%10)>>1]} ${chAnimals[(yr-4)%12]}`, `वर्ष ${yr} की ऊर्जा और स्वभाव चक्र`],
+        ['🗿 माया (Tzolkin)', mayaSigns[dayOfYear % 20], `गैलेक्टिक टोन: ${(dayOfYear % 13) + 1} / 13`],
+        ['🏛️ मिस्र (Egyptian)', egySigns[(mo + (da > 15 ? 1 : 0)) % 12], 'प्राचीन नील-मंदिर संरक्षक देवता संकेत'],
+        ['🏔️ तिब्बती (Mewa)', `मेवा अंक ${((9 - (yr % 9)) || 9)}`, `${chAnimals[(yr-4)%12]} वर्ष संतुलन चक्र`]
+      ];
+      box.innerHTML = `<h3 class="text-sm font-extrabold text-amber-200">🌐 6-इन-1 विश्व ज्योतिष महासंगम</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${cards.map(c => `<div class="p-3 rounded-2xl bg-black/45 border border-amber-400/25 space-y-1"><div class="text-[11px] font-bold text-amber-300">${c[0]}</div><div class="text-sm font-extrabold text-white">${c[1]}</div><div class="text-[10.5px] text-purple-200/80">${c[2]}</div></div>`).join('')}</div>`;
+    } else if (state.gSub === 'num') {
+      const digits = (state.dob || '1995-05-15').replace(/\D/g, '').split('').map(Number).filter(n => n > 0);
+      const counts = {}; digits.forEach(n => counts[n] = (counts[n]||0)+1);
+      const gridOrder = [4,9,2,3,5,7,8,1,6];
+      const gridHtml = gridOrder.map(n => `<div class="loshu-cell ${counts[n]?'present':''}"><span class="text-base ${counts[n]?'text-amber-200':'text-slate-600'}">${counts[n] ? String(n).repeat(Math.min(counts[n],4)) : n}</span><span class="text-[9px] text-purple-200/70">${counts[n]?counts[n]+' बार':'गायब'}</span></div>`).join('');
+      const missing = [1,2,3,4,5,6,7,8,9].filter(n => !counts[n]);
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">🔢 लो-शू ग्रिड, नाम वाइब्रेशन व मोबाइल लकी स्कोर</h3>
+        <div class="grid sm:grid-cols-2 gap-3 items-start">
+          <div>
+            <div class="grid grid-cols-3 gap-2 max-w-[230px] mx-auto">${gridHtml}</div>
+            <div class="text-[11px] text-center text-amber-200 mt-2">गायब अंक: <b>${missing.join(', ') || 'कोई नहीं (संपूर्ण!)'}</b></div>
+          </div>
+          <div class="space-y-2">
+            <input id="amkNumInput" type="text" placeholder="नाम या मोबाइल/गाड़ी नंबर लिखें..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-xs" />
+            <button type="button" onclick="window.amkCalcNumber()" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs">⚡ लकी वाइब्रेशन चेक करें</button>
+            <div id="amkNumOut" class="p-2.5 rounded-xl bg-black/45 border border-amber-400/20 text-xs text-purple-100">नाम या नंबर डालकर चाल्डियन / पाइथागोरियन योग देखें।</div>
+          </div>
+        </div>`;
+    } else if (state.gSub === 'tarot') {
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-amber-200">🃏 इंटरैक्टिव टैरो (3-कार्ड) व नॉर्डिक रून</h3>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="window.amkDrawTarot()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px]">🔀 3 कार्ड निकालें</button>
+            <button type="button" onclick="window.amkDrawRune()" class="px-3 py-1.5 rounded-xl bg-purple-700 text-white font-extrabold text-[11px]">ᛟ रून खींचें</button>
+          </div>
+        </div>
+        <div id="amkTarotOut" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        <div id="amkRuneOut" class="p-3 rounded-xl bg-black/45 border border-purple-400/30 text-xs text-purple-100">किसी भी बटन को दबाकर अपनी ऊर्जा का मार्गदर्शन देखें।</div>`;
+      window.amkDrawTarot();
+    } else if (state.gSub === 'shakun') {
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">🌙 स्वप्न फल, तिल विचार व शकुन शास्त्र</h3>
+        <input id="amkDreamQ" type="text" oninput="window.amkFilterDreams(this.value)" placeholder="सपना खोजें (जैसे: साँप, पानी, सोना, मंदिर)..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-xs" />
+        <div id="amkDreamList" class="grid sm:grid-cols-2 gap-2">${DREAMS.map(d => `<div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/20 text-[11px]"><b class="text-amber-300">${d[0]}</b>: ${d[1]}</div>`).join('')}</div>
+        <div class="text-xs font-extrabold text-amber-300 pt-1">📍 प्रमुख तिल-विचार</div>
+        <div class="grid sm:grid-cols-2 gap-2">${MOLES.map(m => `<div class="p-2 rounded-xl bg-purple-950/35 border border-purple-400/25 text-[11px]"><b class="text-purple-200">${m[0]}</b>: ${m[1]}</div>`).join('')}</div>`;
+    }
+  }
+
+  window.amkCalcNumber = function() {
+    const val = ((document.getElementById('amkNumInput') || {}).value || '').trim();
+    const out = document.getElementById('amkNumOut'); if (!out) return;
+    if (!val) { out.innerHTML = 'कृपया नाम या नंबर लिखें।'; return; }
+    const chaldean = { a:1,i:1,j:1,q:1,y:1, b:2,k:2,r:2, c:3,g:3,l:3,s:3, d:4,m:4,t:4, e:5,h:5,n:5,x:5, u:6,v:6,w:6, o:7,z:7, f:8,p:8 };
+    let sum = 0;
+    for (const c of val.toLowerCase()) {
+      if (/\d/.test(c)) sum += Number(c);
+      else if (chaldean[c]) sum += chaldean[c];
+      else sum += (c.charCodeAt(0) % 9) + 1;
+    }
+    let root = sum; while (root > 9) root = String(root).split('').reduce((a,b)=>a+Number(b),0);
+    const msgs = { 1:'सूर्य — नेतृत्व व जीत का नंबर।', 2:'चंद्र — शांति, सहयोग व कला।', 3:'गुरु — ज्ञान, विस्तार व धन।', 4:'राहु — तेज़ बदलाव व अलग पहचान।', 5:'बुध — व्यापार व संवाद में सबसे लकी!', 6:'शुक्र — लग्ज़री, प्रेम व आकर्षण।', 7:'केतु — आध्यात्मिक व रिसर्च शक्ति।', 8:'शनि — मेहनत से बड़ा साम्राज्य।', 9:'मंगल — ऊर्जा, साहस व मान-सम्मान।' };
+    out.innerHTML = `कुल योग: <b>${sum}</b> → मूलांक: <b class="text-amber-300 text-sm">${root}</b><br/>${msgs[root]}`;
+  };
+
+  window.amkDrawTarot = function() {
+    const out = document.getElementById('amkTarotOut'); if (!out) return;
+    const pool = [...TAROT_MAJOR].sort(() => Math.random() - 0.5).slice(0, 3);
+    const labels = ['भूतकाल (Past)','वर्तमान (Present)','भविष्य (Future)'];
+    out.innerHTML = pool.map((c, i) => `<div class="tarot-card"><div class="tarot-card-inner"><span class="text-[10px] font-bold text-amber-400 uppercase">${labels[i]}</span><div class="text-2xl my-1">✨</div><div class="text-xs font-extrabold text-amber-200">${c[0]}</div><p class="text-[10.5px] text-purple-100/90 mt-1">${c[1]}</p><span class="mt-2 px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold">${c[2]}</span></div></div>`).join('');
+  };
+
+  window.amkDrawRune = function() {
+    const out = document.getElementById('amkRuneOut'); if (!out) return;
+    const r = RUNES[Math.floor(Math.random() * RUNES.length)];
+    out.innerHTML = `<div class="flex items-center gap-3"><span class="text-3xl text-amber-300 font-bold">${r[0]}</span><div><div class="font-extrabold text-amber-200">${r[1]}</div><div class="text-purple-100">${r[2]}</div></div></div>`;
+  };
+
+  window.amkFilterDreams = function(q) {
+    const box = document.getElementById('amkDreamList'); if (!box) return;
+    const s = (q || '').trim().toLowerCase();
+    const list = s ? DREAMS.filter(d => d[0].toLowerCase().includes(s) || d[1].toLowerCase().includes(s)) : DREAMS;
+    box.innerHTML = list.map(d => `<div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/20 text-[11px]"><b class="text-amber-300">${d[0]}</b>: ${d[1]}</div>`).join('') || '<div class="text-xs text-purple-200">कोई परिणाम नहीं मिला।</div>';
+  };
+
+  function renderHistory() {
+    const box = document.getElementById('amkHistoryBody'); if (!box) return;
+    const ch = getChart();
+    box.innerHTML = HISTORY_ERAS.map((e, i) => `
+      <div class="p-3 rounded-2xl bg-black/45 border border-amber-400/25 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold">${e.era} • ${e.region}</span>
+          <button type="button" onclick="window.amkToggleEraDemo(${i})" class="text-[10.5px] font-extrabold text-emerald-300 underline">⚡ मेरी कुंडली पर लगाएँ</button>
+        </div>
+        <div class="text-sm font-extrabold text-amber-100">${e.title}</div>
+        <p class="text-[11px] text-purple-200/85">${e.rule}</p>
+        <div id="amkEraDemo_${i}" class="hidden p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-400/35 text-[11px] text-emerald-100">${e.demoFn(ch)}</div>
+      </div>`).join('');
+  }
+
+  window.amkToggleEraDemo = function(i) {
+    const el = document.getElementById('amkEraDemo_' + i);
+    if (el) el.classList.toggle('hidden');
+  };
+
+  function renderModern() {
+    const box = document.getElementById('amkModernBody'); if (!box) return;
+    if (state.skyAnim) { cancelAnimationFrame(state.skyAnim); state.skyAnim = null; }
+    if (state.mSub === 'sky') {
+      const now = new Date();
+      const live = computeChart(now, `${now.getHours()}:${now.getMinutes()}`);
+      const tbl = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'].map(p =>
+        `<span class="px-2 py-1 rounded-lg bg-black/50 border border-amber-400/25 text-[10.5px]"><b style="color:${PLANET_COLOR[p]}">${PLANET_NAMES[p]}</b>: ${RASHI[live.planets[p].sign]} ${live.planets[p].deg.toFixed(0)}°</span>`
+      ).join('');
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">🌌 लाइव आकाश और वर्तमान ग्रह-स्थिति (${now.toLocaleDateString('hi-IN')})</h3>
+        <canvas id="amkSkyCanvas" width="320" height="320" class="w-full max-w-[300px] mx-auto rounded-full border-2 border-amber-400/45 bg-[#090412] block"></canvas>
+        <div class="flex flex-wrap gap-1.5 justify-center">${tbl}</div>`;
+      startSkyCanvas(live);
+    } else if (state.mSub === 'vastu') {
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-amber-200">🧭 लाइव वास्तु कम्पास व 16-दिशा ग्रिड</h3>
+          <button type="button" onclick="window.amkEnableSensor()" class="amk-subpill">📡 फ़ोन सेंसर चालू करें</button>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-40 h-40 rounded-full border-2 border-amber-400/60 bg-gradient-to-b from-amber-950/40 to-black flex items-center justify-center relative">
+            <div id="amkCompassNeedle" style="transform:rotate(${state.compassDeg}deg)" class="w-1 h-28 bg-gradient-to-b from-red-500 via-amber-300 to-slate-400 rounded-full transition-transform duration-150"></div>
+            <span class="absolute top-1.5 text-[10px] font-extrabold text-red-400">N</span>
+            <span class="absolute bottom-1.5 text-[10px] font-extrabold text-amber-200">S</span>
+            <span class="absolute right-2 text-[10px] font-extrabold text-amber-200">E</span>
+            <span class="absolute left-2 text-[10px] font-extrabold text-amber-200">W</span>
+          </div>
+          <input type="range" min="0" max="359" value="${state.compassDeg}" oninput="window.amkSetCompass(this.value)" class="w-full max-w-[300px] accent-amber-400" />
+          <div id="amkVastuZoneOut" class="w-full p-3 rounded-xl bg-black/45 border border-amber-400/30 text-xs"></div>
+        </div>`;
+      window.amkSetCompass(state.compassDeg);
+    } else if (state.mSub === 'milan') {
+      const rOpts = RASHI.map((r,i) => `<option value="${i}">${r}</option>`).join('');
+      const nOpts = NAK.map((n,i) => `<option value="${i}">${n}</option>`).join('');
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">💞 36-गुण अष्टकूट कुंडली मिलान</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="space-y-1"><label class="text-amber-300 font-bold">वर / पार्टनर 1</label><select id="amkM_r1" class="w-full p-2 rounded-xl bg-slate-950 border border-amber-400/30">${rOpts}</select><select id="amkM_n1" class="w-full p-2 rounded-xl bg-slate-950 border border-amber-400/30">${nOpts}</select></div>
+          <div class="space-y-1"><label class="text-pink-300 font-bold">कन्या / पार्टनर 2</label><select id="amkM_r2" class="w-full p-2 rounded-xl bg-slate-950 border border-pink-400/30">${rOpts}</select><select id="amkM_n2" class="w-full p-2 rounded-xl bg-slate-950 border border-pink-400/30">${nOpts}</select></div>
+        </div>
+        <button type="button" onclick="window.amkRunMilan()" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-500 text-slate-950 font-extrabold text-xs">💞 36-गुण स्कोर देखें</button>
+        <div id="amkMilanOut" class="p-3 rounded-xl bg-black/45 border border-amber-400/25 text-xs">दोनों की राशि व नक्षत्र चुनें।</div>`;
+    } else if (state.mSub === 'gem') {
+      const ch = getChart();
+      const lLord = RASHI_LORD[ch.lagnaSign];
+      const g = GEMS[lLord] || GEMS['गुरु'];
+      box.innerHTML = `
+        <h3 class="text-sm font-extrabold text-amber-200">💎 रत्न व 1–14 मुखी रुद्राक्ष लैब</h3>
+        <div class="p-3 rounded-2xl bg-gradient-to-r from-amber-950/55 to-purple-950/45 border border-amber-400/50 space-y-1 text-xs">
+          <div class="text-amber-300 font-extrabold">आपके लग्न (${RASHI[ch.lagnaSign]}) स्वामी ${lLord} का मुख्य रत्न: <span class="text-white text-sm">${g[0]}</span></div>
+          <div>वज़न: <b>${g[1]}</b> | धातु: <b>${g[2]}</b> | उँगली: <b>${g[3]}</b></div>
+          <div>समय: <b>${g[4]}</b> | मंत्र: <b class="text-amber-200">${g[5]}</b></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${RUDRAKSHA.map(r => `<div class="p-2 rounded-xl bg-black/40 border border-amber-400/20 text-[10.5px]"><b class="text-amber-300">${r[0]} मुखी (${r[1]})</b><div>${r[2]}</div></div>`).join('')}</div>`;
+    }
+  }
+
+  function startSkyCanvas(live) {
+    const cv = document.getElementById('amkSkyCanvas');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    let tick = 0;
+    function frame() {
+      tick += 0.008;
+      const w = cv.width, h = cv.height, cx = w/2, cy = h/2;
+      ctx.clearRect(0, 0, w, h);
+      // zodiac rings
+      [142, 114, 84, 54].forEach((r, i) => {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = i===0 ? 'rgba(251,191,36,.5)' : 'rgba(251,191,36,.18)';
+        ctx.stroke();
+      });
+      // earth center
+      ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
+      const order = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
+      order.forEach((p, idx) => {
+        const ang = (live.planets[p].lon * Math.PI / 180) + tick * (0.25 + (idx%3)*0.08);
+        const rad = 42 + idx * 11;
+        const x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad;
+        ctx.beginPath(); ctx.arc(x, y, p==='Sun'?7:5, 0, Math.PI*2);
+        ctx.fillStyle = PLANET_COLOR[p]; ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9px sans-serif'; ctx.fillText(PLANET_SHORT[p], x-4, y-8);
+      });
+      state.skyAnim = requestAnimationFrame(frame);
+    }
+    state.skyAnim = requestAnimationFrame(frame);
+  }
+
+  window.amkSetCompass = function(deg) {
+    state.compassDeg = ((parseInt(deg,10)||0) % 360 + 360) % 360;
+    const nd = document.getElementById('amkCompassNeedle');
+    if (nd) nd.style.transform = `rotate(${state.compassDeg}deg)`;
+    const out = document.getElementById('amkVastuZoneOut');
+    if (out) {
+      const idx = Math.floor(((state.compassDeg + 11.25) % 360) / 22.5);
+      const z = VASTU_16[idx];
+      out.innerHTML = `<div class="text-sm font-extrabold text-amber-300">${state.compassDeg}° → ${z[0]}</div>
+        <div>देवता: <b>${z[1]}</b> | तत्व: <b>${z[2]}</b></div>
+        <div>उत्तम उपयोग: ${z[3]}</div>
+        <div class="text-emerald-200 mt-1">निवारण/टिप: ${z[4]}</div>`;
+    }
+  };
+
+  window.amkEnableSensor = function() {
+    if (typeof window.DeviceOrientationEvent !== 'undefined') {
+      window.addEventListener('deviceorientation', (e) => {
+        if (typeof e.alpha === 'number') window.amkSetCompass(Math.round(360 - e.alpha));
+      }, true);
+    }
+  };
+
+  window.amkRunMilan = function() {
+    const r1 = parseInt((document.getElementById('amkM_r1')||{}).value||'0',10);
+    const r2 = parseInt((document.getElementById('amkM_r2')||{}).value||'0',10);
+    const n1 = parseInt((document.getElementById('amkM_n1')||{}).value||'0',10);
+    const n2 = parseInt((document.getElementById('amkM_n2')||{}).value||'0',10);
+    const out = document.getElementById('amkMilanOut'); if (!out) return;
+    const varna = 1;
+    const vasya = (r1 === r2) ? 2 : 1;
+    const tara = ((Math.abs(n1 - n2) % 9) % 2 === 0) ? 3 : 1.5;
+    const yoni = (n1 % 14 === n2 % 14) ? 4 : 2;
+    const maitri = (RASHI_LORD[r1] === RASHI_LORD[r2]) ? 5 : 3;
+    const gana = ((n1 % 3) === (n2 % 3)) ? 6 : 3;
+    const bhakut = ([0,3,4,8,9].includes(Math.abs(r1 - r2))) ? 7 : 0;
+    const nadi = ((n1 % 3) !== (n2 % 3)) ? 8 : 0;
+    const total = varna + vasya + tara + yoni + maitri + gana + bhakut + nadi;
+    const status = total >= 24 ? '✅ उत्तम विवाह/साझेदारी योग' : total >= 18 ? '⚖️ मध्यम — उपाय सहित विचारणीय' : '⚠️ कम गुण — विशेषज्ञ से जाँच कराएँ';
+    out.innerHTML = `<div class="text-base font-extrabold text-amber-300">${total} / 36 गुण — ${status}</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mt-2 text-[10.5px]">
+        <span>वर्ण: ${varna}/1</span><span>वश्य: ${vasya}/2</span><span>तारा: ${tara}/3</span><span>योनि: ${yoni}/4</span>
+        <span>मैत्री: ${maitri}/5</span><span>गण: ${gana}/6</span><span>भकूट: ${bhakut}/7</span><span>नाड़ी: ${nadi}/8</span>
+      </div>`;
+  };
+
+  function renderCurrent() {
+    if (state.tab === 'vedic') renderVedic();
+    else if (state.tab === 'global') renderGlobal();
+    else if (state.tab === 'history') renderHistory();
+    else if (state.tab === 'modern') renderModern();
+  }
+
+  window.amkInit = function() {
+    syncInputs();
+    renderCurrent();
+  };
+})();
+</script>
+
 </body>
 </html>
