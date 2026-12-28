@@ -1050,16 +1050,16 @@
         </div>
       </div>
 
-            <!-- v7.4.0 EXECUTIVE LUXURY HOME HERO & 2x2 BENTO -->
-      <div id="mjRoyalHeroRibbon" class="mj-pro-hero rounded-3xl p-4 sm:p-5 space-y-4 mb-4">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <!-- v7.5.0 CLEAN EXECUTIVE HOME: PERSONAL DAILY CARD + 2x2 BENTO + COLLAPSIBLE SERVICES -->
+      <div id="mjRoyalHeroRibbon" class="mj-pro-hero rounded-3xl p-4 sm:p-5 space-y-3.5 mb-3.5">
+        <!-- Greeting & Theme Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="space-y-0.5">
             <div class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase text-amber-300/90">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span class="mj-royal-title">MAHAJYOTISH PRO</span>
             </div>
             <div id="mjRoyalGreeting" class="text-lg sm:text-xl font-extrabold text-amber-50 leading-tight">🌅 शुभ प्रभात</div>
-            <div class="text-[11px] text-purple-200/75">वैदिक ज्योतिष • दिव्य मंदिर • 512 पावन तीर्थ</div>
           </div>
           <div class="inline-flex items-center gap-1 p-1 rounded-full bg-black/45 border border-amber-400/25">
             <button id="mjThBtn_gold" type="button" onclick="window.mjSetLuxuryTheme('gold')" class="mj-theme-chip active">स्वर्ण</button>
@@ -1068,6 +1068,34 @@
           </div>
         </div>
 
+        <!-- Personal "आज आपके लिए" Daily Hook Card -->
+        <div id="mjDailyPersonalCard" class="rounded-2xl p-3 bg-gradient-to-r from-amber-500/12 via-purple-900/25 to-emerald-500/10 border border-amber-400/35 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-amber-200">✨ आज आपके लिए</span>
+            <span id="mjDailyDayBadge" class="text-[10px] font-bold text-emerald-300"></span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl p-1.5 bg-black/35 border border-amber-400/20">
+              <div class="text-[9.5px] text-purple-200/75">शुभ रंग</div>
+              <div id="mjDailyColor" class="text-xs font-extrabold text-amber-100 mt-0.5">—</div>
+            </div>
+            <div class="rounded-xl p-1.5 bg-black/35 border border-amber-400/20">
+              <div class="text-[9.5px] text-purple-200/75">लकी अंक</div>
+              <div id="mjDailyNum" class="text-xs font-extrabold text-amber-300 mt-0.5">—</div>
+            </div>
+            <div class="rounded-xl p-1.5 bg-black/35 border border-amber-400/20">
+              <div class="text-[9.5px] text-purple-200/75">आज के देवता</div>
+              <div id="mjDailyDeity" class="text-xs font-extrabold text-emerald-200 mt-0.5">—</div>
+            </div>
+          </div>
+          <div id="mjDailyMantra" class="text-[11.5px] font-bold text-amber-100/95 text-center py-1 px-2 rounded-xl bg-black/30">ॐ नमो भगवते वासुदेवाय</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="window.mjDockGo('divyamandir')" class="py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-[11px] active:scale-95 transition">🔔 सुबह की आरती करें</button>
+            <button type="button" onclick="window.mjOpenDailyShareCard()" class="py-1.5 px-2.5 rounded-xl bg-white/8 border border-amber-400/35 text-amber-100 font-bold text-[11px] active:scale-95 transition">📤 WhatsApp कार्ड</button>
+          </div>
+        </div>
+
+        <!-- 2x2 Flagship Luxury Bento Grid -->
         <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
           <button type="button" onclick="window.mjDockGo('divyamandir')" class="mj-bento-card text-left">
             <div class="flex items-center justify-between">
@@ -1105,14 +1133,39 @@
             <div class="text-[10.5px] text-purple-200/75 leading-snug mt-0.5">असली HD मंदिर फ़ोटो, लाइव मैप व यात्रा प्लानर</div>
           </button>
         </div>
+
+        <!-- Popular Quick Shortcuts Strip -->
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-extrabold tracking-wide text-purple-200/70 uppercase">⚡ लोकप्रिय टूल्स</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('palm')" class="py-2 px-1 rounded-xl bg-black/40 border border-amber-400/20 text-center active:scale-95">
+              <div class="text-base">✋</div><div class="text-[9.5px] font-bold text-amber-100 mt-0.5">हस्तरेखा</div>
+            </button>
+            <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('jyotishpro')" class="py-2 px-1 rounded-xl bg-black/40 border border-amber-400/20 text-center active:scale-95">
+              <div class="text-base">🪐</div><div class="text-[9.5px] font-bold text-amber-100 mt-0.5">ज्योतिष प्रो</div>
+            </button>
+            <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('vastu')" class="py-2 px-1 rounded-xl bg-black/40 border border-amber-400/20 text-center active:scale-95">
+              <div class="text-base">🏡</div><div class="text-[9.5px] font-bold text-amber-100 mt-0.5">वास्तु मैप</div>
+            </button>
+            <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('tratakfocus')" class="py-2 px-1 rounded-xl bg-black/40 border border-amber-400/20 text-center active:scale-95">
+              <div class="text-base">🌀</div><div class="text-[9.5px] font-bold text-amber-100 mt-0.5">त्राटक लैब</div>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="flex items-center justify-between px-1 mb-2">
-        <h3 class="text-xs font-extrabold tracking-wide text-amber-200/90 uppercase">सभी ज्योतिष एवं आध्यात्मिक सेवाएँ</h3>
-        <span class="text-[10px] text-purple-200/65">टैप कर खोलें</span>
+      <!-- Clean Collapsible Toggle for All 40+ Services -->
+      <div class="mb-3">
+        <button id="mjToggleAllServicesBtn" type="button" onclick="window.mjToggleAllServices()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#1d0f30] via-[#140a24] to-[#1d0f30] border border-amber-400/35 flex items-center justify-between text-left active:scale-[0.99] transition shadow-md">
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-amber-200">📂 सभी 40+ ज्योतिष एवं आध्यात्मिक सेवाएँ</div>
+            <div class="text-[10px] text-purple-200/70">कुंडली, टैरो, फ़ेस रीडिंग, व्रत कथा, स्वप्न फल, हवन, संकल्प व अन्य</div>
+          </div>
+          <span id="mjToggleAllServicesArrow" class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-200 text-[10.5px] font-extrabold shrink-0">खोलें ▾</span>
+        </button>
       </div>
 
-      <div id="dashboardCardsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+      <div id="dashboardCardsGrid" class="hidden grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
                         <button id="tabDailySuperHubBtn" type="button" data-cat="jyotish" onclick="window.switchPrimaryTab && window.switchPrimaryTab('dailysuperhub')" class="text-left group rounded-2xl p-3 sm:p-4 border-2 border-emerald-300/80 bg-gradient-to-br from-emerald-950/85 via-[#18102e] to-black hover:border-amber-200 hover:-translate-y-0.5 transition shadow-xl space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-2xl">🌅</span>
@@ -29613,6 +29666,58 @@ ${p.varName} • ${p.paksha} ${p.tithi}
       window.mjOpenMapUrl(a.href, (heading || a.textContent || '').trim());
     }, true);
   }
+})();
+</script>
+
+
+<script>
+// ==================== MAHAJYOTISH v7.5.0: PERSONAL DAILY CARD & COLLAPSIBLE HOME SERVICES ====================
+(function(){
+  const DAILY_INFO = [
+    { day:'रविवार', color:'सुनहरा / लाल', num:'1, 9', deity:'सूर्यदेव', mantra:'ॐ घृणि सूर्याय नमः' },
+    { day:'सोमवार', color:'सफ़ेद / चाँदी', num:'2, 7', deity:'भगवान शिव', mantra:'ॐ नमः शिवाय' },
+    { day:'मंगलवार', color:'केसरिया / लाल', num:'3, 9', deity:'श्री हनुमान जी', mantra:'ॐ हं हनुमते नमः' },
+    { day:'बुधवार', color:'हरा / पन्ना', num:'5, 6', deity:'श्री गणेश जी', mantra:'ॐ गं गणपतये नमः' },
+    { day:'गुरुवार', color:'पीला / स्वर्ण', num:'3, 1', deity:'भगवान विष्णु', mantra:'ॐ नमो भगवते वासुदेवाय' },
+    { day:'शुक्रवार', color:'गुलाबी / क्रीम', num:'6, 5', deity:'माँ लक्ष्मी', mantra:'ॐ श्रीं ह्रीं महालक्ष्म्यै नमः' },
+    { day:'शनिवार', color:'नीला / काला', num:'8, 4', deity:'शनिदेव / बजरंगबली', mantra:'ॐ शं शनैश्चराय नमः' }
+  ];
+
+  function populateDailyCard() {
+    const info = DAILY_INFO[new Date().getDay()] || DAILY_INFO[0];
+    const b = document.getElementById('mjDailyDayBadge'); if (b) b.textContent = '📅 ' + info.day;
+    const c = document.getElementById('mjDailyColor'); if (c) c.textContent = info.color;
+    const n = document.getElementById('mjDailyNum'); if (n) n.textContent = info.num;
+    const d = document.getElementById('mjDailyDeity'); if (d) d.textContent = info.deity;
+    const m = document.getElementById('mjDailyMantra'); if (m) m.textContent = '🙏 ' + info.mantra;
+  }
+
+  window.mjToggleAllServices = function(forceOpen) {
+    const grid = document.getElementById('dashboardCardsGrid');
+    const arr = document.getElementById('mjToggleAllServicesArrow');
+    if (!grid) return;
+    const shouldShow = (typeof forceOpen === 'boolean') ? forceOpen : grid.classList.contains('hidden');
+    grid.classList.toggle('hidden', !shouldShow);
+    if (arr) arr.textContent = shouldShow ? 'छिपाएँ ▴' : 'खोलें ▾';
+  };
+
+  window.mjOpenDailyShareCard = function() {
+    if (typeof window.switchPrimaryTab === 'function') window.switchPrimaryTab('dailysuperhub');
+    setTimeout(() => {
+      if (typeof window.dshSwitchTab === 'function') window.dshSwitchTab('share');
+    }, 60);
+  };
+
+  // Auto-open the services grid whenever user taps any top category filter chip
+  if (typeof window.mjFilterHomeGrid === 'function') {
+    const _origFilter = window.mjFilterHomeGrid;
+    window.mjFilterHomeGrid = function(cat) {
+      if (cat && cat !== 'all') window.mjToggleAllServices(true);
+      return _origFilter.apply(this, arguments);
+    };
+  }
+
+  populateDailyCard();
 })();
 </script>
 
