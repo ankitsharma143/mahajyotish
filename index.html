@@ -29370,5 +29370,85 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 })();
 </script>
 
+
+  <!-- v7.2.1 IN-APP INTERACTIVE GOOGLE MAPS MODAL + ANDROID WEBVIEW NATIVE LAUNCHER -->
+  <div id="btMapModal" class="hidden fixed inset-0 z-[9999] bg-black/90 backdrop-blur-md flex flex-col p-3 sm:p-5 gap-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <div id="btMapModalTitle" class="text-sm sm:text-base font-extrabold text-amber-200 truncate">🗺️ लाइव तीर्थ मानचित्र</div>
+      <button type="button" onclick="window.mjCloseMapModal && window.mjCloseMapModal()" class="px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">✕ बंद करें</button>
+    </div>
+    <iframe id="btMapModalFrame" src="about:blank" class="w-full flex-1 rounded-2xl border-2 border-amber-400/60 bg-slate-950" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="grid grid-cols-2 gap-2">
+      <a id="btMapNativeBtn" href="#" class="text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-400 text-slate-950 font-extrabold text-xs">📍 Google Maps ऐप में खोलें</a>
+      <a id="btMapWebBtn" href="#" target="_top" class="text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs">🗺️ फुल मैप / दिशा देखें</a>
+    </div>
+  </div>
+
+<script>
+// ==================== MAHAJYOTISH v7.2.1: UNIVERSAL ANDROID WEBVIEW MAP FIX ====================
+(function(){
+  window.mjCloseMapModal = function() {
+    const m = document.getElementById('btMapModal');
+    const fr = document.getElementById('btMapModalFrame');
+    if (m) m.classList.add('hidden');
+    if (fr) fr.src = 'about:blank';
+  };
+
+  window.mjOpenMapUrl = function(href, label) {
+    if (!href) return;
+    let query = '';
+    let isDir = href.includes('/maps/dir/');
+    try {
+      const u = new URL(href);
+      if (isDir) {
+        const parts = u.pathname.split('/maps/dir/')[1] || '';
+        const stops = parts.split('/').filter(Boolean).map(s => decodeURIComponent(s));
+        query = stops[0] || 'India Temple';
+      } else {
+        query = u.searchParams.get('query') || u.searchParams.get('q') || '';
+      }
+    } catch(e) {
+      query = label || 'India Temple';
+    }
+    if (!query) query = label || 'India Temple';
+
+    const m = document.getElementById('btMapModal');
+    const fr = document.getElementById('btMapModalFrame');
+    const ttl = document.getElementById('btMapModalTitle');
+    const nat = document.getElementById('btMapNativeBtn');
+    const web = document.getElementById('btMapWebBtn');
+
+    if (ttl) ttl.textContent = '🗺️ ' + (label || query);
+    if (fr) {
+      fr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&t=&z=13&ie=UTF8&iwloc=&output=embed';
+    }
+    const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
+    if (nat) {
+      // Android WebView handles geo: URI natively to open Google Maps app directly
+      nat.href = isAndroid && !isDir
+        ? ('geo:0,0?q=' + encodeURIComponent(query))
+        : href;
+    }
+    if (web) {
+      web.href = href;
+    }
+    if (m) m.classList.remove('hidden');
+  };
+
+  // Intercept every Google Maps link click across the entire app so target="_blank" never fails in Android WebView
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', function(ev) {
+      const a = ev.target && ev.target.closest ? ev.target.closest('a[href*="google.com/maps"]') : null;
+      if (!a) return;
+      if (a.id === 'btMapNativeBtn' || a.id === 'btMapWebBtn') return;
+      ev.preventDefault();
+      const card = a.closest && a.closest('.rounded-2xl');
+      const heading = card && card.querySelector ? (card.querySelector('h3, h4, .font-extrabold') || {}).textContent : '';
+      window.mjOpenMapUrl(a.href, (heading || a.textContent || '').trim());
+    }, true);
+  }
+})();
+</script>
+
 </body>
 </html>

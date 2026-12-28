@@ -1,6 +1,6 @@
-// MAHAJYOTISH v7.2.0 Offline-First Smart Service Worker
-const ASSET_CACHE = 'mj-assets-v72';
-const RUNTIME_CACHE = 'mj-runtime-v72';
+// MAHAJYOTISH v7.2.1 Offline-First Smart Service Worker
+const ASSET_CACHE = 'mj-assets-v721';
+const RUNTIME_CACHE = 'mj-runtime-v721';
 const PRECACHE = [
   "./",
   "./index.html",
