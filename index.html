@@ -29251,7 +29251,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 <script>
 // ==================== MAHAJYOTISH v7.2.0: REAL HD PHOTO ENGINE FOR ALL 512 TEERTH PLACES ====================
 (function(){
-  const CACHE_KEY = 'mj_bt_real_photos_v2';
+  const CACHE_KEY = 'mj_bt_real_photos_v3';
   let persistentPhotos = {};
   try { persistentPhotos = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch(e){ persistentPhotos = {}; }
   const inFlight = new Set();
@@ -29302,21 +29302,48 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     }
     if (inFlight.has(p.id)) return;
     inFlight.add(p.id);
-    const qs = '?q=' + encodeURIComponent(p.n || '') + '&loc=' + encodeURIComponent(p.l || '') + '&cat=' + encodeURIComponent(p.c || '');
+    const qs = '?q=' + encodeURIComponent(p.n || '') + '&loc=' + encodeURIComponent(p.l || '') + '&cat=' + encodeURIComponent(p.c || '') + (p.w ? '&w=' + encodeURIComponent(p.w) : '');
+    const directWikiFallback = async () => {
+      const isGood = (u) => u && !/\.svg|map|flag_|logo|icon|locator|emblem/i.test(u);
+      try {
+        if (p.w) {
+          const r1 = await fetch('https://en.wikipedia.org/w/api.php?action=query&titles=' + encodeURIComponent(p.w) + '&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*');
+          const d1 = await r1.json();
+          const pg1 = d1 && d1.query && d1.query.pages ? Object.values(d1.query.pages) : [];
+          if (pg1[0] && pg1[0].thumbnail && isGood(pg1[0].thumbnail.source)) return pg1[0].thumbnail.source;
+        }
+        const cleanN = (p.n || '').replace(/\([^)]*\)/g, '').trim();
+        const r2 = await fetch('https://hi.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(cleanN) + '&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*');
+        const d2 = await r2.json();
+        const pg2 = d2 && d2.query && d2.query.pages ? Object.values(d2.query.pages).sort((a,b)=>(a.index||99)-(b.index||99)) : [];
+        for (const pg of pg2) { if (pg.thumbnail && isGood(pg.thumbnail.source)) return pg.thumbnail.source; }
+      } catch(e){}
+      return '';
+    };
     fetch('/api/temple-photo' + qs)
       .then(r => r.json())
-      .then(d => {
-        if (d && d.ok && d.photo) {
-          persistentPhotos[p.id] = d.photo;
+      .then(async (d) => {
+        let finalUrl = (d && d.ok && d.photo) ? d.photo : '';
+        if (!finalUrl) finalUrl = await directWikiFallback();
+        if (finalUrl) {
+          persistentPhotos[p.id] = finalUrl;
           persistPhotosSoon();
           const curImg = document.getElementById('btImg_' + p.id);
           if (curImg) {
             curImg.onerror = function() { curImg.src = p.i || './assets/img/art_12.jpg'; };
-            applyRealPhoto(curImg, d.photo, p);
+            applyRealPhoto(curImg, finalUrl, p);
           }
         }
       })
-      .catch(() => {})
+      .catch(async () => {
+        const finalUrl = await directWikiFallback();
+        if (finalUrl) {
+          persistentPhotos[p.id] = finalUrl;
+          persistPhotosSoon();
+          const curImg = document.getElementById('btImg_' + p.id);
+          if (curImg) applyRealPhoto(curImg, finalUrl, p);
+        }
+      })
       .finally(() => { inFlight.delete(p.id); });
   }
 
@@ -29371,22 +29398,27 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 </script>
 
 
-  <!-- v7.2.1 IN-APP INTERACTIVE GOOGLE MAPS MODAL + ANDROID WEBVIEW NATIVE LAUNCHER -->
-  <div id="btMapModal" class="hidden fixed inset-0 z-[9999] bg-black/90 backdrop-blur-md flex flex-col p-3 sm:p-5 gap-2.5">
+  <!-- v7.3.0 100% IN-APP INTERACTIVE MAP MODAL (ZERO intent:// OR ERR_UNKNOWN_URL_SCHEME!) -->
+  <div id="btMapModal" class="hidden fixed inset-0 z-[9999] bg-black/92 backdrop-blur-md flex flex-col p-3 sm:p-5 gap-2.5">
     <div class="flex items-center justify-between gap-2">
       <div id="btMapModalTitle" class="text-sm sm:text-base font-extrabold text-amber-200 truncate">🗺️ लाइव तीर्थ मानचित्र</div>
       <button type="button" onclick="window.mjCloseMapModal && window.mjCloseMapModal()" class="px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">✕ बंद करें</button>
     </div>
-    <iframe id="btMapModalFrame" src="about:blank" class="w-full flex-1 rounded-2xl border-2 border-amber-400/60 bg-slate-950" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    <div class="grid grid-cols-2 gap-2">
-      <a id="btMapNativeBtn" href="#" class="text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-400 text-slate-950 font-extrabold text-xs">📍 Google Maps ऐप में खोलें</a>
-      <a id="btMapWebBtn" href="#" target="_top" class="text-center py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs">🗺️ फुल मैप / दिशा देखें</a>
+    <div class="flex gap-1.5">
+      <button id="btMapMode_map" type="button" onclick="window.mjSetMapLayer('m')" class="flex-1 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px]">🗺️ मैप व्यू</button>
+      <button id="btMapMode_sat" type="button" onclick="window.mjSetMapLayer('k')" class="flex-1 py-1.5 rounded-xl bg-purple-950/80 border border-amber-400/40 text-amber-100 font-extrabold text-[11px]">🛰️ सैटेलाइट व्यू</button>
+      <button type="button" onclick="window.mjCopyMapLoc()" class="flex-1 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-400/60 text-emerald-100 font-extrabold text-[11px]">📋 पता कॉपी करें</button>
     </div>
+    <iframe id="btMapModalFrame" src="about:blank" class="w-full flex-1 rounded-2xl border-2 border-amber-400/60 bg-slate-950" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div id="btMapStatusBar" class="text-center text-[11px] text-amber-200/90 font-semibold">ज़ूम करने के लिए दो उँगलियों का उपयोग करें • बिना ऐप छोड़े पूरा लाइव मैप देखें</div>
   </div>
 
 <script>
-// ==================== MAHAJYOTISH v7.2.1: UNIVERSAL ANDROID WEBVIEW MAP FIX ====================
+// ==================== MAHAJYOTISH v7.3.0: ZERO-CRASH IN-APP GOOGLE MAPS EMBED ====================
 (function(){
+  let curMapQuery = '';
+  let curMapLayer = 'm';
+
   window.mjCloseMapModal = function() {
     const m = document.getElementById('btMapModal');
     const fr = document.getElementById('btMapModalFrame');
@@ -29394,56 +29426,72 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     if (fr) fr.src = 'about:blank';
   };
 
+  window.mjSetMapLayer = function(layer) {
+    curMapLayer = (layer === 'k') ? 'k' : 'm';
+    const fr = document.getElementById('btMapModalFrame');
+    if (fr && curMapQuery) {
+      fr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(curMapQuery) + '&t=' + curMapLayer + '&z=14&ie=UTF8&iwloc=&output=embed';
+    }
+    const bm = document.getElementById('btMapMode_map');
+    const bs = document.getElementById('btMapMode_sat');
+    if (bm && bs) {
+      if (curMapLayer === 'm') {
+        bm.className = 'flex-1 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px]';
+        bs.className = 'flex-1 py-1.5 rounded-xl bg-purple-950/80 border border-amber-400/40 text-amber-100 font-extrabold text-[11px]';
+      } else {
+        bs.className = 'flex-1 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-[11px]';
+        bm.className = 'flex-1 py-1.5 rounded-xl bg-purple-950/80 border border-amber-400/40 text-amber-100 font-extrabold text-[11px]';
+      }
+    }
+  };
+
+  window.mjCopyMapLoc = function() {
+    const sb = document.getElementById('btMapStatusBar');
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText && curMapQuery) {
+      navigator.clipboard.writeText(curMapQuery).then(() => {
+        if (sb) sb.textContent = '✅ पता कॉपी हो गया: ' + curMapQuery;
+      }).catch(() => {
+        if (sb) sb.textContent = '📍 लोकेशन: ' + curMapQuery;
+      });
+    } else if (sb) {
+      sb.textContent = '📍 लोकेशन: ' + curMapQuery;
+    }
+  };
+
   window.mjOpenMapUrl = function(href, label) {
     if (!href) return;
     let query = '';
-    let isDir = href.includes('/maps/dir/');
     try {
       const u = new URL(href);
-      if (isDir) {
+      if (href.includes('/maps/dir/')) {
         const parts = u.pathname.split('/maps/dir/')[1] || '';
         const stops = parts.split('/').filter(Boolean).map(s => decodeURIComponent(s));
-        query = stops[0] || 'India Temple';
+        query = stops[0] || label || 'India Temple';
       } else {
         query = u.searchParams.get('query') || u.searchParams.get('q') || '';
       }
     } catch(e) {
       query = label || 'India Temple';
     }
-    if (!query) query = label || 'India Temple';
-
+    curMapQuery = (query || label || 'India Temple').trim();
     const m = document.getElementById('btMapModal');
-    const fr = document.getElementById('btMapModalFrame');
     const ttl = document.getElementById('btMapModalTitle');
-    const nat = document.getElementById('btMapNativeBtn');
-    const web = document.getElementById('btMapWebBtn');
-
-    if (ttl) ttl.textContent = '🗺️ ' + (label || query);
-    if (fr) {
-      fr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&t=&z=13&ie=UTF8&iwloc=&output=embed';
-    }
-    const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
-    if (nat) {
-      // Android WebView handles geo: URI natively to open Google Maps app directly
-      nat.href = isAndroid && !isDir
-        ? ('geo:0,0?q=' + encodeURIComponent(query))
-        : href;
-    }
-    if (web) {
-      web.href = href;
-    }
+    const sb = document.getElementById('btMapStatusBar');
+    if (ttl) ttl.textContent = '🗺️ ' + (label || curMapQuery);
+    if (sb) sb.textContent = '📍 ' + curMapQuery;
+    window.mjSetMapLayer('m');
     if (m) m.classList.remove('hidden');
   };
 
-  // Intercept every Google Maps link click across the entire app so target="_blank" never fails in Android WebView
+  // Capture ALL Google Maps clicks cleanly inside the WebView (prevents intent:// ERR_UNKNOWN_URL_SCHEME!)
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('click', function(ev) {
       const a = ev.target && ev.target.closest ? ev.target.closest('a[href*="google.com/maps"]') : null;
       if (!a) return;
-      if (a.id === 'btMapNativeBtn' || a.id === 'btMapWebBtn') return;
       ev.preventDefault();
+      ev.stopPropagation();
       const card = a.closest && a.closest('.rounded-2xl');
-      const heading = card && card.querySelector ? (card.querySelector('h3, h4, .font-extrabold') || {}).textContent : '';
+      const heading = card && card.querySelector ? (card.querySelector('h3, h4, .text-base, .font-extrabold') || {}).textContent : '';
       window.mjOpenMapUrl(a.href, (heading || a.textContent || '').trim());
     }, true);
   }

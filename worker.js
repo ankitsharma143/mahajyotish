@@ -574,6 +574,7 @@ export default {
         const rawQ = (url.searchParams.get('q') || '').trim().slice(0, 120);
         const rawLoc = (url.searchParams.get('loc') || '').trim().slice(0, 80);
         const rawCat = (url.searchParams.get('cat') || '').trim().slice(0, 60);
+        const rawWiki = (url.searchParams.get('w') || '').trim().slice(0, 120);
         if (!rawQ) return jsonRes({ ok: false, photo: '' }, 400);
 
         const ua = { 'User-Agent': 'MAHAJYOTISH-App/7.2 (https://mahajyotish.ankitbhartiya143.workers.dev)' };
@@ -650,8 +651,24 @@ export default {
         const latState = devToLat(stateOnly);
 
         let photo = '';
+        // 0. Exact Wikipedia article title direct pageimage lookup (100% accurate real temple photo!)
+        const wikiExact = async (lang, title) => {
+          if (!title) return '';
+          const u = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
+          const r = await fetch(u, { headers: ua });
+          if (!r.ok) return '';
+          const d = await r.json();
+          const pages = d && d.query && d.query.pages ? Object.values(d.query.pages) : [];
+          for (const p of pages) {
+            const src = p && p.thumbnail && p.thumbnail.source ? p.thumbnail.source : '';
+            if (isGoodPhoto(src)) return src;
+          }
+          return '';
+        };
+        if (rawWiki) photo = await wikiExact('en', rawWiki);
+        if (!photo && rawWiki) photo = await commonsSearch(rawWiki);
         // 1. Hindi Wikipedia exact temple search
-        photo = await wikiSearch('hi', cleanQ);
+        if (!photo) photo = await wikiSearch('hi', cleanQ);
         // 2. Hindi Wikipedia with city/mandir
         if (!photo && cityOnly) photo = await wikiSearch('hi', cleanQ + ' ' + cityOnly);
         // 3. English Wikipedia with transliterated temple name
