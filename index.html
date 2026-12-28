@@ -24,6 +24,8 @@
   <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./assets/img/art_01.jpg" />
   <link rel="apple-touch-icon" href="./assets/img/art_01.jpg" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -28441,10 +28443,74 @@
     else if (state.tab === 'modern') renderModern();
   }
 
+  window.amkStopSky = function() {
+    if (state.skyAnim) { cancelAnimationFrame(state.skyAnim); state.skyAnim = null; }
+  };
+
   window.amkInit = function() {
     syncInputs();
     renderCurrent();
   };
+})();
+</script>
+
+
+<script>
+// ==================== MAHAJYOTISH v6.1.0: BATTERY CLEANUP & OFFLINE INDICATOR ====================
+(function(){
+  window.mjStopAllAnimations = function(activeScreen) {
+    if (activeScreen !== 'astromahakosh' && typeof window.amkStopSky === 'function') {
+      try { window.amkStopSky(); } catch(e){}
+    }
+    if (activeScreen !== 'tratakfocus' && typeof window.tratakStop === 'function') {
+      try { window.tratakStop(); } catch(e){}
+    }
+    if (activeScreen !== 'divyamandir' && typeof window.mjStopAartiAnim === 'function') {
+      try { window.mjStopAartiAnim(); } catch(e){}
+    }
+  };
+
+  // Pause heavy animations when Android app is backgrounded
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden && typeof window.mjStopAllAnimations === 'function') {
+        window.mjStopAllAnimations('');
+      }
+    });
+  }
+
+  // Hook switchPrimaryTab cleanly to stop animations from previous screen
+  if (typeof window.switchPrimaryTab === 'function') {
+    const _origSwitch = window.switchPrimaryTab;
+    window.switchPrimaryTab = function(tab) {
+      try { window.mjStopAllAnimations(tab); } catch(e){}
+      return _origSwitch.apply(this, arguments);
+    };
+  }
+
+  // Subtle offline status pill
+  function updateOfflinePill() {
+    if (typeof document === 'undefined' || !document.body) return;
+    let badge = document.getElementById('mjOfflineBadge');
+    const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    if (isOffline) {
+      if (!badge && document.createElement) {
+        badge = document.createElement('div');
+        badge.id = 'mjOfflineBadge';
+        badge.className = 'fixed bottom-3 left-1/2 -translate-x-1/2 z-[9995] px-3.5 py-1.5 rounded-full bg-emerald-950/95 border border-emerald-400/70 text-emerald-100 text-[11px] font-bold shadow-xl pointer-events-none whitespace-nowrap';
+        badge.textContent = '📴 ऑफ़लाइन मोड सक्रिय — सभी 512 तीर्थ, भजन और महाकोश उपलब्ध';
+        document.body.appendChild(badge);
+      }
+      if (badge) badge.classList.remove('hidden');
+    } else if (badge) {
+      badge.classList.add('hidden');
+    }
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('online', updateOfflinePill);
+    window.addEventListener('offline', updateOfflinePill);
+  }
+  setTimeout(updateOfflinePill, 600);
 })();
 </script>
 

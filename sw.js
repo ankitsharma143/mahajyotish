@@ -1,6 +1,12 @@
-// MAHAJYOTISH v6.0.0 Smart Offline Service Worker
-const ASSET_CACHE = 'mj-assets-v60';
+// MAHAJYOTISH v6.1.0 Offline-First Smart Service Worker
+const ASSET_CACHE = 'mj-assets-v61';
+const RUNTIME_CACHE = 'mj-runtime-v61';
 const PRECACHE = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
   "./assets/audio/bhajan_ram.mp3",
   "./assets/audio/bhajan_hanuman.mp3",
   "./assets/audio/bhajan_mahadev.mp3",
@@ -38,30 +44,61 @@ const PRECACHE = [
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(ASSET_CACHE).then((cache) => cache.addAll(PRECACHE).catch(() => {}))
+    caches.open(ASSET_CACHE).then((cache) =>
+      Promise.allSettled(PRECACHE.map((url) => cache.add(url)))
+    )
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== ASSET_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((k) => k !== ASSET_CACHE && k !== RUNTIME_CACHE)
+          .map((k) => caches.delete(k))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.pathname.includes('/assets/')) {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  // Stale-while-revalidate for CDN libs & /api/temple-photo so app works 100% offline after first load
+  const isCdn = url.hostname === 'cdn.tailwindcss.com' || url.hostname === 'cdn.jsdelivr.net';
+  const isTemplePhoto = url.pathname === '/api/temple-photo';
+  if (isCdn || isTemplePhoto) {
     event.respondWith(
-      caches.match(event.request).then((hit) => hit || fetch(event.request).then((res) => {
-        const cp = res.clone();
-        caches.open(ASSET_CACHE).then((c) => c.put(event.request, cp));
-        return res;
-      }))
+      caches.open(RUNTIME_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        const net = fetch(req).then((res) => {
+          if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+          return res;
+        }).catch(() => cached);
+        return cached || net;
+      })
     );
     return;
   }
-  event.respondWith(
-    fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
-  );
+
+  // Skip other API routes (live AI / TTS / upload / sync)
+  if (url.pathname.startsWith('/api/')) return;
+
+  // Cache-first for local static assets
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(req).then((cached) =>
+        cached || fetch(req).then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(ASSET_CACHE).then((c) => c.put(req, clone));
+          }
+          return res;
+        }).catch(() => caches.match('./index.html'))
+      )
+    );
+  }
 });

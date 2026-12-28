@@ -1,3 +1,20 @@
+function mjCorsOrigin(request) {
+  const origin = (request && request.headers && request.headers.get('Origin')) || '';
+  if (!origin) return 'https://mahajyotish.ankitbhartiya143.workers.dev';
+  if (
+    origin === 'https://mahajyotish.ankitbhartiya143.workers.dev' ||
+    origin.endsWith('.workers.dev') ||
+    origin.endsWith('.pages.dev') ||
+    origin.startsWith('http://localhost') ||
+    origin.startsWith('https://localhost') ||
+    origin.startsWith('capacitor://localhost') ||
+    origin === 'null'
+  ) {
+    return origin === 'null' ? 'https://mahajyotish.ankitbhartiya143.workers.dev' : origin;
+  }
+  return 'https://mahajyotish.ankitbhartiya143.workers.dev';
+}
+
 const REQUIRED_FIELDS = [
   'overall_summary', 'personality', 'palm_shape', 'life_line', 'head_line',
   'heart_line', 'fate_line', 'sun_line', 'mercury_line', 'relationship_lines',
@@ -13,7 +30,10 @@ function jsonRes(obj, status = 200) {
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-store',
-      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Origin': mjCorsOrigin(typeof request !== 'undefined' ? request : null),
+  'Vary': 'Origin',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type'
     }
@@ -212,7 +232,10 @@ export default {
       return new Response(null, {
         status: 204,
         headers: {
-          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Origin': mjCorsOrigin(typeof request !== 'undefined' ? request : null),
+  'Vary': 'Origin',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
           'Access-Control-Allow-Headers': 'Content-Type'
         }
@@ -372,7 +395,10 @@ export default {
     
     // --- v4.6.0 PERMANENT ADMIN MP3 BHAJAN UPLOAD API (Visible to ALL App Users!) ---
     // Supports Cloudflare R2 (env.BHAJAN_BUCKET) or KV (env.BHAJAN_KV / env.USER_SYNC_KV) with Edge Memory fallback
-    const DEFAULT_ADMIN_PIN = env.ADMIN_UPLOAD_PIN || '7500';
+    const DEFAULT_ADMIN_PIN = String(env.ADMIN_UPLOAD_PIN || env.ADMIN_PIN || '').trim();
+        if (!DEFAULT_ADMIN_PIN) {
+          return new Response(JSON.stringify({ error: 'Admin upload PIN is not configured. Set ADMIN_UPLOAD_PIN in Cloudflare Worker Secrets.' }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        }
     globalThis.__mjBhajanMeta = globalThis.__mjBhajanMeta || {};
     globalThis.__mjBhajanBytes = globalThis.__mjBhajanBytes || {};
 
