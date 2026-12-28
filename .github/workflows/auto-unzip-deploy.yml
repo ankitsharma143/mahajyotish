@@ -1,11 +1,10 @@
 name: Auto Unzip & Deploy MAHAJYOTISH
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main ]
-    paths:
-      - 'MAHAJYOTISH*.zip'
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,52 +12,58 @@ permissions:
 jobs:
   unzip-and-deploy:
     runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Unzip Latest MAHAJYOTISH Package
-        shell: bash
+      - name: Auto Unzip MAHAJYOTISH_PRO.zip & Clean Up
         run: |
-          shopt -s nullglob
-          ZIPS=(MAHAJYOTISH*.zip)
-          if [ ${#ZIPS[@]} -eq 0 ]; then
-            echo "No MAHAJYOTISH*.zip found."
+          if [ -f "MAHAJYOTISH_PRO.zip" ]; then
+            echo "Found MAHAJYOTISH_PRO.zip — extracting to repo root..."
+            unzip -o MAHAJYOTISH_PRO.zip -d .
+            rm -f MAHAJYOTISH_PRO.zip
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+
+            if ! git diff --cached --quiet; then
+              git commit -m "Auto-unzip MAHAJYOTISH_PRO.zip [skip ci]"
+              git push origin main
+            else
+              echo "No file changes to commit."
+            fi
+          else
+            echo "No MAHAJYOTISH_PRO.zip found — skipping unzip."
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Deploy Worker & Sync Admin PIN to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_UPLOAD_PIN: ${{ secrets.ADMIN_UPLOAD_PIN }}
+          ADMIN_PIN: ${{ secrets.ADMIN_PIN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "CLOUDFLARE_API_TOKEN secret not set — skipping direct Wrangler deploy (Cloudflare Git integration will deploy automatically)."
             exit 0
           fi
-          ZIP_FILE=$(ls -t MAHAJYOTISH*.zip | head -n 1)
-          echo "Extracting: $ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d .
-          rm -f MAHAJYOTISH*.zip
 
-      - name: Commit & Push Extracted Files
-        run: |
-          git config user.name "MAHAJYOTISH AutoBot"
-          git config user.email "bot@mahaindustries.in"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Auto-update MAHAJYOTISH from uploaded ZIP [skip ci]"
-            git push
+          npx --yes wrangler deploy
+
+          PIN_VAL="${ADMIN_UPLOAD_PIN:-$ADMIN_PIN}"
+          if [ -n "$PIN_VAL" ]; then
+            printf "%s" "$PIN_VAL" | npx --yes wrangler secret put ADMIN_UPLOAD_PIN
+            echo "ADMIN_UPLOAD_PIN synced to Cloudflare Worker."
           else
-            echo "No changes to commit."
+            echo "Warning: Neither ADMIN_UPLOAD_PIN nor ADMIN_PIN secret is set in GitHub Secrets."
           fi
-
-      - name: Check Cloudflare Secret
-        id: cf_check
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          if [ -n "$CF_TOKEN" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Deploy to Cloudflare Workers
-        if: steps.cf_check.outputs.enabled == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
