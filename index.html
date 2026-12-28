@@ -27069,7 +27069,7 @@
           if (typeof showToast === 'function') showToast('✅ "' + title + '" स्थायी रूप से सभी यूज़र्स के लिए जुड़ गया!');
           window.dmLoadCloudBhajansForDeity(v46ActiveDeityId);
         } catch (e) {
-          if (statusEl) statusEl.textContent = '❌ नेटवर्क त्रुटि: अपलोड नहीं हो सका।';
+          if (statusEl) statusEl.textContent = '❌ अपलोड त्रुटि: ' + (e && e.message ? e.message : 'सर्वर से संपर्क नहीं हो सका।');
         }
       };
 

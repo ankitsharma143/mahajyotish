@@ -225,6 +225,14 @@ async function generateGeminiNativeImage(apiKey, promptText, imageBase64 = '', m
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const corsHeaders = {
+      'Access-Control-Allow-Origin': mjCorsOrigin(request),
+      'Vary': 'Origin',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type'
+    };
     const path = url.pathname;
     if (path === '/worker.js' || path === '/wrangler.jsonc' || path === '/.assetsignore') return new Response('Not Found', { status: 404 });
 
@@ -396,9 +404,6 @@ export default {
     // --- v4.6.0 PERMANENT ADMIN MP3 BHAJAN UPLOAD API (Visible to ALL App Users!) ---
     // Supports Cloudflare R2 (env.BHAJAN_BUCKET) or KV (env.BHAJAN_KV / env.USER_SYNC_KV) with Edge Memory fallback
     const DEFAULT_ADMIN_PIN = String(env.ADMIN_UPLOAD_PIN || env.ADMIN_PIN || '').trim();
-        if (!DEFAULT_ADMIN_PIN) {
-          return new Response(JSON.stringify({ error: 'Admin upload PIN is not configured. Set ADMIN_UPLOAD_PIN in Cloudflare Worker Secrets.' }), { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
-        }
     globalThis.__mjBhajanMeta = globalThis.__mjBhajanMeta || {};
     globalThis.__mjBhajanBytes = globalThis.__mjBhajanBytes || {};
 
@@ -454,6 +459,9 @@ export default {
       try {
         const form = await request.formData();
         const pin = String(form.get('pin') || '').trim();
+        if (!DEFAULT_ADMIN_PIN) {
+          return jsonRes({ ok: false, error: 'Cloudflare में ADMIN_UPLOAD_PIN सेट नहीं है। GitHub Actions Run workflow चलाएँ या Cloudflare Secrets में जोड़ें।' }, 503);
+        }
         if (pin !== DEFAULT_ADMIN_PIN) {
           return jsonRes({ ok: false, error: 'गलत Admin PIN! सही PIN दर्ज करें।' }, 403);
         }
@@ -539,6 +547,9 @@ export default {
     if (path === '/api/bhajan/delete' && request.method === 'POST') {
       try {
         const body = await request.json();
+        if (!DEFAULT_ADMIN_PIN) {
+          return jsonRes({ ok: false, error: 'Cloudflare में ADMIN_UPLOAD_PIN सेट नहीं है।' }, 503);
+        }
         if (String(body.pin || '').trim() !== DEFAULT_ADMIN_PIN) {
           return jsonRes({ ok: false, error: 'गलत Admin PIN' }, 403);
         }
