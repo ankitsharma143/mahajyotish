@@ -1,6 +1,6 @@
-// MAHAJYOTISH v7.0.0 Offline-First Smart Service Worker
-const ASSET_CACHE = 'mj-assets-v70';
-const RUNTIME_CACHE = 'mj-runtime-v70';
+// MAHAJYOTISH v7.1.0 Offline-First Smart Service Worker
+const ASSET_CACHE = 'mj-assets-v71';
+const RUNTIME_CACHE = 'mj-runtime-v71';
 const PRECACHE = [
   "./",
   "./index.html",
@@ -68,7 +68,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
 
   // Stale-while-revalidate for CDN libs & /api/temple-photo so app works 100% offline after first load
-  const isCdn = url.hostname === 'cdn.tailwindcss.com' || url.hostname === 'cdn.jsdelivr.net';
+  const isCdn = url.hostname === 'cdn.tailwindcss.com' || url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   const isTemplePhoto = url.pathname === '/api/temple-photo';
   if (isCdn || isTemplePhoto) {
     event.respondWith(

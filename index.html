@@ -24,6 +24,9 @@
   <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./assets/img/art_01.jpg" />
   <link rel="apple-touch-icon" href="./assets/img/art_01.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -642,6 +645,140 @@
     box-shadow: 0 0 10px rgba(52,211,153,.3);
   }
 
+
+  /* === MAHAJYOTISH v7.1.0: ROYAL LUXURY UI/UX EDITION === */
+  body {
+    font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  }
+  body:not(.dm-shrine-locked) {
+    padding-bottom: 78px !important;
+  }
+  .mj-royal-title {
+    font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+    letter-spacing: 0.04em;
+  }
+  .gold-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(251, 191, 36, .18);
+  }
+  /* 3 One-Tap Luxury Themes */
+  body.mj-theme-saffron {
+    background: radial-gradient(circle at top, #3b1306 0%, #1c0805 55%, #090304 100%) !important;
+  }
+  body.mj-theme-saffron .gold-card,
+  body.mj-theme-saffron .amk-card,
+  body.mj-theme-saffron .dsh-card {
+    border-color: rgba(251, 146, 60, .45) !important;
+  }
+  body.mj-theme-sapphire {
+    background: radial-gradient(circle at top, #0a1738 0%, #070b1e 55%, #03040a 100%) !important;
+  }
+  body.mj-theme-sapphire .gold-card,
+  body.mj-theme-sapphire .amk-card,
+  body.mj-theme-sapphire .dsh-card {
+    border-color: rgba(96, 165, 250, .42) !important;
+  }
+
+  /* Royal Bottom Navigation Dock */
+  #mjLuxuryBottomDock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    z-index: 9980;
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(22, 10, 38, .92), rgba(10, 6, 18, .95));
+    border: 1.5px solid rgba(251, 191, 36, .52);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .65), 0 0 18px rgba(251, 191, 36, .16);
+  }
+  body.dm-shrine-locked #mjLuxuryBottomDock {
+    display: none !important;
+  }
+  .mj-dock-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 5px 2px;
+    border-radius: 15px;
+    color: rgba(243, 232, 255, .78);
+    font-size: 10px;
+    font-weight: 700;
+    transition: all .18s ease;
+  }
+  .mj-dock-btn .mj-di { font-size: 17px; line-height: 1.1; }
+  .mj-dock-btn.active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, .28), rgba(251, 191, 36, .14));
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, .55);
+    transform: translateY(-1px);
+  }
+  .mj-theme-chip {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    border: 1px solid rgba(251, 191, 36, .35);
+    background: rgba(255, 255, 255, .05);
+    color: #fde68a;
+    white-space: nowrap;
+  }
+  .mj-theme-chip.active {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #0b0714;
+    border-color: #fef3c7;
+  }
+
+  /* Royal 1.2s Welcome Splash */
+  #mjRoyalSplash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: radial-gradient(circle at center, #2d104a 0%, #0f051c 60%, #05020a 100%);
+    transition: opacity .42s ease, visibility .42s ease;
+  }
+  #mjRoyalSplash.mj-splash-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  @keyframes mjMandalaSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .mj-splash-ring {
+    width: 118px;
+    height: 118px;
+    border-radius: 999px;
+    padding: 6px;
+    background: conic-gradient(from 0deg, #fbbf24, #f97316, #a855f7, #fbbf24);
+    animation: mjMandalaSpin 7s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 38px rgba(251, 191, 36, .45);
+  }
+  .mj-splash-ring img {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    object-fit: cover;
+    animation: mjMandalaSpin 7s linear infinite reverse;
+    border: 2px solid #140826;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -821,6 +958,39 @@
           <button type="button" data-cat="mandir" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('mandir')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">🛕 मंदिर &amp; ग्रंथ</button>
           <button type="button" data-cat="health" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('health')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">🧘 स्वास्थ्य &amp; ध्यान</button>
           <button type="button" data-cat="genz" onclick="window.mjFilterHomeGrid && window.mjFilterHomeGrid('genz')" class="px-3 py-1 rounded-full border border-amber-400/30 bg-purple-950/70 text-purple-100 whitespace-nowrap shrink-0">✨ Gen-Z</button>
+        </div>
+      </div>
+
+            <!-- v7.1.0 ROYAL LUXURY HERO RIBBON & 4-CARD QUICK LAUNCH -->
+      <div id="mjRoyalHeroRibbon" class="gold-card rounded-3xl p-3.5 sm:p-4 border border-amber-400/55 bg-gradient-to-br from-[#2a1142]/90 via-[#150924]/95 to-black/95 space-y-3 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div id="mjRoyalGreeting" class="text-sm sm:text-base font-extrabold text-amber-200">🌅 शुभ प्रभात</div>
+            <div class="text-[10.5px] text-purple-200/80">आज का दिन आपके लिए मंगलमय हो • <span class="mj-royal-title text-amber-300 font-bold">MAHAJYOTISH PRO</span></div>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <button id="mjThBtn_gold" type="button" onclick="window.mjSetLuxuryTheme('gold')" class="mj-theme-chip active">👑 स्वर्ण</button>
+            <button id="mjThBtn_saffron" type="button" onclick="window.mjSetLuxuryTheme('saffron')" class="mj-theme-chip">🧡 केसरिया</button>
+            <button id="mjThBtn_sapphire" type="button" onclick="window.mjSetLuxuryTheme('sapphire')" class="mj-theme-chip">🌌 नीलम</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="window.mjDockGo('dailysuperhub')" class="rounded-2xl p-2 text-center bg-emerald-950/55 border border-emerald-400/45 hover:border-amber-300 active:scale-95 transition">
+            <div class="text-xl">🌅</div>
+            <div class="text-[10px] font-extrabold text-emerald-100 mt-0.5">पंचांग/VIP</div>
+          </button>
+          <button type="button" onclick="window.mjDockGo('divyamandir')" class="rounded-2xl p-2 text-center bg-orange-950/55 border border-amber-400/45 hover:border-amber-300 active:scale-95 transition">
+            <div class="text-xl">🛕</div>
+            <div class="text-[10px] font-extrabold text-amber-100 mt-0.5">दिव्य मंदिर</div>
+          </button>
+          <button type="button" onclick="window.mjDockGo('astromahakosh')" class="rounded-2xl p-2 text-center bg-purple-950/60 border border-amber-400/45 hover:border-amber-300 active:scale-95 transition">
+            <div class="text-xl">🏛️</div>
+            <div class="text-[10px] font-extrabold text-amber-100 mt-0.5">महाकोश</div>
+          </button>
+          <button type="button" onclick="window.mjDockGo('bhaktitourism')" class="rounded-2xl p-2 text-center bg-rose-950/55 border border-amber-400/45 hover:border-amber-300 active:scale-95 transition">
+            <div class="text-xl">🧭</div>
+            <div class="text-[10px] font-extrabold text-amber-100 mt-0.5">512 तीर्थ</div>
+          </button>
         </div>
       </div>
 
@@ -28958,6 +29128,124 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     updateStreakBadge();
     window.dshSwitchTab(dshState.tab || 'panchang');
   };
+})();
+</script>
+
+
+  <!-- v7.1.0 ROYAL WELCOME SPLASH (1.2s once per session, tap to skip) -->
+  <div id="mjRoyalSplash" onclick="window.mjHideSplash && window.mjHideSplash()" class="mj-splash-hide">
+    <div class="mj-splash-ring">
+      <img src="./icon-192.png" alt="MAHAJYOTISH" />
+    </div>
+    <div class="mj-royal-title text-2xl font-extrabold text-amber-300 tracking-widest">MAHAJYOTISH</div>
+    <div id="mjSplashMantra" class="text-xs text-purple-200/90 font-semibold px-6 text-center">ॐ सर्वे भवन्तु सुखिनः • दिव्य ज्योतिष एवं मंदिर</div>
+  </div>
+
+  <!-- v7.1.0 ROYAL BOTTOM NAVIGATION DOCK -->
+  <nav id="mjLuxuryBottomDock" aria-label="मुख्य नेविगेशन">
+    <button id="mjDock_dashboard" type="button" onclick="window.mjDockGo('dashboard')" class="mj-dock-btn active">
+      <span class="mj-di">🏠</span><span>होम</span>
+    </button>
+    <button id="mjDock_divyamandir" type="button" onclick="window.mjDockGo('divyamandir')" class="mj-dock-btn">
+      <span class="mj-di">🛕</span><span>मंदिर</span>
+    </button>
+    <button id="mjDock_astromahakosh" type="button" onclick="window.mjDockGo('astromahakosh')" class="mj-dock-btn">
+      <span class="mj-di">🏛️</span><span>महाकोश</span>
+    </button>
+    <button id="mjDock_dailysuperhub" type="button" onclick="window.mjDockGo('dailysuperhub')" class="mj-dock-btn">
+      <span class="mj-di">🌅</span><span>पंचांग</span>
+    </button>
+    <button id="mjDock_bhaktitourism" type="button" onclick="window.mjDockGo('bhaktitourism')" class="mj-dock-btn">
+      <span class="mj-di">🧭</span><span>तीर्थ</span>
+    </button>
+  </nav>
+
+<script>
+// ==================== MAHAJYOTISH v7.1.0: ROYAL LUXURY UI/UX CONTROLLER ====================
+(function(){
+  const DOCK_TABS = ['dashboard','divyamandir','astromahakosh','dailysuperhub','bhaktitourism'];
+
+  function haptic() {
+    try { if (navigator && navigator.vibrate) navigator.vibrate(10); } catch(e){}
+  }
+
+  window.mjUpdateDockActive = function(tab) {
+    DOCK_TABS.forEach(t => {
+      const b = document.getElementById('mjDock_' + t);
+      if (b) b.classList.toggle('active', t === tab);
+    });
+  };
+
+  window.mjDockGo = function(tab) {
+    haptic();
+    window.mjUpdateDockActive(tab);
+    if (typeof window.switchPrimaryTab === 'function') {
+      window.switchPrimaryTab(tab);
+    }
+  };
+
+  window.mjSetLuxuryTheme = function(theme) {
+    haptic();
+    const t = (theme === 'saffron' || theme === 'sapphire') ? theme : 'gold';
+    if (document && document.body && document.body.classList) {
+      document.body.classList.remove('mj-theme-saffron', 'mj-theme-sapphire');
+      if (t === 'saffron') document.body.classList.add('mj-theme-saffron');
+      else if (t === 'sapphire') document.body.classList.add('mj-theme-sapphire');
+    }
+    ['gold','saffron','sapphire'].forEach(k => {
+      const b = document.getElementById('mjThBtn_' + k);
+      if (b) b.classList.toggle('active', k === t);
+    });
+    try { localStorage.setItem('mj_luxury_theme', t); } catch(e){}
+  };
+
+  window.mjUpdateRoyalGreeting = function() {
+    const el = document.getElementById('mjRoyalGreeting');
+    if (!el) return;
+    const h = new Date().getHours();
+    let g = '🌙 शुभ रात्रि';
+    if (h >= 4 && h < 12) g = '🌅 शुभ प्रभात';
+    else if (h >= 12 && h < 17) g = '☀️ शुभ दोपहर';
+    else if (h >= 17 && h < 21) g = '🪔 शुभ संध्या';
+    let name = '';
+    try {
+      const p = JSON.parse(localStorage.getItem('mj_amk_profile') || '{}');
+      if (p && p.name && p.name !== 'जातक') name = ', ' + p.name + ' जी';
+    } catch(e){}
+    el.textContent = g + name;
+  };
+
+  window.mjHideSplash = function() {
+    const sp = document.getElementById('mjRoyalSplash');
+    if (sp) sp.classList.add('mj-splash-hide');
+  };
+
+  // Sync dock highlight whenever switchPrimaryTab is called from anywhere
+  if (typeof window.switchPrimaryTab === 'function') {
+    const _prevSwitch = window.switchPrimaryTab;
+    window.switchPrimaryTab = function(tab) {
+      try { window.mjUpdateDockActive(tab); } catch(e){}
+      return _prevSwitch.apply(this, arguments);
+    };
+  }
+
+  // Init saved theme, greeting & once-per-session 1.2s royal splash
+  try {
+    const savedTheme = localStorage.getItem('mj_luxury_theme') || 'gold';
+    window.mjSetLuxuryTheme(savedTheme);
+  } catch(e){}
+  window.mjUpdateRoyalGreeting();
+
+  try {
+    if (typeof sessionStorage !== 'undefined' && !sessionStorage.getItem('mj_splash_seen')) {
+      sessionStorage.setItem('mj_splash_seen', '1');
+      const sp = document.getElementById('mjRoyalSplash');
+      if (sp) {
+        sp.classList.remove('mj-splash-hide');
+        setTimeout(() => window.mjHideSplash(), 1200);
+      }
+    }
+  } catch(e){}
 })();
 </script>
 
