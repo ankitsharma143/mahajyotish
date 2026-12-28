@@ -560,19 +560,101 @@ export default {
     // --- v5.1.0 REAL HD TEMPLE PHOTO RESOLVER (Wikipedia Commons + 7-day Cache) ---
     if (path === '/api/temple-photo' && request.method === 'GET') {
       try {
-        const q = (url.searchParams.get('q') || '').trim().slice(0, 120);
-        if (!q) return jsonRes({ ok: false, photo: '' }, 400);
-        const searchUrl = 'https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(q + ' temple India') + '&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*';
-        const r = await fetch(searchUrl, {
-          headers: { 'User-Agent': 'MAHAJYOTISH-App/5.1 (https://mahajyotish.ankitbhartiya143.workers.dev)' }
-        });
-        if (!r.ok) return jsonRes({ ok: false, photo: '' }, 200);
-        const data = await r.json();
-        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-        const thumb = pages.length && pages[0].thumbnail && pages[0].thumbnail.source ? pages[0].thumbnail.source : '';
-        return new Response(JSON.stringify({ ok: Boolean(thumb), photo: thumb }), {
+        const rawQ = (url.searchParams.get('q') || '').trim().slice(0, 120);
+        const rawLoc = (url.searchParams.get('loc') || '').trim().slice(0, 80);
+        const rawCat = (url.searchParams.get('cat') || '').trim().slice(0, 60);
+        if (!rawQ) return jsonRes({ ok: false, photo: '' }, 400);
+
+        const ua = { 'User-Agent': 'MAHAJYOTISH-App/7.2 (https://mahajyotish.ankitbhartiya143.workers.dev)' };
+        const cleanQ = rawQ.replace(/\([^)]*\)/g, '').replace(/[&|]/g, ' ').replace(/\s+/g, ' ').trim();
+        const cityOnly = rawLoc.split(',')[0].trim();
+        const stateOnly = (rawLoc.split(',')[1] || rawLoc).trim();
+
+        // Lightweight Devanagari -> Latin transliterator for English Wikipedia & Wikimedia Commons fallback
+        const devToLat = (str) => {
+          const map = {
+            'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au',
+            'क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n',
+            'त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m',
+            'य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l',
+            'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n','ः':'h','्':''
+          };
+          let out = '';
+          const chars = Array.from(str || '');
+          for (let i = 0; i < chars.length; i++) {
+            const c = chars[i];
+            if (map[c] !== undefined) {
+              out += map[c];
+              const isCons = c >= 'क' && c <= 'ह';
+              const next = chars[i + 1] || '';
+              const nextIsMatra = (next >= 'ा' && next <= '्') || next === 'ं' || next === 'ँ' || next === 'ः';
+              if (isCons && !nextIsMatra && next !== ' ' && next !== '') out += 'a';
+            } else {
+              out += c;
+            }
+          }
+          return out.replace(/\s+/g, ' ').trim();
+        };
+
+        const isGoodPhoto = (u) => {
+          if (!u) return false;
+          const low = u.toLowerCase();
+          if (low.endsWith('.svg') || low.includes('.svg/') || low.includes('map') || low.includes('flag_') || low.includes('logo') || low.includes('icon') || low.includes('locator') || low.includes('emblem')) return false;
+          return true;
+        };
+
+        const wikiSearch = async (lang, query) => {
+          if (!query) return '';
+          const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
+          const r = await fetch(u, { headers: ua });
+          if (!r.ok) return '';
+          const d = await r.json();
+          const pages = d && d.query && d.query.pages ? Object.values(d.query.pages).sort((a, b) => (a.index || 99) - (b.index || 99)) : [];
+          for (const p of pages) {
+            const src = p && p.thumbnail && p.thumbnail.source ? p.thumbnail.source : '';
+            if (isGoodPhoto(src)) return src;
+          }
+          return '';
+        };
+
+        const commonsSearch = async (query) => {
+          if (!query) return '';
+          const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=6&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&format=json&origin=*`;
+          const r = await fetch(u, { headers: ua });
+          if (!r.ok) return '';
+          const d = await r.json();
+          const pages = d && d.query && d.query.pages ? Object.values(d.query.pages).sort((a, b) => (a.index || 99) - (b.index || 99)) : [];
+          for (const p of pages) {
+            const ii = p && p.imageinfo && p.imageinfo[0];
+            if (!ii) continue;
+            const mime = (ii.mime || '').toLowerCase();
+            const src = ii.thumburl || ii.url || '';
+            if ((mime.includes('jpeg') || mime.includes('png') || mime.includes('webp')) && isGoodPhoto(src)) return src;
+          }
+          return '';
+        };
+
+        const latQ = devToLat(cleanQ);
+        const latCity = devToLat(cityOnly);
+        const latState = devToLat(stateOnly);
+
+        let photo = '';
+        // 1. Hindi Wikipedia exact temple search
+        photo = await wikiSearch('hi', cleanQ);
+        // 2. Hindi Wikipedia with city/mandir
+        if (!photo && cityOnly) photo = await wikiSearch('hi', cleanQ + ' ' + cityOnly);
+        // 3. English Wikipedia with transliterated temple name
+        if (!photo) photo = await wikiSearch('en', latQ + ' temple');
+        // 4. Wikimedia Commons direct temple photo search
+        if (!photo) photo = await commonsSearch(latQ + ' temple');
+        // 5. Regional temple photo fallback (city / state temple on Commons / English Wiki)
+        if (!photo && latCity) photo = await commonsSearch(latCity + ' Hindu temple');
+        if (!photo && latState) photo = await commonsSearch(latState + ' Hindu temple India');
+        if (!photo) photo = await commonsSearch('Indian Hindu temple architecture');
+
+        return new Response(JSON.stringify({ ok: Boolean(photo), photo: photo || '' }), {
           status: 200,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' }
+          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=2592000' }
         });
       } catch (e) {
         return jsonRes({ ok: false, photo: '' }, 200);

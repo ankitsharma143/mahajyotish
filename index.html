@@ -27902,19 +27902,10 @@
           '</div>';
         }).join('');
 
-        // Lazily upgrade first 12 visible cards to REAL Wikipedia HD temple photos (cached in memory + Cloudflare Edge)
-        slice.slice(0, 12).forEach((p) => {
-          if (btPhotoCache[p.id]) return;
-          fetch('/api/temple-photo?q=' + encodeURIComponent(p.n + ' ' + p.l))
-            .then((r) => r.json())
-            .then((d) => {
-              if (d && d.ok && d.photo) {
-                btPhotoCache[p.id] = d.photo;
-                const im = document.getElementById('btImg_' + p.id);
-                if (im) im.src = d.photo;
-              }
-            }).catch(() => {});
-        });
+        // v7.2.0: Upgrade ALL 512 Teerth cards to REAL HD Temple Photos via IntersectionObserver + localStorage cache
+        if (typeof window.btLoadRealPhotos === 'function') {
+          window.btLoadRealPhotos(slice);
+        }
 
         if (moreBtn) {
           if (btourFiltered.length > btourLimit) {
@@ -29246,6 +29237,136 @@ ${p.varName} • ${p.paksha} ${p.tithi}
       }
     }
   } catch(e){}
+})();
+</script>
+
+
+  <!-- v7.2.0 REAL TEERTH HD PHOTO LIGHTBOX -->
+  <div id="btPhotoModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-[9998] bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4 gap-3">
+    <img id="btPhotoModalImg" src="" alt="मंदिर दर्शन" class="max-w-full max-h-[76vh] rounded-2xl border-2 border-amber-400/75 shadow-2xl object-contain" />
+    <div id="btPhotoModalCap" class="text-center text-sm font-extrabold text-amber-200 max-w-md"></div>
+    <button type="button" class="px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs">✕ बंद करें</button>
+  </div>
+
+<script>
+// ==================== MAHAJYOTISH v7.2.0: REAL HD PHOTO ENGINE FOR ALL 512 TEERTH PLACES ====================
+(function(){
+  const CACHE_KEY = 'mj_bt_real_photos_v2';
+  let persistentPhotos = {};
+  try { persistentPhotos = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch(e){ persistentPhotos = {}; }
+  const inFlight = new Set();
+  let saveTimer = null;
+
+  function persistPhotosSoon() {
+    if (saveTimer) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(persistentPhotos)); } catch(e){}
+    }, 800);
+  }
+
+  window.btOpenPhotoZoom = function(src, title) {
+    const m = document.getElementById('btPhotoModal');
+    const im = document.getElementById('btPhotoModalImg');
+    const cap = document.getElementById('btPhotoModalCap');
+    if (im) im.src = src;
+    if (cap) cap.textContent = title || 'पावन तीर्थ दर्शन';
+    if (m) m.classList.remove('hidden');
+  };
+
+  function applyRealPhoto(imgEl, url, p) {
+    if (!imgEl || !url) return;
+    imgEl.dataset.btReal = '1';
+    imgEl.src = url;
+    imgEl.style.cursor = 'zoom-in';
+    imgEl.onclick = function(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      window.btOpenPhotoZoom(imgEl.src, (p.n || '') + (p.l ? ' — ' + p.l : ''));
+    };
+    const parent = imgEl.parentElement;
+    if (parent && !parent.querySelector('.bt-real-badge')) {
+      const tag = document.createElement('span');
+      tag.className = 'bt-real-badge absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/75 border border-emerald-400/60 text-emerald-200 text-[9px] font-extrabold backdrop-blur-sm';
+      tag.textContent = '📸 रियल फ़ोटो';
+      parent.appendChild(tag);
+    }
+  }
+
+  function fetchOne(p) {
+    if (!p || !p.id) return;
+    const im = document.getElementById('btImg_' + p.id);
+    if (!im) return;
+    if (persistentPhotos[p.id]) {
+      applyRealPhoto(im, persistentPhotos[p.id], p);
+      return;
+    }
+    if (inFlight.has(p.id)) return;
+    inFlight.add(p.id);
+    const qs = '?q=' + encodeURIComponent(p.n || '') + '&loc=' + encodeURIComponent(p.l || '') + '&cat=' + encodeURIComponent(p.c || '');
+    fetch('/api/temple-photo' + qs)
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.ok && d.photo) {
+          persistentPhotos[p.id] = d.photo;
+          persistPhotosSoon();
+          const curImg = document.getElementById('btImg_' + p.id);
+          if (curImg) {
+            curImg.onerror = function() { curImg.src = p.i || './assets/img/art_12.jpg'; };
+            applyRealPhoto(curImg, d.photo, p);
+          }
+        }
+      })
+      .catch(() => {})
+      .finally(() => { inFlight.delete(p.id); });
+  }
+
+  let io = null;
+  const placeMap = new Map();
+
+  window.btLoadRealPhotos = function(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(p => { if (p && p.id) placeMap.set(String(p.id), p); });
+
+    // Immediate cached upgrades + tap-to-zoom for every rendered card
+    list.forEach(p => {
+      const im = document.getElementById('btImg_' + p.id);
+      if (!im) return;
+      im.style.cursor = 'zoom-in';
+      im.onclick = function(ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        window.btOpenPhotoZoom(im.src, (p.n || '') + (p.l ? ' — ' + p.l : ''));
+      };
+      if (persistentPhotos[p.id]) {
+        applyRealPhoto(im, persistentPhotos[p.id], p);
+      }
+    });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      if (!io) {
+        io = new IntersectionObserver((entries) => {
+          entries.forEach(ent => {
+            if (!ent.isIntersecting) return;
+            const pid = ent.target.dataset && ent.target.dataset.btId;
+            const item = pid ? placeMap.get(String(pid)) : null;
+            if (item) fetchOne(item);
+            io.unobserve(ent.target);
+          });
+        }, { rootMargin: '320px 0px' });
+      }
+      list.forEach(p => {
+        const im = document.getElementById('btImg_' + p.id);
+        if (im && !persistentPhotos[p.id]) {
+          im.dataset.btId = String(p.id);
+          io.observe(im);
+        }
+      });
+    } else {
+      // Fallback for older WebViews without IntersectionObserver
+      list.forEach((p, idx) => {
+        setTimeout(() => fetchOne(p), idx * 120);
+      });
+    }
+  };
 })();
 </script>
 
