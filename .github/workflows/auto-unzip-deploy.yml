@@ -46,7 +46,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Deploy Worker & Sync Admin PIN to Cloudflare
+      - name: Setup R2 Bucket, Deploy Worker & Sync Admin PIN
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -54,16 +54,21 @@ jobs:
           ADMIN_PIN: ${{ secrets.ADMIN_PIN }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "CLOUDFLARE_API_TOKEN secret not set — skipping direct Wrangler deploy (Cloudflare Git integration will deploy automatically)."
+            echo "CLOUDFLARE_API_TOKEN secret not set — skipping direct Wrangler deploy."
             exit 0
           fi
 
+          # Create R2 bucket if missing (ignores error if it already exists)
+          npx --yes wrangler r2 bucket create mahajyotish-bhajans || true
+
+          # Deploy Worker with BHAJAN_BUCKET binding
           npx --yes wrangler deploy
 
+          # Sync Admin PIN secret from GitHub to Cloudflare
           PIN_VAL="${ADMIN_UPLOAD_PIN:-$ADMIN_PIN}"
           if [ -n "$PIN_VAL" ]; then
             printf "%s" "$PIN_VAL" | npx --yes wrangler secret put ADMIN_UPLOAD_PIN
             echo "ADMIN_UPLOAD_PIN synced to Cloudflare Worker."
           else
-            echo "Warning: Neither ADMIN_UPLOAD_PIN nor ADMIN_PIN secret is set in GitHub Secrets."
+            echo "Warning: ADMIN_UPLOAD_PIN / ADMIN_PIN secret not set in GitHub Secrets."
           fi
