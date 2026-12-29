@@ -420,14 +420,39 @@
 .mj-badge-sm.warn { background: #fef3c7; color: #92400e; }
 .mj-badge-sm.bad { background: #fee2e2; color: #7f1d1d; }
 
-/* ==================== v16.2.0 REALISTIC TEMPLE DARBAR MANAS PUJA ==================== */
+/* ==================== v16.3.0 STATIC TEMPLE DARBAR + IN-DARBAR PROPS + RTL TRAY ==================== */
+.mj-v11-body.manas-static {
+  overflow: hidden !important;
+  padding: 8px 10px 10px !important;
+  display: flex;
+  flex-direction: column;
+}
+.mj-v11-body.manas-static #mjV11Pane_manas.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+.mj-v11-body.manas-static #mjManasWrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
 .mj-darbar-shell {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  gap: 7px;
 }
 
 .mj-darbar-deities {
+  flex: 0 0 auto;
   margin-bottom: 0 !important;
   padding-bottom: 2px !important;
   scrollbar-width: none;
@@ -437,7 +462,8 @@
 .mj-darbar-stage {
   position: relative;
   width: 100%;
-  height: clamp(390px, 57vh, 520px);
+  flex: 1 1 auto;
+  min-height: 310px;
   border-radius: 20px;
   overflow: hidden;
   border: 2.5px solid #d4a33b;
@@ -445,6 +471,14 @@
   box-shadow: 0 14px 36px rgba(43, 16, 4, 0.42), inset 0 0 38px rgba(251, 191, 36, 0.22);
   user-select: none;
   -webkit-user-select: none;
+  touch-action: none;
+}
+.mj-darbar-stage.shankh-pulse {
+  animation: mjShankhAura 1.1s ease-out;
+}
+@keyframes mjShankhAura {
+  0% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.85), inset 0 0 55px rgba(253, 224, 71, 0.65); }
+  100% { box-shadow: 0 14px 36px rgba(43, 16, 4, 0.42), inset 0 0 38px rgba(251, 191, 36, 0.22); }
 }
 
 .mj-darbar-img {
@@ -474,14 +508,79 @@
 .mj-darbar-bell {
   position: absolute;
   top: 6px;
-  font-size: 24px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  background: rgba(30, 10, 4, 0.58);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  padding: 0;
+  cursor: pointer;
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
   transform-origin: top center;
-  pointer-events: none;
-  z-index: 3;
+  pointer-events: auto;
+  z-index: 7;
+  backdrop-filter: blur(4px);
 }
-.mj-darbar-bell.left { left: 10px; }
-.mj-darbar-bell.right { right: 10px; }
+.mj-darbar-bell:active { transform: scale(0.9); }
+.mj-darbar-bell.left { left: 8px; }
+.mj-darbar-bell.right { right: 8px; }
+
+/* Inside-Darbar Tactile Side Altar Props (Left: Jal/Tilak/Flower | Right: Aarti/Shankh/Bhog) */
+.mj-darbar-side {
+  position: absolute;
+  bottom: 58px;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+.mj-darbar-side.left { left: 8px; }
+.mj-darbar-side.right { right: 8px; }
+
+.mj-dprop {
+  width: 48px;
+  min-height: 48px;
+  padding: 5px 3px;
+  border-radius: 14px;
+  border: 1.4px solid rgba(253, 224, 71, 0.52);
+  background: linear-gradient(160deg, rgba(40, 14, 5, 0.72), rgba(18, 6, 2, 0.82));
+  color: #fef3c7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(254, 240, 138, 0.25);
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.mj-dprop:active { transform: scale(0.91); }
+.mj-dprop-ico {
+  font-size: 19px;
+  line-height: 1;
+}
+.mj-dprop-lbl {
+  font-size: 9.2px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fef08a;
+  letter-spacing: 0.1px;
+}
+.mj-dprop.active {
+  background: linear-gradient(145deg, #b91c1c, #d97706);
+  border-color: #fef08a;
+  box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.55), 0 6px 18px rgba(217, 119, 6, 0.55);
+}
+.mj-dprop.done:not(.active) {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 1.5px rgba(74, 222, 128, 0.45), 0 5px 12px rgba(0, 0, 0, 0.45);
+}
 .mj-darbar-bell.ring {
   animation: mjBellSwing 0.9s ease-in-out 2;
 }
@@ -552,21 +651,26 @@
 
 /* Bottom Horizontal Scrollable Puja Samagri Bar (Right-to-Left / Smooth Swipe) */
 .mj-puja-tray-wrap {
+  flex: 0 0 auto;
   border-radius: 16px;
-  padding: 8px 6px;
+  padding: 6px 6px;
   background: linear-gradient(135deg, #fffdf5, #fef3c7);
-  border: 1.5px solid rgba(217, 119, 6, 0.4);
-  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.1);
+  border: 1.5px solid rgba(217, 119, 6, 0.42);
+  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.12);
 }
 .mj-puja-tray {
   display: flex;
   flex-direction: row;
+  direction: rtl;
   gap: 8px;
   overflow-x: auto;
-  padding: 2px 4px 4px;
+  padding: 2px 4px 2px;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
+}
+.mj-puja-tray > * {
+  direction: ltr;
 }
 .mj-puja-tray::-webkit-scrollbar { display: none; }
 

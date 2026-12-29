@@ -1,11 +1,11 @@
-/* MAHAJYOTISH v16.2.0 — Daily Briefing, 432Hz Om Drone, Pomodoro Focus, 4-7-8 Breath, Gratitude Journal & 45-Question Randomized Sanatan/Jyotish Quiz */
+/* MAHAJYOTISH v16.3.0 — Daily Briefing, 432Hz Om Drone, Pomodoro Focus, 4-7-8 Breath, Gratitude Journal & 767-Question Randomized Sanatan/Jyotish Quiz */
 (function () {
   'use strict';
 
   var STORE_XP = 'mj_v13_xp';
   var STORE_JOURNAL = 'mj_v13_journal';
-  var STORE_QUIZ_SEEN = 'mj_v162_quiz_seen';
-  var STORE_QUIZ_STATS = 'mj_v162_quiz_stats';
+  var STORE_QUIZ_SEEN = 'mj_v163_quiz_seen';
+  var STORE_QUIZ_STATS = 'mj_v163_quiz_stats';
 
   var WEEK_GUIDE = [
     { day: 'रविवार', color: 'लाल / केसरिया', num: '1, 4', win: 'प्रातः 7:00 – 9:30 AM', dev: 'सूर्य देव', tip: 'आत्मविश्वास व नेतृत्व कार्यों की शुरुआत करें; अहंकार से बचें।', vibe: 'Solar Reset Day ☀️ — नई दिशा और क्लैरिटी का दिन' },
@@ -198,19 +198,29 @@
     });
   }
 
-  // ---- 45-QUESTION NON-REPEATING RANDOMIZED SANATAN & JYOTISH QUIZ ----
+  // ---- 767-QUESTION NON-REPEATING RANDOMIZED SANATAN & JYOTISH QUIZ ----
   var _quizCat = 'all';
   var _lastQId = -1;
 
+  function getQuizBank() {
+    return (Array.isArray(window.MJ_QUIZ_BANK_500) && window.MJ_QUIZ_BANK_500.length >= 100)
+      ? window.MJ_QUIZ_BANK_500
+      : QUIZ_BANK;
+  }
+
   function pickNextQuestion(cat) {
-    var pool = cat === 'all' ? QUIZ_BANK : QUIZ_BANK.filter(function (x) { return x.cat === cat; });
-    if (!pool.length) pool = QUIZ_BANK;
+    var bank = getQuizBank();
+    var pool = cat === 'all' ? bank : bank.filter(function (x) { return x.cat === cat; });
+    if (!pool.length) pool = bank;
     var seen = safeGet(STORE_QUIZ_SEEN, []);
-    var unseen = pool.filter(function (x) { return seen.indexOf(x.id) === -1 && x.id !== _lastQId; });
+    var seenSet = {};
+    for (var s = 0; s < seen.length; s++) seenSet[seen[s]] = true;
+    var unseen = pool.filter(function (x) { return !seenSet[x.id] && x.id !== _lastQId; });
     if (!unseen.length) {
       // Reset seen for this category so user can keep playing endlessly without immediate repeat
-      var poolIds = pool.map(function (x) { return x.id; });
-      seen = seen.filter(function (id) { return poolIds.indexOf(id) === -1; });
+      var poolMap = {};
+      for (var p = 0; p < pool.length; p++) poolMap[pool[p].id] = true;
+      seen = seen.filter(function (id) { return !poolMap[id]; });
       safeSet(STORE_QUIZ_SEEN, seen);
       unseen = pool.filter(function (x) { return x.id !== _lastQId; });
       if (!unseen.length) unseen = pool;
@@ -225,16 +235,26 @@
   function renderQuiz() {
     var box = document.getElementById('mjDailyQuizBox');
     if (!box) return;
+    var bank = getQuizBank();
     var stats = safeGet(STORE_QUIZ_STATS, { right: 0, total: 0, streak: 0 });
     var q = pickNextQuestion(_quizCat);
-    var catNames = { all: '✨ सभी (45)', jyotish: '🪐 ज्योतिष', granth: '🏹 रामायण-गीता', tirth: '🛕 तीर्थ-पुराण' };
+    var jyCount = bank.filter(function (x) { return x.cat === 'jyotish'; }).length;
+    var grCount = bank.filter(function (x) { return x.cat === 'granth'; }).length;
+    var tiCount = bank.filter(function (x) { return x.cat === 'tirth'; }).length;
+    var seenAll = safeGet(STORE_QUIZ_SEEN, []);
+    var catNames = {
+      all: '✨ सभी (' + bank.length + ')',
+      jyotish: '🪐 ज्योतिष (' + jyCount + ')',
+      granth: '🏹 रामायण-गीता (' + grCount + ')',
+      tirth: '🛕 तीर्थ-पुराण (' + tiCount + ')'
+    };
     var catLabel = q.cat === 'jyotish' ? '🪐 ज्योतिष व पंचांग' : (q.cat === 'granth' ? '🏹 रामायण व गीता' : '🛕 तीर्थ व पुराण');
 
     box.innerHTML =
       '<div class="mj-quiz-stats-bar">' +
         '<span>✅ सही: <strong>' + stats.right + '/' + stats.total + '</strong></span>' +
         '<span>🔥 स्ट्रीक: <strong>' + stats.streak + '</strong></span>' +
-        '<span>📚 बैंक: <strong>' + QUIZ_BANK.length + ' प्रश्न</strong></span>' +
+        '<span>📚 बैंक: <strong>' + bank.length + ' प्रश्न</strong> (' + Math.min(seenAll.length, bank.length) + ' देखे)</span>' +
       '</div>' +
       '<div class="mj-quiz-cats">' +
         Object.keys(catNames).map(function (k) {
@@ -337,7 +357,7 @@
     ov.innerHTML =
       '<div class="mj-v13-hdr">' +
         '<button type="button" class="mj-v13-back" id="mjV13CloseBtn">← होम</button>' +
-        '<div><div style="font-size:15.5px;font-weight:900;">🌟 डेली फोकस • ॐ ध्यान • डायरी • क्विज़</div><div style="font-size:11px;color:#fde68a;">45+ अनलिमिटेड प्रश्न • सनातन साधना (v16.2 PRO)</div></div>' +
+        '<div><div style="font-size:15.5px;font-weight:900;">🌟 डेली फोकस • ॐ ध्यान • डायरी • क्विज़</div><div style="font-size:11px;color:#fde68a;">767+ अनलिमिटेड प्रश्न • सनातन साधना (v16.3 PRO)</div></div>' +
       '</div>' +
       '<div class="mj-v13-tabs">' +
         '<button type="button" class="mj-v13-tbtn active" data-t="focus">🧘 ॐ ध्यान व फोकस</button>' +
@@ -413,6 +433,10 @@
     var ov = ensureOverlay();
     ov.classList.add('open');
     if (tab) switchV13Tab(tab);
+    else {
+      var qPane = document.getElementById('mjV13Pane_quiz');
+      if (qPane && qPane.classList.contains('active')) renderQuiz();
+    }
     try { history.pushState({ mjV13Daily: true }, '', '#daily-v13'); } catch (e) {}
   };
   window.mjCloseV13Daily = function () {
