@@ -1,18 +1,20 @@
-// MAHAJYOTISH v11.0.0 Network-First HTML + Immutable Modular Assets Service Worker
-const ASSET_CACHE = 'mj-assets-v110';
-const RUNTIME_CACHE = 'mj-runtime-v110';
+// MAHAJYOTISH v12.0.0 Network-First HTML + Immutable Modular Assets Service Worker
+const ASSET_CACHE = 'mj-assets-v120';
+const RUNTIME_CACHE = 'mj-runtime-v120';
 const PRECACHE = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./assets/css/mahajyotish-theme.css?v=110",
-  "./assets/css/mj-v10-studio.css?v=110",
-  "./assets/css/mj-v11-sacred.css?v=110",
-  "./assets/js/mj-core.js?v=110",
-  "./assets/js/mj-modules.js?v=110",
-  "./assets/js/mj-mandir-ui.js?v=110",
-  "./assets/js/mj-v10-studio.js?v=110",
-  "./assets/js/mj-v11-sacred.js?v=110",
+  "./assets/css/mahajyotish-theme.css?v=120",
+  "./assets/css/mj-v10-studio.css?v=120",
+  "./assets/css/mj-v11-sacred.css?v=120",
+  "./assets/css/mj-v12-deities.css?v=120",
+  "./assets/js/mj-core.js?v=120",
+  "./assets/js/mj-modules.js?v=120",
+  "./assets/js/mj-mandir-ui.js?v=120",
+  "./assets/js/mj-v10-studio.js?v=120",
+  "./assets/js/mj-v11-sacred.js?v=120",
+  "./assets/js/mj-v12-deities.js?v=120",
   "./assets/audio/ghanti.mp3",
   "./assets/audio/shankh.mp3",
   "./assets/img/art_10.webp",

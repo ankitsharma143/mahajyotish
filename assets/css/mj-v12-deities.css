@@ -1,0 +1,206 @@
+/* MAHAJYOTISH v12.0.0 — 36 Hindu Deities Encyclopedia + Real Loud Ghanti & Shankh */
+#mjV12Banner {
+  margin: 0 12px 14px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7c2d12 0%, #991b1b 52%, #b45309 100%);
+  border: 1.5px solid #fde047;
+  color: #fff8e6;
+  box-shadow: 0 10px 24px rgba(124, 45, 18, 0.25);
+  cursor: pointer;
+}
+#mjV12Banner:active { transform: scale(0.985); }
+#mjV12Banner .v12-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 240, 185, 0.24);
+  border: 1px solid rgba(254, 240, 138, 0.75);
+  color: #fef08a;
+  margin-bottom: 6px;
+}
+#mjV12Banner .v12-title {
+  font-size: 16.5px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+#mjV12Banner .v12-sub {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #ffefc4;
+  margin-bottom: 9px;
+}
+#mjV12Banner .v12-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#mjV12Banner .v12-quick-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(254, 240, 138, 0.75);
+  background: rgba(43, 22, 6, 0.36);
+  color: #fff8e6;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#mjV12Overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #fbf1d2;
+  color: #2b1606;
+  display: none;
+  flex-direction: column;
+}
+#mjV12Overlay.open { display: flex; }
+
+.mj-v12-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #7c180f, #4a0e09);
+  color: #fff8e6;
+  border-bottom: 2px solid #d4b46a;
+  flex-shrink: 0;
+}
+.mj-v12-back {
+  background: rgba(255, 248, 230, 0.18);
+  border: 1px solid rgba(255, 224, 130, 0.65);
+  color: #fff8e6;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.mj-v12-tools {
+  padding: 10px 12px 6px;
+  background: #f5e6bc;
+  border-bottom: 1px solid #d4b46a;
+  flex-shrink: 0;
+}
+.mj-v12-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.4px solid #c9a24c;
+  background: #fffdf5;
+  color: #2b1606;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.mj-v12-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.mj-v12-pills::-webkit-scrollbar { display: none; }
+.mj-v12-pill {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #c9a24c;
+  background: #fffdf5;
+  color: #4a260a;
+  font-size: 11.6px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mj-v12-pill.active {
+  background: #8b1e14;
+  border-color: #8b1e14;
+  color: #fff8e6;
+}
+.mj-v12-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px 92px;
+  -webkit-overflow-scrolling: touch;
+}
+.mj-d-card {
+  background: #fffdf5;
+  border: 1px solid #dec27b;
+  border-radius: 16px;
+  padding: 13px;
+  margin-bottom: 11px;
+  box-shadow: 0 4px 12px rgba(43, 22, 6, 0.06);
+}
+.mj-d-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.mj-d-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1.5px solid #d4b46a;
+  flex-shrink: 0;
+}
+.mj-d-name {
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #7c180f;
+}
+.mj-d-meta {
+  font-size: 11.3px;
+  color: #5b3a1c;
+  line-height: 1.4;
+}
+.mj-d-mantra {
+  background: #fff5d6;
+  border-left: 3.5px solid #8b1e14;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #5c100a;
+  margin-bottom: 8px;
+}
+.mj-d-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mj-d-btn {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid #cfa956;
+  background: #fff9e6;
+  color: #4a260a;
+  font-size: 11.4px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mj-d-btn.pri {
+  background: #8b1e14;
+  border-color: #8b1e14;
+  color: #fff8e6;
+}
+.mj-d-aarti {
+  display: none;
+  margin-top: 9px;
+  padding: 10px;
+  border-radius: 11px;
+  background: #fff8e6;
+  border: 1px dashed #c9a24c;
+  font-size: 12.2px;
+  line-height: 1.62;
+  color: #2b1606;
+  white-space: pre-line;
+}
+.mj-d-aarti.open { display: block; }
