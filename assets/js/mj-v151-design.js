@@ -1,179 +1,245 @@
 /* ============================================================================
-   MAHAJYOTISH v15.1.0 — Compact Home Pro Hub + Native Header Neon/Lang Controls
+   MAHAJYOTISH v16.1.0 — Home-Only Pro Hub, Sleek Header & 4 Full-App Themes
+   (Royal • Cosmic Neon • Lovely Pink • Rainbow)
    ============================================================================ */
 (function () {
   'use strict';
 
-  function updateHeaderNeonIcon() {
-    var btn = document.getElementById('mjHeaderNeonBtn');
-    if (!btn) return;
-    var isNeon = document.body.classList.contains('mj-neon-mode');
-    btn.textContent = isNeon ? '☀️' : '🌙';
-    btn.title = isNeon ? 'Royal Light Mode' : 'Cosmic Neon Dark Mode';
-    btn.setAttribute('aria-label', btn.title);
+  var THEME_KEY = 'mj_v16_theme_mode';
+  var LEGACY_NEON_KEY = 'mj_v14_neon_theme';
+  var THEMES = ['royal', 'neon', 'pink', 'rainbow'];
+  var THEME_META = {
+    royal:   { icon: '☀️', label: 'Royal Theme',       next: 'Neon' },
+    neon:    { icon: '🌙', label: 'Cosmic Neon Theme', next: 'Lovely Pink' },
+    pink:    { icon: '💖', label: 'Lovely Pink Theme', next: 'Rainbow' },
+    rainbow: { icon: '🌈', label: 'Rainbow Theme',     next: 'Royal' }
+  };
+
+  function getSavedTheme() {
+    try {
+      var v16 = localStorage.getItem(THEME_KEY);
+      if (v16 && THEMES.indexOf(v16) !== -1) return v16;
+      if (localStorage.getItem(LEGACY_NEON_KEY) === 'neon') return 'neon';
+    } catch (e) {}
+    return 'royal';
   }
 
-  function wireHeaderControls() {
-    // 1. Add compact Neon toggle button inside <header> right controls
-    var toolsBtn = document.getElementById('openToolsDrawerBtn');
-    if (toolsBtn && toolsBtn.parentNode && !document.getElementById('mjHeaderNeonBtn')) {
-      var neonBtn = document.createElement('button');
-      neonBtn.type = 'button';
-      neonBtn.id = 'mjHeaderNeonBtn';
-      neonBtn.onclick = function () {
-        var legacyFab = document.getElementById('mjNeonToggleFab');
-        if (legacyFab) {
-          legacyFab.click();
-        } else {
-          var next = !document.body.classList.contains('mj-neon-mode');
-          document.body.classList.toggle('mj-neon-mode', next);
-          try { localStorage.setItem('mj_v14_neon_mode', next ? '1' : '0'); } catch (e) {}
-        }
-        updateHeaderNeonIcon();
-      };
-      toolsBtn.parentNode.insertBefore(neonBtn, toolsBtn);
-      updateHeaderNeonIcon();
+  function syncLangButtons(lang) {
+    var hiH = document.getElementById('langHiBtn');
+    var enH = document.getElementById('langEnBtn');
+    if (!hiH || !enH) return;
+    var curL = lang;
+    if (!curL) {
+      try { curL = localStorage.getItem('mj_v14_lang') || 'hi'; } catch (e) { curL = 'hi'; }
+    }
+    hiH.style.background = '';
+    hiH.style.color = '';
+    enH.style.background = '';
+    enH.style.color = '';
+    hiH.classList.toggle('mj-lang-active', curL !== 'en');
+    enH.classList.toggle('mj-lang-active', curL === 'en');
+  }
+
+  function applyAppTheme(mode) {
+    if (THEMES.indexOf(mode) === -1) mode = 'royal';
+    document.body.classList.remove('mj-neon-mode', 'mj-pink-mode', 'mj-rainbow-mode');
+    if (mode === 'neon') document.body.classList.add('mj-neon-mode');
+    else if (mode === 'pink') document.body.classList.add('mj-pink-mode');
+    else if (mode === 'rainbow') document.body.classList.add('mj-rainbow-mode');
+
+    try {
+      localStorage.setItem(THEME_KEY, mode);
+      localStorage.setItem(LEGACY_NEON_KEY, mode === 'neon' ? 'neon' : 'royal');
+    } catch (e) {}
+
+    var meta = THEME_META[mode] || THEME_META.royal;
+    var btn = document.getElementById('mjHeaderNeonBtn');
+    if (btn) {
+      btn.textContent = meta.icon;
+      btn.dataset.theme = mode;
+      btn.title = meta.label + ' (Tap for ' + meta.next + ')';
+      btn.setAttribute('aria-label', btn.title);
     }
 
-    // 2. Wire native header HI/EN buttons to full-app v15 translator as well
+    var chips = document.querySelectorAll('#mjV151ProHub [data-mj16-theme]');
+    for (var i = 0; i < chips.length; i++) {
+      var isAct = chips[i].getAttribute('data-mj16-theme') === mode;
+      chips[i].classList.toggle('active', isAct);
+      chips[i].setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    }
+  }
+
+  window.mjSetThemeMode = applyAppTheme;
+  window.mjCycleThemeMode = function () {
+    var cur = getSavedTheme();
+    var idx = THEMES.indexOf(cur);
+    var next = THEMES[(idx + 1) % THEMES.length];
+    applyAppTheme(next);
+    return next;
+  };
+
+  function wireHeaderControls() {
+    var toolsBtn = document.getElementById('openToolsDrawerBtn');
+    if (toolsBtn && toolsBtn.parentNode && !document.getElementById('mjHeaderNeonBtn')) {
+      var themeBtn = document.createElement('button');
+      themeBtn.type = 'button';
+      themeBtn.id = 'mjHeaderNeonBtn';
+      themeBtn.onclick = function () {
+        window.mjCycleThemeMode();
+      };
+      toolsBtn.parentNode.insertBefore(themeBtn, toolsBtn);
+    }
+
     var hiBtn = document.getElementById('langHiBtn');
     var enBtn = document.getElementById('langEnBtn');
     if (hiBtn && !hiBtn.dataset.mj151Wired) {
       hiBtn.dataset.mj151Wired = '1';
       hiBtn.addEventListener('click', function () {
         if (typeof window.mjSetAppLanguage === 'function') window.mjSetAppLanguage('hi');
+        syncLangButtons('hi');
       });
     }
     if (enBtn && !enBtn.dataset.mj151Wired) {
       enBtn.dataset.mj151Wired = '1';
       enBtn.addEventListener('click', function () {
         if (typeof window.mjSetAppLanguage === 'function') window.mjSetAppLanguage('en');
+        syncLangButtons('en');
       });
     }
+    syncLangButtons();
   }
 
-  function buildUnifiedProHub() {
-    if (document.getElementById('mjV151ProHub')) return;
-    var dailyCard = document.getElementById('mjV13DailyCard');
-    var dash = document.getElementById('dashboardView') || document.getElementById('tab-dashboard') || document.querySelector('main');
+  function ensureHomeOnlyPlacement() {
+    var dash = document.getElementById('dashboardView');
     if (!dash) return;
 
-    var hub = document.createElement('div');
-    hub.id = 'mjV151ProHub';
-    hub.innerHTML =
-      '<div class="mj151-hub-head">' +
-        '<div class="mj151-hub-title">✨ महाज्योतिष प्रो हब — भक्ति, ज्योतिष व साधना</div>' +
-        '<span class="mj151-hub-badge">v15.6 PRO</span>' +
-      '</div>' +
-      '<div class="mj151-grid">' +
-        '<button type="button" class="mj151-tile" data-mj151-act="v10">' +
-          '<span class="mj151-tile-ico t-purple">✨</span>' +
-          '<span class="mj151-tile-txt">' +
-            '<span class="mj151-tile-name">प्रो ज्योतिष लैब</span>' +
-            '<span class="mj151-tile-sub">Past Verifier • अष्टकवर्ग • लो-शू</span>' +
-          '</span>' +
-        '</button>' +
-        '<button type="button" class="mj151-tile" data-mj151-act="v11">' +
-          '<span class="mj151-tile-ico t-saffron">🛕</span>' +
-          '<span class="mj151-tile-txt">' +
-            '<span class="mj151-tile-name">मानस पूजा • टैरो</span>' +
-            '<span class="mj151-tile-sub">16-उपचार • रामशलाका • 78 कार्ड</span>' +
-          '</span>' +
-        '</button>' +
-        '<button type="button" class="mj151-tile" data-mj151-act="v12">' +
-          '<span class="mj151-tile-ico t-rose">🔱</span>' +
-          '<span class="mj151-tile-txt">' +
-            '<span class="mj151-tile-name">36 देवी-देवता कोष</span>' +
-            '<span class="mj151-tile-sub">आरती • मंत्र • असली घंटी व शंख</span>' +
-          '</span>' +
-        '</button>' +
-        '<button type="button" class="mj151-tile" data-mj151-act="v13">' +
-          '<span class="mj151-tile-ico t-teal">🧘</span>' +
-          '<span class="mj151-tile-txt">' +
-            '<span class="mj151-tile-name">दैनिक साधना व फोकस</span>' +
-            '<span class="mj151-tile-sub">432Hz ॐ • श्वास • जर्नल • क्विज़</span>' +
-          '</span>' +
-        '</button>' +
-        '<button type="button" class="mj151-tile" data-mj151-act="eph">' +
-          '<span class="mj151-tile-ico t-sky">🛰️</span>' +
-          '<span class="mj151-tile-txt">' +
-            '<span class="mj151-tile-name">लाइव ग्रह स्थिति</span>' +
-            '<span class="mj151-tile-sub">ऑफ़लाइन लाहिरी एफेमेरिस</span>' +
-          '</span>' +
-        '</button>' +
-        '<button type="button" class="mj151-tile" data-mj151-act="ics">' +
-          '<span class="mj151-tile-ico t-amber">📅</span>' +
-          '<span class="mj151-tile-txt">' +
-            '<span class="mj151-tile-name">व्रत कैलेंडर व BTR</span>' +
-            '<span class="mj151-tile-sub">2027 .ics एक्सपोर्ट • समय सुधार</span>' +
-          '</span>' +
-        '</button>' +
-      '</div>' +
-      '<div class="mj151-util-strip">' +
-        '<button type="button" class="mj151-chip" data-mj151-act="btr">⏰ जन्म समय सुधार (BTR)</button>' +
-        '<button type="button" class="mj151-chip" data-mj151-act="neon">🌙 Neon / Royal मोड</button>' +
-        '<button type="button" class="mj151-chip" data-mj151-act="lang">🌐 हिंदी / English</button>' +
-      '</div>';
+    // Relocate Daily Briefing card strictly inside #dashboardView (Home only)
+    var dailyCard = document.getElementById('mjV13DailyCard');
+    if (dailyCard && dailyCard.parentNode !== dash) {
+      dash.insertBefore(dailyCard, dash.firstChild);
+    }
 
-    if (dailyCard && dailyCard.parentNode) {
-      if (dailyCard.nextSibling) dailyCard.parentNode.insertBefore(hub, dailyCard.nextSibling);
-      else dailyCard.parentNode.appendChild(hub);
-    } else {
+    var hub = document.getElementById('mjV151ProHub');
+    if (!hub) {
+      hub = document.createElement('div');
+      hub.id = 'mjV151ProHub';
+      hub.style.cssText = 'max-width:100%;overflow:hidden;box-sizing:border-box;';
+      hub.innerHTML =
+        '<div class="mj151-hub-head">' +
+          '<div class="mj151-hub-title">✨ महाज्योतिष प्रो हब — भक्ति, ज्योतिष व साधना</div>' +
+          '<span class="mj151-hub-badge">v16.1 PRO</span>' +
+        '</div>' +
+        '<div class="mj151-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box;">' +
+          '<button type="button" class="mj151-tile" data-mj151-act="v10" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
+            '<div class="mj151-tile-ico t-purple" style="flex-shrink:0;">✨</div>' +
+            '<div class="mj151-tile-txt" style="display:flex;flex-direction:column;min-width:0;flex:1 1 0%;overflow:hidden;">' +
+              '<div class="mj151-tile-name" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;">प्रो ज्योतिष लैब</div>' +
+              '<div class="mj151-tile-sub" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;margin-top:2px;">Past Verifier • अष्टकवर्ग • लो-शू</div>' +
+            '</div>' +
+          '</button>' +
+          '<button type="button" class="mj151-tile" data-mj151-act="v11" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
+            '<div class="mj151-tile-ico t-saffron" style="flex-shrink:0;">🛕</div>' +
+            '<div class="mj151-tile-txt" style="display:flex;flex-direction:column;min-width:0;flex:1 1 0%;overflow:hidden;">' +
+              '<div class="mj151-tile-name" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;">मानस पूजा • टैरो</div>' +
+              '<div class="mj151-tile-sub" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;margin-top:2px;">16-उपचार • रामशलाका • 78 कार्ड</div>' +
+            '</div>' +
+          '</button>' +
+          '<button type="button" class="mj151-tile" data-mj151-act="v12" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
+            '<div class="mj151-tile-ico t-rose" style="flex-shrink:0;">🔱</div>' +
+            '<div class="mj151-tile-txt" style="display:flex;flex-direction:column;min-width:0;flex:1 1 0%;overflow:hidden;">' +
+              '<div class="mj151-tile-name" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;">36 देवी-देवता कोष</div>' +
+              '<div class="mj151-tile-sub" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;margin-top:2px;">संपूर्ण आरती • मंत्र • असली गायक</div>' +
+            '</div>' +
+          '</button>' +
+          '<button type="button" class="mj151-tile" data-mj151-act="v13" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
+            '<div class="mj151-tile-ico t-teal" style="flex-shrink:0;">🧘</div>' +
+            '<div class="mj151-tile-txt" style="display:flex;flex-direction:column;min-width:0;flex:1 1 0%;overflow:hidden;">' +
+              '<div class="mj151-tile-name" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;">दैनिक साधना व फोकस</div>' +
+              '<div class="mj151-tile-sub" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;margin-top:2px;">432Hz ॐ • श्वास • जर्नल • क्विज़</div>' +
+            '</div>' +
+          '</button>' +
+          '<button type="button" class="mj151-tile" data-mj151-act="eph" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
+            '<div class="mj151-tile-ico t-sky" style="flex-shrink:0;">🛰️</div>' +
+            '<div class="mj151-tile-txt" style="display:flex;flex-direction:column;min-width:0;flex:1 1 0%;overflow:hidden;">' +
+              '<div class="mj151-tile-name" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;">लाइव ग्रह स्थिति</div>' +
+              '<div class="mj151-tile-sub" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;margin-top:2px;">ऑफ़लाइन लाहिरी एफेमेरिस</div>' +
+            '</div>' +
+          '</button>' +
+          '<button type="button" class="mj151-tile" data-mj151-act="ics" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
+            '<div class="mj151-tile-ico t-amber" style="flex-shrink:0;">📅</div>' +
+            '<div class="mj151-tile-txt" style="display:flex;flex-direction:column;min-width:0;flex:1 1 0%;overflow:hidden;">' +
+              '<div class="mj151-tile-name" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;">व्रत कैलेंडर व BTR</div>' +
+              '<div class="mj151-tile-sub" style="display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;margin-top:2px;">2027 .ics • समय सुधार</div>' +
+            '</div>' +
+          '</button>' +
+        '</div>' +
+        '<div class="mj151-theme-row" aria-label="App Themes">' +
+          '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="royal">☀️ Royal</button>' +
+          '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="neon">🌙 Neon</button>' +
+          '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="pink">💖 Lovely Pink</button>' +
+          '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="rainbow">🌈 Rainbow</button>' +
+        '</div>' +
+        '<div class="mj151-util-strip">' +
+          '<button type="button" class="mj151-chip" data-mj151-act="btr">⏰ जन्म समय सुधार (BTR)</button>' +
+          '<button type="button" class="mj151-chip" data-mj151-act="lang">🌐 हिंदी / English</button>' +
+        '</div>';
+
+      hub.addEventListener('click', function (e) {
+        var tBtn = e.target.closest('[data-mj16-theme]');
+        if (tBtn) {
+          applyAppTheme(tBtn.getAttribute('data-mj16-theme'));
+          return;
+        }
+        var btn = e.target.closest('[data-mj151-act]');
+        if (!btn) return;
+        var act = btn.getAttribute('data-mj151-act');
+        if (act === 'v10' && typeof window.mjOpenV10Studio === 'function') {
+          window.mjOpenV10Studio('past');
+        } else if (act === 'v11' && typeof window.mjOpenV11Sacred === 'function') {
+          window.mjOpenV11Sacred('manas');
+        } else if (act === 'v12' && typeof window.mjOpenV12Deities === 'function') {
+          window.mjOpenV12Deities();
+        } else if (act === 'v13' && typeof window.mjOpenV13Daily === 'function') {
+          window.mjOpenV13Daily('focus');
+        } else if (act === 'eph') {
+          var eb = document.getElementById('mjV15EphBtn');
+          if (eb) eb.click();
+        } else if (act === 'ics') {
+          var ib = document.getElementById('mjV14IcsBtn');
+          if (ib) ib.click();
+        } else if (act === 'btr') {
+          var bb = document.getElementById('mjV14BtrBtn');
+          if (bb) bb.click();
+        } else if (act === 'lang') {
+          var cur = 'hi';
+          try { cur = localStorage.getItem('mj_v14_lang') || 'hi'; } catch (err) {}
+          var nxt = cur === 'en' ? 'hi' : 'en';
+          if (typeof window.mjSetAppLanguage === 'function') window.mjSetAppLanguage(nxt);
+          syncLangButtons(nxt);
+        }
+      });
+    }
+
+    // Ensure hub sits strictly inside #dashboardView directly after #mjV13DailyCard
+    if (dailyCard && dailyCard.parentNode === dash) {
+      if (hub.parentNode !== dash || dailyCard.nextSibling !== hub) {
+        if (dailyCard.nextSibling) dash.insertBefore(hub, dailyCard.nextSibling);
+        else dash.appendChild(hub);
+      }
+    } else if (hub.parentNode !== dash) {
       dash.insertBefore(hub, dash.firstChild);
     }
-
-    hub.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-mj151-act]');
-      if (!btn) return;
-      var act = btn.getAttribute('data-mj151-act');
-      if (act === 'v10' && typeof window.mjOpenV10Studio === 'function') {
-        window.mjOpenV10Studio('past');
-      } else if (act === 'v11' && typeof window.mjOpenV11Sacred === 'function') {
-        window.mjOpenV11Sacred('manas');
-      } else if (act === 'v12' && typeof window.mjOpenV12Deities === 'function') {
-        window.mjOpenV12Deities();
-      } else if (act === 'v13' && typeof window.mjOpenV13Daily === 'function') {
-        window.mjOpenV13Daily('focus');
-      } else if (act === 'eph') {
-        var eb = document.getElementById('mjV15EphBtn');
-        if (eb) eb.click();
-      } else if (act === 'ics') {
-        var ib = document.getElementById('mjV14IcsBtn');
-        if (ib) ib.click();
-      } else if (act === 'btr') {
-        var bb = document.getElementById('mjV14BtrBtn');
-        if (bb) bb.click();
-      } else if (act === 'neon') {
-        var hb = document.getElementById('mjHeaderNeonBtn');
-        if (hb) hb.click();
-      } else if (act === 'lang') {
-        var cur = 'hi';
-        try { cur = localStorage.getItem('mj_v14_lang') || 'hi'; } catch (err) {}
-        if (typeof window.mjSetAppLanguage === 'function') {
-          window.mjSetAppLanguage(cur === 'en' ? 'hi' : 'en');
-        }
-      }
-    });
   }
 
-  function initV151() {
+  function initV161() {
     wireHeaderControls();
-    buildUnifiedProHub();
-    updateHeaderNeonIcon();
-    var hiH = document.getElementById('langHiBtn');
-    var enH = document.getElementById('langEnBtn');
-    if (hiH && enH) {
-      var curL = 'hi';
-      try { curL = localStorage.getItem('mj_v14_lang') || 'hi'; } catch (e) {}
-      hiH.style.background = curL === 'hi' ? '#f59e0b' : 'transparent';
-      hiH.style.color = curL === 'hi' ? '#1e1b4b' : '#fef08a';
-      enH.style.background = curL === 'en' ? '#f59e0b' : 'transparent';
-      enH.style.color = curL === 'en' ? '#1e1b4b' : '#fef08a';
-    }
+    ensureHomeOnlyPlacement();
+    applyAppTheme(getSavedTheme());
+    syncLangButtons();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV151);
-  else initV151();
-  setTimeout(initV151, 900);
-  setTimeout(initV151, 1800);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV161);
+  else initV161();
+  setTimeout(initV161, 600);
+  setTimeout(initV161, 1500);
 })();

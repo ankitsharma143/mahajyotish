@@ -1,6 +1,7 @@
 /* ============================================================================
-   MAHAJYOTISH v15.1.0 — Unified Design System, Compact Pro Hub, Clean Header
-   Controls, Standardized Z-Index Scale & Complete Full-App Neon OLED Mode
+   MAHAJYOTISH v16.1.0 — Sleek Redesigned Header, Home-Only Compact Pro Hub,
+   Standardized Z-Index Scale & 4 Complete Full-App Themes
+   (Royal Gold • Cosmic Neon OLED • Lovely Pink • Rainbow Prism)
    ============================================================================ */
 
 /* 1. HIDE 4 STACKED BULKY HOME BANNERS & 2 OVERLAPPING FLOATING FABS */
@@ -13,35 +14,121 @@
   display: none !important;
 }
 
-/* 2. HEADER NEON TOGGLE BUTTON (ZERO OVERLAP, FITS NATIVELY IN TOP BAR) */
-#mjHeaderNeonBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  border: 1.5px solid rgba(251, 191, 36, 0.55);
-  background: linear-gradient(135deg, #1e1b4b, #4c1d95);
-  color: #fef08a;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 2px 10px rgba(76, 29, 149, 0.28);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-}
-#mjHeaderNeonBtn:active {
-  transform: scale(0.93);
-}
-body.mj-neon-mode #mjHeaderNeonBtn {
-  background: linear-gradient(135deg, #f59e0b, #b45309);
-  border-color: #fef08a;
-  color: #ffffff;
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
+/* 2. SLEEK REDESIGNED TOP HEADER (BALANCED, COHESIVE, ZERO CLUTTER) */
+header {
+  z-index: 4000 !important;
+  background: linear-gradient(180deg, rgba(255, 250, 234, 0.96) 0%, rgba(246, 227, 171, 0.95) 100%) !important;
+  border-bottom: 1px solid rgba(180, 83, 9, 0.22) !important;
+  box-shadow: 0 3px 14px rgba(120, 53, 15, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
-/* 3. UNIFIED COMPACT HOME PRO HUB (2x3 LUXURY GRID + UTILITY STRIP) */
+header > div {
+  padding: 7px 10px !important;
+  gap: 6px !important;
+}
+
+header #mjDrawerMenuBtn,
+header #mjGlobalStepBackBtn,
+header #mjHeaderNeonBtn,
+header #openToolsDrawerBtn {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(180, 83, 9, 0.24) !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: #7c2d12 !important;
+  box-shadow: 0 1px 4px rgba(120, 53, 15, 0.08) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+header #mjGlobalStepBackBtn.hidden {
+  display: none !important;
+}
+
+header #mjDrawerMenuBtn svg,
+header #mjGlobalStepBackBtn svg,
+header #openToolsDrawerBtn svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+header #mjHeaderNeonBtn {
+  font-size: 16px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  background: linear-gradient(135deg, #fffbeb, #fde68a) !important;
+  border-color: rgba(217, 119, 6, 0.38) !important;
+}
+
+header #mjDrawerMenuBtn:active,
+header #mjGlobalStepBackBtn:active,
+header #mjHeaderNeonBtn:active,
+header #openToolsDrawerBtn:active {
+  transform: scale(0.93) !important;
+}
+
+header img[alt*="MAHAJYOTISH"] {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(180, 83, 9, 0.45) !important;
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.2) !important;
+}
+
+header h1.mystic-title {
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.03em !important;
+  color: #7c1d12 !important;
+  line-height: 1.15 !important;
+}
+
+header #brandSubtitle {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #78350f !important;
+  opacity: 0.82 !important;
+  line-height: 1.2 !important;
+}
+
+/* Sleek segmented हिंदी | EN pill */
+header .inline-flex:has(#langHiBtn) {
+  background: rgba(120, 53, 15, 0.09) !important;
+  border: 1px solid rgba(180, 83, 9, 0.24) !important;
+  border-radius: 999px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+  box-shadow: inset 0 1px 2px rgba(120, 53, 15, 0.06) !important;
+}
+
+header #langHiBtn,
+header #langEnBtn {
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  background: transparent !important;
+  color: #7c2d12 !important;
+  border: none !important;
+}
+
+header #langHiBtn.mj-lang-active,
+header #langEnBtn.mj-lang-active {
+  background: linear-gradient(135deg, #991b1b, #b45309) !important;
+  color: #fffbeb !important;
+  box-shadow: 0 1px 5px rgba(153, 27, 27, 0.28) !important;
+}
+
+/* 3. UNIFIED COMPACT HOME PRO HUB (HOME-ONLY 2x3 GRID + 4 THEME CHIPS) */
 #mjV13DailyCard {
   margin: 0 0 10px !important;
   border-radius: 18px !important;
@@ -97,13 +184,15 @@ body.mj-neon-mode #mjHeaderNeonBtn {
 .mj151-tile {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
+  min-width: 0 !important;
+  overflow: hidden !important;
   text-align: left;
-  padding: 10px 10px;
+  padding: 9px 9px !important;
   border-radius: 14px;
   border: 1.25px solid rgba(180, 83, 9, 0.22);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   color: #291506;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(120, 53, 15, 0.06);
@@ -115,13 +204,13 @@ body.mj-neon-mode #mjHeaderNeonBtn {
 }
 
 .mj151-tile-ico {
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+  font-size: 16px !important;
   flex-shrink: 0;
   background: linear-gradient(135deg, #fef3c7, #fde68a);
   border: 1px solid rgba(217, 119, 6, 0.28);
@@ -134,34 +223,41 @@ body.mj-neon-mode #mjHeaderNeonBtn {
 .mj151-tile-ico.t-sky { background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-color: rgba(2, 132, 199, 0.3); }
 .mj151-tile-ico.t-amber { background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: rgba(217, 119, 6, 0.35); }
 
-.mj151-tile-txt {
-  min-width: 0;
-  flex: 1;
+#mjV151ProHub .mj151-tile-txt {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  flex: 1 1 0% !important;
+  overflow: hidden !important;
 }
 
-.mj151-tile-name {
-  font-size: 12.2px;
-  font-weight: 900;
-  line-height: 1.22;
-  color: #451a03;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+#mjV151ProHub .mj151-tile-name {
+  display: block !important;
+  width: 100% !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  color: #451a03 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
-.mj151-tile-sub {
-  font-size: 10.2px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #78350f;
-  opacity: 0.85;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 2px;
+#mjV151ProHub .mj151-tile-sub {
+  display: block !important;
+  width: 100% !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: #78350f !important;
+  opacity: 0.88;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin-top: 2px !important;
 }
 
-.mj151-util-strip {
+.mj151-theme-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -170,26 +266,38 @@ body.mj-neon-mode #mjHeaderNeonBtn {
   border-top: 1px dashed rgba(180, 83, 9, 0.22);
 }
 
+.mj151-util-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
 .mj151-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(180, 83, 9, 0.32);
-  background: rgba(255, 251, 235, 0.95);
+  border: 1px solid rgba(180, 83, 9, 0.3);
+  background: rgba(255, 251, 235, 0.96);
   color: #78350f;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.16s ease;
 }
+
 .mj151-chip:active { transform: scale(0.96); }
 
-/* 4. STANDARDIZED Z-INDEX HIERARCHY & SAFE BOTTOM CUSHION */
-header {
-  z-index: 4000 !important;
+.mj151-theme-btn.active {
+  background: linear-gradient(135deg, #991b1b, #b45309) !important;
+  color: #fffbeb !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 2px 8px rgba(153, 27, 27, 0.25) !important;
 }
 
+/* 4. STANDARDIZED Z-INDEX HIERARCHY & SAFE BOTTOM CUSHION */
 #mjLiveDarshanOverlay {
   z-index: 9700 !important;
   bottom: 64px !important;
@@ -228,7 +336,7 @@ section[id$="View"] {
 #dpRedCornerPopup {
   border-radius: 20px !important;
   padding: 16px !important;
-  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.55) !important;
+  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.45) !important;
 }
 
 .mj-v10-head,
@@ -254,17 +362,53 @@ section[id$="View"] {
 
 .mj-v10-tabs,
 .mj-v11-tabs,
-.mj-v13-tabs {
+.mj-v13-tabs,
+#dashboardView .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.mj-v10-tabs::-webkit-scrollbar,
-.mj-v11-tabs::-webkit-scrollbar,
-.mj-v13-tabs::-webkit-scrollbar {
-  display: none;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
 
-/* 6. COMPLETE FULL-APP NEON OLED DARK MODE (LEGACY + MODERN SURFACES) */
+.mj-v10-tabs::-webkit-scrollbar,
+.mj-v11-tabs::-webkit-scrollbar,
+.mj-v13-tabs::-webkit-scrollbar,
+#dashboardView .overflow-x-auto::-webkit-scrollbar {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* Royal Contrast Polish */
+#mjV13DailyCard .mj-v13-badge {
+  color: #fffbeb !important;
+  background: #8b1e14 !important;
+}
+
+.mj-theme-chip:not(.active) {
+  color: #7c2d12 !important;
+  font-weight: 800 !important;
+}
+
+.mj-theme-chip.active {
+  color: #fffbeb !important;
+}
+
+#dashboardView button[onclick*="mjScrollToGroup"] {
+  color: #1e293b !important;
+  font-weight: 800 !important;
+}
+
+#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-[#8"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-red-"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-amber-9"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="from-red"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="from-amber-8"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="from-orange-8"] {
+  color: #fffbeb !important;
+}
+
+/* ============================================================================
+   6. FULL-APP THEME #2: COSMIC NEON OLED DARK MODE (body.mj-neon-mode)
+   ============================================================================ */
 body.mj-neon-mode,
 body.mj-neon-mode main,
 body.mj-neon-mode #dashboardView,
@@ -274,9 +418,48 @@ body.mj-neon-mode section[id$="View"] {
 }
 
 body.mj-neon-mode header {
-  background: rgba(9, 11, 24, 0.94) !important;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.35) !important;
-  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.16) !important;
+  background: rgba(9, 11, 24, 0.95) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.38) !important;
+  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.2) !important;
+}
+
+body.mj-neon-mode header #mjDrawerMenuBtn,
+body.mj-neon-mode header #mjGlobalStepBackBtn,
+body.mj-neon-mode header #openToolsDrawerBtn {
+  background: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  color: #e0f2fe !important;
+}
+
+body.mj-neon-mode header #mjHeaderNeonBtn {
+  background: linear-gradient(135deg, #0284c7, #6d28d9) !important;
+  border-color: #7dd3fc !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45) !important;
+}
+
+body.mj-neon-mode header h1.mystic-title {
+  color: #7dd3fc !important;
+}
+
+body.mj-neon-mode header #brandSubtitle {
+  color: #94a3b8 !important;
+}
+
+body.mj-neon-mode header .inline-flex:has(#langHiBtn) {
+  background: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+body.mj-neon-mode header #langHiBtn,
+body.mj-neon-mode header #langEnBtn {
+  color: #cbd5e1 !important;
+}
+
+body.mj-neon-mode header #langHiBtn.mj-lang-active,
+body.mj-neon-mode header #langEnBtn.mj-lang-active {
+  background: linear-gradient(135deg, #0284c7, #7c3aed) !important;
+  color: #ffffff !important;
 }
 
 body.mj-neon-mode #mjV151ProHub {
@@ -285,9 +468,7 @@ body.mj-neon-mode #mjV151ProHub {
   box-shadow: 0 0 22px rgba(56, 189, 248, 0.14) !important;
 }
 
-body.mj-neon-mode .mj151-hub-title {
-  color: #7dd3fc !important;
-}
+body.mj-neon-mode .mj151-hub-title { color: #7dd3fc !important; }
 
 body.mj-neon-mode .mj151-tile {
   background: #131c31 !important;
@@ -301,17 +482,9 @@ body.mj-neon-mode .mj151-tile-ico {
   border-color: rgba(56, 189, 248, 0.42) !important;
 }
 
-body.mj-neon-mode .mj151-tile-name {
-  color: #f8fafc !important;
-}
-
-body.mj-neon-mode .mj151-tile-sub {
-  color: #94a3b8 !important;
-}
-
-body.mj-neon-mode .mj151-util-strip {
-  border-top-color: rgba(148, 163, 184, 0.25) !important;
-}
+body.mj-neon-mode #mjV151ProHub .mj151-tile-name { color: #f8fafc !important; }
+body.mj-neon-mode #mjV151ProHub .mj151-tile-sub { color: #94a3b8 !important; }
+body.mj-neon-mode .mj151-theme-row { border-top-color: rgba(148, 163, 184, 0.25) !important; }
 
 body.mj-neon-mode .mj151-chip {
   background: #1e293b !important;
@@ -319,7 +492,12 @@ body.mj-neon-mode .mj151-chip {
   color: #e0f2fe !important;
 }
 
-/* Legacy parchment/cream cards, home groups & DrikPanchang calendar in Neon Mode */
+body.mj-neon-mode .mj151-theme-btn.active {
+  background: linear-gradient(135deg, #0284c7, #7c3aed) !important;
+  color: #ffffff !important;
+  border-color: #7dd3fc !important;
+}
+
 body.mj-neon-mode .gold-card,
 body.mj-neon-mode .gold-card-subtle,
 body.mj-neon-mode #dashboardView .mj-home-group,
@@ -354,7 +532,6 @@ body.mj-neon-mode #mjPathReaderModal .mpr-header {
   border-bottom: 1px solid rgba(56, 189, 248, 0.4) !important;
 }
 
-/* Override Tailwind light parchment/white backgrounds in Neon Mode */
 body.mj-neon-mode [class*="bg-white"],
 body.mj-neon-mode [class*="bg-amber-50"],
 body.mj-neon-mode [class*="bg-orange-50"],
@@ -366,7 +543,6 @@ body.mj-neon-mode [class*="bg-[#F5"] {
   color: #f1f5f9 !important;
 }
 
-/* Ensure dark ink texts on legacy parchment become legible in Neon Mode */
 body.mj-neon-mode [class*="text-stone-"],
 body.mj-neon-mode [class*="text-slate-8"],
 body.mj-neon-mode [class*="text-slate-9"],
@@ -390,113 +566,466 @@ body.mj-neon-mode #mjHomeSearchInput {
   border-color: rgba(56, 189, 248, 0.5) !important;
 }
 
-body.mj-neon-mode table {
-  border-color: rgba(148, 163, 184, 0.25) !important;
-}
-body.mj-neon-mode th {
-  background: #1e293b !important;
-  color: #7dd3fc !important;
-}
-body.mj-neon-mode td {
-  color: #e2e8f0 !important;
-  border-color: rgba(148, 163, 184, 0.2) !important;
+body.mj-neon-mode table { border-color: rgba(148, 163, 184, 0.25) !important; }
+body.mj-neon-mode th { background: #1e293b !important; color: #7dd3fc !important; }
+body.mj-neon-mode td { color: #e2e8f0 !important; border-color: rgba(148, 163, 184, 0.2) !important; }
+body.mj-neon-mode .mj-theme-chip:not(.active) { color: #cbd5e1 !important; }
+
+/* ============================================================================
+   7. FULL-APP THEME #3: LOVELY PINK MODE (body.mj-pink-mode)
+   ============================================================================ */
+body.mj-pink-mode,
+body.mj-pink-mode main,
+body.mj-pink-mode #dashboardView,
+body.mj-pink-mode section[id$="View"] {
+  background: linear-gradient(180deg, #fff0f6 0%, #ffe0ec 55%, #ffd1e3 100%) !important;
+  background-attachment: fixed !important;
+  color: #500724 !important;
 }
 
-
-/* ==================== v15.6.0 VISUAL POLISH & OVERFLOW FIXES ==================== */
-#mjV151ProHub .mj151-tile {
-  overflow: hidden !important;
-  padding: 9px 9px !important;
-  gap: 8px !important;
-  min-width: 0 !important;
-}
-#mjV151ProHub .mj151-tile-ico {
-  width: 32px !important;
-  height: 32px !important;
-  font-size: 16px !important;
-}
-#mjV151ProHub .mj151-tile-txt {
-  display: flex !important;
-  flex-direction: column !important;
-  min-width: 0 !important;
-  flex: 1 1 0% !important;
-  overflow: hidden !important;
-}
-#mjV151ProHub .mj151-tile-name {
-  display: block !important;
-  width: 100% !important;
-  font-size: 12px !important;
-  font-weight: 900 !important;
-  line-height: 1.25 !important;
-  color: #451a03 !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-#mjV151ProHub .mj151-tile-sub {
-  display: block !important;
-  width: 100% !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  line-height: 1.25 !important;
-  color: #78350f !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  margin-top: 2px !important;
+body.mj-pink-mode header {
+  background: linear-gradient(180deg, rgba(255, 240, 247, 0.97) 0%, rgba(255, 212, 232, 0.95) 100%) !important;
+  border-bottom: 1.5px solid rgba(219, 39, 119, 0.32) !important;
+  box-shadow: 0 4px 18px rgba(219, 39, 119, 0.14) !important;
 }
 
-/* Fix Daily Briefing badge contrast */
-#mjV13DailyCard .mj-v13-badge {
-  color: #fffbeb !important;
-  background: #8b1e14 !important;
+body.mj-pink-mode header #mjDrawerMenuBtn,
+body.mj-pink-mode header #mjGlobalStepBackBtn,
+body.mj-pink-mode header #openToolsDrawerBtn {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(236, 72, 153, 0.38) !important;
+  color: #9d174d !important;
 }
 
-/* Fix Header Hindi/EN button contrast */
-header #langHiBtn,
-header #langEnBtn {
-  color: #fef08a !important;
-  font-weight: 800 !important;
+body.mj-pink-mode header #mjHeaderNeonBtn {
+  background: linear-gradient(135deg, #f472b6, #db2777) !important;
+  border-color: #fbcfe8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(219, 39, 119, 0.38) !important;
 }
 
-/* Fix Theme Chips (स्वर्ण / केसरिया / नीलम) contrast */
-.mj-theme-chip:not(.active) {
-  color: #7c2d12 !important;
-  font-weight: 800 !important;
-}
-.mj-theme-chip.active {
-  color: #fffbeb !important;
+body.mj-pink-mode header img[alt*="MAHAJYOTISH"] {
+  border-color: rgba(219, 39, 119, 0.55) !important;
+  box-shadow: 0 2px 10px rgba(236, 72, 153, 0.28) !important;
 }
 
-/* Fix pastel jump pills contrast & hide ugly dark horizontal scrollbar */
-#dashboardView .overflow-x-auto {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-#dashboardView .overflow-x-auto::-webkit-scrollbar {
-  display: none !important;
-  height: 0 !important;
-}
-#dashboardView button[onclick*="mjScrollToGroup"] {
-  color: #1e293b !important;
-  font-weight: 800 !important;
-}
-#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-[#8"],
-#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-red-"],
-#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-amber-9"],
-#dashboardView button[onclick*="mjScrollToGroup"][class*="from-red"],
-#dashboardView button[onclick*="mjScrollToGroup"][class*="from-amber-8"],
-#dashboardView button[onclick*="mjScrollToGroup"][class*="from-orange-8"] {
-  color: #fffbeb !important;
+body.mj-pink-mode header h1.mystic-title { color: #9d174d !important; }
+body.mj-pink-mode header #brandSubtitle { color: #be185d !important; }
+
+body.mj-pink-mode header .inline-flex:has(#langHiBtn) {
+  background: rgba(236, 72, 153, 0.12) !important;
+  border-color: rgba(219, 39, 119, 0.32) !important;
 }
 
-/* Keep Neon Mode text bright inside fixed tiles */
-body.mj-neon-mode #mjV151ProHub .mj151-tile-name {
+body.mj-pink-mode header #langHiBtn,
+body.mj-pink-mode header #langEnBtn { color: #9d174d !important; }
+
+body.mj-pink-mode header #langHiBtn.mj-lang-active,
+body.mj-pink-mode header #langEnBtn.mj-lang-active {
+  background: linear-gradient(135deg, #ec4899, #be185d) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(219, 39, 119, 0.32) !important;
+}
+
+body.mj-pink-mode #mjV13DailyCard,
+body.mj-pink-mode #mjV151ProHub {
+  background: linear-gradient(145deg, #ffffff 0%, #ffe4f0 100%) !important;
+  border: 1.5px solid rgba(236, 72, 153, 0.38) !important;
+  box-shadow: 0 8px 24px rgba(219, 39, 119, 0.12) !important;
+  color: #500724 !important;
+}
+
+body.mj-pink-mode #mjV13DailyCard .mj-v13-badge,
+body.mj-pink-mode .mj151-hub-badge {
+  background: linear-gradient(135deg, #ec4899, #be185d) !important;
+  color: #ffffff !important;
+}
+
+body.mj-pink-mode .mj151-hub-title,
+body.mj-pink-mode .mj-v13-vibe { color: #9d174d !important; }
+body.mj-pink-mode .mj-v13-meta { color: #831843 !important; }
+
+body.mj-pink-mode .mj151-tile,
+body.mj-pink-mode .mj-v13-qbtn {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(244, 114, 182, 0.42) !important;
+  color: #500724 !important;
+  box-shadow: 0 2px 10px rgba(236, 72, 153, 0.08) !important;
+}
+
+body.mj-pink-mode #mjV151ProHub .mj151-tile-name { color: #831843 !important; }
+body.mj-pink-mode #mjV151ProHub .mj151-tile-sub { color: #be185d !important; }
+body.mj-pink-mode .mj151-theme-row { border-top-color: rgba(236, 72, 153, 0.28) !important; }
+
+body.mj-pink-mode .mj151-chip {
+  background: #fff5f9 !important;
+  border-color: rgba(236, 72, 153, 0.42) !important;
+  color: #9d174d !important;
+}
+
+body.mj-pink-mode .mj151-theme-btn.active {
+  background: linear-gradient(135deg, #ec4899, #be185d) !important;
+  color: #ffffff !important;
+  border-color: #f472b6 !important;
+  box-shadow: 0 2px 10px rgba(219, 39, 119, 0.35) !important;
+}
+
+/* Full-App Lovely Pink Surfaces: Legacy Cards, Calendar, Overlays, Modals, Dock */
+body.mj-pink-mode .gold-card,
+body.mj-pink-mode .gold-card-subtle,
+body.mj-pink-mode #dashboardView .mj-home-group,
+body.mj-pink-mode section[id$="View"] .rounded-2xl,
+body.mj-pink-mode section[id$="View"] .rounded-xl,
+body.mj-pink-mode #dpCalendarRoot.dp81-root,
+body.mj-pink-mode #dpCalendarRoot .dp81-daily-sheet,
+body.mj-pink-mode #dpCalendarRoot .dp81-cell,
+body.mj-pink-mode #dpCalendarRoot .dp81-fest-list,
+body.mj-pink-mode .dp81-fest-row,
+body.mj-pink-mode .dp81-search-drawer,
+body.mj-pink-mode .dp81-action-strip,
+body.mj-pink-mode .mj-geo-dropdown,
+body.mj-pink-mode #dpRedCornerPopup,
+body.mj-pink-mode #mjPathReaderModal,
+body.mj-pink-mode .mj-v10-card,
+body.mj-pink-mode .mj-v11-card,
+body.mj-pink-mode .mj-d-card,
+body.mj-pink-mode .mj-v13-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 236, 245, 0.95)) !important;
+  border-color: rgba(236, 72, 153, 0.34) !important;
+  color: #500724 !important;
+  box-shadow: 0 4px 16px rgba(219, 39, 119, 0.08) !important;
+}
+
+body.mj-pink-mode #mjV10StudioOverlay,
+body.mj-pink-mode #mjV11Overlay,
+body.mj-pink-mode #mjV12Overlay,
+body.mj-pink-mode #mjV13Overlay,
+body.mj-pink-mode #mjLiveDarshanOverlay {
+  background: linear-gradient(180deg, #fff0f6 0%, #ffe0ec 100%) !important;
+  color: #500724 !important;
+}
+
+body.mj-pink-mode .mj-v10-head,
+body.mj-pink-mode .mj-v11-head,
+body.mj-pink-mode .mj-v12-head,
+body.mj-pink-mode .mj-v13-head,
+body.mj-pink-mode #dpCalendarRoot .dp81-month-ribbon,
+body.mj-pink-mode .dprc-head,
+body.mj-pink-mode #mjPathReaderModal .mpr-header {
+  background: linear-gradient(135deg, #be185d, #ec4899) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(251, 207, 232, 0.5) !important;
+}
+
+body.mj-pink-mode .mj-v10-tabs,
+body.mj-pink-mode .mj-v11-tabs,
+body.mj-pink-mode .mj-v12-tools,
+body.mj-pink-mode .mj-v13-tabs {
+  background: #ffe4f0 !important;
+  border-color: rgba(236, 72, 153, 0.32) !important;
+}
+
+body.mj-pink-mode .mj-v10-tab-btn,
+body.mj-pink-mode .mj-v11-tbtn,
+body.mj-pink-mode .mj-v12-pill,
+body.mj-pink-mode .mj-v13-tbtn,
+body.mj-pink-mode .mj-d-btn {
+  background: #ffffff !important;
+  border-color: rgba(236, 72, 153, 0.38) !important;
+  color: #9d174d !important;
+}
+
+body.mj-pink-mode .mj-v10-tab-btn.active,
+body.mj-pink-mode .mj-v11-tbtn.active,
+body.mj-pink-mode .mj-v12-pill.active,
+body.mj-pink-mode .mj-v13-tbtn.active,
+body.mj-pink-mode #mjHomeFilterChips .mj-chip-active,
+body.mj-pink-mode .mj-theme-chip.active {
+  background: linear-gradient(135deg, #db2777, #ec4899) !important;
+  border-color: #f472b6 !important;
+  color: #ffffff !important;
+}
+
+body.mj-pink-mode #dpCalendarRoot .dp81-cell.dp81-muted {
+  background: #fce7f3 !important;
+  color: #be185d !important;
+  opacity: 0.65;
+}
+
+body.mj-pink-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.mj-pink-mode select,
+body.mj-pink-mode textarea,
+body.mj-pink-mode #mjHomeSearchInput {
+  background: #ffffff !important;
+  color: #500724 !important;
+  border-color: rgba(236, 72, 153, 0.45) !important;
+}
+
+body.mj-pink-mode #mjHomeSearchInput::placeholder { color: #be185d !important; opacity: 0.65; }
+
+body.mj-pink-mode .mj-v10-card h3,
+body.mj-pink-mode .mj-v11-card h3,
+body.mj-pink-mode .mj-d-name,
+body.mj-pink-mode .mj-v13-card h3 { color: #9d174d !important; }
+
+body.mj-pink-mode th { background: #fce7f3 !important; color: #9d174d !important; }
+body.mj-pink-mode td { color: #500724 !important; border-color: rgba(236, 72, 153, 0.22) !important; }
+
+body.mj-pink-mode #mjToolsDrawer {
+  background: linear-gradient(180deg, #500724 0%, #831843 55%, #9d174d 100%) !important;
+  border-left-color: rgba(244, 114, 182, 0.5) !important;
+}
+
+body.mj-pink-mode .mj-v14-mbox,
+body.mj-pink-mode #mjV15EphModal > div,
+body.mj-pink-mode .mj-as-card {
+  background: linear-gradient(160deg, #500724, #831843) !important;
+  border-color: rgba(244, 114, 182, 0.6) !important;
+  color: #fff1f2 !important;
+}
+
+body.mj-pink-mode #mjLuxuryBottomDock {
+  background: rgba(255, 236, 245, 0.96) !important;
+  border-top: 1.5px solid rgba(236, 72, 153, 0.42) !important;
+  box-shadow: 0 -4px 20px rgba(219, 39, 119, 0.16) !important;
+}
+
+body.mj-pink-mode #mjLuxuryBottomDock .mj-dock-btn { color: #9d174d !important; }
+body.mj-pink-mode #mjLuxuryBottomDock .mj-dock-btn.active {
+  background: linear-gradient(135deg, #db2777, #ec4899) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(219, 39, 119, 0.35) !important;
+}
+
+/* ============================================================================
+   8. FULL-APP THEME #4: RAINBOW PRISM MODE (body.mj-rainbow-mode)
+   ============================================================================ */
+body.mj-rainbow-mode,
+body.mj-rainbow-mode main,
+body.mj-rainbow-mode #dashboardView,
+body.mj-rainbow-mode section[id$="View"] {
+  background: linear-gradient(135deg, #ffe4ec 0%, #fff3d6 24%, #e6fffa 50%, #e0f2fe 76%, #f3e8ff 100%) !important;
+  background-attachment: fixed !important;
+  color: #1e1b4b !important;
+}
+
+body.mj-rainbow-mode header {
+  background: linear-gradient(90deg, rgba(255, 228, 236, 0.96) 0%, rgba(254, 243, 199, 0.96) 25%, rgba(209, 250, 229, 0.96) 50%, rgba(224, 242, 254, 0.96) 75%, rgba(243, 232, 255, 0.96) 100%) !important;
+  border-bottom: 2px solid transparent !important;
+  border-image: linear-gradient(90deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6) 1 !important;
+  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.14) !important;
+}
+
+body.mj-rainbow-mode header #mjDrawerMenuBtn,
+body.mj-rainbow-mode header #mjGlobalStepBackBtn,
+body.mj-rainbow-mode header #openToolsDrawerBtn {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+  color: #4c1d95 !important;
+}
+
+body.mj-rainbow-mode header #mjHeaderNeonBtn {
+  background: linear-gradient(135deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(139, 92, 246, 0.38) !important;
+}
+
+body.mj-rainbow-mode header img[alt*="MAHAJYOTISH"] {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 2px 10px rgba(236, 72, 153, 0.28) !important;
+}
+
+body.mj-rainbow-mode header h1.mystic-title {
+  background: linear-gradient(90deg, #db2777, #d97706, #059669, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+body.mj-rainbow-mode header #brandSubtitle { color: #4338ca !important; }
+
+body.mj-rainbow-mode header .inline-flex:has(#langHiBtn) {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+}
+
+body.mj-rainbow-mode header #langHiBtn,
+body.mj-rainbow-mode header #langEnBtn { color: #4c1d95 !important; }
+
+body.mj-rainbow-mode header #langHiBtn.mj-lang-active,
+body.mj-rainbow-mode header #langEnBtn.mj-lang-active {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6) !important;
+  color: #ffffff !important;
+}
+
+body.mj-rainbow-mode #mjV13DailyCard,
+body.mj-rainbow-mode #mjV151ProHub {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 255, 0.9)) !important;
+  border: 1.5px solid rgba(139, 92, 246, 0.38) !important;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.13), 0 0 0 1px rgba(236, 72, 153, 0.12) !important;
+  color: #1e1b4b !important;
+}
+
+body.mj-rainbow-mode #mjV13DailyCard .mj-v13-badge,
+body.mj-rainbow-mode .mj151-hub-badge {
+  background: linear-gradient(90deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6) !important;
+  color: #ffffff !important;
+}
+
+body.mj-rainbow-mode .mj151-hub-title,
+body.mj-rainbow-mode .mj-v13-vibe { color: #4c1d95 !important; }
+body.mj-rainbow-mode .mj-v13-meta { color: #312e81 !important; }
+
+body.mj-rainbow-mode .mj151-tile,
+body.mj-rainbow-mode .mj-v13-qbtn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(139, 92, 246, 0.32) !important;
+  color: #1e1b4b !important;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.08) !important;
+}
+
+body.mj-rainbow-mode #mjV151ProHub .mj151-tile-name { color: #1e1b4b !important; }
+body.mj-rainbow-mode #mjV151ProHub .mj151-tile-sub { color: #4338ca !important; }
+body.mj-rainbow-mode .mj151-theme-row { border-top-color: rgba(139, 92, 246, 0.25) !important; }
+
+body.mj-rainbow-mode .mj151-chip {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(139, 92, 246, 0.36) !important;
+  color: #4c1d95 !important;
+}
+
+body.mj-rainbow-mode .mj151-theme-btn.active {
+  background: linear-gradient(90deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(139, 92, 246, 0.36) !important;
+}
+
+/* Full-App Rainbow Prism Surfaces: Legacy Cards, Calendar, Overlays, Modals, Dock */
+body.mj-rainbow-mode .gold-card,
+body.mj-rainbow-mode .gold-card-subtle,
+body.mj-rainbow-mode #dashboardView .mj-home-group,
+body.mj-rainbow-mode section[id$="View"] .rounded-2xl,
+body.mj-rainbow-mode section[id$="View"] .rounded-xl,
+body.mj-rainbow-mode #dpCalendarRoot.dp81-root,
+body.mj-rainbow-mode #dpCalendarRoot .dp81-daily-sheet,
+body.mj-rainbow-mode #dpCalendarRoot .dp81-cell,
+body.mj-rainbow-mode #dpCalendarRoot .dp81-fest-list,
+body.mj-rainbow-mode .dp81-fest-row,
+body.mj-rainbow-mode .dp81-search-drawer,
+body.mj-rainbow-mode .dp81-action-strip,
+body.mj-rainbow-mode .mj-geo-dropdown,
+body.mj-rainbow-mode #dpRedCornerPopup,
+body.mj-rainbow-mode #mjPathReaderModal,
+body.mj-rainbow-mode .mj-v10-card,
+body.mj-rainbow-mode .mj-v11-card,
+body.mj-rainbow-mode .mj-d-card,
+body.mj-rainbow-mode .mj-v13-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(139, 92, 246, 0.32) !important;
+  color: #1e1b4b !important;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.09) !important;
+}
+
+body.mj-rainbow-mode #mjV10StudioOverlay,
+body.mj-rainbow-mode #mjV11Overlay,
+body.mj-rainbow-mode #mjV12Overlay,
+body.mj-rainbow-mode #mjV13Overlay,
+body.mj-rainbow-mode #mjLiveDarshanOverlay {
+  background: linear-gradient(135deg, #ffe4ec 0%, #fff3d6 25%, #e6fffa 52%, #e0f2fe 78%, #f3e8ff 100%) !important;
+  color: #1e1b4b !important;
+}
+
+body.mj-rainbow-mode .mj-v10-head,
+body.mj-rainbow-mode .mj-v11-head,
+body.mj-rainbow-mode .mj-v12-head,
+body.mj-rainbow-mode .mj-v13-head,
+body.mj-rainbow-mode #dpCalendarRoot .dp81-month-ribbon,
+body.mj-rainbow-mode .dprc-head,
+body.mj-rainbow-mode #mjPathReaderModal .mpr-header {
+  background: linear-gradient(90deg, #db2777 0%, #ea580c 28%, #059669 56%, #2563eb 80%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+}
+
+body.mj-rainbow-mode .mj-v10-tabs,
+body.mj-rainbow-mode .mj-v11-tabs,
+body.mj-rainbow-mode .mj-v12-tools,
+body.mj-rainbow-mode .mj-v13-tabs {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+body.mj-rainbow-mode .mj-v10-tab-btn,
+body.mj-rainbow-mode .mj-v11-tbtn,
+body.mj-rainbow-mode .mj-v12-pill,
+body.mj-rainbow-mode .mj-v13-tbtn,
+body.mj-rainbow-mode .mj-d-btn {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+  color: #4c1d95 !important;
+}
+
+body.mj-rainbow-mode .mj-v10-tab-btn.active,
+body.mj-rainbow-mode .mj-v11-tbtn.active,
+body.mj-rainbow-mode .mj-v12-pill.active,
+body.mj-rainbow-mode .mj-v13-tbtn.active,
+body.mj-rainbow-mode #mjHomeFilterChips .mj-chip-active,
+body.mj-rainbow-mode .mj-theme-chip.active {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+body.mj-rainbow-mode #dpCalendarRoot .dp81-cell.dp81-muted {
+  background: rgba(243, 232, 255, 0.55) !important;
+  color: #6366f1 !important;
+  opacity: 0.7;
+}
+
+body.mj-rainbow-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.mj-rainbow-mode select,
+body.mj-rainbow-mode textarea,
+body.mj-rainbow-mode #mjHomeSearchInput {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #1e1b4b !important;
+  border-color: rgba(139, 92, 246, 0.45) !important;
+}
+
+body.mj-rainbow-mode #mjHomeSearchInput::placeholder { color: #6366f1 !important; opacity: 0.7; }
+
+body.mj-rainbow-mode .mj-v10-card h3,
+body.mj-rainbow-mode .mj-v11-card h3,
+body.mj-rainbow-mode .mj-d-name,
+body.mj-rainbow-mode .mj-v13-card h3 { color: #4c1d95 !important; }
+
+body.mj-rainbow-mode th { background: #ede9fe !important; color: #4c1d95 !important; }
+body.mj-rainbow-mode td { color: #1e1b4b !important; border-color: rgba(139, 92, 246, 0.2) !important; }
+
+body.mj-rainbow-mode #mjToolsDrawer {
+  background: linear-gradient(165deg, #1e1b4b 0%, #4c1d95 45%, #831843 100%) !important;
+  border-left-color: rgba(192, 132, 252, 0.55) !important;
+}
+
+body.mj-rainbow-mode .mj-v14-mbox,
+body.mj-rainbow-mode #mjV15EphModal > div,
+body.mj-rainbow-mode .mj-as-card {
+  background: linear-gradient(155deg, #1e1b4b 0%, #312e81 55%, #581c87 100%) !important;
+  border-color: rgba(192, 132, 252, 0.6) !important;
   color: #f8fafc !important;
 }
-body.mj-neon-mode #mjV151ProHub .mj151-tile-sub {
-  color: #94a3b8 !important;
+
+body.mj-rainbow-mode #mjLuxuryBottomDock {
+  background: linear-gradient(90deg, rgba(255, 228, 236, 0.96), rgba(254, 243, 199, 0.96), rgba(209, 250, 229, 0.96), rgba(224, 242, 254, 0.96), rgba(243, 232, 255, 0.96)) !important;
+  border-top: 2px solid transparent !important;
+  border-image: linear-gradient(90deg, #ec4899, #f59e0b, #10b981, #3b82f6, #8b5cf6) 1 !important;
+  box-shadow: 0 -4px 20px rgba(99, 102, 241, 0.16) !important;
 }
-body.mj-neon-mode .mj-theme-chip:not(.active) {
-  color: #cbd5e1 !important;
+
+body.mj-rainbow-mode #mjLuxuryBottomDock .mj-dock-btn { color: #312e81 !important; }
+body.mj-rainbow-mode #mjLuxuryBottomDock .mj-dock-btn.active {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(139, 92, 246, 0.38) !important;
 }

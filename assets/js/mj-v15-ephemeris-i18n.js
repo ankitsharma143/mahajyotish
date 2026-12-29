@@ -209,6 +209,8 @@
     ["2027 .ics एक्सपोर्ट • समय सुधार", "2027 .ics Export • Time Rectification"],
     ["जन्म समय सुधार (BTR)", "Birth Time Rectification (BTR)"],
     ["Neon / Royal मोड", "Neon / Royal Mode"],
+    ["संपूर्ण आरती • मंत्र • असली गायक", "Full Aarti • Mantra • Real Singer"],
+    ["जन्म समय सुधार (BTR)", "Birth Time Rectification (BTR)"],
     ["हिंदी / English", "Hindi / English"],
     ["🎵 गाकर सुनें", "🎵 Sing Aarti"],
     ["🎵 संगीतमय आरती गाएँ", "🎵 Sing Musical Aarti"],
@@ -441,10 +443,9 @@
     var hiH = document.getElementById('langHiBtn');
     var enH = document.getElementById('langEnBtn');
     if (hiH && enH) {
-      hiH.style.background = curLang === 'hi' ? '#f59e0b' : 'transparent';
-      hiH.style.color = curLang === 'hi' ? '#1e1b4b' : '#fde68a';
-      enH.style.background = curLang === 'en' ? '#f59e0b' : 'transparent';
-      enH.style.color = curLang === 'en' ? '#1e1b4b' : '#fde68a';
+      hiH.style.background = ''; hiH.style.color = ''; enH.style.background = ''; enH.style.color = '';
+      hiH.classList.toggle('mj-lang-active', lang !== 'en');
+      enH.classList.toggle('mj-lang-active', lang === 'en');
     }
     var v14btn = document.getElementById('mjV14LangBtn');
     if (v14btn) v14btn.textContent = curLang === 'en' ? '🇮🇳 हिंदी' : '🌐 EN';

@@ -6,6 +6,40 @@
 (function () {
   'use strict';
 
+
+  // Verified Official Human-Sung Devotional Aarti Songs (Anuradha Paudwal, Hariharan, Lakkha, etc.)
+  var REAL_SUNG_AARTIS = [
+    { keys: ['गणेश', 'ganesh', 'गजानन', 'विघ्नहर्ता', 'गणपति'], yt: 'Yuex2EnsGiY', label: 'जय गणेश देवा — अनुराधा पौडवाल' },
+    { keys: ['हनुमान', 'hanuman', 'बजरंग', 'बालाजी', 'balaji', 'अंजनी'], yt: 'DUNYVi_YOq8', label: 'आरती कीजै हनुमान लला की — लखबीर सिंह लक्खा' },
+    { keys: ['चालीसा', 'chalisa'], yt: 'PlgIlN5gmQw', label: 'श्री हनुमान चालीसा — हरिहरन' },
+    { keys: ['शिव', 'महादेव', 'भोले', 'shiva', 'ओंकारा', 'भैरव', 'bhairav', 'कार्तिकेय'], yt: 'BhwOproElxU', label: 'ॐ जय शिव ओंकारा — अनुराधा पौडवाल' },
+    { keys: ['काली', 'kali', 'महाकाली'], yt: 'dVTUUtOHUCA', label: 'अम्बे तू है जगदम्बे काली — अनुराधा पौडवाल' },
+    { keys: ['दुर्गा', 'अम्बे', 'गौरी', 'durga', 'पार्वती', 'वैष्णो', 'अन्नपूर्णा', 'गायत्री'], yt: 'RY1jmTTjvhI', label: 'जय अम्बे गौरी — अनुराधा पौडवाल' },
+    { keys: ['लक्ष्मी', 'lakshmi', 'महालक्ष्मी'], yt: '3VxnPQWvg5w', label: 'ॐ जय लक्ष्मी माता — अनुराधा पौडवाल' },
+    { keys: ['कृष्ण', 'कृष्णा', 'कुंजबिहारी', 'krishna', 'राधा', 'जगन्नाथ'], yt: 'EMO1AT1UQf0', label: 'आरती कुंजबिहारी की — हरिहरन' },
+    { keys: ['खाटू', 'श्याम', 'khatu', 'shyam', 'बर्बरीक'], yt: 'q8PRUL0jYsA', label: 'ॐ जय श्री श्याम हरे — खाटू श्याम आरती' },
+    { keys: ['राम', 'रघुबर', 'रघुवर', 'ram', 'अयोध्या', 'सीता', 'रामायण'], yt: 'R9sSyCg7-eg', label: 'आरती कीजै श्री रघुवर जी की — भक्ति गायन' },
+    { keys: ['सरस्वती', 'saraswati', 'शारदा', 'शारदे'], yt: 'TTVAyS9wOV4', label: 'जय सरस्वती माता — अनुराधा पौडवाल' },
+    { keys: ['सूर्य', 'surya', 'दिनकर', 'आदित्य'], yt: 'F9uURnkc8iA', label: 'ॐ जय सूर्य भगवान — अनुराधा पौडवाल' },
+    { keys: ['गंगा', 'गंगे', 'ganga'], yt: 'Y5kIExTTtvY', label: 'ॐ जय गंगे माता — अनुराधा पौडवाल' },
+    { keys: ['संतोषी', 'सन्तोषी', 'santoshi'], yt: 'LCYAyR6EmDI', label: 'जय संतोषी माता — अनुराधा पौडवाल' },
+    { keys: ['शनि', 'shani', 'राहु', 'केतु', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'चंद्र'], yt: '42fouuhg9Pw', label: 'जय जय श्री शनिदेव — भक्ति गायन' },
+    { keys: ['विष्णु', 'जगदीश', 'नारायण', 'vishnu', 'नरसिंह', 'दत्तात्रेय', 'परशुराम', 'कल्कि', 'धन्वंतरि'], yt: '3ucCEjXS9n8', label: 'ॐ जय जगदीश हरे — अनुराधा पौडवाल' }
+  ];
+
+  function findRealSungTrack(title, lyrics) {
+    var hay = (String(title || '') + ' ' + String(lyrics || '').slice(0, 140)).toLowerCase();
+    for (var i = 0; i < REAL_SUNG_AARTIS.length; i++) {
+      var item = REAL_SUNG_AARTIS[i];
+      for (var j = 0; j < item.keys.length; j++) {
+        if (hay.indexOf(item.keys[j]) >= 0) return item;
+      }
+    }
+    return REAL_SUNG_AARTIS[REAL_SUNG_AARTIS.length - 1]; // Om Jai Jagdish Hare default
+  }
+
+  var curPlayerMode = 'song'; // 'song' (real human singer) | 'offline' (harmonium+manjira+karaoke)
+
   var DEFAULT_AARTI_TEXT =
     'ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।\n' +
     'भक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे॥\n' +
@@ -271,6 +305,14 @@
           '<button type="button" class="mjas-close" id="mjasCloseBtn" aria-label="बंद करें">✕</button>' +
         '</div>' +
         '<div class="mjas-prog-wrap"><div class="mjas-prog-fill" id="mjasProgFill"></div></div>' +
+        '<div class="mjas-mode-bar">' +
+          '<button type="button" class="mjas-mode-btn active" id="mjasModeSong">🎶 असली गायक आरती (Song)</button>' +
+          '<button type="button" class="mjas-mode-btn" id="mjasModeOffline">🪔 ऑफ़लाइन संगीत + पाठ</button>' +
+        '</div>' +
+        '<div class="mjas-yt-wrap" id="mjasYtWrap">' +
+          '<div class="mjas-yt-cap"><span id="mjasYtLabel">🎶 असली संगीतमय आरती</span><span>▼ नीचे संपूर्ण आरती पढ़ें</span></div>' +
+          '<iframe class="mjas-yt-frame" id="mjasYtFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
+        '</div>' +
         '<div class="mjas-lyrics" id="mjasLyrics"></div>' +
         '<div class="mjas-controls">' +
           '<div class="mjas-btn-row">' +
@@ -295,6 +337,37 @@
       if (e.target === m) window.mjStopMusicalAarti(true);
     });
     m.querySelector('#mjasCloseBtn').onclick = function () { window.mjStopMusicalAarti(true); };
+    function setPlayerMode(mode) {
+      curPlayerMode = mode;
+      var sBtn = document.getElementById('mjasModeSong');
+      var oBtn = document.getElementById('mjasModeOffline');
+      var ytWrap = document.getElementById('mjasYtWrap');
+      var ytFrame = document.getElementById('mjasYtFrame');
+      var ytLbl = document.getElementById('mjasYtLabel');
+      var ctrl = m.querySelector('.mjas-controls');
+      if (sBtn) sBtn.classList.toggle('active', mode === 'song');
+      if (oBtn) oBtn.classList.toggle('active', mode === 'offline');
+      if (mode === 'song') {
+        pauseSinging();
+        state.paused = false;
+        if (ytWrap) ytWrap.style.display = 'block';
+        if (ctrl) ctrl.style.display = 'none';
+        var trk = findRealSungTrack(state.title, state.lines.join(' '));
+        if (ytLbl) ytLbl.textContent = '🎶 ' + trk.label;
+        if (ytFrame) ytFrame.src = 'https://www.youtube.com/embed/' + trk.yt + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+        var st = document.getElementById('mjasStatus');
+        if (st) st.textContent = '🎶 असली गायक के साथ संपूर्ण आरती — नीचे लिरिक्स पढ़ें';
+      } else {
+        if (ytFrame) ytFrame.src = 'about:blank';
+        if (ytWrap) ytWrap.style.display = 'none';
+        if (ctrl) ctrl.style.display = 'block';
+        startSingingFrom(0);
+      }
+    }
+    m._setPlayerMode = setPlayerMode;
+    m.querySelector('#mjasModeSong').onclick = function () { setPlayerMode('song'); };
+    m.querySelector('#mjasModeOffline').onclick = function () { setPlayerMode('offline'); };
+
     m.querySelector('#mjasPlayBtn').onclick = function () {
       if (state.playing) pauseSinging();
       else resumeSinging();
@@ -567,7 +640,11 @@
 
     renderLines();
     m.classList.add('open');
-    startSingingFrom(0);
+    if (typeof m._setPlayerMode === 'function') {
+      m._setPlayerMode(navigator.onLine === false ? 'offline' : 'song');
+    } else {
+      startSingingFrom(0);
+    }
   };
 
   window.mjStopMusicalAarti = function (closeModal) {

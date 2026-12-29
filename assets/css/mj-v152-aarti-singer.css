@@ -280,3 +280,69 @@ body.mj-neon-mode .mjas-chip.active {
 body.mj-neon-mode .mjas-hint {
   color: #94a3b8;
 }
+
+
+/* v16.0.0 Real Sung Aarti Mode Tabs & Embedded Song Player */
+.mjas-mode-bar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 6px;
+  background: rgba(180, 83, 9, 0.1);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.22);
+  flex-shrink: 0;
+}
+.mjas-mode-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(180, 83, 9, 0.35);
+  background: #fffbeb;
+  color: #7c2d12;
+  font-size: 11.8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.mjas-mode-btn.active {
+  background: linear-gradient(135deg, #ea580c, #b91c1c);
+  border-color: #fde047;
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(234, 88, 12, 0.35);
+}
+.mjas-yt-wrap {
+  width: 100%;
+  background: #09090b;
+  padding: 0;
+  flex-shrink: 0;
+  border-bottom: 1.5px solid rgba(217, 119, 6, 0.35);
+}
+.mjas-yt-frame {
+  width: 100%;
+  height: 172px;
+  border: 0;
+  display: block;
+}
+.mjas-yt-cap {
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fef08a;
+  background: #1c1917;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+body.mj-neon-mode .mjas-mode-bar {
+  background: #0b1120;
+  border-bottom-color: rgba(56, 189, 248, 0.3);
+}
+body.mj-neon-mode .mjas-mode-btn {
+  background: #1e293b;
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+}
+body.mj-neon-mode .mjas-mode-btn.active {
+  background: linear-gradient(135deg, #0284c7, #7c3aed);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}

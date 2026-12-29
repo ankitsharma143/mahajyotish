@@ -305,7 +305,7 @@
 
   function injectHomeCard() {
     if (document.getElementById('mjV13DailyCard')) return;
-    var host = document.getElementById('tab-dashboard') || document.querySelector('.tab-content.active') || document.querySelector('main');
+    var host = document.getElementById('dashboardView');
     if (!host) return;
     var g = WEEK_GUIDE[new Date().getDay()];
     var xp = safeGet(STORE_XP, 0);

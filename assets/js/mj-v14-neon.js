@@ -134,11 +134,12 @@
       fab.onclick = function () { applyTheme(!document.body.classList.contains('mj-neon-mode')); };
       document.body.appendChild(fab);
     }
-    applyTheme(isNeon());
+    var savedV16 = ''; try { savedV16 = localStorage.getItem('mj_v16_theme_mode') || ''; } catch (e) {}
+    if (!savedV16) applyTheme(isNeon());
 
     if (!document.getElementById('mjV14Banner')) {
       var anchor = document.getElementById('mjV13DailyCard') || document.getElementById('mjV12Banner');
-      var host = anchor ? anchor.parentNode : (document.getElementById('tab-dashboard') || document.querySelector('main'));
+      var host = document.getElementById('dashboardView');
       if (host) {
         var b = document.createElement('div');
         b.id = 'mjV14Banner';
