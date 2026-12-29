@@ -987,6 +987,9 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <!-- Native Header Back Button (v7.4.0 — zero content overlap) -->
       <div class="flex items-center gap-2 min-w-0">
+        <button id="mjDrawerMenuBtn" type="button" onclick="window.mjOpenSacredDrawer && window.mjOpenSacredDrawer()" aria-label="मेनू खोलें" title="मेनू खोलें" class="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 border border-amber-200/40 text-white flex items-center justify-center shrink-0 active:scale-95 transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
         <button id="mjGlobalStepBackBtn" type="button" onclick="window.mjStepBack && window.mjStepBack()" aria-label="पीछे जाएँ" title="पीछे जाएँ" class="hidden w-9 h-9 rounded-xl bg-amber-400/12 hover:bg-amber-400/22 border border-amber-400/40 text-amber-200 flex items-center justify-center shrink-0 active:scale-95 transition shadow-sm">
           <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
@@ -32651,6 +32654,303 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 })();
 </script>
 <!-- MAHAJYOTISH_V81_EXACT_DP_END -->
+
+<!-- MAHAJYOTISH_V82_FULL_APP_DP_START -->
+<style id="mjFullAppDrikPanchangV82Styles">
+  /* ===== EXACT 56951-56956 FULL-APP GOLDEN-PARCHMENT HOME & SIDE DRAWER THEME ===== */
+  html, body {
+    background: #FBE8B2 !important;
+    background-image: none !important;
+    color: #4E2A08 !important;
+  }
+
+  /* Home Screen Filter Chips & Search Bar -> Clean Golden Parchment */
+  #dashboardView #mjHomeFilterChips button {
+    background: #FDE49E !important;
+    border: 1px solid #D9AD5B !important;
+    color: #5C2808 !important;
+    font-weight: 800 !important;
+  }
+  #dashboardView #mjHomeFilterChips button.mj-chip-active {
+    background: #B21F24 !important;
+    border-color: #8E171B !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Group Containers -> Seamless Warm Cream (no heavy dark boxes) */
+  #dashboardView .mj-home-group {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 4px 0 8px !important;
+    border-radius: 0 !important;
+  }
+  #dashboardView .mj-grp-hdr {
+    background: #F4CE74 !important;
+    border: 1px solid #D9AD5B !important;
+    border-left: 4px solid #B21F24 !important;
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    margin-bottom: 10px !important;
+  }
+  #dashboardView .mj-grp-hdr div:first-child > div:first-child {
+    color: #B21F24 !important;
+    font-weight: 900 !important;
+  }
+  #dashboardView .mj-grp-hdr div:first-child > div:last-child {
+    color: #5C2808 !important;
+    font-weight: 600 !important;
+  }
+  #dashboardView .mj-grp-hdr > span {
+    background: #6F7319 !important;
+    border-color: #52560E !important;
+    color: #FFFFFF !important;
+  }
+
+  /* EXACT 56951.png / 56952.png GOLDEN-PARCHMENT 2-COLUMN HOME TILES */
+  #dashboardView .mj-home-group .grid {
+    gap: 9px !important;
+  }
+  #dashboardView .mj-home-group button,
+  #dashboardView .mj-home-card {
+    background: linear-gradient(180deg, #FDE29A 0%, #FAD57E 100%) !important;
+    background-image: linear-gradient(180deg, #FDE29A 0%, #FAD57E 100%) !important;
+    border: 1px solid #E5BC62 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 6px rgba(138, 86, 15, 0.18) !important;
+    padding: 12px 11px !important;
+    text-align: left !important;
+    color: #4E2A08 !important;
+    transition: transform 0.12s ease, box-shadow 0.15s ease !important;
+  }
+  #dashboardView .mj-home-group button:active,
+  #dashboardView .mj-home-card:active {
+    transform: scale(0.97) !important;
+    background: #F5C967 !important;
+  }
+  /* Override white text from v81 back to exact DrikPanchang Crimson Title + Deep Brown Body! */
+  #dashboardView .mj-home-group button *,
+  #dashboardView .mj-home-card * {
+    color: #4E2A08 !important;
+    text-shadow: none !important;
+  }
+  /* Card Main Title -> Bold Royal Crimson (#B21F24) */
+  #dashboardView .mj-home-group button h2,
+  #dashboardView .mj-home-group button h3,
+  #dashboardView .mj-home-group button .font-bold,
+  #dashboardView .mj-home-group button .font-extrabold,
+  #dashboardView .mj-home-group button .text-sm,
+  #dashboardView .mj-home-group button .text-base,
+  #dashboardView .mj-home-card h3 {
+    color: #B21F24 !important;
+    font-weight: 800 !important;
+  }
+  /* Card Description -> Readable Deep Warm Brown (#4E2A08) */
+  #dashboardView .mj-home-group button p,
+  #dashboardView .mj-home-group button .text-\[11px\],
+  #dashboardView .mj-home-group button .text-\[10px\],
+  #dashboardView .mj-home-group button .text-xs {
+    color: #4E2A08 !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+  }
+  /* Small pill badges inside Home cards -> subtle Olive-Gold or Crimson */
+  #dashboardView .mj-home-group button span[class*="rounded-full"] {
+    background: rgba(178, 31, 36, 0.12) !important;
+    border: 1px solid rgba(178, 31, 36, 0.35) !important;
+    color: #9E1B20 !important;
+    font-weight: 800 !important;
+  }
+
+  /* ===== EXACT 56953-56956 SLIDE-OUT SACRED LEFT DRAWER ===== */
+  #mjSacredDrawerBackdrop {
+    position: fixed; inset: 0; z-index: 99990;
+    background: rgba(45, 16, 4, 0.58);
+    backdrop-filter: blur(2px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  #mjSacredDrawerBackdrop.open { opacity: 1; pointer-events: auto; }
+
+  #mjSacredDrawer {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 99995;
+    width: min(82vw, 315px);
+    background: #FDE196;
+    border-right: 2px solid #D9AD5B;
+    box-shadow: 6px 0 28px rgba(45, 16, 4, 0.45);
+    transform: translateX(-105%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  #mjSacredDrawer.open { transform: translateX(0); }
+
+  .mj-drw-hero {
+    position: relative;
+    height: 142px;
+    background: linear-gradient(180deg, rgba(60,24,6,0.28), rgba(45,18,4,0.72)), url('./assets/img/art_12.jpg') center/cover no-repeat;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 12px 14px;
+    border-bottom: 2px solid #C89B3C;
+    shrink: 0;
+  }
+  .mj-drw-close {
+    position: absolute; top: 10px; right: 10px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(178, 31, 36, 0.9); color: #fff;
+    border: 1.5px solid #FDE68A; font-size: 14px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .mj-drw-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(180deg, #E2A100 0%, #C68300 100%);
+    color: #FFFFFF; font-size: 12.5px; font-weight: 800;
+    padding: 6px 16px; border-radius: 999px;
+    border: 1.5px solid #FEF08A;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    cursor: pointer; width: fit-content; margin-top: 6px;
+  }
+  .mj-drw-scroll {
+    flex: 1; overflow-y: auto; padding-bottom: 24px;
+  }
+  .mj-drw-home {
+    width: 100%; display: flex; align-items: center; gap: 16px;
+    padding: 13px 18px;
+    background: #F7B94B;
+    color: #B21F24;
+    font-size: 14.5px; font-weight: 900;
+    border: none; border-bottom: 1px solid #DFAA47;
+    text-align: left; cursor: pointer;
+  }
+  .mj-drw-cat {
+    padding: 13px 18px 6px;
+    font-size: 13px; font-weight: 800;
+    color: #B21F24;
+    border-top: 1px solid #E5BC66;
+    margin-top: 4px;
+  }
+  .mj-drw-cat:first-of-type { border-top: none; margin-top: 0; }
+  .mj-drw-item {
+    width: 100%; display: flex; align-items: center; gap: 16px;
+    padding: 11px 18px;
+    background: transparent; border: none;
+    color: #4E2A08; font-size: 14px; font-weight: 700;
+    text-align: left; cursor: pointer;
+  }
+  .mj-drw-item:active, .mj-drw-item:hover {
+    background: #F6CB6E;
+    color: #B21F24;
+  }
+  .mj-drw-ico {
+    width: 26px; text-align: center; font-size: 18px; shrink: 0;
+  }
+</style>
+
+<!-- Slide-Out DrikPanchang-Style Side Navigation Drawer -->
+<div id="mjSacredDrawerBackdrop" onclick="window.mjCloseSacredDrawer()"></div>
+<aside id="mjSacredDrawer" aria-label="MAHAJYOTISH नेविगेशन मेनू">
+  <div class="mj-drw-hero">
+    <button type="button" class="mj-drw-close" onclick="window.mjCloseSacredDrawer()" aria-label="बंद करें">✕</button>
+    <div style="color:#FEF3C7;font-size:15px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,0.85);">🕉️ MAHAJYOTISH</div>
+    <div style="color:#FDE68A;font-size:10.5px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.85);">By Mahaindustries • संपूर्ण वैदिक व AI ऐप</div>
+    <button type="button" class="mj-drw-pill" onclick="window.mjDrawerGo('panchang', true)">📍 अपना गाँव/शहर चुनें</button>
+  </div>
+
+  <div class="mj-drw-scroll">
+    <button type="button" class="mj-drw-home" onclick="window.mjDrawerGo('dashboard')">
+      <span class="mj-drw-ico">🏠</span><span>Home • मुख्य पृष्ठ</span>
+    </button>
+
+    <div class="mj-drw-cat">AI स्कैन व ज्योतिष (Scan & Jyotisha)</div>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('palm')"><span class="mj-drw-ico">🖐️</span><span>हस्तरेखा AI स्कैन (Palm Scan)</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('face')"><span class="mj-drw-ico">👤</span><span>फेस रीडिंग AI (Face Scan)</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('kundli')"><span class="mj-drw-ico">📜</span><span>वैदिक कुंडली (Kundali)</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('milan')"><span class="mj-drw-ico">💍</span><span>कुंडली मिलान (Kundali Match)</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('astroMahakosh')"><span class="mj-drw-ico">🏛️</span><span>संपूर्ण ज्योतिष महाकोश</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('numerology')"><span class="mj-drw-ico">🔢</span><span>अंकशास्त्र व लो-शू ग्रिड</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('baby')"><span class="mj-drw-ico">👶</span><span>शिशु नामकरण</span></button>
+
+    <div class="mj-drw-cat">पंचांग व मुहूर्त (Panchangam & Muhurta)</div>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('panchang')"><span class="mj-drw-ico">📅</span><span>हिंदू कैलेंडर (Hindu Calendar)</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('dailySuperHub')"><span class="mj-drw-ico">🌅</span><span>दैनिक पंचांग व VIP हब</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('panchang')"><span class="mj-drw-ico">🪔</span><span>चौघड़िया व होरा मुहूर्त</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('panchang')"><span class="mj-drw-ico">🌙</span><span>चंद्रबल, ताराबल व व्रत कथा</span></button>
+
+    <div class="mj-drw-cat">दिव्य मंदिर व तीर्थ (Mandir & Bhakti)</div>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('divyamandir')"><span class="mj-drw-ico">🛕</span><span>दिव्य मंदिर (लाइव आरती व 108 माला)</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('bhaktiTourism')"><span class="mj-drw-ico">🗺️</span><span>512 भारत तीर्थ दर्शन</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('divyamandir')"><span class="mj-drw-ico">🥥</span><span>डिजिटल संकल्प व पूजा थाली</span></button>
+
+    <div class="mj-drw-cat">Gen-Z, वास्तु व अन्य (Utilities)</div>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('guru')"><span class="mj-drw-ico">🧙‍♂️</span><span>AI ज्योतिष गुरु</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('love')"><span class="mj-drw-ico">❤️</span><span>लव व मैच कम्पैटिबिलिटी</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('vastu')"><span class="mj-drw-ico">🧭</span><span>वास्तु कम्पास व उपाय</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjDrawerGo('swapna')"><span class="mj-drw-ico">🌙</span><span>स्वप्न फल व शकुन शास्त्र</span></button>
+    <button type="button" class="mj-drw-item" onclick="window.mjShareAppV82()"><span class="mj-drw-ico">📤</span><span>ऐप शेयर करें (Share App)</span></button>
+  </div>
+</aside>
+
+<script id="mjFullAppDrikPanchangV82Script">
+// ==================== MAHAJYOTISH v8.2.0: SACRED DRAWER CONTROLLER ====================
+(function(){
+  if (window.__mjSacredDrawerV82Loaded) return;
+  window.__mjSacredDrawerV82Loaded = true;
+
+  window.mjOpenSacredDrawer = function(){
+    const d = document.getElementById('mjSacredDrawer');
+    const b = document.getElementById('mjSacredDrawerBackdrop');
+    if (d) d.classList.add('open');
+    if (b) b.classList.add('open');
+  };
+  window.mjCloseSacredDrawer = function(){
+    const d = document.getElementById('mjSacredDrawer');
+    const b = document.getElementById('mjSacredDrawerBackdrop');
+    if (d) d.classList.remove('open');
+    if (b) b.classList.remove('open');
+  };
+  window.mjDrawerGo = function(viewKey, openLocSearch){
+    window.mjCloseSacredDrawer();
+    if (typeof window.switchView === 'function') window.switchView(viewKey);
+    else if (typeof window.showView === 'function') window.showView(viewKey);
+    else {
+      const btn = document.querySelector(`[onclick*="'${viewKey}'"]`);
+      if (btn) btn.click();
+    }
+    if (openLocSearch) {
+      setTimeout(() => {
+        const d = document.getElementById('dp81SearchDrawer');
+        if (d) d.classList.remove('hidden');
+        const inp = document.getElementById('dpVillageSearchV80');
+        if (inp) inp.focus();
+      }, 250);
+    }
+  };
+  window.mjShareAppV82 = function(){
+    window.mjCloseSacredDrawer();
+    const shareData = {
+      title: 'MAHAJYOTISH — संपूर्ण हिंदू पंचांग, कुंडली, हस्तरेखा व दिव्य मंदिर',
+      text: '🕉️ MAHAJYOTISH ऐप देखें — DrikPanchang जैसा हिंदू कैलेंडर, AI हस्तरेखा स्कैन, कुंडली और 512 तीर्थ दर्शन!',
+      url: location.href
+    };
+    if (navigator.share) navigator.share(shareData).catch(() => {});
+    else if (navigator.clipboard) { navigator.clipboard.writeText(location.href); alert('ऐप लिंक कॉपी हो गया है!'); }
+  };
+
+  // Close drawer first when user presses Back (integrates cleanly with v7.7.0 step-back!)
+  const origStepBack = window.mjStepBack;
+  if (typeof origStepBack === 'function') {
+    window.mjStepBack = function(){
+      const d = document.getElementById('mjSacredDrawer');
+      if (d && d.classList.contains('open')) {
+        window.mjCloseSacredDrawer();
+        return;
+      }
+      return origStepBack.apply(this, arguments);
+    };
+  }
+})();
+</script>
+<!-- MAHAJYOTISH_V82_FULL_APP_DP_END -->
 
 </body>
 </html>
