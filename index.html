@@ -70,13 +70,15 @@
     }
 
     .gold-card {
-      background: linear-gradient(160deg, rgba(28, 19, 52, 0.92), rgba(14, 8, 28, 0.96));
+      background: #FBF1D2 !important;
+      color: #2B1606 !important;
       border: 1px solid var(--gold-border);
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(247, 215, 126, 0.08);
     }
 
     .gold-card-subtle {
-      background: rgba(21, 14, 40, 0.85);
+      background: #FFF8E1 !important;
+      color: #2B1606 !important;
       border: 1px solid rgba(232, 190, 90, 0.20);
     }
 
@@ -487,11 +489,7 @@
     font-size: 11px !important;
     line-height: 1.2 !important;
   }
-  body.dm-shrine-locked {
-    overflow: hidden !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-  }
+  body.dm-shrine-locked { overflow-y: auto !important; height: auto !important; }
 
 
   /* === v5.1.0 LUXURY 3D GARBHAGRIHA (DHOOP SMOKE, SWAYING GARLAND, PARIKRAMA ORBIT) === */
@@ -21998,7 +21996,10 @@
           window.history.replaceState({ screen: 'dashboard' }, '', '#dashboard');
         } catch (e) {}
         window.addEventListener('popstate', (ev) => {
-          const target = ev.state && ev.state.screen;
+          if (typeof window.mjStepBack === 'function') {
+            window.mjStepBack(true);
+            return;
+          }
           if (currentActiveScreen !== 'dashboard') {
             switchPrimaryTab('dashboard', true);
             try { window.history.pushState({ screen: 'dashboard' }, '', '#dashboard'); } catch (e) {}
@@ -35123,18 +35124,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
      ========================================================================== */
 
   /* 1. PERMANENTLY UNLOCK SCROLLING ACROSS THE ENTIRE APP (FIXES FROZEN SCROLL!) */
-  html, body, body.dm-shrine-locked {
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    height: auto !important;
-    min-height: 100dvh !important;
-    position: static !important;
-    touch-action: pan-y !important;
-    -webkit-overflow-scrolling: touch !important;
-    background: #F8ECC2 !important;
-    background-image: none !important;
-    color: #111827 !important;
-  }
+  html, body, body.dm-shrine-locked { overflow-y: auto !important; height: auto !important; }
   main {
     overflow: visible !important;
     height: auto !important;
@@ -35372,6 +35362,728 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 })();
 </script>
 <!-- MAHAJYOTISH_V87_SCROLL_CONTRAST_END -->
+
+
+<!-- MAHAJYOTISH_V88_SHUBH_SAMAY_START -->
+<style id="mjV88ShubhSamayThemeStyles">
+  /* ==========================================================================
+     MAHAJYOTISH v8.8.0 — EXACT 'SHUBH SAMAY / ASHUBH SAMAY' PALETTE EVERYWHERE
+     Soft Cream-Yellow Card (#FBF1D2) + Crisp Dark Espresso/Black Text (#2B1606)
+     + Warm Golden Border (#D4B46A) + Rich Maroon Headings (#8B1E14)
+     ========================================================================== */
+  html, body {
+    background: #F5E5B5 !important;
+    background-image: none !important;
+    color: #2B1606 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Every outer & inner card matches exact Shubh Samay (#FBF1D2) */
+  html body .gold-card,
+  html body .gold-card-subtle,
+  html body .glass-card,
+  html body .amk-card,
+  html body .dsh-card,
+  html body .dp-card,
+  html body #moduleScreenBar,
+  html body #panchangMuhuratCard,
+  html body #panchangDayDetailCard,
+  html body main section > div[class*="rounded-"],
+  html body main section [class*="bg-black"],
+  html body main section [class*="bg-[#0"],
+  html body main section [class*="bg-[#1"],
+  html body main section [class*="bg-[#2"],
+  html body main section [class*="bg-[#3"],
+  html body main section [class*="bg-slate-9"],
+  html body main section [class*="bg-purple-9"],
+  html body main section [class*="bg-indigo-9"],
+  html body main section [class*="bg-amber-9"],
+  html body main section [class*="bg-orange-9"],
+  html body main section [class*="from-purple-9"],
+  html body main section [class*="from-indigo-9"],
+  html body main section [class*="from-slate-9"],
+  html body main section [class*="from-orange-9"] {
+    background: #FBF1D2 !important;
+    background-image: none !important;
+    border: 1.5px solid #D4B46A !important;
+    color: #2B1606 !important;
+    box-shadow: 0 2px 6px rgba(90, 55, 10, 0.08) !important;
+  }
+
+  /* Inner rows / pills / sub-boxes = slightly brighter warm cream (#FFF9E6) */
+  html body .gold-card input,
+  html body .gold-card select,
+  html body .gold-card textarea,
+  html body main input,
+  html body main select,
+  html body main textarea {
+    background: #FFFDF4 !important;
+    border: 1.5px solid #C9A654 !important;
+    color: #1A0E04 !important;
+  }
+
+  /* All text inside cards = Ultra-Clear Espresso-Black (#2B1606) */
+  html body main p,
+  html body main span,
+  html body main div,
+  html body main label,
+  html body main li,
+  html body main td,
+  html body main th {
+    color: #2B1606 !important;
+    text-shadow: none !important;
+  }
+
+  /* Headings & Titles = Rich Readable Maroon-Red (#8B1E14) */
+  html body main h1,
+  html body main h2,
+  html body main h3,
+  html body main h4,
+  html body main b,
+  html body main strong {
+    color: #8B1E14 !important;
+  }
+
+  /* Secondary / Navigation / Year / Search Buttons (-100 वर्ष, +100 वर्ष, Today, खोजें, गांव/कस्बा, ◀ ▶) */
+  html body main button.btn-outline-gold,
+  html body main button[id*="Back100"],
+  html body main button[id*="Fwd100"],
+  html body main button[id*="Today"],
+  html body main button[id*="Prev"],
+  html body main button[id*="Next"],
+  html body main button[onclick*="search"],
+  html body main button[onclick*="Search"] {
+    background: #FFF9E6 !important;
+    background-image: none !important;
+    border: 1.5px solid #B8862D !important;
+    color: #2B1606 !important;
+    font-weight: 800 !important;
+  }
+  html body main button.btn-outline-gold *,
+  html body main button[onclick*="search"] *,
+  html body main button[onclick*="Search"] * {
+    color: #2B1606 !important;
+  }
+
+  /* Primary Action Buttons (GPS, PDF, Generate, Camera Scan) -> Crisp White Text on Rich Warm Saffron/Maroon */
+  html body main button.btn-gold,
+  html body main button.btn-purple,
+  html body main button[type="submit"],
+  html body main button[onclick*="gps"],
+  html body main button[onclick*="Gps"],
+  html body main button[onclick*="GPS"],
+  html body main button[id*="Pdf"] {
+    background: linear-gradient(135deg, #8B1E14 0%, #C25700 100%) !important;
+    background-image: linear-gradient(135deg, #8B1E14 0%, #C25700 100%) !important;
+    border: 1.5px solid #6E140D !important;
+    color: #FFFFFF !important;
+  }
+  html body main button.btn-gold *,
+  html body main button.btn-purple *,
+  html body main button[type="submit"] *,
+  html body main button[onclick*="gps"] *,
+  html body main button[onclick*="Gps"] *,
+  html body main button[onclick*="GPS"] *,
+  html body main button[id*="Pdf"] * {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+  }
+
+  /* Re-protect Sri Mandir Sanctum Stage, Calendar Olive Hero, Weekday Bar, Selected Date */
+  html body #smDarbarStage { background: #2b0c06 !important; border-color: #C99F45 !important; }
+  html body #smDarbarStage .sm-top-bar { background: linear-gradient(180deg, #F0D28B 0%, #DFB763 100%) !important; }
+  html body #smDarbarStage .sm-deity-pill-title,
+  html body #smDarbarStage .sm-side-lbl,
+  html body #smMandirShell .sm-dev-chip.active,
+  html body #smMandirShell .sm-dev-chip.active span { color: #FFFFFF !important; }
+  html body #smDarbarStage .sm-drag-hint,
+  html body #smDarbarStage .sm-oil-tag,
+  html body #smToastBadge { color: #FEF08A !important; }
+
+  html body #dpCalendarRoot .dp81-topbar {
+    background: linear-gradient(180deg, #F5DE9B 0%, #E7C470 100%) !important;
+    border-bottom: 1.5px solid #C99F45 !important;
+  }
+  html body #dpCalendarRoot .dp81-topbar,
+  html body #dpCalendarRoot .dp81-topbar * {
+    color: #8B1E14 !important;
+  }
+  html body #dpCalendarRoot .dp81-hero { background: linear-gradient(135deg, #74781A 0%, #636814 100%) !important; }
+  html body #dpCalendarRoot .dp81-hero * { background: transparent !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-hero .dp81-hindu-maas,
+  html body #dpCalendarRoot .dp81-hero .dp81-big-date,
+  html body #dpCalendarRoot .dp81-hero .dp81-samvat { color: #FEF08A !important; }
+  html body #dpCalendarRoot .dp81-hero .dp81-moon-wrap { background: radial-gradient(circle at 32% 32%, #ffffff 0%, #d4d4d8 52%, #52525b 100%) !important; }
+  html body #dpCalendarRoot .dp81-hero .dp81-city-btn { background: rgba(0,0,0,0.28) !important; color: #FEF9C3 !important; }
+  html body #dpCalendarRoot .dp81-week-head { background: #D97706 !important; }
+  html body #dpCalendarRoot .dp81-week-head * { background: transparent !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-week-head .dp81-wh-sun { background: #8B1E14 !important; }
+  html body #dpCalendarRoot .dp81-fest-banner,
+  html body #dpLiveCountdownBar { background: #6F7319 !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-fest-banner *,
+  html body #dpLiveCountdownBar * { background: transparent !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-cell.dp81-selected { background: #6E7314 !important; }
+  html body #dpCalendarRoot .dp81-cell.dp81-selected .dp81-cnum { color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-cell.dp81-selected .dp81-ctithi { color: #FEF9C3 !important; }
+</style>
+<!-- MAHAJYOTISH_V88_SHUBH_SAMAY_END -->
+
+
+<!-- MAHAJYOTISH_V89_OVERFLOW_REDCORNER_BACK_START -->
+<style id="mjV89OverflowAndPopupStyles">
+  /* ===== 1. ZERO HORIZONTAL OVERFLOW ACROSS HEADER, KALASH STRIP, MONTH RIBBON & LISTS ===== */
+  html, body, main, #dpCalendarRoot {
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Compact Top Header so MAHAJYOTISH never truncates to MAHAJYO... */
+  html body > header > div {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    gap: 4px !important;
+  }
+  html body > header #mjDrawerMenuBtn,
+  html body > header #mjGlobalStepBackBtn,
+  html body > header #openToolsDrawerBtn {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+  }
+  html body > header img[alt*="MAHAJYOTISH"],
+  html body > header .w-10.h-10,
+  html body > header .w-9.h-9.rounded-full {
+    width: 26px !important;
+    height: 26px !important;
+    flex-shrink: 0 !important;
+  }
+  html body > header h1,
+  html body > header .mystic-title {
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+  html body > header p {
+    font-size: 8.5px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body > header #langHiBtn,
+  html body > header #langEnBtn {
+    padding: 3px 7px !important;
+    font-size: 10.5px !important;
+  }
+
+  /* Fix Kalash + 3 Ruled Lines Strip horizontal overflow (57040.png) */
+  #dp84KalashStrip {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #dp84KalashStrip .dp84-kalash-box {
+    padding: 6px !important;
+  }
+  #dp84KalashStrip .dp84-kalash-box svg {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  #dp84KalashStrip .dp84-ruled-lines {
+    min-width: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  #dp84KalashStrip .dp84-ruled-row {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.32 !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    min-width: 0 !important;
+  }
+
+  /* Fix Month Ribbon truncation & 2-line wrapped prev/next buttons (57041.png) */
+  #dpCalendarRoot .dp81-month-ribbon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 7px 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #dpCalendarRoot .dp81-month-ribbon button {
+    white-space: nowrap !important;
+    padding: 6px 9px !important;
+    font-size: 11px !important;
+    line-height: 1.1 !important;
+    flex-shrink: 0 !important;
+  }
+  #dpCalendarRoot .dp81-month-ribbon .dp81-month-lbl,
+  #dpCalendarRoot .dp81-month-ribbon > div,
+  #dpCalendarRoot .dp81-month-ribbon > span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  /* Fix Festival list rows overflow & ensure readable wrapping */
+  #dpCalendarRoot .dp81-fest-row {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+  #dpCalendarRoot .dp81-fest-dt {
+    flex-shrink: 0 !important;
+    font-size: 12px !important;
+  }
+  #dpCalendarRoot .dp81-fest-nm {
+    min-width: 0 !important;
+    flex: 1 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    font-size: 12px !important;
+  }
+  #dpCalendarRoot .dp81-action-strip {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Make Red Corner Triangle slightly sharper & visibly interactive */
+  #dpCalendarRoot .dp81-cell.dp81-has-tri::after {
+    border-width: 0 11px 11px 0 !important;
+    border-color: transparent #C62828 transparent transparent !important;
+  }
+
+  /* ===== 2. RED-CORNER FESTIVAL / VRAT QUICK POPUP CARD ===== */
+  #dpRedCornerBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10070;
+    background: rgba(30, 14, 4, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(2px);
+  }
+  #dpRedCornerBackdrop.open {
+    display: flex !important;
+  }
+  #dpRedCornerPopup {
+    width: 100%;
+    max-width: 400px;
+    max-height: 82vh;
+    overflow-y: auto;
+    background: #FBF1D2 !important;
+    border: 2px solid #8B1E14 !important;
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(45, 20, 4, 0.38);
+    color: #2B1606 !important;
+    animation: dpRcPopIn 0.18s ease-out;
+  }
+  @keyframes dpRcPopIn {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .dprc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    background: linear-gradient(135deg, #8B1E14 0%, #B45309 100%);
+    color: #FFFFFF !important;
+  }
+  .dprc-head * { color: #FFFFFF !important; }
+  .dprc-close {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #FFFFFF !important;
+    font-weight: 900; font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .dprc-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dprc-hero {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFF9E6;
+    border: 1.5px solid #D4B46A;
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .dprc-img {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #8B1E14;
+    flex-shrink: 0;
+  }
+  .dprc-fest-box {
+    background: #FFFDF4;
+    border-left: 4px solid #C62828;
+    border-top: 1px solid #D4B46A;
+    border-right: 1px solid #D4B46A;
+    border-bottom: 1px solid #D4B46A;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .dprc-fest-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    color: #8B1E14 !important;
+    margin-bottom: 3px;
+  }
+  .dprc-fest-val {
+    font-size: 15px;
+    font-weight: 900;
+    color: #1A0E04 !important;
+    line-height: 1.35;
+  }
+  .dprc-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .dprc-mini {
+    background: #FFF9E6;
+    border: 1px solid #D4B46A;
+    border-radius: 10px;
+    padding: 7px 9px;
+    font-size: 11.5px;
+  }
+  .dprc-mini b {
+    display: block;
+    font-size: 10.5px;
+    color: #8B1E14 !important;
+    margin-bottom: 2px;
+  }
+  .dprc-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .dprc-btn-primary {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #8B1E14 0%, #C25700 100%);
+    color: #FFFFFF !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+  }
+  .dprc-btn-sec {
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: #FFF9E6;
+    color: #2B1606 !important;
+    border: 1.5px solid #B8862D;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+
+<!-- RED-CORNER FESTIVAL / VRAT INFO POPUP -->
+<div id="dpRedCornerBackdrop" onclick="if(event.target===this) window.mjCloseRedCornerPopup()">
+  <div id="dpRedCornerPopup" role="dialog" aria-modal="true">
+    <div class="dprc-head">
+      <div style="font-size:13.5px;font-weight:900;">🚩 विशेष व्रत व त्योहार (Red Corner)</div>
+      <button type="button" class="dprc-close" onclick="window.mjCloseRedCornerPopup()" aria-label="बंद करें">✕</button>
+    </div>
+    <div class="dprc-body">
+      <div class="dprc-hero">
+        <img id="dprcImg" class="dprc-img" src="./assets/img/art_10.jpg" alt="देवता" />
+        <div style="min-width:0;flex:1;">
+          <div id="dprcDate" style="font-size:14px;font-weight:900;color:#8B1E14;">—</div>
+          <div id="dprcTithi" style="font-size:12px;font-weight:700;color:#2B1606;margin-top:2px;">—</div>
+          <div id="dprcDeity" style="font-size:11.5px;font-weight:800;color:#6E140D;margin-top:3px;">—</div>
+        </div>
+      </div>
+
+      <div class="dprc-fest-box">
+        <div class="dprc-fest-lbl">📌 इस दिन क्या विशेष है (लाल कोने का कारण):</div>
+        <div id="dprcFestName" class="dprc-fest-val">—</div>
+      </div>
+
+      <div class="dprc-info-grid">
+        <div class="dprc-mini"><b>🕉️ विशेष मंत्र</b><span id="dprcMantra">—</span></div>
+        <div class="dprc-mini"><b>🍬 शुभ भोग व अर्पण</b><span id="dprcBhog">—</span></div>
+        <div class="dprc-mini"><b>✨ अभिजित मुहूर्त</b><span id="dprcAbhijit">—</span></div>
+        <div class="dprc-mini"><b>⚠️ राहुकाल</b><span id="dprcRahu">—</span></div>
+      </div>
+
+      <div id="dprcVidhi" style="background:#FFF9E6;border:1px solid #D4B46A;border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.45;color:#2B1606;">—</div>
+
+      <div class="dprc-actions">
+        <button type="button" class="dprc-btn-primary" onclick="window.mjGoToFullPanchangFromPopup()">📖 पूरा पंचांग देखें</button>
+        <button type="button" class="dprc-btn-sec" onclick="window.mjCloseRedCornerPopup()">बंद करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="mjV89OverflowRedCornerBackScript">
+// ==================== MAHAJYOTISH v8.9.0: RED-CORNER POPUP + TRUE STEP-BY-STEP BACK ====================
+(function(){
+  if (window.__mjV89Loaded) return;
+  window.__mjV89Loaded = true;
+
+  // ---------- 1. RED-CORNER FESTIVAL / VRAT POPUP ----------
+  const MONTHS_HI_V89 = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+
+  function describeRedCornerReason(dp) {
+    const parts = [];
+    if (dp.vrat && String(dp.vrat).trim()) parts.push(String(dp.vrat).trim());
+    const t = String(dp.tithi || '');
+    if (!parts.length) {
+      if (t.includes('एकादशी')) parts.push('एकादशी व्रत — भगवान श्री हरि विष्णु की विशेष आराधना');
+      else if (t.includes('त्रयोदशी')) parts.push('प्रदोष व्रत — भगवान शिव व माता पार्वती की विशेष पूजा');
+      else if (t.includes('चतुर्थी')) parts.push('संकष्टी / विनायक चतुर्थी — श्री गणेश जी की विशेष पूजा');
+      else if (t.includes('अमावस्या')) parts.push('अमावस्या — पितृ तर्पण, स्नान व दान का विशेष दिन');
+      else if (t.includes('पूर्णिमा')) parts.push('पूर्णिमा — सत्यनारायण कथा, चंद्र दर्शन व दान का महापर्व');
+      else if (t.includes('अष्टमी')) parts.push('मासिक दुर्गाष्टमी / कालाष्टमी — शक्ति व भैरव उपासना');
+      else if (t.includes('चतुर्दशी')) parts.push('मासिक शिवरात्रि — महादेव रुद्राभिषेक का शुभ दिन');
+      else parts.push(t + ' • विशेष पर्व / व्रत तिथि');
+    }
+    return parts.join(' • ');
+  }
+
+  window.mjOpenRedCornerPopup = function(y, m, d) {
+    if (typeof window.__dpGetStateV80 !== 'function') return;
+    const st = window.__dpGetStateV80();
+    const dp = st.calcDay(y, m, d);
+    if (!dp) return;
+
+    const imgEl = document.getElementById('dprcImg');
+    const dateEl = document.getElementById('dprcDate');
+    const tithiEl = document.getElementById('dprcTithi');
+    const deityEl = document.getElementById('dprcDeity');
+    const festEl = document.getElementById('dprcFestName');
+    const mantraEl = document.getElementById('dprcMantra');
+    const bhogEl = document.getElementById('dprcBhog');
+    const abhEl = document.getElementById('dprcAbhijit');
+    const rahuEl = document.getElementById('dprcRahu');
+    const vidhiEl = document.getElementById('dprcVidhi');
+
+    if (imgEl && dp.puja && dp.puja.img) imgEl.src = dp.puja.img;
+    if (dateEl) dateEl.textContent = `${dp.dNum} ${MONTHS_HI_V89[dp.m] || ''} ${dp.y}, ${dp.varName || ''}`;
+    if (tithiEl) tithiEl.textContent = `${dp.hinduMonth || ''} मास • ${dp.paksha || ''} ${dp.tithi || ''}`;
+    if (deityEl) deityEl.textContent = `🙏 आराध्य देव: ${(dp.puja && dp.puja.deity) || 'श्री देव'}`;
+    if (festEl) festEl.textContent = describeRedCornerReason(dp);
+    if (mantraEl) mantraEl.textContent = (dp.puja && dp.puja.mantra) || 'ॐ नमो भगवते वासुदेवाय';
+    if (bhogEl) bhogEl.textContent = (dp.puja && dp.puja.bhog) || 'फल, पुष्प व मिष्ठान्न';
+    if (abhEl) abhEl.textContent = dp.abhijit || '—';
+    if (rahuEl) rahuEl.textContent = dp.rahu || '—';
+    if (vidhiEl) vidhiEl.innerHTML = `<b style="color:#8B1E14;">🪔 पूजा विधि:</b> ${(dp.puja && dp.puja.vidhi) || 'प्रातः स्नान कर दीपक जलाएँ और आराध्य देव का ध्यान करें।'}`;
+
+    const bd = document.getElementById('dpRedCornerBackdrop');
+    if (bd) {
+      bd.classList.add('open');
+      try { window.history.pushState({ mjOverlay: 'redCorner' }, '', location.hash || '#panchang'); } catch(_) {}
+    }
+  };
+
+  window.mjCloseRedCornerPopup = function() {
+    const bd = document.getElementById('dpRedCornerBackdrop');
+    if (bd) bd.classList.remove('open');
+  };
+
+  window.mjGoToFullPanchangFromPopup = function() {
+    window.mjCloseRedCornerPopup();
+    const sheet = document.getElementById('dpDailySheet');
+    if (sheet) sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // Delegate clicks on ANY red-corner calendar cell (.dp81-cell.dp81-has-tri)
+  document.addEventListener('click', function(ev) {
+    const cell = ev.target && ev.target.closest && ev.target.closest('#dpMonthGrid button.dp81-cell.dp81-has-tri:not(.dp81-muted)');
+    if (!cell) return;
+    const oc = cell.getAttribute('onclick') || '';
+    const m = oc.match(/dpSelectDay\((\d+),\s*(\d+),\s*(\d+)\)/);
+    if (m) {
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      setTimeout(() => window.mjOpenRedCornerPopup(y, mo, d), 40);
+    }
+  }, false);
+
+  // ---------- 2. TRUE STEP-BY-STEP BACK NAVIGATION STACK ----------
+  window.__mjStepStack = window.__mjStepStack || ['dashboard'];
+  let __isSteppingBack = false;
+
+  function getActiveTabId() {
+    const secs = document.querySelectorAll('main > section[id$="View"]');
+    for (const s of secs) {
+      if (!s.classList.contains('hidden')) {
+        return s.id.replace(/View$/, '');
+      }
+    }
+    return 'dashboard';
+  }
+
+  function updateBackBtnVisibility() {
+    const btn = document.getElementById('mjGlobalStepBackBtn');
+    if (!btn) return;
+    const cur = getActiveTabId();
+    const anyOverlay =
+      document.getElementById('dpRedCornerBackdrop')?.classList.contains('open') ||
+      document.getElementById('mjPathReaderModal')?.classList.contains('open') ||
+      document.getElementById('mjSacredDrawer')?.classList.contains('open');
+    if (cur !== 'dashboard' || anyOverlay || window.__mjStepStack.length > 1) {
+      btn.classList.remove('hidden');
+    } else {
+      btn.classList.add('hidden');
+    }
+  }
+
+  // Wrap switchPrimaryTab so every screen change pushes cleanly onto __mjStepStack + browser history
+  function hookSwitchPrimaryTab() {
+    if (typeof window.switchPrimaryTab !== 'function' || window.__mjStepHookedV89) return;
+    window.__mjStepHookedV89 = true;
+    const origSwitch = window.switchPrimaryTab;
+    window.switchPrimaryTab = function(tab, fromBack) {
+      const res = origSwitch.apply(this, arguments);
+      if (!__isSteppingBack && !fromBack && tab) {
+        const last = window.__mjStepStack[window.__mjStepStack.length - 1];
+        if (last !== tab) {
+          if (tab === 'dashboard') {
+            window.__mjStepStack = ['dashboard'];
+          } else {
+            window.__mjStepStack.push(tab);
+            if (window.__mjStepStack.length > 25) window.__mjStepStack.shift();
+          }
+          try { window.history.pushState({ mjStepTab: tab }, '', '#' + tab); } catch(_) {}
+        }
+      }
+      setTimeout(updateBackBtnVisibility, 30);
+      return res;
+    };
+  }
+
+  window.mjStepBack = function(fromPopState) {
+    // Step 1: Close Red-Corner Festival Popup if open
+    const rc = document.getElementById('dpRedCornerBackdrop');
+    if (rc && rc.classList.contains('open')) {
+      window.mjCloseRedCornerPopup();
+      if (fromPopState) { try { window.history.pushState({ mjGuard: 1 }, ''); } catch(_) {} }
+      updateBackBtnVisibility();
+      return;
+    }
+
+    // Step 2: Close Full-Page Chalisa/Aarti/Mantra Reader if open
+    const reader = document.getElementById('mjPathReaderModal');
+    if (reader && reader.classList.contains('open')) {
+      if (typeof window.mjCloseFullPathReader === 'function') window.mjCloseFullPathReader();
+      else reader.classList.remove('open');
+      if (fromPopState) { try { window.history.pushState({ mjGuard: 1 }, ''); } catch(_) {} }
+      updateBackBtnVisibility();
+      return;
+    }
+
+    // Step 3: Close Slide-out Sacred Left Drawer if open
+    const drawer = document.getElementById('mjSacredDrawer');
+    if (drawer && drawer.classList.contains('open')) {
+      if (typeof window.mjCloseSacredDrawer === 'function') window.mjCloseSacredDrawer();
+      else drawer.classList.remove('open');
+      if (fromPopState) { try { window.history.pushState({ mjGuard: 1 }, ''); } catch(_) {} }
+      updateBackBtnVisibility();
+      return;
+    }
+
+    // Step 4: Close any open visible fixed modal (except exitConfirmModal when closing it)
+    const modalIds = [
+      'pdfReadyModal', 'mjCloudSyncModal', 'mjMasterFusionModal', 'mjFamilyModal',
+      'toolsDrawerModal', 'oneTimePermModal', 'mjToolsDrawer', 'exitConfirmModal'
+    ];
+    for (const mid of modalIds) {
+      const mEl = document.getElementById(mid);
+      if (mEl && !mEl.classList.contains('hidden')) {
+        mEl.classList.add('hidden');
+        if (fromPopState) { try { window.history.pushState({ mjGuard: 1 }, ''); } catch(_) {} }
+        updateBackBtnVisibility();
+        return;
+      }
+    }
+
+    // Step 5: Inside Divya Mandir, if individual shrine wrap is open, step back to Mandir Darbar/Grid
+    const shrine = document.getElementById('dmShrineWrap');
+    if (shrine && !shrine.classList.contains('hidden') && typeof window.dmBackToGrid === 'function') {
+      window.dmBackToGrid();
+      if (fromPopState) { try { window.history.pushState({ mjGuard: 1 }, ''); } catch(_) {} }
+      updateBackBtnVisibility();
+      return;
+    }
+
+    // Step 6: Step back ONE screen in __mjStepStack
+    const cur = getActiveTabId();
+    while (window.__mjStepStack.length > 1 && window.__mjStepStack[window.__mjStepStack.length - 1] === cur) {
+      window.__mjStepStack.pop();
+    }
+    if (window.__mjStepStack.length >= 1 && cur !== 'dashboard') {
+      const prevTab = window.__mjStepStack[window.__mjStepStack.length - 1] || 'dashboard';
+      __isSteppingBack = true;
+      try {
+        if (typeof window.switchPrimaryTab === 'function') window.switchPrimaryTab(prevTab, true);
+      } finally {
+        __isSteppingBack = false;
+      }
+      if (fromPopState) { try { window.history.pushState({ mjStepTab: prevTab }, '', '#' + prevTab); } catch(_) {} }
+      updateBackBtnVisibility();
+      return;
+    }
+
+    // Step 7: Already on Home (dashboard) -> ask Exit confirmation
+    if (typeof window.requestExitAppConfirmation === 'function') {
+      window.requestExitAppConfirmation();
+    }
+    if (fromPopState) { try { window.history.pushState({ mjStepTab: 'dashboard' }, '', '#dashboard'); } catch(_) {} }
+    updateBackBtnVisibility();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => { hookSwitchPrimaryTab(); updateBackBtnVisibility(); }, 400);
+    });
+  } else {
+    setTimeout(() => { hookSwitchPrimaryTab(); updateBackBtnVisibility(); }, 400);
+  }
+  setTimeout(() => { hookSwitchPrimaryTab(); updateBackBtnVisibility(); }, 1500);
+})();
+</script>
+<!-- MAHAJYOTISH_V89_OVERFLOW_REDCORNER_BACK_END -->
 
 </body>
 </html>

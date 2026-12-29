@@ -1466,7 +1466,20 @@ Provide exactly 4 distinct flattering colors in best_colors.`;
 
     // 7. Serve all static frontend files (index.html, manifest.json, sw.js, icons)
     if (env && env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const assetRes = await env.ASSETS.fetch(request);
+      const p = url.pathname || '/';
+      if (p === '/' || p.endsWith('.html') || p === '/sw.js') {
+        const hdrs = new Headers(assetRes.headers);
+        hdrs.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+        hdrs.set('Pragma', 'no-cache');
+        hdrs.set('Expires', '0');
+        return new Response(assetRes.body, {
+          status: assetRes.status,
+          statusText: assetRes.statusText,
+          headers: hdrs
+        });
+      }
+      return assetRes;
     }
     return new Response('MAHAJYOTISH Worker Active — Static ASSETS binding missing.', { status: 200 });
   }
