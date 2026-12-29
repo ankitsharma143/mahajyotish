@@ -17,7 +17,7 @@
   function playAudio(src) { try { var a = new Audio(src); a.volume = 0.45; a.play().catch(function () {}); } catch (e) {} }
 
   // =========================================================================
-  // 1. COMPLETE SHODASHOPCHAR MANAS PUJA THALI (Virtual Temple Seva)
+  // 1. REALISTIC TEMPLE DARBAR MANAS PUJA (HIGH-RES SANCTUM + REAL TOUCH/SWIPE)
   // =========================================================================
   var DEITIES = [
     { id: 'ram', name: 'श्री रामलला', img: './assets/img/art_10.webp', mantra: 'श्री राम जय राम जय जय राम' },
@@ -25,184 +25,579 @@
     { id: 'hanuman', name: 'बजरंग बली', img: './assets/img/art_11.webp', mantra: 'ॐ हं हनुमते नमः' },
     { id: 'krishna', name: 'श्री कृष्ण', img: './assets/img/art_13.webp', mantra: 'हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे' },
     { id: 'durga', name: 'माँ दुर्गा', img: './assets/img/art_14.webp', mantra: 'ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे' },
-    { id: 'ganesh', name: 'श्री गणेश', img: './assets/img/art_15.webp', mantra: 'ॐ गं गणपतये नमः' }
+    { id: 'ganesh', name: 'श्री गणेश', img: './assets/img/art_15.webp', mantra: 'ॐ गं गणपतये नमः' },
+    { id: 'lakshmi', name: 'माँ लक्ष्मी', img: './assets/img/art_16.webp', mantra: 'ॐ श्रीं महालक्ष्म्यै नमः' },
+    { id: 'vishnu', name: 'श्री विष्णु', img: './assets/img/art_17.webp', mantra: 'ॐ नमो भगवते वासुदेवाय' }
   ];
 
-  var OFFER_GROUPS = [
-    {
-      title: '1️⃣ स्नान व अभिषेक (Jal / Dudh / Panchamrit)',
-      items: [
-        { k: 'jal', lbl: '💧 जल / गंगाजल', ico: '💧', msg: 'गंगाजल से पावन स्नान व अभिषेक अर्पित।' },
-        { k: 'dudh', lbl: '🥛 कच्चा दूध', ico: '🥛', msg: 'गौ-दुग्ध अभिषेक अर्पित; मन शांत और निर्मल हो।' },
-        { k: 'panchamrit', lbl: '🍯 पंचामृत', ico: '🍯', msg: 'दूध, दही, घी, शहद, मिश्री से पंचामृत स्नान अर्पित।' }
-      ]
-    },
-    {
-      title: '2️⃣ वस्त्र, चंदन, रोली व अक्षत',
-      items: [
-        { k: 'vastra', lbl: '🧣 पावन वस्त्र', ico: '🧣', msg: 'श्रद्धापूर्वक दिव्य वस्त्र अर्पित।' },
-        { k: 'chandan', lbl: '🟡 चंदन तिलक', ico: '🟡', msg: 'शीतल चंदन का तिलक अर्पित।' },
-        { k: 'akshat', lbl: '🍚 रोली-अक्षत', ico: '🍚', msg: 'अखंडित अक्षत व कुमकुम अर्पित।' }
-      ]
-    },
-    {
-      title: '3️⃣ पुष्प व पत्र अर्पण (Phool)',
-      items: [
-        { k: 'kamal', lbl: '🪷 कमल', ico: '🪷', msg: 'दिव्य कमल पुष्प चरणों में अर्पित।' },
-        { k: 'gulab', lbl: '🌹 गुलाब', ico: '🌹', msg: 'सुगंधित गुलाब पुष्प अर्पित।' },
-        { k: 'genda', lbl: '🌼 गेंदा माला', ico: '🌼', msg: 'ताज़ी गेंदे की माला अर्पित।' },
-        { k: 'belpatra', lbl: '🍃 बेलपत्र', ico: '🍃', msg: 'त्रिदल बेलपत्र समर्पित (विशेष शिवप्रिय)।' },
-        { k: 'tulsi', lbl: '🌿 तुलसी दल', ico: '🌿', msg: 'पवित्र तुलसी दल अर्पित (विष्णु/राम/कृष्ण प्रिय)।' }
-      ]
-    },
-    {
-      title: '4️⃣ ताज़ा फल अर्पण (Phal)',
-      items: [
-        { k: 'kela', lbl: '🍌 केला', ico: '🍌', msg: 'ताज़ा केला अर्पित।' },
-        { k: 'seb', lbl: '🍎 सेब', ico: '🍎', msg: 'ताज़ा सेब अर्पित।' },
-        { k: 'anar', lbl: '🍎 अनार', ico: '❤️', msg: 'मीठा अनार फल अर्पित।' },
-        { k: 'nariyal', lbl: '🥥 श्रीफल (नारियल)', ico: '🥥', msg: 'शुभ श्रीफल (नारियल) अर्पित।' },
-        { k: 'aam', lbl: '🥭 आम', ico: '🥭', msg: 'रसीला आम अर्पित।' }
-      ]
-    },
-    {
-      title: '5️⃣ भोग व प्रसाद थाली (Naivedya)',
-      items: [
-        { k: 'laddu', lbl: '🟠 लड्डू', ico: '🟠', msg: 'देसी घी के लड्डू का भोग अर्पित।' },
-        { k: 'modak', lbl: '🥟 मोदक', ico: '🥟', msg: 'पावन मोदक भोग अर्पित।' },
-        { k: 'kheer', lbl: '🥣 खीर', ico: '🥣', msg: 'केसरिया खीर का भोग अर्पित।' },
-        { k: 'halwa', lbl: '🍯 सूजी हलवा', ico: '🍯', msg: 'शुद्ध हलवा प्रसाद अर्पित।' },
-        { k: 'makhan', lbl: '🧈 माखन-मिश्री', ico: '🧈', msg: 'ताज़ा माखन-मिश्री अर्पित।' }
-      ]
-    },
-    {
-      title: '6️⃣ धूप, दीप, आरती व मानसिक दान संकल्प',
-      items: [
-        { k: 'dhoop', lbl: '🪔 धूप / दीप', ico: '🪔', msg: 'सुगंधित धूप व घी का दीपक प्रज्वलित।' },
-        { k: 'aarti', lbl: '🔔 आरती व शंख', ico: '🔔', msg: 'दिव्य आरती व शंखनाद पूर्ण!', sound: 'bell' },
-        { k: 'daan', lbl: '🙏 मानसिक दान संकल्प', ico: '🙏', msg: 'मानसिक अन्नदान, गौसेवा व जलसेवा का पावन संकल्प लिया गया — ईश्वर भावना देखते हैं, धन नहीं।' },
-        { k: 'kshama', lbl: '🕉️ क्षमा प्रार्थना', ico: '🕉️', msg: 'आवाहनं न जानामि न जानामि तवार्चनम्। पूजां चैव न जानामि क्षम्यतां परमेश्वर॥' }
-      ]
-    }
+  var PUJA_TOOLS = [
+    { id: 'tilak',  lbl: 'चंदन तिलक',  ico: '🔱', hint: '👆 भगवान के मस्तक (माथे) पर उँगली ऊपर की ओर स्वाइप कर तिलक लगाएँ' },
+    { id: 'jal',    lbl: 'गंगाजल',      ico: '💧', hint: '💧 मूर्ति के ऊपर उँगली रखकर या घुमाकर वास्तविक गंगाजल अभिषेक करें' },
+    { id: 'dudh',   lbl: 'दुग्ध अभिषेक', ico: '🥛', hint: '🥛 मूर्ति पर उँगली रखकर शुद्ध गौ-दुग्ध अभिषेक करें' },
+    { id: 'pushp',  lbl: 'पुष्प अर्पण', ico: '🌺', hint: '🌺 दरबार पर टैप या स्वाइप करें — फूल चरणों में अर्पित होंगे' },
+    { id: 'aarti',  lbl: 'आरती थाली',   ico: '🪔', hint: '🪔 उँगली को गोल घुमाकर दीप प्रज्वलित आरती उतारें' },
+    { id: 'dhoop',  lbl: 'सुगंधित धूप', ico: '🕯️', hint: '🕯️ दरबार में उँगली घुमाकर सुगंधित धूप अर्पित करें' },
+    { id: 'bhog',   lbl: 'भोग प्रसाद',  ico: '🍮', hint: '🍮 चरणों के पास टैप करें — लड्डू-मोदक का पावन भोग थाल लगेगा' },
+    { id: 'ghanti', lbl: 'मंदिर घंटी',  ico: '🔔', instant: true, hint: '🔔 पावन मंदिर घंटी नाद गूँज रहा है' },
+    { id: 'shankh', lbl: 'शंखनाद',      ico: '🐚', instant: true, hint: '🐚 दिव्य शंखनाद से दरबार पावन हुआ' },
+    { id: 'sing',   lbl: 'संगीतमय आरती', ico: '🎵', instant: true, hint: '🎵 असली गायक व संगीत के साथ आरती' },
+    { id: 'clear',  lbl: 'साफ़ करें',   ico: '↺',  instant: true, hint: 'दरबार स्वच्छ किया गया — नई पूजा शुरू करें' },
+    { id: 'finish', lbl: 'पूजा पूर्ण',  ico: '✅', instant: true, hint: '🙏 आपकी मानस पूजा श्रद्धापूर्वक पूर्ण हुई' }
   ];
 
   var curDeity = DEITIES[0];
+  var activeTool = 'tilak';
   var offeredMap = {};
+  var _darbarRaf = null;
+  var _fxState = {
+    down: false,
+    x: 0, y: 0,
+    startX: 0, startY: 0,
+    tilakPts: [],
+    drops: [],
+    petals: [],
+    smoke: [],
+    aartiTrail: [],
+    bhogPlaced: false,
+    waterSoundTs: 0
+  };
 
-  function spawnFloatingIcon(ico) {
-    var stage = document.getElementById('mjAltarStage');
-    if (!stage) return;
-    for (var i = 0; i < 4; i++) {
-      var el = document.createElement('span');
-      el.className = 'mj-float-offer';
-      el.textContent = ico;
-      el.style.left = (18 + Math.random() * 64) + '%';
-      el.style.bottom = (18 + Math.random() * 25) + '%';
-      el.style.animationDelay = (i * 0.14) + 's';
-      stage.appendChild(el);
-      setTimeout(function (node) { if (node.parentNode) node.parentNode.removeChild(node); }.bind(null, el), 2200);
+  function playSoftWaterDrop() {
+    var now = Date.now();
+    if (now - _fxState.waterSoundTs < 190) return;
+    _fxState.waterSoundTs = now;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      window._mjPujaAC = window._mjPujaAC || new AC();
+      var ac = window._mjPujaAC;
+      if (ac.state === 'suspended') ac.resume().catch(function () {});
+      var osc = ac.createOscillator();
+      var gain = ac.createGain();
+      osc.type = 'sine';
+      var base = 520 + Math.random() * 240;
+      osc.frequency.setValueAtTime(base, ac.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.45, ac.currentTime + 0.07);
+      gain.gain.setValueAtTime(0.025, ac.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start();
+      osc.stop(ac.currentTime + 0.095);
+    } catch (e) {}
+  }
+
+  function recordSeva(key, msg) {
+    if (!offeredMap[key]) {
+      offeredMap[key] = true;
+      var s = safeGet(STORE_SEVA, { totalOffers: 0, completedPujas: 0 });
+      s.totalOffers += 1;
+      safeSet(STORE_SEVA, s);
     }
+    var cap = document.getElementById('mjDarbarStatusMsg');
+    if (cap && msg) cap.textContent = msg;
+    var btn = document.querySelector('.mj-ptool[data-tid="' + key + '"]');
+    if (btn) btn.classList.add('done');
+  }
+
+  function drawBrassKalash(ctx, x, y, isMilk) {
+    ctx.save();
+    ctx.translate(x + 28, y - 34);
+    ctx.rotate(-0.62);
+    // Gleaming brass pot body
+    var grad = ctx.createRadialGradient(-4, -4, 3, 0, 0, 22);
+    grad.addColorStop(0, '#fef08a');
+    grad.addColorStop(0.55, '#d97706');
+    grad.addColorStop(1, '#78350f');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 17, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Kalash neck & rim
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath();
+    ctx.ellipse(0, -10, 9, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fef3c7';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    // Liquid shimmer inside rim
+    ctx.fillStyle = isMilk ? 'rgba(255,255,255,0.92)' : 'rgba(186,230,253,0.85)';
+    ctx.beginPath();
+    ctx.ellipse(-2, -10, 6.5, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawAartiThali(ctx, x, y, t) {
+    ctx.save();
+    // Warm golden ambient glow on Darbar
+    var glow = ctx.createRadialGradient(x, y - 10, 4, x, y - 10, 88);
+    glow.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+    glow.addColorStop(0.4, 'rgba(245, 158, 11, 0.25)');
+    glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y - 10, 88, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brass thali plate
+    var pGrad = ctx.createLinearGradient(x - 32, y + 6, x + 32, y + 22);
+    pGrad.addColorStop(0, '#fde047');
+    pGrad.addColorStop(0.5, '#b45309');
+    pGrad.addColorStop(1, '#fef08a');
+    ctx.fillStyle = pGrad;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 14, 30, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fef9c3';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Clay/Brass Diya bowl
+    ctx.fillStyle = '#9a3412';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 7, 13, 6.5, 0, 0, Math.PI);
+    ctx.fill();
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath();
+    ctx.ellipse(x, y + 7, 13, 3.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Multi-layer flickering real flame
+    var flick = Math.sin(t * 0.022) * 2.4;
+    var fH = 22 + Math.cos(t * 0.03) * 3;
+    ctx.beginPath();
+    ctx.moveTo(x - 5.5, y + 6);
+    ctx.quadraticCurveTo(x - 7, y - 6, x + flick, y - fH);
+    ctx.quadraticCurveTo(x + 7, y - 6, x + 5.5, y + 6);
+    ctx.closePath();
+    var fGrad = ctx.createLinearGradient(x, y - fH, x, y + 6);
+    fGrad.addColorStop(0, '#ffffff');
+    fGrad.addColorStop(0.35, '#fef08a');
+    fGrad.addColorStop(0.75, '#f97316');
+    fGrad.addColorStop(1, 'rgba(220, 38, 38, 0.85)');
+    ctx.fillStyle = fGrad;
+    ctx.fill();
+
+    // Inner white-hot flame core
+    ctx.beginPath();
+    ctx.ellipse(x + flick * 0.35, y - 3, 2.2, 6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBhogThaliOnStatic(sCtx, w, h) {
+    var cx = w * 0.5, cy = h - 46;
+    sCtx.save();
+    // Soft shadow
+    sCtx.fillStyle = 'rgba(0,0,0,0.42)';
+    sCtx.beginPath();
+    sCtx.ellipse(cx, cy + 12, 54, 14, 0, 0, Math.PI * 2);
+    sCtx.fill();
+    // Brass plate
+    var g = sCtx.createLinearGradient(cx - 50, cy, cx + 50, cy + 12);
+    g.addColorStop(0, '#fef08a');
+    g.addColorStop(0.5, '#b45309');
+    g.addColorStop(1, '#fde047');
+    sCtx.fillStyle = g;
+    sCtx.beginPath();
+    sCtx.ellipse(cx, cy + 6, 50, 14, 0, 0, Math.PI * 2);
+    sCtx.fill();
+    sCtx.strokeStyle = '#fffbeb';
+    sCtx.lineWidth = 1.4;
+    sCtx.stroke();
+    // 3 Golden Kesar Laddoos
+    [[-16, 2], [0, -1], [16, 2], [-8, -6], [8, -6]].forEach(function (pos) {
+      var lx = cx + pos[0], ly = cy + pos[1];
+      var lg = sCtx.createRadialGradient(lx - 2, ly - 2, 1, lx, ly, 8);
+      lg.addColorStop(0, '#fde047');
+      lg.addColorStop(0.6, '#f97316');
+      lg.addColorStop(1, '#c2410c');
+      sCtx.fillStyle = lg;
+      sCtx.beginPath();
+      sCtx.arc(lx, ly, 7.5, 0, Math.PI * 2);
+      sCtx.fill();
+    });
+    // Fresh green Tulsi leaf on top
+    sCtx.fillStyle = '#16a34a';
+    sCtx.beginPath();
+    sCtx.ellipse(cx, cy - 12, 7, 3.5, -0.35, 0, Math.PI * 2);
+    sCtx.fill();
+    sCtx.restore();
+  }
+
+  function paintRealisticTilakStroke(sCtx, pts) {
+    if (!pts || pts.length < 2) return;
+    var p0 = pts[0], p1 = pts[pts.length - 1];
+    // Draw authentic tapered Chandan + Kumkum vertical Tilak along finger swipe
+    sCtx.save();
+    sCtx.lineCap = 'round';
+    sCtx.lineJoin = 'round';
+    // Outer soft saffron Chandan glow
+    sCtx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+    sCtx.lineWidth = 11;
+    sCtx.beginPath();
+    sCtx.moveTo(p0.x, p0.y);
+    for (var i = 1; i < pts.length; i++) sCtx.lineTo(pts[i].x, pts[i].y);
+    sCtx.stroke();
+
+    // Rich vermilion Kumkum / Roli core
+    var grad = sCtx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
+    grad.addColorStop(0, '#b91c1c');
+    grad.addColorStop(0.5, '#dc2626');
+    grad.addColorStop(1, '#f97316');
+    sCtx.strokeStyle = grad;
+    sCtx.lineWidth = 6.5;
+    sCtx.beginPath();
+    sCtx.moveTo(p0.x, p0.y);
+    for (var j = 1; j < pts.length; j++) sCtx.lineTo(pts[j].x, pts[j].y);
+    sCtx.stroke();
+
+    // Center sacred Akshat (rice) golden-white dot
+    var mid = pts[Math.floor(pts.length / 2)];
+    sCtx.fillStyle = 'rgba(255, 251, 235, 0.92)';
+    sCtx.beginPath();
+    sCtx.ellipse(mid.x, mid.y, 1.8, 3.6, 0.15, 0, Math.PI * 2);
+    sCtx.fill();
+    sCtx.restore();
+  }
+
+  function paintRestingPetal(sCtx, x, y, color, rot, sz) {
+    sCtx.save();
+    sCtx.translate(x, y);
+    sCtx.rotate(rot);
+    sCtx.fillStyle = color;
+    sCtx.beginPath();
+    sCtx.ellipse(0, 0, sz, sz * 0.56, 0, 0, Math.PI * 2);
+    sCtx.fill();
+    sCtx.restore();
+  }
+
+  function initDarbarCanvases() {
+    var stage = document.getElementById('mjDarbarStage');
+    var sCan = document.getElementById('mjDarbarStaticCanvas');
+    var fCan = document.getElementById('mjDarbarFxCanvas');
+    if (!stage || !sCan || !fCan) return;
+
+    function resize() {
+      var rect = stage.getBoundingClientRect();
+      var w = Math.max(280, Math.round(rect.width));
+      var h = Math.max(360, Math.round(rect.height));
+      if (sCan.width !== w || sCan.height !== h) {
+        sCan.width = w; sCan.height = h;
+        fCan.width = w; fCan.height = h;
+      }
+    }
+    resize();
+
+    var sCtx = sCan.getContext('2d');
+    var fCtx = fCan.getContext('2d');
+
+    function getPt(e) {
+      var rect = fCan.getBoundingClientRect();
+      var src = (e.touches && e.touches[0]) ? e.touches[0] : (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e;
+      return {
+        x: ((src.clientX - rect.left) / rect.width) * fCan.width,
+        y: ((src.clientY - rect.top) / rect.height) * fCan.height
+      };
+    }
+
+    function spawnPetalsAt(x, y) {
+      var colors = ['#e11d48', '#f43f5e', '#f59e0b', '#fb923c', '#fbbf24', '#ec4899'];
+      for (var i = 0; i < 6; i++) {
+        _fxState.petals.push({
+          x: x + (Math.random() - 0.5) * 34,
+          y: y + (Math.random() - 0.5) * 20,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: 1.1 + Math.random() * 1.6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.12,
+          sz: 5.5 + Math.random() * 4.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          restY: fCan.height - 26 - Math.random() * 34
+        });
+      }
+      recordSeva('pushp', '🌺 ताज़े गुलाब व गेंदे के पुष्प चरणों में अर्पित हुए।');
+    }
+
+    function onStart(e) {
+      e.preventDefault();
+      var pt = getPt(e);
+      _fxState.down = true;
+      _fxState.x = pt.x; _fxState.y = pt.y;
+      _fxState.startX = pt.x; _fxState.startY = pt.y;
+      if (activeTool === 'tilak') {
+        _fxState.tilakPts = [pt];
+      } else if (activeTool === 'pushp') {
+        spawnPetalsAt(pt.x, pt.y);
+      } else if (activeTool === 'bhog') {
+        drawBhogThaliOnStatic(sCtx, sCan.width, sCan.height);
+        _fxState.bhogPlaced = true;
+        playAudio('./assets/audio/ghanti.mp3');
+        recordSeva('bhog', '🍮 लड्डू-मोदक व तुलसी दल का पावन भोग अर्पित हुआ।');
+      }
+    }
+
+    function onMove(e) {
+      if (!_fxState.down) return;
+      e.preventDefault();
+      var pt = getPt(e);
+      _fxState.x = pt.x; _fxState.y = pt.y;
+      if (activeTool === 'tilak') {
+        var last = _fxState.tilakPts[_fxState.tilakPts.length - 1];
+        if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) > 2.5) {
+          _fxState.tilakPts.push(pt);
+        }
+      } else if (activeTool === 'pushp') {
+        if (Math.random() < 0.35) spawnPetalsAt(pt.x, pt.y);
+      } else if (activeTool === 'aarti') {
+        _fxState.aartiTrail.push({ x: pt.x, y: pt.y, life: 1.0 });
+        recordSeva('aarti', '🪔 आरती थाली प्रदक्षिणा चल रही है — जय देव!');
+      } else if (activeTool === 'dhoop') {
+        for (var k = 0; k < 2; k++) {
+          _fxState.smoke.push({
+            x: pt.x + (Math.random() - 0.5) * 6,
+            y: pt.y - 6,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: -0.7 - Math.random() * 0.65,
+            r: 5 + Math.random() * 5,
+            alpha: 0.42
+          });
+        }
+        recordSeva('dhoop', '🕯️ सुगंधित धूप से संपूर्ण गर्भगृह महक उठा।');
+      }
+    }
+
+    function onEnd(e) {
+      if (!_fxState.down) return;
+      _fxState.down = false;
+      if (activeTool === 'tilak') {
+        var pts = _fxState.tilakPts;
+        var dist = pts.length >= 2 ? Math.hypot(pts[pts.length - 1].x - pts[0].x, pts[pts.length - 1].y - pts[0].y) : 0;
+        if (dist >= 12) {
+          paintRealisticTilakStroke(sCtx, pts);
+          playAudio('./assets/audio/ghanti.mp3');
+          recordSeva('tilak', '🔱 भगवान के मस्तक पर पावन चंदन-रोली तिलक अर्पित हुआ!');
+        } else {
+          var cap = document.getElementById('mjDarbarStatusMsg');
+          if (cap) cap.textContent = '👆 कृपया मस्तक पर उँगली रखकर ऊपर की ओर स्वाइप करें!';
+        }
+        _fxState.tilakPts = [];
+      }
+    }
+
+    fCan.addEventListener('pointerdown', onStart, { passive: false });
+    fCan.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+
+    if (_darbarRaf) cancelAnimationFrame(_darbarRaf);
+
+    function loop(ts) {
+      if (!document.getElementById('mjDarbarFxCanvas')) return;
+      fCtx.clearRect(0, 0, fCan.width, fCan.height);
+
+      // 1. Live Tilak preview while swiping
+      if (_fxState.down && activeTool === 'tilak' && _fxState.tilakPts.length > 1) {
+        paintRealisticTilakStroke(fCtx, _fxState.tilakPts);
+      }
+
+      // 2. Live Jal / Dudh Abhishek stream from brass Kalash
+      if (_fxState.down && (activeTool === 'jal' || activeTool === 'dudh')) {
+        var isMilk = activeTool === 'dudh';
+        drawBrassKalash(fCtx, _fxState.x, _fxState.y, isMilk);
+        playSoftWaterDrop();
+        recordSeva(activeTool, isMilk ? '🥛 शुद्ध गौ-दुग्ध अभिषेक हो रहा है...' : '💧 पावन गंगाजल अभिषेक हो रहा है...');
+        for (var d = 0; d < 4; d++) {
+          _fxState.drops.push({
+            x: _fxState.x + 8 + (Math.random() - 0.5) * 6,
+            y: _fxState.y - 24,
+            vx: -0.6 + (Math.random() - 0.5) * 0.7,
+            vy: 3.2 + Math.random() * 2.6,
+            len: 9 + Math.random() * 10,
+            milk: isMilk,
+            alpha: 0.85
+          });
+        }
+      }
+
+      // Update & render water/milk droplets
+      for (var di = _fxState.drops.length - 1; di >= 0; di--) {
+        var dr = _fxState.drops[di];
+        dr.x += dr.vx;
+        dr.y += dr.vy;
+        dr.vy += 0.28;
+        dr.alpha -= 0.018;
+        if (dr.y > fCan.height - 15 || dr.alpha <= 0) {
+          _fxState.drops.splice(di, 1);
+          continue;
+        }
+        fCtx.strokeStyle = dr.milk
+          ? ('rgba(255, 255, 255, ' + dr.alpha.toFixed(2) + ')')
+          : ('rgba(186, 230, 253, ' + dr.alpha.toFixed(2) + ')');
+        fCtx.lineWidth = dr.milk ? 3.2 : 2.4;
+        fCtx.lineCap = 'round';
+        fCtx.beginPath();
+        fCtx.moveTo(dr.x, dr.y);
+        fCtx.lineTo(dr.x - dr.vx * 1.2, dr.y - dr.len);
+        fCtx.stroke();
+      }
+
+      // 3. Falling realistic flower petals that settle at feet on static canvas
+      for (var pi = _fxState.petals.length - 1; pi >= 0; pi--) {
+        var pe = _fxState.petals[pi];
+        pe.x += pe.vx + Math.sin(ts * 0.005 + pi) * 0.45;
+        pe.y += pe.vy;
+        pe.rot += pe.vrot;
+        if (pe.y >= pe.restY) {
+          paintRestingPetal(sCtx, pe.x, pe.y, pe.color, pe.rot, pe.sz);
+          _fxState.petals.splice(pi, 1);
+          continue;
+        }
+        paintRestingPetal(fCtx, pe.x, pe.y, pe.color, pe.rot, pe.sz);
+      }
+
+      // 4. Rising organic incense smoke
+      for (var si = _fxState.smoke.length - 1; si >= 0; si--) {
+        var sm = _fxState.smoke[si];
+        sm.x += sm.vx + Math.sin(ts * 0.003 + si) * 0.3;
+        sm.y += sm.vy;
+        sm.r += 0.16;
+        sm.alpha -= 0.0055;
+        if (sm.alpha <= 0) { _fxState.smoke.splice(si, 1); continue; }
+        var sg = fCtx.createRadialGradient(sm.x, sm.y, 1, sm.x, sm.y, sm.r);
+        sg.addColorStop(0, 'rgba(255, 251, 235, ' + sm.alpha.toFixed(2) + ')');
+        sg.addColorStop(1, 'rgba(255, 251, 235, 0)');
+        fCtx.fillStyle = sg;
+        fCtx.beginPath();
+        fCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+        fCtx.fill();
+      }
+
+      // 5. Live glowing brass Aarti Thali following finger
+      for (var ai = _fxState.aartiTrail.length - 1; ai >= 0; ai--) {
+        var tr = _fxState.aartiTrail[ai];
+        tr.life -= 0.04;
+        if (tr.life <= 0) { _fxState.aartiTrail.splice(ai, 1); continue; }
+        fCtx.fillStyle = 'rgba(253, 224, 71, ' + (tr.life * 0.4).toFixed(2) + ')';
+        fCtx.beginPath();
+        fCtx.arc(tr.x, tr.y, 4 * tr.life, 0, Math.PI * 2);
+        fCtx.fill();
+      }
+      if (_fxState.down && activeTool === 'aarti') {
+        drawAartiThali(fCtx, _fxState.x, _fxState.y, ts);
+      }
+
+      _darbarRaf = requestAnimationFrame(loop);
+    }
+    _darbarRaf = requestAnimationFrame(loop);
   }
 
   function renderManasPuja() {
     var box = document.getElementById('mjManasWrap');
     if (!box) return;
-    var seva = safeGet(STORE_SEVA, { totalOffers: 0, completedPujas: 0 });
+    var curToolObj = PUJA_TOOLS.find(function (t) { return t.id === activeTool; }) || PUJA_TOOLS[0];
 
     var dPills = DEITIES.map(function (d) {
       return '<button type="button" class="mj-deity-pill' + (d.id === curDeity.id ? ' active' : '') + '" data-did="' + d.id + '">' + d.name + '</button>';
     }).join('');
 
-    var gHtml = OFFER_GROUPS.map(function (g) {
-      return '<div class="mj-offer-group">' +
-        '<div class="mj-offer-title">' + g.title + '</div>' +
-        '<div class="mj-offer-row">' +
-          g.items.map(function (it) {
-            return '<button type="button" class="mj-offer-btn' + (offeredMap[it.k] ? ' done' : '') + '" data-okey="' + it.k + '" data-ico="' + it.ico + '" data-msg="' + esc(it.msg) + '" data-snd="' + (it.sound || '') + '">' +
-              (offeredMap[it.k] ? '✓ ' : '') + it.lbl +
-            '</button>';
-          }).join('') +
-        '</div></div>';
+    var trayHtml = PUJA_TOOLS.map(function (t) {
+      var isAct = !t.instant && activeTool === t.id;
+      var isDone = !!offeredMap[t.id];
+      return '<button type="button" class="mj-ptool' + (isAct ? ' active' : '') + (isDone ? ' done' : '') + '" data-tid="' + t.id + '">' +
+        '<span class="mj-ptool-ico">' + t.ico + '</span>' +
+        '<span class="mj-ptool-lbl">' + t.lbl + '</span>' +
+      '</button>';
     }).join('');
 
-    var doneCount = Object.keys(offeredMap).length;
     box.innerHTML =
-      '<div class="mj-v11-card">' +
-        '<h3>🛕 संपूर्ण षोडशोपचार मानस पूजा (निःशुल्क मन की सेवा)</h3>' +
-        '<p class="mj-v11-note">जो दूर हैं या मंदिर नहीं जा सकते, वे यहाँ सच्चे मन से अभिषेक, फल, फूल, प्रसाद, आरती और मानसिक दान समर्पित कर सकते हैं।</p>' +
-        '<div class="mj-deity-pills">' + dPills + '</div>' +
-        '<div class="mj-altar-stage" id="mjAltarStage">' +
-          '<img src="' + curDeity.img + '" alt="' + esc(curDeity.name) + '">' +
-          '<div class="mj-altar-caption" id="mjAltarCaption">' + curDeity.name + ' • ' + curDeity.mantra + '</div>' +
+      '<div class="mj-darbar-shell">' +
+        '<div class="mj-deity-pills mj-darbar-deities">' + dPills + '</div>' +
+        '<div class="mj-darbar-stage" id="mjDarbarStage">' +
+          '<img class="mj-darbar-img" src="' + curDeity.img + '" alt="' + esc(curDeity.name) + '" draggable="false">' +
+          '<div class="mj-darbar-toran" aria-hidden="true"></div>' +
+          '<div class="mj-darbar-bell left" id="mjBellL" aria-hidden="true">🔔</div>' +
+          '<div class="mj-darbar-bell right" id="mjBellR" aria-hidden="true">🔔</div>' +
+          '<div class="mj-darbar-hint" id="mjDarbarStatusMsg">' + curToolObj.hint + '</div>' +
+          '<canvas id="mjDarbarStaticCanvas" class="mj-darbar-canvas"></canvas>' +
+          '<canvas id="mjDarbarFxCanvas" class="mj-darbar-canvas"></canvas>' +
+          '<div class="mj-darbar-footer">' +
+            '<div class="mj-darbar-name">' + curDeity.name + '</div>' +
+            '<div class="mj-darbar-mantra">' + curDeity.mantra + '</div>' +
+          '</div>' +
         '</div>' +
-        '<div style="font-size:12px;font-weight:800;color:#166534;background:#ecfdf5;border:1px solid #86efac;padding:7px 10px;border-radius:10px;margin-bottom:9px;">' +
-          'आज अर्पित सामग्री: ' + doneCount + ' • कुल लाइफटाइम अर्पण: ' + seva.totalOffers + ' • पूर्ण मानस पूजा: ' + seva.completedPujas +
-        '</div>' +
-        gHtml +
-        '<div class="mj-v11-grid2" style="margin-top:8px;">' +
-          '<button type="button" class="mj-v11-btn" id="mjManasSingAartiBtn" style="background:linear-gradient(135deg,#ea580c,#b91c1c);color:#fffbeb;border-color:#fde047;">🎵 संगीतमय आरती गाएँ</button><button type="button" class="mj-v11-btn alt" id="mjManasResetBtn">↺ नई पूजा शुरू</button>' +
-          '<button type="button" class="mj-v11-btn" id="mjManasFinishBtn">✅ पूजा पूर्ण करें</button>' +
+        '<div class="mj-puja-tray-wrap">' +
+          '<div class="mj-puja-tray" id="mjPujaTray">' + trayHtml + '</div>' +
         '</div>' +
       '</div>';
+
+    initDarbarCanvases();
 
     box.querySelectorAll('.mj-deity-pill').forEach(function (b) {
       b.onclick = function () {
         var did = b.getAttribute('data-did');
         curDeity = DEITIES.find(function (x) { return x.id === did; }) || DEITIES[0];
+        _fxState.drops = []; _fxState.petals = []; _fxState.smoke = []; _fxState.aartiTrail = [];
         renderManasPuja();
       };
     });
-    box.querySelectorAll('.mj-offer-btn').forEach(function (b) {
+
+    box.querySelectorAll('.mj-ptool').forEach(function (b) {
       b.onclick = function () {
-        var key = b.getAttribute('data-okey');
-        var ico = b.getAttribute('data-ico');
-        var msg = b.getAttribute('data-msg');
-        var snd = b.getAttribute('data-snd');
-        offeredMap[key] = true;
-        var s = safeGet(STORE_SEVA, { totalOffers: 0, completedPujas: 0 });
-        s.totalOffers += 1;
-        safeSet(STORE_SEVA, s);
-        if (snd === 'bell') { playAudio('./assets/audio/ghanti.mp3'); playAudio('./assets/audio/shankh.mp3'); }
-        renderManasPuja();
-        spawnFloatingIcon(ico);
-        var cap = document.getElementById('mjAltarCaption');
-        if (cap) cap.textContent = msg;
+        var tid = b.getAttribute('data-tid');
+        var tObj = PUJA_TOOLS.find(function (x) { return x.id === tid; });
+        if (!tObj) return;
+        if (tid === 'ghanti') {
+          playAudio('./assets/audio/ghanti.mp3');
+          var bl = document.getElementById('mjBellL'), br = document.getElementById('mjBellR');
+          if (bl) { bl.classList.remove('ring'); void bl.offsetWidth; bl.classList.add('ring'); }
+          if (br) { br.classList.remove('ring'); void br.offsetWidth; br.classList.add('ring'); }
+          recordSeva('ghanti', '🔔 पावन मंदिर घंटी नाद गूँज उठा!');
+          return;
+        }
+        if (tid === 'shankh') {
+          playAudio('./assets/audio/shankh.mp3');
+          recordSeva('shankh', '🐚 दिव्य शंखनाद से संपूर्ण वातावरण पावन हुआ!');
+          return;
+        }
+        if (tid === 'sing') {
+          var d = curDeity || DEITIES[0];
+          if (typeof window.mjStartMusicalAarti === 'function') {
+            window.mjStartMusicalAarti((d.name || 'श्री देव') + ' आरती', '', d.img || './assets/img/art_10.webp');
+          }
+          return;
+        }
+        if (tid === 'clear') {
+          var sc = document.getElementById('mjDarbarStaticCanvas');
+          if (sc) sc.getContext('2d').clearRect(0, 0, sc.width, sc.height);
+          offeredMap = {};
+          _fxState.drops = []; _fxState.petals = []; _fxState.smoke = []; _fxState.aartiTrail = [];
+          box.querySelectorAll('.mj-ptool.done').forEach(function (el) { el.classList.remove('done'); });
+          var cap = document.getElementById('mjDarbarStatusMsg');
+          if (cap) cap.textContent = '↺ दरबार साफ़ किया गया — पुनः श्रद्धापूर्वक पूजा करें।';
+          return;
+        }
+        if (tid === 'finish') {
+          var s = safeGet(STORE_SEVA, { totalOffers: 0, completedPujas: 0 });
+          s.completedPujas += 1;
+          safeSet(STORE_SEVA, s);
+          playAudio('./assets/audio/shankh.mp3');
+          playAudio('./assets/audio/ghanti.mp3');
+          var capF = document.getElementById('mjDarbarStatusMsg');
+          if (capF) capF.textContent = '🙏 मानस पूजा पूर्ण हुई! ' + curDeity.name + ' की कृपा सदैव बनी रहे।';
+          return;
+        }
+        activeTool = tid;
+        box.querySelectorAll('.mj-ptool').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-tid') === activeTool);
+        });
+        var cap2 = document.getElementById('mjDarbarStatusMsg');
+        if (cap2) cap2.textContent = tObj.hint;
       };
     });
-    var singBtn = box.querySelector('#mjManasSingAartiBtn');
-    if (singBtn) {
-      singBtn.onclick = function () {
-        var d = curDeity || DEITIES[0];
-        if (typeof window.mjStartMusicalAarti === 'function') {
-          var title = (d.name || 'श्री देव') + ' आरती';
-          var aartiTxt = d.aarti || '';
-          if (!aartiTxt) {
-            var cards = document.querySelectorAll('#mjV12List .mj-d-card');
-            cards.forEach(function (c) {
-              var nm = (c.querySelector('.mj-d-name') && c.querySelector('.mj-d-name').textContent) || '';
-              if (!aartiTxt && d.name && nm.indexOf(d.name.split(' ')[1] || d.name) >= 0) {
-                var ab = c.querySelector('.mj-d-aarti');
-                if (ab) aartiTxt = (ab.innerText || ab.textContent || '').trim();
-              }
-            });
-          }
-          window.mjStartMusicalAarti(title, aartiTxt, d.img || './assets/img/art_10.webp?v=155');
-        } else if (typeof window.mjPlayRealGhanti === 'function') {
-          window.mjPlayRealGhanti();
-        }
-      };
-    }
-    box.querySelector('#mjManasResetBtn').onclick = function () { offeredMap = {}; renderManasPuja(); };
-    box.querySelector('#mjManasFinishBtn').onclick = function () {
-      var s = safeGet(STORE_SEVA, { totalOffers: 0, completedPujas: 0 });
-      s.completedPujas += 1;
-      safeSet(STORE_SEVA, s);
-      playAudio('./assets/audio/shankh.mp3');
-      offeredMap = {};
-      renderManasPuja();
-      var cap = document.getElementById('mjAltarCaption');
-      if (cap) cap.textContent = '🙏 आपकी मानस पूजा पूर्ण हुई! ' + curDeity.name + ' की कृपा सदैव बनी रहे।';
-    };
   }
 
   // =========================================================================
@@ -402,44 +797,136 @@
     });
   });
 
-  function drawTarotSpread(count) {
+  function playTarotFlipSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      window._mjPujaAC = window._mjPujaAC || new AC();
+      var ac = window._mjPujaAC;
+      if (ac.state === 'suspended') ac.resume().catch(function () {});
+      var osc = ac.createOscillator();
+      var g = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(320, ac.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(640, ac.currentTime + 0.08);
+      g.gain.setValueAtTime(0.04, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + 0.11);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(); osc.stop(ac.currentTime + 0.12);
+    } catch (e) {}
+  }
+
+  function tarotCardBackSvg() {
+    return '<svg viewBox="0 0 120 180" class="mj-tback-svg" aria-hidden="true">' +
+      '<rect x="6" y="6" width="108" height="168" rx="9" fill="none" stroke="#f5d061" stroke-width="1.5" stroke-opacity="0.85"/>' +
+      '<rect x="12" y="12" width="96" height="156" rx="6" fill="none" stroke="#f5d061" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.65"/>' +
+      '<circle cx="60" cy="90" r="32" fill="none" stroke="#fde047" stroke-width="1.2" stroke-opacity="0.85"/>' +
+      '<polygon points="60,52 70,80 98,90 70,100 60,128 50,100 22,90 50,80" fill="rgba(253,224,71,0.18)" stroke="#fde047" stroke-width="1.1"/>' +
+      '<circle cx="60" cy="90" r="8" fill="#fde047" fill-opacity="0.85"/>' +
+      '<path d="M52,32 A10,10 0 1,0 68,32 A8,8 0 1,1 52,32 Z" fill="#fde047"/>' +
+      '<path d="M52,148 A10,10 0 1,1 68,148 A8,8 0 1,0 52,148 Z" fill="#fde047"/>' +
+    '</svg>';
+  }
+
+  function enrichTarotDetail(card, reversed) {
+    var base = reversed ? card.rev : card.up;
+    var love = reversed
+      ? 'रिश्तों में जल्दबाज़ी या गलतफहमी से बचें; खुलकर शांत संवाद करें।'
+      : 'रिश्तों में मधुरता, भरोसा और सकारात्मक जुड़ाव बढ़ेगा।';
+    var career = reversed
+      ? 'धन व कार्यक्षेत्र में रुककर जांचें; बिना सलाह बड़ा निवेश न करें।'
+      : 'करियर, नए अवसर और आर्थिक स्थिरता के स्पष्ट संकेत बन रहे हैं।';
+    var advice = reversed
+      ? 'धैर्य रखें, 5 मिनट शांत ध्यान करें और भीतर की आवाज़ सुनें।'
+      : 'आत्मविश्वास के साथ पहला कदम बढ़ाएँ — समय आपका साथ दे रहा है।';
+    return { base: base, love: love, career: career, advice: advice };
+  }
+
+  var _tarotSpreadCount = 3;
+
+  function drawTarotSpread(count, animateShuffle) {
+    _tarotSpreadCount = count || 3;
     var pool = TAROT_78.slice();
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
-    var picked = pool.slice(0, count).map(function (c) {
-      return { card: c, reversed: Math.random() < 0.3 };
+    var picked = pool.slice(0, _tarotSpreadCount).map(function (c) {
+      return { card: c, reversed: Math.random() < 0.28, revealed: false };
     });
-    var posLabels = count === 1 ? ['आज का सटीक उत्तर'] :
-      (count === 3 ? ['भूत (Past)', 'वर्तमान (Present)', 'भविष्य (Future)'] :
-        ['वर्तमान स्थिति', 'मुख्य बाधा', 'छुपा कारण', 'सलाह', 'संभावित परिणाम']);
+    var posLabels = _tarotSpreadCount === 1 ? ['आज का दिव्य उत्तर'] :
+      (_tarotSpreadCount === 3 ? ['भूत (Past)', 'वर्तमान (Present)', 'भविष्य (Future)'] :
+        ['वर्तमान ऊर्जा', 'मुख्य बाधा', 'छुपा संकेत', 'दिव्य सलाह', 'संभावित परिणाम']);
 
     var box = document.getElementById('mjTarotBoard');
+    var readingBox = document.getElementById('mjTarotReadingBox');
     if (!box) return;
+    if (readingBox) readingBox.innerHTML = '<div class="mj-tarot-prompt-tip">✨ किसी भी कार्ड पर टैप करके उसे 3D में पलटें और गहरा विश्लेषण पढ़ें।</div>';
+
+    if (animateShuffle) {
+      box.classList.add('shuffling');
+      playTarotFlipSound();
+      setTimeout(function () { box.classList.remove('shuffling'); }, 480);
+    }
+
     box.innerHTML = picked.map(function (p, i) {
-      return '<div class="mj-tcard" data-ti="' + i + '">' +
-        '<div style="font-size:28px;margin-bottom:6px;">🂠</div>' +
-        '<div style="font-size:11.5px;font-weight:800;">' + posLabels[i] + '</div>' +
-        '<div style="font-size:10px;opacity:0.85;margin-top:4px;">टैप करके पलटें</div>' +
+      var det = enrichTarotDetail(p.card, p.reversed);
+      return '<div class="mj-t3d-slot" data-ti="' + i + '">' +
+        '<div class="mj-t3d-inner">' +
+          '<div class="mj-t3d-face mj-t3d-back">' +
+            tarotCardBackSvg() +
+            '<div class="mj-t3d-back-lbl">' + posLabels[i] + '</div>' +
+            '<div class="mj-t3d-back-tap">टैप कर पलटें</div>' +
+          '</div>' +
+          '<div class="mj-t3d-face mj-t3d-front' + (p.reversed ? ' is-rev' : '') + '">' +
+            '<div class="mj-t3d-pos">' + posLabels[i] + '</div>' +
+            '<div class="mj-t3d-art">' + p.card.icon + '</div>' +
+            '<div class="mj-t3d-name">' + esc(p.card.name) + '</div>' +
+            '<span class="mj-tcard-ori ' + (p.reversed ? 'rev' : 'up') + '">' + (p.reversed ? 'उल्टा (Reversed)' : 'सीधा (Upright)') + '</span>' +
+            '<div class="mj-t3d-mini">' + esc(det.base) + '</div>' +
+          '</div>' +
+        '</div>' +
       '</div>';
     }).join('');
 
-    box.querySelectorAll('.mj-tcard').forEach(function (el) {
+    function renderDeepReading() {
+      if (!readingBox) return;
+      var revCards = picked.map(function (p, idx) { return { p: p, idx: idx }; }).filter(function (x) { return x.p.revealed; });
+      if (!revCards.length) return;
+      var html = revCards.map(function (item) {
+        var d = enrichTarotDetail(item.p.card, item.p.reversed);
+        return '<div class="mj-tread-item">' +
+          '<div class="mj-tread-head"><strong>' + posLabels[item.idx] + ': ' + item.p.card.icon + ' ' + esc(item.p.card.name) + '</strong>' +
+            '<span class="mj-tcard-ori ' + (item.p.reversed ? 'rev' : 'up') + '">' + (item.p.reversed ? 'उल्टा' : 'सीधा') + '</span></div>' +
+          '<div class="mj-tread-row"><strong>✨ मुख्य संदेश:</strong> ' + esc(d.base) + '</div>' +
+          '<div class="mj-tread-row"><strong>❤️ प्रेम व रिश्ते:</strong> ' + esc(d.love) + '</div>' +
+          '<div class="mj-tread-row"><strong>💼 करियर व धन:</strong> ' + esc(d.career) + '</div>' +
+          '<div class="mj-tread-row"><strong>🕉️ दिव्य सलाह:</strong> ' + esc(d.advice) + '</div>' +
+        '</div>';
+      }).join('');
+      if (revCards.length === picked.length) {
+        var upCount = picked.filter(function (x) { return !x.reversed; }).length;
+        var summary = upCount >= Math.ceil(picked.length / 2)
+          ? 'संपूर्ण स्प्रेड की ऊर्जा अत्यंत सकारात्मक है — आपके प्रयासों को सही दिशा और शुभ परिणाम मिल रहा है।'
+          : 'यह समय धैर्य, आत्मचिंतन और सोच-समझकर निर्णय लेने का है — जल्दबाज़ी टालते ही मार्ग खुल जाएगा।';
+        html += '<div class="mj-tread-summary"><strong>🌟 संपूर्ण रीडिंग सार:</strong> ' + summary + '</div>';
+      }
+      readingBox.innerHTML = html;
+    }
+
+    box.querySelectorAll('.mj-t3d-slot').forEach(function (el) {
       el.onclick = function () {
-        if (el.classList.contains('flipped')) return;
         var ix = parseInt(el.getAttribute('data-ti'), 10);
-        var p = picked[ix];
+        if (picked[ix].revealed) return;
+        picked[ix].revealed = true;
         el.classList.add('flipped');
-        el.innerHTML =
-          '<div class="mj-tcard-pos">' + posLabels[ix] + '</div>' +
-          '<div class="mj-tcard-name">' + p.card.icon + ' ' + esc(p.card.name) + '</div>' +
-          '<span class="mj-tcard-ori ' + (p.reversed ? 'rev' : 'up') + '">' + (p.reversed ? 'उल्टा (Reversed)' : 'सीधा (Upright)') + '</span>' +
-          '<div style="font-size:11.2px;line-height:1.42;color:#2b1606;">' + esc(p.reversed ? p.card.rev : p.card.up) + '</div>';
+        playTarotFlipSound();
+        renderDeepReading();
       };
     });
+
     var log = safeGet(STORE_TAROT, []);
-    log.unshift({ dt: new Date().toLocaleDateString('hi-IN'), q: (document.getElementById('mjTarotQ')?.value || 'सामान्य प्रश्न'), cards: picked.map(function (x) { return x.card.name; }) });
+    log.unshift({ dt: new Date().toLocaleDateString('hi-IN'), q: (document.getElementById('mjTarotQ') ? document.getElementById('mjTarotQ').value : '') || 'सामान्य प्रश्न', cards: picked.map(function (x) { return x.card.name; }) });
     safeSet(STORE_TAROT, log.slice(0, 10));
   }
 
@@ -447,21 +934,45 @@
     var box = document.getElementById('mjTarotWrap');
     if (!box) return;
     box.innerHTML =
-      '<div class="mj-v11-card">' +
-        '<h3>🔮 संपूर्ण 78-कार्ड टैरो डेक (22 Major + 56 Minor Arcana)</h3>' +
-        '<p class="mj-v11-note">कुल <strong>' + TAROT_78.length + ' असली टैरो कार्ड</strong> (Wands, Cups, Swords, Pentacles + Major Arcana) सीधे व उल्टे (Upright/Reversed) अर्थ सहित:</p>' +
-        '<input type="text" id="mjTarotQ" class="mj-v11-input" placeholder="मन में अपना सवाल लिखें (वैकल्पिक)" style="margin-bottom:8px;">' +
-        '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
-          '<button type="button" class="mj-v11-btn" id="mjTBtn1">1-कार्ड उत्तर</button>' +
-          '<button type="button" class="mj-v11-btn" id="mjTBtn3">3-कार्ड (भूत-वर्तमान-भविष्य)</button>' +
-          '<button type="button" class="mj-v11-btn alt" id="mjTBtn5">5-कार्ड गहरा विस्तार</button>' +
+      '<div class="mj-tarot-table">' +
+        '<div class="mj-tarot-head">' +
+          '<h3>🔮 असली 78-कार्ड मिस्टिक टैरो टेबल</h3>' +
+          '<p>गहरी साँस लें, अपना प्रश्न सोचें, डेक शफल करें और कार्ड पलटकर वास्तविक 3D रीडिंग देखें।</p>' +
         '</div>' +
-        '<div class="mj-tarot-grid" id="mjTarotBoard"></div>' +
+        '<div class="mj-tarot-qchips">' +
+          '<button type="button" class="mj-tqchip" data-q="मेरा करियर व नौकरी कब चमकेगी?">💼 करियर</button>' +
+          '<button type="button" class="mj-tqchip" data-q="मेरे प्रेम व विवाह जीवन में क्या होने वाला है?">❤️ प्रेम/विवाह</button>' +
+          '<button type="button" class="mj-tqchip" data-q="मेरी आर्थिक स्थिति व धन लाभ कैसा रहेगा?">💰 धन/व्यापार</button>' +
+          '<button type="button" class="mj-tqchip" data-q="आज के लिए ब्रह्मांड का क्या संदेश है?">🌟 आज का संकेत</button>' +
+        '</div>' +
+        '<input type="text" id="mjTarotQ" class="mj-tarot-inp" placeholder="मन में अपना प्रश्न लिखें (वैकल्पिक)...">' +
+        '<div class="mj-tarot-controls">' +
+          '<button type="button" class="mj-tctrl" id="mjTBtn1">1-कार्ड</button>' +
+          '<button type="button" class="mj-tctrl active" id="mjTBtn3">3-कार्ड (भूत-वर्तमान-भविष्य)</button>' +
+          '<button type="button" class="mj-tctrl" id="mjTBtn5">5-कार्ड गहरा</button>' +
+          '<button type="button" class="mj-tctrl shuffle" id="mjTBtnShuf">🔀 शफल करें</button>' +
+        '</div>' +
+        '<div class="mj-tarot-deck3d" id="mjTarotBoard"></div>' +
+        '<div class="mj-tarot-reading" id="mjTarotReadingBox"></div>' +
       '</div>';
-    box.querySelector('#mjTBtn1').onclick = function () { drawTarotSpread(1); };
-    box.querySelector('#mjTBtn3').onclick = function () { drawTarotSpread(3); };
-    box.querySelector('#mjTBtn5').onclick = function () { drawTarotSpread(5); };
-    drawTarotSpread(3);
+
+    box.querySelectorAll('.mj-tqchip').forEach(function (c) {
+      c.onclick = function () {
+        var inp = document.getElementById('mjTarotQ');
+        if (inp) inp.value = c.getAttribute('data-q') || '';
+      };
+    });
+    function setActiveCtrl(id) {
+      ['mjTBtn1', 'mjTBtn3', 'mjTBtn5'].forEach(function (k) {
+        var b = document.getElementById(k);
+        if (b) b.classList.toggle('active', k === id);
+      });
+    }
+    box.querySelector('#mjTBtn1').onclick = function () { setActiveCtrl('mjTBtn1'); drawTarotSpread(1, true); };
+    box.querySelector('#mjTBtn3').onclick = function () { setActiveCtrl('mjTBtn3'); drawTarotSpread(3, true); };
+    box.querySelector('#mjTBtn5').onclick = function () { setActiveCtrl('mjTBtn5'); drawTarotSpread(5, true); };
+    box.querySelector('#mjTBtnShuf').onclick = function () { drawTarotSpread(_tarotSpreadCount, true); };
+    drawTarotSpread(3, false);
   }
 
   // =========================================================================
@@ -688,7 +1199,7 @@
     ov.innerHTML =
       '<div class="mj-v11-hdr">' +
         '<button type="button" class="mj-v11-back" id="mjV11CloseBtn">← होम</button>' +
-        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v15.0.0 • 100% असली इंटरैक्टिव</div></div>' +
+        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v16.2 PRO • वास्तविक दरबार व 3D टैरो</div></div>' +
       '</div>' +
       '<div class="mj-v11-tabs">' +
         '<button type="button" class="mj-v11-tbtn active" data-t="manas">🛕 मानस पूजा</button>' +
@@ -733,7 +1244,7 @@
   function injectV11Banner() {
     if (document.getElementById('mjV11Banner')) return;
     var v10Banner = document.getElementById('mjV10LaunchBanner');
-    var host = v10Banner ? v10Banner.parentNode : (document.getElementById('tab-dashboard') || document.querySelector('main'));
+    var host = document.getElementById('dashboardView');
     if (!host) return;
     var b = document.createElement('div');
     b.id = 'mjV11Banner';

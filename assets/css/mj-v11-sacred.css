@@ -419,3 +419,469 @@
 .mj-badge-sm.ok { background: #dcfce7; color: #14532d; }
 .mj-badge-sm.warn { background: #fef3c7; color: #92400e; }
 .mj-badge-sm.bad { background: #fee2e2; color: #7f1d1d; }
+
+/* ==================== v16.2.0 REALISTIC TEMPLE DARBAR MANAS PUJA ==================== */
+.mj-darbar-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mj-darbar-deities {
+  margin-bottom: 0 !important;
+  padding-bottom: 2px !important;
+  scrollbar-width: none;
+}
+.mj-darbar-deities::-webkit-scrollbar { display: none; }
+
+.mj-darbar-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 57vh, 520px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2.5px solid #d4a33b;
+  background: radial-gradient(circle at 50% 20%, #3b1407, #140502 85%);
+  box-shadow: 0 14px 36px rgba(43, 16, 4, 0.42), inset 0 0 38px rgba(251, 191, 36, 0.22);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mj-darbar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  filter: contrast(1.04) saturate(1.08);
+  pointer-events: none;
+}
+
+/* Golden temple archway top toran glow */
+.mj-darbar-toran {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(69, 10, 10, 0.72) 0%, rgba(120, 53, 15, 0.24) 55%, transparent 100%);
+  border-top: 3px solid rgba(253, 224, 71, 0.65);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mj-darbar-bell {
+  position: absolute;
+  top: 6px;
+  font-size: 24px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 3;
+}
+.mj-darbar-bell.left { left: 10px; }
+.mj-darbar-bell.right { right: 10px; }
+.mj-darbar-bell.ring {
+  animation: mjBellSwing 0.9s ease-in-out 2;
+}
+@keyframes mjBellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(22deg); }
+  50% { transform: rotate(-18deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.mj-darbar-hint {
+  position: absolute;
+  top: 10px;
+  left: 44px;
+  right: 44px;
+  z-index: 5;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 8, 2, 0.72);
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  color: #fef3c7;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.mj-darbar-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  touch-action: none;
+}
+#mjDarbarStaticCanvas {
+  pointer-events: none;
+}
+#mjDarbarFxCanvas {
+  cursor: crosshair;
+}
+
+.mj-darbar-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 14px 12px 9px;
+  background: linear-gradient(transparent, rgba(18, 6, 2, 0.88) 65%);
+  text-align: center;
+  pointer-events: none;
+}
+.mj-darbar-name {
+  font-size: 14px;
+  font-weight: 900;
+  color: #fef08a;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+.mj-darbar-mantra {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fde68a;
+  opacity: 0.92;
+}
+
+/* Bottom Horizontal Scrollable Puja Samagri Bar (Right-to-Left / Smooth Swipe) */
+.mj-puja-tray-wrap {
+  border-radius: 16px;
+  padding: 8px 6px;
+  background: linear-gradient(135deg, #fffdf5, #fef3c7);
+  border: 1.5px solid rgba(217, 119, 6, 0.4);
+  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.1);
+}
+.mj-puja-tray {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 4px 4px;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.mj-puja-tray::-webkit-scrollbar { display: none; }
+
+.mj-ptool {
+  flex: 0 0 auto;
+  min-width: 72px;
+  padding: 8px 8px;
+  border-radius: 13px;
+  border: 1.25px solid rgba(180, 83, 9, 0.28);
+  background: rgba(255, 255, 255, 0.94);
+  color: #451a03;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.mj-ptool:active { transform: scale(0.94); }
+.mj-ptool-ico {
+  font-size: 20px;
+  line-height: 1;
+}
+.mj-ptool-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.mj-ptool.active {
+  background: linear-gradient(135deg, #991b1b, #b45309);
+  border-color: #fde047;
+  color: #fffbeb;
+  box-shadow: 0 4px 14px rgba(153, 27, 27, 0.35);
+}
+.mj-ptool.done:not(.active) {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #14532d;
+}
+
+/* ==================== v16.2.0 REALISTIC 3D MYSTICAL TAROT TABLE ==================== */
+.mj-tarot-table {
+  border-radius: 20px;
+  padding: 14px 12px;
+  background: radial-gradient(circle at top, #311042 0%, #1a0b2e 55%, #0d0618 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.45);
+  color: #fef3c7;
+  box-shadow: 0 14px 36px rgba(13, 6, 24, 0.45);
+}
+.mj-tarot-head h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #fde047 !important;
+}
+.mj-tarot-head p {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  color: #e9d5ff;
+  line-height: 1.42;
+}
+.mj-tarot-qchips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+}
+.mj-tarot-qchips::-webkit-scrollbar { display: none; }
+.mj-tqchip {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fef08a;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mj-tarot-inp {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(15, 7, 32, 0.85);
+  color: #fef9c3;
+  font-size: 12.5px;
+  margin-bottom: 9px;
+}
+.mj-tarot-inp::placeholder { color: rgba(233, 213, 255, 0.65); }
+
+.mj-tarot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.mj-tctrl {
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3e8ff;
+  font-size: 11.2px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mj-tctrl.active {
+  background: linear-gradient(135deg, #b45309, #d97706);
+  border-color: #fde047;
+  color: #ffffff;
+}
+.mj-tctrl.shuffle {
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  border-color: #f9a8d4;
+  color: #ffffff;
+}
+
+.mj-tarot-deck3d {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px 12px;
+  justify-content: safe center;
+  perspective: 1100px;
+  scrollbar-width: none;
+  transition: transform 0.35s ease;
+}
+.mj-tarot-deck3d::-webkit-scrollbar { display: none; }
+.mj-tarot-deck3d.shuffling .mj-t3d-slot {
+  animation: mjTarotShuffle 0.45s ease-in-out;
+}
+@keyframes mjTarotShuffle {
+  0% { transform: translateX(0) rotate(0deg); }
+  35% { transform: translateX(-14px) rotate(-6deg); }
+  70% { transform: translateX(14px) rotate(6deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.mj-t3d-slot {
+  flex: 0 0 132px;
+  height: 204px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+.mj-t3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mj-t3d-slot.flipped .mj-t3d-inner {
+  transform: rotateY(180deg);
+}
+.mj-t3d-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.mj-t3d-back {
+  background: linear-gradient(155deg, #2e1065 0%, #4c1d95 50%, #581c87 100%);
+  border: 1.5px solid #f5d061;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 6px;
+}
+.mj-tback-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mj-t3d-back-lbl {
+  position: relative;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #fef08a;
+  background: rgba(15, 7, 32, 0.8);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.mj-t3d-back-tap {
+  position: relative;
+  z-index: 2;
+  font-size: 9.5px;
+  color: #e9d5ff;
+  margin-top: 3px;
+}
+
+.mj-t3d-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(165deg, #fffdf5 0%, #fef3c7 100%);
+  border: 2px solid #d97706;
+  color: #291506;
+  padding: 9px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.mj-t3d-front.is-rev .mj-t3d-art {
+  transform: rotate(180deg);
+}
+.mj-t3d-pos {
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #991b1b;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.mj-t3d-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fde68a, #f59e0b);
+  border: 1.5px solid #b45309;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 5px;
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+}
+.mj-t3d-name {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #3b0764;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.mj-t3d-mini {
+  font-size: 10px;
+  line-height: 1.32;
+  color: #451a03;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.mj-tarot-reading {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mj-tarot-prompt-tip {
+  font-size: 11.5px;
+  color: #fde68a;
+  text-align: center;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.mj-tread-item {
+  border-radius: 12px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  font-size: 11.8px;
+  line-height: 1.48;
+  color: #f8fafc;
+}
+.mj-tread-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+  color: #fde047;
+}
+.mj-tread-row {
+  margin-top: 3px;
+}
+.mj-tread-summary {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.28), rgba(124, 58, 237, 0.3));
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #fef9c3;
+}
+
+/* Neon / Pink / Rainbow compatibility for Darbar tray */
+body.mj-neon-mode .mj-puja-tray-wrap {
+  background: #0f172a !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+}
+body.mj-neon-mode .mj-ptool {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+body.mj-pink-mode .mj-puja-tray-wrap {
+  background: linear-gradient(135deg, #ffffff, #ffe4f0) !important;
+  border-color: rgba(236, 72, 153, 0.4) !important;
+}
+body.mj-pink-mode .mj-ptool.active {
+  background: linear-gradient(135deg, #db2777, #ec4899) !important;
+}
+body.mj-rainbow-mode .mj-ptool.active {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6) !important;
+}

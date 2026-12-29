@@ -1,5 +1,5 @@
 /* ============================================================================
-   MAHAJYOTISH v16.1.0 — Home-Only Pro Hub, Sleek Header & 4 Full-App Themes
+   MAHAJYOTISH v16.2.0 — Home-Only Pro Hub, Sleek Header & 4 Full-App Themes
    (Royal • Cosmic Neon • Lovely Pink • Rainbow)
    ============================================================================ */
 (function () {
@@ -127,7 +127,7 @@
       hub.innerHTML =
         '<div class="mj151-hub-head">' +
           '<div class="mj151-hub-title">✨ महाज्योतिष प्रो हब — भक्ति, ज्योतिष व साधना</div>' +
-          '<span class="mj151-hub-badge">v16.1 PRO</span>' +
+          '<span class="mj151-hub-badge">v16.2 PRO</span>' +
         '</div>' +
         '<div class="mj151-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box;">' +
           '<button type="button" class="mj151-tile" data-mj151-act="v10" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
