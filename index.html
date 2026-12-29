@@ -15468,9 +15468,9 @@
           ${!isFemale ? hairMale : ''}
           <path d="M150 ${eyeY - 14} Q168 ${eyeY - 24} 186 ${eyeY - 15}" fill="none" stroke="#1c1917" stroke-width="${isFemale ? '2.6' : '3.6'}" stroke-linecap="round"/>
           <path d="M214 ${eyeY - 15} Q232 ${eyeY - 24} 250 ${eyeY - 14}" fill="none" stroke="#1c1917" stroke-width="${isFemale ? '2.6' : '3.6'}" stroke-linecap="round"/>
-          <path d="M153 ${eyeY} Q169 ${eyeY - 10} 185 ${eyeY} Q169 ${eyeY + 8} 153 ${eyeY} Z" fill="#fffdf8" stroke="#1c1917" stroke-width="2"/>
+          <path d="M153 ${eyeY} Q169 ${eyeY - 10} 185 ${eyeY} Q169 ${eyeY + 8} 153 ${eyeY} Z" fill="#FAD78B" stroke="#1c1917" stroke-width="2"/>
           <circle cx="169" cy="${eyeY}" r="5.4" fill="#1c1917"/><circle cx="171" cy="${eyeY - 2}" r="1.7" fill="#ffffff"/>
-          <path d="M215 ${eyeY} Q231 ${eyeY - 10} 247 ${eyeY} Q231 ${eyeY + 8} 215 ${eyeY} Z" fill="#fffdf8" stroke="#1c1917" stroke-width="2"/>
+          <path d="M215 ${eyeY} Q231 ${eyeY - 10} 247 ${eyeY} Q231 ${eyeY + 8} 215 ${eyeY} Z" fill="#FAD78B" stroke="#1c1917" stroke-width="2"/>
           <circle cx="231" cy="${eyeY}" r="5.4" fill="#1c1917"/><circle cx="233" cy="${eyeY - 2}" r="1.7" fill="#ffffff"/>
           <path d="M200 ${eyeY + 4} L196 254 Q200 262 208 256" fill="none" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M177 284 Q188 279 200 282 Q212 279 223 284 Q200 ${smileCurve} 177 284 Z" fill="#d6c4ae" stroke="#1c1917" stroke-width="1.7"/>
@@ -30756,163 +30756,6 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 
 <!-- MAHAJYOTISH_V80_ULTRA_START -->
 <style id="mjUltraV80Styles">
-  /* ===== AUTHENTIC DRIKPANCHANG SACRED IVORY & KUMKUM-SAFFRON THEME (v8.0.0) ===== */
-  #dpCalendarRoot.dp-shell {
-    background: #fff9f0 !important;
-    border: 2px solid #d97706 !important;
-    border-radius: 22px !important;
-    overflow: hidden !important;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45) !important;
-  }
-  #dpCalendarRoot .dp-banner {
-    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 52%, #d97706 100%) !important;
-    border-bottom: 3px solid #fbbf24 !important;
-    padding: 14px 12px !important;
-  }
-  #dpCalendarRoot .dp-nav-btn {
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1.5px solid rgba(253, 224, 71, 0.65);
-    color: #fffbeb;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: transform 0.12s ease, background 0.15s ease;
-  }
-  #dpCalendarRoot .dp-nav-btn:hover, #dpCalendarRoot .dp-nav-btn:active {
-    background: rgba(251, 191, 36, 0.35);
-    transform: scale(0.96);
-  }
-  #dpCalendarRoot .dp-grid-head {
-    display: grid !important;
-    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-    background: #fef3c7 !important;
-    border-bottom: 2px solid #f59e0b !important;
-    padding: 2px 4px !important;
-  }
-  #dpCalendarRoot .dp-grid-head div {
-    text-align: center !important;
-    padding: 8px 2px !important;
-    font-size: 11px !important;
-    font-weight: 900 !important;
-    color: #7c2d12 !important;
-    letter-spacing: 0.02em;
-  }
-  #dpCalendarRoot .dp-grid-head div:first-child {
-    color: #dc2626 !important;
-  }
-  #dpCalendarRoot .dp-grid-body {
-    display: grid !important;
-    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-    gap: 5px !important;
-    padding: 8px 6px !important;
-    background: #f5e9d3 !important;
-  }
-  #dpCalendarRoot .dp-cell {
-    height: 76px !important;
-    min-height: 76px !important;
-    max-height: 76px !important;
-    border-radius: 12px !important;
-    padding: 5px 4px !important;
-    background: #fffdf8 !important;
-    border: 1.5px solid #e6d2b0 !important;
-    box-shadow: 0 1px 3px rgba(120, 53, 15, 0.09) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    align-items: stretch !important;
-    overflow: hidden !important;
-    text-align: left !important;
-    color: #1c1917 !important;
-    transition: transform 0.12s ease, box-shadow 0.15s ease !important;
-  }
-  @media (min-width: 640px) {
-    #dpCalendarRoot .dp-cell { height: 84px !important; min-height: 84px !important; max-height: 84px !important; padding: 6px 6px !important; }
-  }
-  #dpCalendarRoot .dp-cell:active { transform: scale(0.95); }
-  #dpCalendarRoot .dp-cell.dp-empty,
-  #dpCalendarRoot .dp-cell[disabled] {
-    background: rgba(255, 253, 248, 0.42) !important;
-    border: 1px dashed #e2cda8 !important;
-    box-shadow: none !important;
-    opacity: 0.55 !important;
-  }
-  /* Make internal text crisp dark-on-ivory */
-  #dpCalendarRoot .dp-cell * { color: #292524 !important; }
-  #dpCalendarRoot .dp-cell .dp-dnum,
-  #dpCalendarRoot .dp-cell > div:first-child span:first-child {
-    font-size: 15px !important;
-    font-weight: 900 !important;
-    line-height: 1.05 !important;
-    color: #1c1917 !important;
-  }
-  #dpCalendarRoot .dp-cell .dp-tithi,
-  #dpCalendarRoot .dp-cell > div:nth-child(2) {
-    font-size: 9px !important;
-    font-weight: 700 !important;
-    color: #9a3412 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-  #dpCalendarRoot .dp-cell .dp-fest-dot,
-  #dpCalendarRoot .dp-cell .dp-fest-tag,
-  #dpCalendarRoot .dp-cell > div:last-child {
-    font-size: 8.5px !important;
-    font-weight: 800 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-  /* Sunday column soft rose tint */
-  #dpCalendarRoot .dp-cell.dp-sun {
-    background: #fff1f2 !important;
-    border-color: #fecdd3 !important;
-  }
-  #dpCalendarRoot .dp-cell.dp-sun .dp-dnum,
-  #dpCalendarRoot .dp-cell.dp-sun > div:first-child span:first-child {
-    color: #dc2626 !important;
-  }
-  /* Festival / Vrat subtle saffron highlight */
-  #dpCalendarRoot .dp-cell.dp-has-fest {
-    background: #fffbeb !important;
-    border-color: #f59e0b !important;
-  }
-  /* Today glowing saffron ring */
-  #dpCalendarRoot .dp-cell.dp-today {
-    background: #ffedd5 !important;
-    border: 2px solid #ea580c !important;
-    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25) !important;
-  }
-  /* Selected Day Royal Maroon pop */
-  #dpCalendarRoot .dp-cell.dp-selected,
-  #dpCalendarRoot .dp-cell.dp-active {
-    background: linear-gradient(145deg, #7f1d1d, #991b1b) !important;
-    border: 2px solid #fbbf24 !important;
-    box-shadow: 0 6px 16px rgba(127, 29, 29, 0.45) !important;
-  }
-  #dpCalendarRoot .dp-cell.dp-selected *,
-  #dpCalendarRoot .dp-cell.dp-active * {
-    color: #fffbeb !important;
-  }
-  #dpCalendarRoot .dp-cell.dp-selected .dp-tithi,
-  #dpCalendarRoot .dp-cell.dp-active .dp-tithi {
-    color: #fde68a !important;
-  }
-  /* Muhurat Finder Highlight */
-  #dpCalendarRoot .dp-cell.dp-muhurat-hit {
-    box-shadow: 0 0 0 2.5px #059669 !important;
-    background: #ecfdf5 !important;
-    border-color: #10b981 !important;
-  }
-  /* Daily Sheet container transition to dark-royal readable cards below ivory grid */
-  #dpDailySheet, #dpMonthFestivals {
-    background: linear-gradient(180deg, #1b0a24 0%, #12061c 100%);
-    padding: 12px 10px !important;
-  }
-
   /* ===== UNIVERSAL GEO SEARCH DROPDOWN & MANDIR FX ===== */
   .mj-geo-wrap { position: relative; }
   .mj-geo-dropdown {
@@ -33741,6 +33584,485 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 })();
 </script>
 <!-- MAHAJYOTISH_V83_SRIMANDIR_END -->
+
+
+
+<!-- MAHAJYOTISH_V84_PIXEL_DP_START -->
+<style id="mjPixelDrikPanchangV84Styles">
+  /* ===== PIXEL-PERFECT 56967.png SEAMLESS FLAT TABLE (ZERO DBBE-DBBE ROUNDED BOXES) ===== */
+  #dpCalendarRoot.dp81-root {
+    background: #F9DC97 !important;
+    border: 1.5px solid #C89B3C !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 6px 20px rgba(80, 42, 6, 0.22) !important;
+  }
+  #dpCalendarRoot .dp81-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #E0B45A !important;
+    border-bottom: 1px solid #E0B45A !important;
+  }
+  #dpCalendarRoot .dp81-cell {
+    position: relative !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    max-height: 62px !important;
+    background: #FAD78B !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+  }
+  @media (min-width: 640px) {
+    #dpCalendarRoot .dp81-cell { height: 72px !important; min-height: 72px !important; max-height: 72px !important; }
+  }
+  #dpCalendarRoot .dp81-cell::before { display: none !important; content: none !important; }
+
+  /* Subtle Lotus SVG Watermark centered in every cell */
+  .dp84-lotus-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; z-index: 1; opacity: 0.17;
+  }
+  .dp84-lotus-bg svg { width: 48px; height: 48px; }
+
+  /* Muted previous/next month overflow cells (exact match to 29, 30, 1, 2 in 56967.png) */
+  #dpCalendarRoot .dp81-cell.dp81-muted {
+    background: #ECCB88 !important;
+    opacity: 1 !important;
+  }
+  #dpCalendarRoot .dp81-cell.dp81-muted .dp81-cnum,
+  #dpCalendarRoot .dp81-cell.dp81-muted .dp81-ctithi {
+    color: #B49454 !important;
+  }
+  #dpCalendarRoot .dp81-cell.dp81-muted .dp84-lotus-bg { opacity: 0.14; }
+
+  /* Crisp Center-Top Date Number */
+  #dpCalendarRoot .dp81-cnum {
+    position: absolute !important;
+    top: 14px !important; left: 0 !important; right: 0 !important;
+    text-align: center !important;
+    font-size: 16.5px !important;
+    font-weight: 800 !important;
+    color: #4A2506 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    z-index: 3 !important;
+  }
+  #dpCalendarRoot .dp81-cell.dp81-sun .dp81-cnum {
+    color: #C62828 !important;
+  }
+
+  /* Crisp Bottom-Right Hindu Tithi Number (1..15) */
+  #dpCalendarRoot .dp81-ctithi {
+    position: absolute !important;
+    bottom: 4px !important; right: 5px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #6B3B0A !important;
+    line-height: 1 !important;
+    z-index: 3 !important;
+  }
+  #dpCalendarRoot .dp81-cell.dp81-sun .dp81-ctithi {
+    color: #C62828 !important;
+  }
+
+  /* Crisp Vector SVG Icon slots: Top-Left (Moon) & Bottom-Left (Shivling/Shankh/Sun/Ganesh) */
+  .dp84-ico-tl {
+    position: absolute; top: 3px; left: 3px; z-index: 4;
+    width: 17px; height: 17px; pointer-events: none;
+  }
+  .dp84-ico-bl {
+    position: absolute; bottom: 3px; left: 3px; z-index: 4;
+    width: 20px; height: 20px; pointer-events: none;
+  }
+  .dp84-ico-tr {
+    position: absolute; top: 3px; right: 3px; z-index: 4;
+    width: 16px; height: 16px; pointer-events: none;
+  }
+
+  /* Selected Cell = Exact Olive-Gold (#6E7314) with underlined white date (exact match to 29 in 56967.png) */
+  #dpCalendarRoot .dp81-cell.dp81-selected {
+    background: #6E7314 !important;
+  }
+  #dpCalendarRoot .dp81-cell.dp81-selected .dp84-lotus-bg { opacity: 0.08; }
+  #dpCalendarRoot .dp81-cell.dp81-selected .dp81-cnum {
+    color: #FFFFFF !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+  }
+  #dpCalendarRoot .dp81-cell.dp81-selected .dp81-ctithi {
+    color: #FEF9C3 !important;
+  }
+
+  /* Sacred Kalash + 3 Ruled Lines Strip right below Grid (matches 56967.png!) */
+  #dp84KalashStrip {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    background: #F9DC97;
+    border-bottom: 1px solid #D9AD5B;
+  }
+  .dp84-kalash-box {
+    border-right: 1px solid #D9AD5B;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+  }
+  .dp84-ruled-lines {
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .dp84-ruled-row {
+    padding: 5px 10px;
+    border-bottom: 1px solid #DFB563;
+    font-size: 11px; font-weight: 700; color: #5C2808;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dp84-ruled-row:last-child { border-bottom: none; }
+</style>
+
+<script id="mjPixelDrikPanchangV84Script">
+// ==================== MAHAJYOTISH v8.4.0: PIXEL-PERFECT SVG DRIKPANCHANG GRID ====================
+(function(){
+  if (window.__mjPixelDPV84Loaded) return;
+  window.__mjPixelDPV84Loaded = true;
+
+  const SVG_LOTUS = `<svg viewBox="0 0 64 64" fill="none"><path d="M32 10C26 20 22 30 32 46C42 30 38 20 32 10Z" stroke="#B47B1E" stroke-width="2"/><path d="M32 46C22 38 14 30 14 18C22 22 28 32 32 46Z" stroke="#B47B1E" stroke-width="1.8"/><path d="M32 46C42 38 50 30 50 18C42 22 36 32 32 46Z" stroke="#B47B1E" stroke-width="1.8"/><path d="M12 46H52" stroke="#B47B1E" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+  const SVG_AMAVASYA = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#141414" stroke="#525252" stroke-width="1.2"/></svg>`;
+
+  const SVG_PURNIMA = `<svg viewBox="0 0 24 24"><defs><radialGradient id="pmG" cx="35%" cy="35%" r="68%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#D4D4D8"/><stop offset="100%" stop-color="#9CA3AF"/></radialGradient></defs><circle cx="12" cy="12" r="9.5" fill="url(#pmG)" stroke="#6B7280" stroke-width="1.2"/><circle cx="9" cy="9" r="2" fill="#CBD5E1" opacity="0.65"/><circle cx="15" cy="13" r="2.4" fill="#94A3B8" opacity="0.45"/></svg>`;
+
+  const SVG_SHIVLING = `<svg viewBox="0 0 28 28"><ellipse cx="14" cy="22" rx="11" ry="3.2" fill="#374151"/><path d="M5 18.5H23L20.5 22.5H7.5L5 18.5Z" fill="#4B5563"/><rect x="10" y="6.5" width="8" height="12.5" rx="4" fill="#334155"/><path d="M11 10.5H17M11 12.6H17M11 14.7H17" stroke="#FDE047" stroke-width="1.1" stroke-linecap="round"/><circle cx="14" cy="12.6" r="1" fill="#DC2626"/></svg>`;
+
+  const SVG_SHANKH = `<svg viewBox="0 0 28 28"><path d="M8 21C5 17 6 10 12 7C17 4.5 22 7 22 12C22 16.5 18 20.5 13 22C10.5 22.6 9 22 8 21Z" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/><path d="M10 13C12 10 16 10 18 12.5" stroke="#D97706" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M11 16.5C13 15 15.5 15 17 16.5" stroke="#D97706" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M6 19L4 23M22 19L24 23" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+
+  const SVG_SUN = `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="6" fill="#F59E0B" stroke="#B45309" stroke-width="1.2"/><g stroke="#D97706" stroke-width="1.8" stroke-linecap="round"><line x1="14" y1="2" x2="14" y2="5.5"/><line x1="14" y1="22.5" x2="14" y2="26"/><line x1="2" y1="14" x2="5.5" y2="14"/><line x1="22.5" y1="14" x2="26" y2="14"/><line x1="5.5" y1="5.5" x2="8" y2="8"/><line x1="20" y1="20" x2="22.5" y2="22.5"/><line x1="22.5" y1="5.5" x2="20" y2="8"/><line x1="8" y1="20" x2="5.5" y2="22.5"/></g></svg>`;
+
+  const SVG_GANESH = `<svg viewBox="0 0 28 28"><circle cx="14" cy="13" r="6.5" fill="#F97316" stroke="#9A3412" stroke-width="1.2"/><ellipse cx="6.5" cy="13" rx="3.2" ry="4.5" fill="#FB923C" stroke="#9A3412" stroke-width="1"/><ellipse cx="21.5" cy="13" rx="3.2" ry="4.5" fill="#FB923C" stroke="#9A3412" stroke-width="1"/><path d="M10 7L14 3L18 7Z" fill="#EAB308" stroke="#9A3412" stroke-width="1"/><path d="M14 14V19.5C14 21 16.5 21 17 19.5" stroke="#9A3412" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+
+  const SVG_DIYA = `<svg viewBox="0 0 24 24"><path d="M12 3C14 6.5 14.5 9 12 11C9.5 9 10 6.5 12 3Z" fill="#F59E0B"/><path d="M4 13H20C19.2 17.5 16 20 12 20C8 20 4.8 17.5 4 13Z" fill="#B45309" stroke="#78350F" stroke-width="1"/></svg>`;
+
+  const SVG_TREE = `<svg viewBox="0 0 24 24"><polygon points="12,2 5,11 19,11" fill="#15803D"/><polygon points="12,7 4,17 20,17" fill="#16A34A"/><rect x="10.2" y="17" width="3.6" height="4.5" fill="#78350F"/><circle cx="12" cy="2.5" r="1.5" fill="#FACC15"/></svg>`;
+
+  const SVG_KALASH = `<svg viewBox="0 0 72 72" width="62" height="62"><ellipse cx="36" cy="64" rx="26" ry="3.5" fill="#C6932B"/><path d="M22 46C22 36 28 31 36 31C44 31 50 36 50 46C50 56 44 62 36 62C28 62 22 56 22 46Z" fill="#D4A62A" stroke="#854D0E" stroke-width="1.8"/><rect x="29" y="25" width="14" height="7" rx="2" fill="#EAB308" stroke="#854D0E" stroke-width="1.5"/><path d="M26 26C19 20 18 14 22 14C26 14 30 20 32 26Z" fill="#15803D"/><path d="M46 26C53 20 54 14 50 14C46 14 42 20 40 26Z" fill="#15803D"/><path d="M36 26C32 18 33 10 36 8C39 10 40 18 36 26Z" fill="#9A3412"/><path d="M31 44H41M36 39V49M31 39V44M41 44V49M36 39H41M31 49H36" stroke="#B21F24" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+  function getTithiNum(tithiStr){
+    const map = [
+      ['प्रतिपदा',1],['द्वितीया',2],['तृतीया',3],['चतुर्थी',4],['पंचमी',5],
+      ['षष्ठी',6],['सप्तमी',7],['अष्टमी',8],['नवमी',9],['दशमी',10],
+      ['एकादशी',11],['द्वादशी',12],['त्रयोदशी',13],['चतुर्दशी',14],['पूर्णिमा',15],['अमावस्या',15]
+    ];
+    for (const [k,v] of map) if (String(tithiStr || '').includes(k)) return v;
+    return 1;
+  }
+
+  function upgradeGridWithExactSvgs(){
+    if (typeof window.__dpGetStateV80 !== 'function') return;
+    const st = window.__dpGetStateV80();
+    const y = st.year, m = st.month, selDay = st.day;
+    const today = new Date();
+    const grid = document.getElementById('dpMonthGrid');
+    if (!grid) return;
+
+    const firstDow = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const prevMonthDays = new Date(y, m, 0).getDate();
+    const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+
+    let cellsHtml = '';
+    for (let i = 0; i < totalCells; i++) {
+      const col = i % 7;
+      const isSun = (col === 0);
+      if (i < firstDow) {
+        const pd = prevMonthDays - firstDow + i + 1;
+        const pm = m === 0 ? 11 : m - 1;
+        const py = m === 0 ? y - 1 : y;
+        const dpPrev = st.calcDay(py, pm, pd);
+        cellsHtml += `<button type="button" onclick="window.dpSelectDay(${py},${pm},${pd})" class="dp81-cell dp81-muted ${isSun?'dp81-sun':''}">
+          <span class="dp84-lotus-bg">${SVG_LOTUS}</span>
+          <span class="dp81-cnum">${pd}</span>
+          <span class="dp81-ctithi">${getTithiNum(dpPrev.tithi)}</span>
+        </button>`;
+      } else if (i >= firstDow + daysInMonth) {
+        const nd = i - (firstDow + daysInMonth) + 1;
+        const nm = m === 11 ? 0 : m + 1;
+        const ny = m === 11 ? y + 1 : y;
+        const dpNext = st.calcDay(ny, nm, nd);
+        cellsHtml += `<button type="button" onclick="window.dpSelectDay(${ny},${nm},${nd})" class="dp81-cell dp81-muted ${isSun?'dp81-sun':''}">
+          <span class="dp84-lotus-bg">${SVG_LOTUS}</span>
+          <span class="dp81-cnum">${nd}</span>
+          <span class="dp81-ctithi">${getTithiNum(dpNext.tithi)}</span>
+        </button>`;
+      } else {
+        const d = i - firstDow + 1;
+        const dpDay = st.calcDay(y, m, d);
+        const tn = getTithiNum(dpDay.tithi);
+        const vratStr = String(dpDay.vrat || '').trim();
+        const tStr = String(dpDay.tithi || '');
+        const hasFest = vratStr.length > 0;
+        const isToday = (today.getFullYear() === y && today.getMonth() === m && today.getDate() === d);
+        const isSel = (d === selDay);
+
+        let tlSvg = '';
+        let blSvg = '';
+        let trSvg = '';
+        if (tStr.includes('अमावस्या')) tlSvg = `<span class="dp84-ico-tl" title="अमावस्या">${SVG_AMAVASYA}</span>`;
+        else if (tStr.includes('पूर्णिमा')) tlSvg = `<span class="dp84-ico-tl" title="पूर्णिमा">${SVG_PURNIMA}</span>`;
+
+        if (tStr.includes('एकादशी')) blSvg = `<span class="dp84-ico-bl" title="एकादशी">${SVG_SHANKH}</span>`;
+        else if (tStr.includes('त्रयोदशी') || /प्रदोष|शिवरात्रि/.test(vratStr)) blSvg = `<span class="dp84-ico-bl" title="प्रदोष / शिवरात्रि">${SVG_SHIVLING}</span>`;
+        else if (tStr.includes('चतुर्थी')) blSvg = `<span class="dp84-ico-bl" title="चतुर्थी">${SVG_GANESH}</span>`;
+        else if (/संक्रांति/.test(vratStr) || d === 16) blSvg = `<span class="dp84-ico-bl" title="संक्रांति">${SVG_SUN}</span>`;
+
+        if (/क्रिसमस|Christmas/i.test(vratStr) || (m === 11 && d === 25)) trSvg = `<span class="dp84-ico-tr">${SVG_TREE}</span>`;
+        else if (/दीपावली|दिवाली/.test(vratStr)) trSvg = `<span class="dp84-ico-tr">${SVG_DIYA}</span>`;
+
+        const cls = [
+          'dp81-cell',
+          isSun ? 'dp81-sun' : '',
+          (hasFest && !trSvg) ? 'dp81-has-tri' : '',
+          isToday ? 'dp81-today' : '',
+          isSel ? 'dp81-selected' : ''
+        ].filter(Boolean).join(' ');
+
+        cellsHtml += `<button type="button" onclick="window.dpSelectDay(${y},${m},${d})" class="${cls}">
+          <span class="dp84-lotus-bg">${SVG_LOTUS}</span>
+          ${tlSvg}${trSvg}
+          <span class="dp81-cnum">${d}</span>
+          ${blSvg}
+          <span class="dp81-ctithi">${tn}</span>
+        </button>`;
+      }
+    }
+    grid.innerHTML = cellsHtml;
+
+    // Sacred Kalash + 3 Ruled Lines Strip right below Grid (matches 56967.png!)
+    let kStrip = document.getElementById('dp84KalashStrip');
+    if (!kStrip) {
+      kStrip = document.createElement('div');
+      kStrip.id = 'dp84KalashStrip';
+      grid.insertAdjacentElement('afterend', kStrip);
+    }
+    const p = st.panchang;
+    kStrip.innerHTML = `
+      <div class="dp84-kalash-box">${SVG_KALASH}</div>
+      <div class="dp84-ruled-lines">
+        <div class="dp84-ruled-row">🌅 सूर्योदय: ${p.sunrise || ''} &nbsp;|&nbsp; 🌇 सूर्यास्त: ${p.sunset || ''}</div>
+        <div class="dp84-ruled-row">✨ अभिजित मुहूर्त: ${p.abhijit || ''} &nbsp;•&nbsp; नक्षत्र: ${p.nak || ''}</div>
+        <div class="dp84-ruled-row">⚠️ राहुकाल: ${p.rahu || ''} &nbsp;|&nbsp; 🙏 ${p.puja ? p.puja.deity : ''}</div>
+      </div>
+    `;
+  }
+
+
+  // ===== LIVE HINDI / ENGLISH BILINGUAL ENGINE (v8.4.0) =====
+  const TITHI_EN = {
+    'प्रतिपदा':'Pratipada','द्वितीया':'Dwitiya','तृतीया':'Tritiya','चतुर्थी':'Chaturthi','पंचमी':'Panchami',
+    'षष्ठी':'Shashthi','सप्तमी':'Saptami','अष्टमी':'Ashtami','नवमी':'Navami','दशमी':'Dashami',
+    'एकादशी':'Ekadashi','द्वादशी':'Dwadashi','त्रयोदशी':'Trayodashi','चतुर्दशी':'Chaturdashi',
+    'पूर्णिमा':'Purnima','अमावस्या':'Amavasya'
+  };
+  const HI_MONTHS = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const HI_DAYS = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+  const EN_DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MAAS_HI = ['पौष','माघ','फाल्गुन','चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष'];
+  const MAAS_EN = ['Pausha','Magha','Phalguna','Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartik','Margashirsha'];
+  const MAAS_PAIR_HI = ['पौष – माघ मास','माघ – फाल्गुन मास','फाल्गुन – चैत्र मास','चैत्र – वैशाख मास','वैशाख – ज्येष्ठ मास','ज्येष्ठ – आषाढ़ मास','आषाढ़ – श्रावण मास','श्रावण – भाद्रपद मास','भाद्रपद – आश्विन मास','आश्विन – कार्तिक मास','कार्तिक – मार्गशीर्ष मास','मार्गशीर्ष – पौष मास'];
+  const MAAS_PAIR_EN = ['Pausha – Magha','Magha – Phalguna','Phalguna – Chaitra','Chaitra – Vaishakha','Vaishakha – Jyeshtha','Jyeshtha – Ashadha','Ashadha – Shravana','Shravana – Bhadrapada','Bhadrapada – Ashwin','Ashwin – Kartik','Kartik – Margashirsha','Margashirsha – Pausha'];
+
+  const SM_EN_NAMES = {
+    hanuman:['Hanuman Garhi Temple','Hanuman Ji'], shiva:['Kashi Vishwanath Mahadev','Mahadev'],
+    ram:['Shri Ram Darbar, Ayodhya','Ram Darbar'], krishna:['Radha Krishna Vrindavan','Shri Krishna'],
+    ganesh:['Siddhivinayak Ganesh','Ganesh Ji'], durga:['Maa Durga Shaktipeeth','Maa Durga'],
+    lakshmi:['Maa Mahalakshmi Darbar','Maa Lakshmi'], vishnu:['Shri Vishnu / Saraswati','Shri Vishnu'],
+    surya:['Surya Dev Temple','Surya Dev'], bhairav:['Kaal Bhairav Temple','Kaal Bhairav'],
+    khatu:['Khatu Shyam Ji Darbar','Khatu Shyam']
+  };
+  const SM_HI_NAMES = {
+    hanuman:['श्री हनुमान गढ़ी मंदिर','श्री हनुमान जी'], shiva:['श्री महादेव काशी दरबार','महादेव'],
+    ram:['श्री राम दरबार, अयोध्या','श्री राम दरबार'], krishna:['श्री राधा कृष्ण वृंदावन','श्री कृष्णा'],
+    ganesh:['श्री सिद्धिविनायक गणेश','श्री गणेश जी'], durga:['माँ दुर्गा शक्तिपीठ','माँ दुर्गा'],
+    lakshmi:['माँ महालक्ष्मी दरबार','माँ लक्ष्मी'], vishnu:['श्री विष्णु / माँ सरस्वती','श्री विष्णु'],
+    surya:['श्री सूर्य देव मंदिर','सूर्य देव'], bhairav:['श्री काल भैरव मंदिर','काल भैरव'],
+    khatu:['श्री खाटू श्याम जी दरबार','खाटू श्याम जी']
+  };
+
+  function getCurLang(){
+    if (window.__mjLangV84) return window.__mjLangV84;
+    try {
+      const saved = localStorage.getItem('mj_lang_v84') || localStorage.getItem('mj_lang');
+      if (saved === 'en' || saved === 'hi') return saved;
+    } catch(_){}
+    return (document.documentElement && document.documentElement.lang === 'en') ? 'en' : 'hi';
+  }
+
+  function translateTithiToEn(tStr){
+    let out = String(tStr || '');
+    Object.entries(TITHI_EN).forEach(([hi, en]) => { out = out.replace(hi, en); });
+    return out;
+  }
+
+  window.mjApplyLangV84 = function(lang){
+    const L = (lang === 'en') ? 'en' : 'hi';
+    window.__mjLangV84 = L;
+    try { localStorage.setItem('mj_lang_v84', L); } catch(_){}
+    const isEn = (L === 'en');
+
+    // 1. DrikPanchang Calendar Labels & Hero Banner
+    const topTitle = document.querySelector('#dpCalendarRoot .dp81-topbar div div');
+    if (topTitle) topTitle.textContent = isEn ? 'Hindu Calendar' : 'हिंदू कैलेंडर • दृक् पंचांग';
+
+    const srchInp = document.getElementById('dpVillageSearchV80');
+    if (srchInp) srchInp.placeholder = isEn
+      ? '🔍 Search any Village, Town, PIN or City (e.g., Khurja, Ayodhya...)'
+      : '🔍 अपना गाँव, कस्बा, पिनकोड या शहर लिखें (जैसे: खुर्जा, अयोध्या...)';
+
+    const actBtns = document.querySelectorAll('#dpCalendarRoot .dp81-act-btn span:last-child');
+    const actLabels = isEn
+      ? ['Panchang Card','Muhurta','Purnimanta','Date','Today','Location']
+      : ['पंचांग कार्ड','शुभ मुहूर्त','पूर्णिमांत','तारीख चुनें','आज','गाँव/शहर'];
+    actBtns.forEach((sp, idx) => { if (actLabels[idx]) sp.textContent = actLabels[idx]; });
+
+    const ribBtns = document.querySelectorAll('#dpCalendarRoot .dp81-rib-btn');
+    if (ribBtns[0]) ribBtns[0].textContent = isEn ? '◀ Prev Month' : '◀ पिछला माह';
+    if (ribBtns[1]) ribBtns[1].textContent = isEn ? 'Next Month ▶' : 'अगला माह ▶';
+
+    const whDivs = document.querySelectorAll('#dpCalendarRoot .dp81-week-head > div');
+    const whEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const whHi = ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
+    whDivs.forEach((d, idx) => {
+      if (whEn[idx]) d.innerHTML = isEn ? whEn[idx] : `${whHi[idx]}<br><span>${whEn[idx]}</span>`;
+    });
+
+    const detHdr = document.querySelector('#dpCalendarRoot .dp81-details-header');
+    if (detHdr) detHdr.textContent = isEn
+      ? '🕉️ Complete Daily Panchang, Puja Vidhi, Muhurta & Hora'
+      : '🕉️ चयनित दिन का संपूर्ण पंचांग, पूजा विधि, मुहूर्त व होरा';
+
+    if (typeof window.__dpGetStateV80 === 'function') {
+      const st = window.__dpGetStateV80();
+      const p = st.panchang;
+      const y = st.year, m = st.month, selDay = st.day;
+      const selDate = new Date(y, m, selDay);
+      const tn = getTithiNum(p.tithi);
+      const pad2 = n => (n < 10 ? '0' + n : '' + n);
+      const vikram = m < 3 ? (y + 56) : (y + 57);
+      const shaka = m < 3 ? (y - 79) : (y - 78);
+
+      const maasEl = document.getElementById('dpHinduMaasLine');
+      if (maasEl) maasEl.textContent = isEn ? `${pad2(tn)}, ${MAAS_EN[m]}` : `${pad2(tn)}, ${MAAS_HI[m]} (${MAAS_EN[m]})`;
+      const ptEl = document.getElementById('dp81PakshaTithi');
+      if (ptEl) {
+        const pk = String(p.paksha || '').includes('कृष्ण') ? (isEn ? 'Krishna' : 'कृष्ण पक्ष') : (isEn ? 'Shukla' : 'शुक्ल पक्ष');
+        ptEl.textContent = isEn ? `${pk}, ${translateTithiToEn(p.tithi)}` : `${pk}, ${p.tithi || ''}`;
+      }
+      const svEl = document.getElementById('dpSamvatSub');
+      if (svEl) svEl.textContent = isEn ? `${vikram} Vikrama Samvata • Shaka ${shaka}` : `${vikram} विक्रम संवत् • शक ${shaka}`;
+      const mh = document.getElementById('dpMonthHeading');
+      if (mh) mh.textContent = isEn ? `${EN_MONTHS[m]} ${y}` : `${HI_MONTHS[m]} • ${EN_MONTHS[m]} ${y}`;
+      const wd = document.getElementById('dp81WeekdayName');
+      if (wd) wd.textContent = isEn ? EN_DAYS[selDate.getDay()] : `${HI_DAYS[selDate.getDay()]} • ${EN_DAYS[selDate.getDay()]}`;
+      const rib = document.getElementById('dp81RibbonMaas');
+      if (rib) rib.textContent = isEn ? `${MAAS_PAIR_EN[m]} • ${EN_MONTHS[m]} ${y}` : `${MAAS_PAIR_HI[m]} • ${EN_MONTHS[m]} ${y}`;
+      const fb = document.getElementById('dp81FestBannerTitle');
+      if (fb) fb.textContent = isEn ? `${y} ${EN_MONTHS[m]} Month Festivals` : `${y} ${HI_MONTHS[m]} • ${EN_MONTHS[m]} व्रत व त्योहार`;
+
+      const kStrip = document.getElementById('dp84KalashStrip');
+      if (kStrip) {
+        const rows = kStrip.querySelectorAll('.dp84-ruled-row');
+        if (rows[0]) rows[0].innerHTML = isEn
+          ? `🌅 Sunrise: ${p.sunrise || ''} &nbsp;|&nbsp; 🌇 Sunset: ${p.sunset || ''}`
+          : `🌅 सूर्योदय: ${p.sunrise || ''} &nbsp;|&nbsp; 🌇 सूर्यास्त: ${p.sunset || ''}`;
+        if (rows[1]) rows[1].innerHTML = isEn
+          ? `✨ Abhijit Muhurta: ${p.abhijit || ''} &nbsp;•&nbsp; Nakshatra: ${p.nak || ''}`
+          : `✨ अभिजित मुहूर्त: ${p.abhijit || ''} &nbsp;•&nbsp; नक्षत्र: ${p.nak || ''}`;
+        if (rows[2]) rows[2].innerHTML = isEn
+          ? `⚠️ Rahu Kaal: ${p.rahu || ''} &nbsp;|&nbsp; 🙏 ${p.puja ? p.puja.deity : ''}`
+          : `⚠️ राहुकाल: ${p.rahu || ''} &nbsp;|&nbsp; 🙏 ${p.puja ? p.puja.deity : ''}`;
+      }
+    }
+
+    // 2. Sri Mandir Immersive Darbar Labels
+    document.querySelectorAll('#smDeityStrip .sm-dev-chip').forEach(btn => {
+      const k = btn.dataset.key;
+      const sp = btn.querySelector('span:last-child');
+      if (!sp) return;
+      if (!k) sp.textContent = isEn ? 'Daily Darshan' : 'दैनिक दिव्य दर्शन';
+      else {
+        const pair = isEn ? SM_EN_NAMES[k] : SM_HI_NAMES[k];
+        if (pair) sp.textContent = pair[1];
+      }
+    });
+    const activeChip = document.querySelector('#smDeityStrip .sm-dev-chip.active');
+    if (activeChip && activeChip.dataset.key) {
+      const pair = isEn ? SM_EN_NAMES[activeChip.dataset.key] : SM_HI_NAMES[activeChip.dataset.key];
+      const titleEl = document.getElementById('smActiveTitle');
+      if (titleEl && pair) titleEl.textContent = pair[0];
+    }
+    const dragHint = document.querySelector('#smDraggableThali .sm-drag-hint');
+    if (dragHint) dragHint.textContent = isEn ? '✋ Drag Thali to Perform Aarti' : '✋ हाथ से घुमाकर आरती करें';
+    const sideLbls = document.querySelectorAll('#smDarbarStage .sm-side-lbl');
+    if (sideLbls[0]) sideLbls[0].textContent = isEn ? 'Aarti' : 'आरती';
+    if (sideLbls[1]) sideLbls[1].textContent = isEn ? 'Panchang' : 'पंचांग';
+    if (sideLbls[2]) sideLbls[2].textContent = isEn ? 'Bhajan' : 'भजन';
+    const oilTag = document.querySelector('#smDarbarStage .sm-oil-tag');
+    if (oilTag) oilTag.textContent = isEn ? 'Offerings' : 'तेल / चढ़ावा';
+
+    // 3. Slide-Out Side Drawer Labels
+    const drwHome = document.querySelector('#mjSacredDrawer .mj-drw-home span:last-child');
+    if (drwHome) drwHome.textContent = isEn ? 'Home' : 'Home • मुख्य पृष्ठ';
+    const drwPill = document.querySelector('#mjSacredDrawer .mj-drw-pill');
+    if (drwPill) drwPill.textContent = isEn ? '📍 Select Village / City' : '📍 अपना गाँव/शहर चुनें';
+    const drwCats = document.querySelectorAll('#mjSacredDrawer .mj-drw-cat');
+    const catEn = ['AI Scan & Jyotisha','Panchangam & Muhurta','Divya Mandir & Bhakti','Utilities & Gen-Z'];
+    const catHi = ['AI स्कैन व ज्योतिष (Scan & Jyotisha)','पंचांग व मुहूर्त (Panchangam & Muhurta)','दिव्य मंदिर व तीर्थ (Mandir & Bhakti)','Gen-Z, वास्तु व अन्य (Utilities)'];
+    drwCats.forEach((c, i) => { if (catEn[i]) c.textContent = isEn ? catEn[i] : catHi[i]; });
+  };
+
+  // Hook #langHiBtn & #langEnBtn clicks immediately
+  function bindLangButtons(){
+    const hiBtn = document.getElementById('langHiBtn');
+    const enBtn = document.getElementById('langEnBtn');
+    if (hiBtn && hiBtn.dataset.v84Lang !== '1') {
+      hiBtn.dataset.v84Lang = '1';
+      hiBtn.addEventListener('click', () => setTimeout(() => window.mjApplyLangV84('hi'), 40));
+    }
+    if (enBtn && enBtn.dataset.v84Lang !== '1') {
+      enBtn.dataset.v84Lang = '1';
+      enBtn.addEventListener('click', () => setTimeout(() => window.mjApplyLangV84('en'), 40));
+    }
+  }
+
+  // Re-apply language after every calendar render too
+  const prevUpgrade = upgradeGridWithExactSvgs;
+  upgradeGridWithExactSvgs = function(){
+    prevUpgrade();
+    try { window.mjApplyLangV84(getCurLang()); } catch(_){}
+  };
+
+  bindLangButtons();
+  setTimeout(() => { bindLangButtons(); window.mjApplyLangV84(getCurLang()); }, 650);
+
+  const prevEnh = window.__dpUltraEnhance;
+  window.__dpUltraEnhance = function(){
+    if (typeof prevEnh === 'function') { try { prevEnh(); } catch(_){} }
+    try { upgradeGridWithExactSvgs(); } catch(_){}
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(upgradeGridWithExactSvgs, 500));
+  else setTimeout(upgradeGridWithExactSvgs, 500);
+})();
+</script>
+<!-- MAHAJYOTISH_V84_PIXEL_DP_END -->
 
 </body>
 </html>
