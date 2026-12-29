@@ -1,14 +1,14 @@
-// MAHAJYOTISH v9.3.0 Network-First HTML + Immutable Modular Assets Service Worker
-const ASSET_CACHE = 'mj-assets-v93';
-const RUNTIME_CACHE = 'mj-runtime-v93';
+// MAHAJYOTISH v9.5.0 Network-First HTML + Immutable Modular Assets Service Worker
+const ASSET_CACHE = 'mj-assets-v95';
+const RUNTIME_CACHE = 'mj-runtime-v95';
 const PRECACHE = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./assets/css/mahajyotish-theme.css?v=93",
-  "./assets/js/mj-core.js?v=93",
-  "./assets/js/mj-modules.js?v=93",
-  "./assets/js/mj-mandir-ui.js?v=93",
+  "./assets/css/mahajyotish-theme.css?v=95",
+  "./assets/js/mj-core.js?v=95",
+  "./assets/js/mj-modules.js?v=95",
+  "./assets/js/mj-mandir-ui.js?v=95",
   "./assets/audio/ghanti.mp3",
   "./assets/audio/shankh.mp3",
   "./assets/img/art_10.webp",

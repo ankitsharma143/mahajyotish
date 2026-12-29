@@ -2494,3 +2494,415 @@ html body #moduleScreenBar button * { color: #1A0E04 !important; }
 #mjVratReminderBtn.active {
   background: #166534;
 }
+
+
+/* === MAHAJYOTISH v9.4.0: DARBAR-FIRST MANDIR + BOTTOM UPLOADED BHAJAN PANEL === */
+#dmRealMp3LibraryBox { display: none !important; }
+#mjUploadedBhajanPanel {
+  margin: 12px 6px 18px;
+  background: #FBF1D2;
+  border: 2px solid #D4B46A;
+  border-radius: 18px;
+  padding: 14px;
+  color: #2B1606;
+  box-shadow: 0 8px 22px rgba(43, 22, 6, 0.14);
+}
+.mj-ubp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #D4B46A;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.mj-ubp-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #8B1E14;
+}
+.mj-ubp-sub {
+  font-size: 11.5px;
+  color: #5A3A1A;
+}
+.mj-ubp-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.mj-ubp-btn-primary {
+  background: linear-gradient(135deg, #8B1E14, #B22222);
+  color: #FFFDF5;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mj-ubp-btn-close {
+  background: #F5DE9B;
+  color: #2B1606;
+  border: 1px solid #D4B46A;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mj-ubp-form {
+  background: #FFFDF5;
+  border: 1.5px solid #D4B46A;
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.mj-ubp-form-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8B1E14;
+  margin-bottom: 8px;
+}
+.mj-ubp-inp {
+  width: 100%;
+  background: #FBF1D2;
+  border: 1px solid #D4B46A;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #2B1606;
+  margin-bottom: 8px;
+}
+.mj-ubp-msg {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8B1E14;
+  margin-top: 6px;
+}
+.mj-ubp-player {
+  background: #FFFDF5;
+  border: 1.5px solid #D4B46A;
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.mj-ubp-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #8B1E14;
+  margin-bottom: 6px;
+}
+.mj-ubp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mj-ubp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFFDF5;
+  border: 1px solid #D4B46A;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.mj-ubp-meta { min-width: 0; flex: 1; }
+.mj-ubp-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #2B1606;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mj-ubp-info {
+  font-size: 11px;
+  color: #6B4720;
+}
+.mj-ubp-play {
+  background: #8B1E14;
+  color: #FFFDF5;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mj-ubp-empty {
+  text-align: center;
+  padding: 14px 10px;
+  font-size: 12.5px;
+  color: #5A3A1A;
+  background: #FFFDF5;
+  border: 1px dashed #D4B46A;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+
+/* === MAHAJYOTISH v9.5.0: 6-TAB FOOTER DOCK + LIVE DARSHAN HUB & INBUILT PLAYER === */
+#mjLuxuryBottomDock {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+#mjLuxuryBottomDock .mj-dock-btn {
+  font-size: 10.5px !important;
+  padding: 5px 2px !important;
+  min-width: 0 !important;
+}
+#mjLuxuryBottomDock .mj-dock-btn .mj-di {
+  font-size: 17px !important;
+}
+
+#mjLiveDarshanOverlay {
+  position: fixed;
+  inset: 0;
+  bottom: 64px;
+  z-index: 9500;
+  background: #FFF9E6;
+  color: #2B1606;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+#mjLiveDarshanOverlay.open {
+  display: flex;
+}
+.mj-live-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #F5DE9B, #E7C470);
+  border-bottom: 1.5px solid #D4B46A;
+  flex-shrink: 0;
+}
+.mj-live-topbar-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #8B1E14;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mj-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #DC2626;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+  animation: mjLivePulse 1.5s infinite;
+}
+@keyframes mjLivePulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+.mj-live-back-btn {
+  background: #8B1E14;
+  color: #FFFDF5;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mj-live-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+  padding-bottom: 28px;
+}
+#mjLivePlayerStage {
+  display: none;
+  background: #140B04;
+  border: 2px solid #D4B46A;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 26px rgba(43, 22, 6, 0.22);
+}
+#mjLivePlayerStage.active {
+  display: block;
+}
+.mj-live-iframe-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000;
+}
+#mjLiveIframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.mj-live-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 10, 4, 0.92);
+  color: #F5DE9B;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+  z-index: 2;
+}
+.mj-live-player-meta {
+  background: #FBF1D2;
+  color: #2B1606;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mj-live-player-name {
+  font-size: 14px;
+  font-weight: 900;
+  color: #8B1E14;
+}
+.mj-live-player-sub {
+  font-size: 11.5px;
+  color: #5A3A1A;
+}
+.mj-live-player-btns {
+  display: flex;
+  gap: 6px;
+}
+.mj-live-pill-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.mj-live-filter-btn {
+  background: #FBF1D2;
+  color: #2B1606;
+  border: 1.5px solid #D4B46A;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mj-live-filter-btn.active {
+  background: #8B1E14;
+  color: #FFFDF5;
+  border-color: #8B1E14;
+}
+.mj-live-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .mj-live-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.mj-live-card {
+  background: #FBF1D2;
+  border: 1.5px solid #D4B46A;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 12px rgba(43, 22, 6, 0.08);
+}
+.mj-live-card:active {
+  transform: scale(0.98);
+}
+.mj-live-card.playing {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35);
+}
+.mj-live-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #2B1606;
+}
+.mj-live-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.mj-live-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  background: #DC2626;
+  color: #FFF;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.4px;
+}
+.mj-live-card-body {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.mj-live-card-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #8B1E14;
+  line-height: 1.25;
+}
+.mj-live-card-loc {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5A3A1A;
+}
+.mj-live-card-time {
+  font-size: 10px;
+  color: #6B4720;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.mj-live-watch-cta {
+  margin-top: auto;
+  padding-top: 6px;
+}
+.mj-live-watch-cta span {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #8B1E14, #B22222);
+  color: #FFFDF5;
+  border-radius: 9px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 800;
+}

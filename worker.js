@@ -689,6 +689,68 @@ export default {
       }
     }
 
+
+    // --- v9.5.0 OFFICIAL TEMPLE LIVE DARSHAN RESOLVER (YouTube Channel -> Live VideoId/ChannelId) ---
+    if (path === '/api/live-darshan/resolve' && request.method === 'GET') {
+      try {
+        const handleRaw = (url.searchParams.get('handle') || '').trim();
+        const chRaw = (url.searchParams.get('channelId') || '').trim();
+        let targetUrl = '';
+        if (chRaw && /^UC[a-zA-Z0-9_-]{22}$/.test(chRaw)) {
+          targetUrl = 'https://www.youtube.com/channel/' + chRaw + '/live';
+        } else if (handleRaw && /^@[a-zA-Z0-9._-]{2,60}$/.test(handleRaw)) {
+          targetUrl = 'https://www.youtube.com/' + handleRaw + '/live';
+        } else {
+          return jsonRes({ ok: false, error: 'Invalid handle or channelId' }, 400);
+        }
+
+        const ytHeaders = {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+          'Accept-Language': 'hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7'
+        };
+        const resp = await fetch(targetUrl, { headers: ytHeaders, redirect: 'follow' });
+        const page = await resp.text();
+
+        const chMatch = page.match(/"channelId":"(UC[a-zA-Z0-9_-]{22})"/) || page.match(/"externalId":"(UC[a-zA-Z0-9_-]{22})"/);
+        const channelId = chRaw || (chMatch ? chMatch[1] : '');
+
+        let liveVideoId = '';
+        let isLiveNow = false;
+        const canon = page.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})"/);
+        if (canon && (page.includes('"isLiveNow":true') || page.includes('"isLive":true') || page.includes('LIVE_STREAM_OFFLINE') === false)) {
+          liveVideoId = canon[1];
+          isLiveNow = page.includes('"isLiveNow":true') || page.includes('"isLive":true');
+        }
+
+        let latestVideoId = liveVideoId;
+        if (!isLiveNow && handleRaw) {
+          try {
+            const stResp = await fetch('https://www.youtube.com/' + handleRaw + '/streams', { headers: ytHeaders, redirect: 'follow' });
+            const stPage = await stResp.text();
+            const vMatch = stPage.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+            if (vMatch) latestVideoId = vMatch[1];
+          } catch (e2) {}
+        }
+
+        return new Response(JSON.stringify({
+          ok: true,
+          channelId: channelId,
+          liveVideoId: isLiveNow ? liveVideoId : '',
+          latestVideoId: latestVideoId || liveVideoId || '',
+          isLiveNow: isLiveNow
+        }), {
+          status: 200,
+          headers: {
+            ...corsHeaders,
+            'Content-Type': 'application/json',
+            'Cache-Control': 'public, max-age=300'
+          }
+        });
+      } catch (e) {
+        return jsonRes({ ok: false, error: 'Resolve failed' }, 200);
+      }
+    }
+
     if (path === '/api/health' && request.method === 'GET') {
       return jsonRes({
         status: 'ok',

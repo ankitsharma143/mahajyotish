@@ -1245,17 +1245,17 @@
   window.__mjSriMandirV83Loaded = true;
 
   const SM_DEITIES = [
-    { key:'hanuman', dmId:'hanuman', name:'श्री हनुमान गढ़ी मंदिर', chip:'श्री हनुमान जी', img:'./assets/img/art_11.webp?v=93', mantra:'ॐ हं हनुमते नमः' },
-    { key:'shiva', dmId:'shiva', name:'श्री महादेव काशी दरबार', chip:'महादेव', img:'./assets/img/art_12.webp?v=93', mantra:'ॐ नमः शिवाय' },
-    { key:'ram', dmId:'ram', name:'श्री राम दरबार, अयोध्या', chip:'श्री राम दरबार', img:'./assets/img/art_10.webp?v=93', mantra:'श्री राम जय राम जय जय राम' },
-    { key:'krishna', dmId:'krishna', name:'श्री राधा कृष्ण वृंदावन', chip:'श्री कृष्णा', img:'./assets/img/art_13.webp?v=93', mantra:'ॐ नमो भगवते वासुदेवाय' },
-    { key:'ganesh', dmId:'ganesh', name:'श्री सिद्धिविनायक गणेश', chip:'श्री गणेश जी', img:'./assets/img/art_15.webp?v=93', mantra:'ॐ गं गणपतये नमः' },
-    { key:'durga', dmId:'durga', name:'माँ दुर्गा शक्तिपीठ', chip:'माँ दुर्गा', img:'./assets/img/art_14.webp?v=93', mantra:'ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे' },
-    { key:'lakshmi', dmId:'lakshmi', name:'माँ महालक्ष्मी दरबार', chip:'माँ लक्ष्मी', img:'./assets/img/art_16.webp?v=93', mantra:'ॐ श्रीं ह्रीं श्रीं कमले कमलालये' },
-    { key:'vishnu', dmId:'saraswati', name:'श्री विष्णु / माँ सरस्वती', chip:'श्री विष्णु', img:'./assets/img/art_17.webp?v=93', mantra:'ॐ नमो नारायणाय' },
-    { key:'surya', dmId:'ram', name:'श्री सूर्य देव मंदिर', chip:'सूर्य देव', img:'./assets/img/art_10.webp?v=93', mantra:'ॐ घृणि सूर्याय नमः' },
-    { key:'bhairav', dmId:'shiva', name:'श्री काल भैरव मंदिर', chip:'काल भैरव', img:'./assets/img/art_12.webp?v=93', mantra:'ॐ कालभैरवाय नमः' },
-    { key:'khatu', dmId:'krishna', name:'श्री खाटू श्याम जी दरबार', chip:'खाटू श्याम जी', img:'./assets/img/art_13.webp?v=93', mantra:'ॐ श्री श्याम देवाय नमः' }
+    { key:'hanuman', dmId:'hanuman', name:'श्री हनुमान गढ़ी मंदिर', chip:'श्री हनुमान जी', img:'./assets/img/art_11.webp?v=95', mantra:'ॐ हं हनुमते नमः' },
+    { key:'shiva', dmId:'shiva', name:'श्री महादेव काशी दरबार', chip:'महादेव', img:'./assets/img/art_12.webp?v=95', mantra:'ॐ नमः शिवाय' },
+    { key:'ram', dmId:'ram', name:'श्री राम दरबार, अयोध्या', chip:'श्री राम दरबार', img:'./assets/img/art_10.webp?v=95', mantra:'श्री राम जय राम जय जय राम' },
+    { key:'krishna', dmId:'krishna', name:'श्री राधा कृष्ण वृंदावन', chip:'श्री कृष्णा', img:'./assets/img/art_13.webp?v=95', mantra:'ॐ नमो भगवते वासुदेवाय' },
+    { key:'ganesh', dmId:'ganesh', name:'श्री सिद्धिविनायक गणेश', chip:'श्री गणेश जी', img:'./assets/img/art_15.webp?v=95', mantra:'ॐ गं गणपतये नमः' },
+    { key:'durga', dmId:'durga', name:'माँ दुर्गा शक्तिपीठ', chip:'माँ दुर्गा', img:'./assets/img/art_14.webp?v=95', mantra:'ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे' },
+    { key:'lakshmi', dmId:'lakshmi', name:'माँ महालक्ष्मी दरबार', chip:'माँ लक्ष्मी', img:'./assets/img/art_16.webp?v=95', mantra:'ॐ श्रीं ह्रीं श्रीं कमले कमलालये' },
+    { key:'vishnu', dmId:'saraswati', name:'श्री विष्णु / माँ सरस्वती', chip:'श्री विष्णु', img:'./assets/img/art_17.webp?v=95', mantra:'ॐ नमो नारायणाय' },
+    { key:'surya', dmId:'ram', name:'श्री सूर्य देव मंदिर', chip:'सूर्य देव', img:'./assets/img/art_10.webp?v=95', mantra:'ॐ घृणि सूर्याय नमः' },
+    { key:'bhairav', dmId:'shiva', name:'श्री काल भैरव मंदिर', chip:'काल भैरव', img:'./assets/img/art_12.webp?v=95', mantra:'ॐ कालभैरवाय नमः' },
+    { key:'khatu', dmId:'krishna', name:'श्री खाटू श्याम जी दरबार', chip:'खाटू श्याम जी', img:'./assets/img/art_13.webp?v=95', mantra:'ॐ श्री श्याम देवाय नमः' }
   ];
 
   let activeDeityKey = 'hanuman';
@@ -2035,14 +2035,14 @@
   // 2. Map Dev/Devi puja days to REAL Deity Portraits (NO elephant, NO trishul!)
   function pickRealDeityImgForDay(vratStr, tStr, dow){
     const txt = (vratStr || '') + ' ' + (tStr || '');
-    if (/गणेश|चतुर्थी/.test(txt)) return { img: './assets/img/art_15.webp?v=93', alt: 'श्री गणेश जी' };
-    if (/महाशिवरात्रि|शिवरात्रि/.test(txt)) return { img: './assets/img/art_12.webp?v=93', alt: 'भगवान शिव' };
-    if (/हनुमान/.test(txt)) return { img: './assets/img/art_11.webp?v=93', alt: 'श्री हनुमान जी' };
-    if (/राम|दशहरा|सूर्य|संक्रांति/.test(txt)) return { img: './assets/img/art_10.webp?v=93', alt: 'श्री राम / सूर्य देव' };
-    if (/कृष्ण|जन्माष्टमी|राधा|गोवर्धन|श्याम/.test(txt)) return { img: './assets/img/art_13.webp?v=93', alt: 'श्री कृष्ण' };
-    if (/दुर्गा|नवरात्रि|माता|अष्टमी|नवमी|काली/.test(txt)) return { img: './assets/img/art_14.webp?v=93', alt: 'माँ दुर्गा' };
-    if (/दीपावली|दिवाली|धनतेरस|लक्ष्मी|शरद पूर्णिमा/.test(txt)) return { img: './assets/img/art_16.webp?v=93', alt: 'माँ लक्ष्मी' };
-    if (/सरस्वती|बसंत|विष्णु|सत्यनारायण/.test(txt)) return { img: './assets/img/art_17.webp?v=93', alt: 'माँ सरस्वती / श्री विष्णु' };
+    if (/गणेश|चतुर्थी/.test(txt)) return { img: './assets/img/art_15.webp?v=95', alt: 'श्री गणेश जी' };
+    if (/महाशिवरात्रि|शिवरात्रि/.test(txt)) return { img: './assets/img/art_12.webp?v=95', alt: 'भगवान शिव' };
+    if (/हनुमान/.test(txt)) return { img: './assets/img/art_11.webp?v=95', alt: 'श्री हनुमान जी' };
+    if (/राम|दशहरा|सूर्य|संक्रांति/.test(txt)) return { img: './assets/img/art_10.webp?v=95', alt: 'श्री राम / सूर्य देव' };
+    if (/कृष्ण|जन्माष्टमी|राधा|गोवर्धन|श्याम/.test(txt)) return { img: './assets/img/art_13.webp?v=95', alt: 'श्री कृष्ण' };
+    if (/दुर्गा|नवरात्रि|माता|अष्टमी|नवमी|काली/.test(txt)) return { img: './assets/img/art_14.webp?v=95', alt: 'माँ दुर्गा' };
+    if (/दीपावली|दिवाली|धनतेरस|लक्ष्मी|शरद पूर्णिमा/.test(txt)) return { img: './assets/img/art_16.webp?v=95', alt: 'माँ लक्ष्मी' };
+    if (/सरस्वती|बसंत|विष्णु|सत्यनारायण/.test(txt)) return { img: './assets/img/art_17.webp?v=95', alt: 'माँ सरस्वती / श्री विष्णु' };
     return null;
   }
 
@@ -2116,7 +2116,7 @@
   function getActiveDeityObj() {
     // Sync from Sri Mandir Darbar or Divya Mandir grid
     const smName = (document.getElementById('smTopDeityTitle')?.textContent || document.getElementById('dmShrineName')?.textContent || '').trim();
-    const smImg = document.getElementById('smMainMurti')?.getAttribute('src') || document.getElementById('dmShrineImg')?.getAttribute('src') || './assets/img/art_10.webp?v=93';
+    const smImg = document.getElementById('smMainMurti')?.getAttribute('src') || document.getElementById('dmShrineImg')?.getAttribute('src') || './assets/img/art_10.webp?v=95';
 
     // Try matching deity in window.DM_DATA if exposed, or via DOM fallback
     if (window.DM_DATA && Array.isArray(window.DM_DATA.deities)) {
@@ -2146,7 +2146,7 @@
 
     const dObj = getActiveDeityObj();
     const dName = (document.getElementById('dmShrineName')?.textContent || dObj.name || 'श्री देव दरबार').trim();
-    const dImg = document.getElementById('dmShrineImg')?.getAttribute('src') || dObj.img || './assets/img/art_10.webp?v=93';
+    const dImg = document.getElementById('dmShrineImg')?.getAttribute('src') || dObj.img || './assets/img/art_10.webp?v=95';
 
     const imgEl = document.getElementById('mprDeityImg');
     const titleEl = document.getElementById('mprTitle');
@@ -2585,16 +2585,16 @@
 
   // Map deity keywords (Hindi + English) for smart matching against uploaded R2 MP3s & local files
   const DEITY_AUDIO_MAP = [
-    { id: 'hanuman', keys: ['hanuman', 'हनुमान', 'bajrang', 'बजरंग', 'maruti'], localAarti: './assets/audio/aarti_hanuman.mp3', fallback: './assets/audio/bhajan_hanuman.mp3' },
-    { id: 'shiva',   keys: ['shiv', 'mahadev', 'shankar', 'bhole', 'शिव', 'महादेव', 'शंकर', 'काशी', 'bhairav', 'भैरव'], localAarti: './assets/audio/aarti_mahadev.mp3', fallback: './assets/audio/bhajan_mahadev.mp3' },
-    { id: 'ram',     keys: ['ram', 'sita', 'ayodhya', 'राम', 'सीता', 'अयोध्या'], localAarti: './assets/audio/aarti_ram.mp3', fallback: './assets/audio/bhajan_ram.mp3' },
-    { id: 'krishna', keys: ['krishna', 'radha', 'shyam', 'govind', 'khatu', 'कृष्ण', 'कृष्णा', 'राधा', 'श्याम', 'खाटू'], localAarti: './assets/audio/aarti_krishna.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
-    { id: 'durga',   keys: ['durga', 'mata', 'devi', 'ambe', 'kali', 'दुर्गा', 'माता', 'अम्बे', 'देवी', 'काली'], localAarti: './assets/audio/aarti_durga.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
-    { id: 'ganesh',  keys: ['ganesh', 'ganpati', 'vinayak', 'गणेश', 'गणपति', 'विनायक'], localAarti: './assets/audio/aarti_ganesh.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
-    { id: 'lakshmi', keys: ['lakshmi', 'mahalakshmi', 'लक्ष्मी', 'महालक्ष्मी'], localAarti: './assets/audio/aarti_lakshmi.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
-    { id: 'saraswati', keys: ['saraswati', 'sharda', 'सरस्वती', 'शारदा'], localAarti: './assets/audio/aarti_saraswati.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
-    { id: 'vishnu',  keys: ['vishnu', 'narayan', 'hari', 'satyanarayan', 'विष्णु', 'नारायण', 'हरि', 'सत्यनारायण'], localAarti: './assets/audio/aarti_vishnu.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
-    { id: 'surya',   keys: ['surya', 'sun', 'सूर्य'], localAarti: './assets/audio/aarti_surya.mp3', fallback: './assets/audio/bhajan_universal.mp3' }
+    { id: 'hanuman', keys: ['hanuman', 'हनुमान', 'bajrang', 'बजरंग', 'maruti'], localAarti: './assets/audio/aarti_hanuman.mp3', fallback: '' },
+    { id: 'shiva',   keys: ['shiv', 'mahadev', 'shankar', 'bhole', 'शिव', 'महादेव', 'शंकर', 'काशी', 'bhairav', 'भैरव'], localAarti: './assets/audio/aarti_mahadev.mp3', fallback: '' },
+    { id: 'ram',     keys: ['ram', 'sita', 'ayodhya', 'राम', 'सीता', 'अयोध्या'], localAarti: './assets/audio/aarti_ram.mp3', fallback: '' },
+    { id: 'krishna', keys: ['krishna', 'radha', 'shyam', 'govind', 'khatu', 'कृष्ण', 'कृष्णा', 'राधा', 'श्याम', 'खाटू'], localAarti: './assets/audio/aarti_krishna.mp3', fallback: '' },
+    { id: 'durga',   keys: ['durga', 'mata', 'devi', 'ambe', 'kali', 'दुर्गा', 'माता', 'अम्बे', 'देवी', 'काली'], localAarti: './assets/audio/aarti_durga.mp3', fallback: '' },
+    { id: 'ganesh',  keys: ['ganesh', 'ganpati', 'vinayak', 'गणेश', 'गणपति', 'विनायक'], localAarti: './assets/audio/aarti_ganesh.mp3', fallback: '' },
+    { id: 'lakshmi', keys: ['lakshmi', 'mahalakshmi', 'लक्ष्मी', 'महालक्ष्मी'], localAarti: './assets/audio/aarti_lakshmi.mp3', fallback: '' },
+    { id: 'saraswati', keys: ['saraswati', 'sharda', 'सरस्वती', 'शारदा'], localAarti: './assets/audio/aarti_saraswati.mp3', fallback: '' },
+    { id: 'vishnu',  keys: ['vishnu', 'narayan', 'hari', 'satyanarayan', 'विष्णु', 'नारायण', 'हरि', 'सत्यनारायण'], localAarti: './assets/audio/aarti_vishnu.mp3', fallback: '' },
+    { id: 'surya',   keys: ['surya', 'sun', 'सूर्य'], localAarti: './assets/audio/aarti_surya.mp3', fallback: '' }
   ];
 
   function detectActiveDeityInfo() {
@@ -2607,7 +2607,7 @@
     for (const d of DEITY_AUDIO_MAP) {
       if (d.keys.some(k => low.includes(k))) return { ...d, title };
     }
-    return { id: 'universal', keys: ['aarti', 'आरती'], localAarti: './assets/audio/aarti.mp3', fallback: './assets/audio/bhajan_universal.mp3', title: title || 'श्री देव आरती' };
+    return { id: 'universal', keys: ['aarti', 'आरती'], localAarti: './assets/audio/aarti.mp3', fallback: '', title: title || 'श्री देव आरती' };
   }
 
   async function fetchR2Tracks() {
@@ -3283,4 +3283,563 @@
     bootV93();
   }
   setTimeout(bootV93, 1200);
+})();
+
+
+// ==================== MAHAJYOTISH v9.4.0: DARBAR-FIRST MANDIR + UPLOADED-ONLY BHAJAN TAB AT BOTTOM ====================
+(function () {
+  'use strict';
+
+  var mjUploadedAudioEl = null;
+
+  function hideLegacyBhajanClutterAboveDarbar() {
+    var oldLib = document.getElementById('dmRealMp3LibraryBox');
+    if (oldLib) {
+      oldLib.style.display = 'none';
+      oldLib.classList.add('hidden');
+    }
+    // Ensure Sri Mandir Darbar (#smMandirShell) is ALWAYS first at top of Mandir section
+    var shell = document.getElementById('smMandirShell');
+    if (shell && shell.parentElement) {
+      var parent = shell.parentElement;
+      if (parent.firstElementChild !== shell) {
+        parent.insertBefore(shell, parent.firstElementChild);
+      }
+    }
+  }
+
+  function ensureUploadedBhajanPanel() {
+    var shell = document.getElementById('smMandirShell');
+    if (!shell) return null;
+    var panel = document.getElementById('mjUploadedBhajanPanel');
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'mjUploadedBhajanPanel';
+      panel.style.display = 'none';
+      panel.innerHTML =
+        '<div class="mj-ubp-head">' +
+          '<div>' +
+            '<div class="mj-ubp-title">🎶 मेरे अपलोड किए गए भजन व आरती</div>' +
+            '<div class="mj-ubp-sub">केवल आपके द्वारा अपलोड किए गए MP3 भजन</div>' +
+          '</div>' +
+          '<div class="mj-ubp-actions">' +
+            '<button type="button" id="mjUbpUploadToggleBtn" class="mj-ubp-btn-primary">📤 MP3 अपलोड</button>' +
+            '<button type="button" id="mjUbpCloseBtn" class="mj-ubp-btn-close">✕ बंद करें</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="mjUbpUploadForm" style="display:none;" class="mj-ubp-form">' +
+          '<div class="mj-ubp-form-title">🔐 एडमिन MP3 अपलोड (स्थायी क्लाउड सेव)</div>' +
+          '<input id="mjUbpTitleInp" type="text" placeholder="भजन / आरती का नाम (जैसे: शिव जी की आरती)" class="mj-ubp-inp" />' +
+          '<select id="mjUbpDeitySel" class="mj-ubp-inp">' +
+            '<option value="all">सभी मंदिर (Universal)</option>' +
+            '<option value="shiva">महादेव (Shiva)</option>' +
+            '<option value="ram">श्री राम दरबार (Ram)</option>' +
+            '<option value="hanuman">श्री हनुमान जी (Hanuman)</option>' +
+            '<option value="krishna">राधा कृष्ण (Krishna)</option>' +
+            '<option value="durga">माँ दुर्गा (Durga)</option>' +
+            '<option value="ganesh">श्री गणेश जी (Ganesh)</option>' +
+            '<option value="lakshmi">माँ महालक्ष्मी (Lakshmi)</option>' +
+            '<option value="saraswati">माँ सरस्वती (Saraswati)</option>' +
+          '</select>' +
+          '<input id="mjUbpPinInp" type="password" inputmode="numeric" placeholder="एडमिन PIN दर्ज करें" class="mj-ubp-inp" />' +
+          '<input id="mjUbpFileInp" type="file" accept="audio/mpeg,audio/mp3,audio/*" class="mj-ubp-inp" />' +
+          '<button type="button" id="mjUbpSubmitBtn" class="mj-ubp-btn-primary" style="width:100%;padding:9px;">☁️ क्लाउड पर अपलोड करें</button>' +
+          '<div id="mjUbpUploadMsg" class="mj-ubp-msg"></div>' +
+        '</div>' +
+        '<div id="mjUbpPlayerWrap" style="display:none;" class="mj-ubp-player">' +
+          '<div class="mj-ubp-now"><span id="mjUbpNowTitle">🎵 चल रहा है...</span><button type="button" id="mjUbpStopBtn" class="mj-ubp-btn-close">⏹ रोकें</button></div>' +
+          '<audio id="mjUbpAudio" controls playsinline preload="metadata" style="width:100%;height:38px;"></audio>' +
+        '</div>' +
+        '<div id="mjUbpList" class="mj-ubp-list">⏳ अपलोड किए गए भजन लोड हो रहे हैं...</div>';
+
+      // Always append at the VERY BOTTOM of Sri Mandir shell (below Darbar & Path Bar)
+      shell.appendChild(panel);
+
+      document.getElementById('mjUbpCloseBtn').onclick = function () {
+        panel.style.display = 'none';
+      };
+      document.getElementById('mjUbpUploadToggleBtn').onclick = function () {
+        var f = document.getElementById('mjUbpUploadForm');
+        if (f) f.style.display = (f.style.display === 'none' ? 'block' : 'none');
+      };
+      document.getElementById('mjUbpStopBtn').onclick = function () {
+        var au = document.getElementById('mjUbpAudio');
+        if (au) { try { au.pause(); au.currentTime = 0; } catch (e) {} }
+        var pw = document.getElementById('mjUbpPlayerWrap');
+        if (pw) pw.style.display = 'none';
+      };
+      document.getElementById('mjUbpSubmitBtn').onclick = uploadNewBhajanMp3;
+    }
+    return panel;
+  }
+
+  async function uploadNewBhajanMp3() {
+    var titleEl = document.getElementById('mjUbpTitleInp');
+    var deityEl = document.getElementById('mjUbpDeitySel');
+    var pinEl = document.getElementById('mjUbpPinInp');
+    var fileEl = document.getElementById('mjUbpFileInp');
+    var msgEl = document.getElementById('mjUbpUploadMsg');
+    var file = fileEl && fileEl.files && fileEl.files[0];
+    var title = (titleEl && titleEl.value || '').trim();
+    var pin = (pinEl && pinEl.value || '').trim();
+    var deity = (deityEl && deityEl.value) || 'all';
+    if (!file || !pin) {
+      if (msgEl) msgEl.textContent = '⚠️ कृपया MP3 फ़ाइल और एडमिन PIN चुनें।';
+      return;
+    }
+    if (!title) title = file.name.replace(/\.[^.]+$/, '');
+    if (msgEl) msgEl.textContent = '⏳ अपलोड हो रहा है...';
+    try {
+      var fd = new FormData();
+      fd.append('file', file);
+      fd.append('title', title);
+      fd.append('deity', deity);
+      fd.append('pin', pin);
+      var res = await fetch('/api/bhajan/upload', { method: 'POST', body: fd });
+      var data = await res.json();
+      if (res.ok && data && data.ok) {
+        if (msgEl) msgEl.textContent = '✅ सफलतापूर्वक अपलोड हो गया!';
+        if (titleEl) titleEl.value = '';
+        if (fileEl) fileEl.value = '';
+        loadUploadedBhajansOnly();
+      } else {
+        if (msgEl) msgEl.textContent = '❌ ' + ((data && data.error) || 'अपलोड विफल (PIN जाँचें)');
+      }
+    } catch (e) {
+      if (msgEl) msgEl.textContent = '❌ नेटवर्क त्रुटि, कृपया पुनः प्रयास करें।';
+    }
+  }
+
+  window.mjPlayUploadedTrackV94 = function (url, title) {
+    if (typeof window.dmStopAllAudio === 'function') {
+      try { window.dmStopAllAudio(); } catch (e) {}
+    }
+    var pw = document.getElementById('mjUbpPlayerWrap');
+    var ttl = document.getElementById('mjUbpNowTitle');
+    var au = document.getElementById('mjUbpAudio');
+    if (pw) pw.style.display = 'block';
+    if (ttl) ttl.textContent = '🎵 ' + title;
+    if (au) {
+      mjUploadedAudioEl = au;
+      au.src = url;
+      try { au.load(); } catch (e) {}
+      var p = au.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+  };
+
+  async function loadUploadedBhajansOnly() {
+    var listEl = document.getElementById('mjUbpList');
+    if (!listEl) return;
+    listEl.innerHTML = '<div class="mj-ubp-empty">⏳ आपके अपलोड किए गए भजन लोड हो रहे हैं...</div>';
+    try {
+      var res = await fetch('/api/bhajan/list', { cache: 'no-store' });
+      var data = await res.json();
+      var items = (data && Array.isArray(data.items)) ? data.items : [];
+      if (!items.length) {
+        listEl.innerHTML =
+          '<div class="mj-ubp-empty">' +
+            'अभी कोई भजन अपलोड नहीं किया गया है।<br/>' +
+            'ऊपर <b>📤 MP3 अपलोड</b> दबाकर अपने पसंदीदा भजन या आरती जोड़ें — वे सभी यूज़र्स को यहीं दिखेंगे।' +
+          '</div>';
+        return;
+      }
+      var esc = window.mjEscapeHtml || function (v) { return String(v || ''); };
+      listEl.innerHTML = items.map(function (it, idx) {
+        var t = esc(it.title || 'भजन');
+        var u = String(it.url || '').replace(/'/g, "\\'");
+        var tJs = String(it.title || 'भजन').replace(/'/g, "\\'");
+        var mb = it.size ? ((it.size / (1024 * 1024)).toFixed(1) + ' MB') : 'MP3';
+        return (
+          '<div class="mj-ubp-item">' +
+            '<div class="mj-ubp-meta">' +
+              '<div class="mj-ubp-name">' + (idx + 1) + '. ' + t + '</div>' +
+              '<div class="mj-ubp-info">अपलोडेड MP3 • ' + esc(mb) + '</div>' +
+            '</div>' +
+            '<button type="button" class="mj-ubp-play" onclick="window.mjPlayUploadedTrackV94(\'' + u + '\', \'' + tJs + '\')">▶ चलाएँ</button>' +
+          '</div>'
+        );
+      }).join('');
+    } catch (e) {
+      listEl.innerHTML = '<div class="mj-ubp-empty">⚠️ अपलोडेड भजन लोड नहीं हो सके। कृपया इंटरनेट जाँचें।</div>';
+    }
+  }
+
+  window.mjOpenBottomBhajanTab = function () {
+    hideLegacyBhajanClutterAboveDarbar();
+    var panel = ensureUploadedBhajanPanel();
+    if (!panel) return;
+    panel.style.display = 'block';
+    loadUploadedBhajansOnly();
+    setTimeout(function () {
+      try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }, 80);
+  };
+
+  // Override side circular "भजन" button handler
+  window.smScrollToBhajan = function () {
+    window.mjOpenBottomBhajanTab();
+  };
+
+  // Intercept bottom-bar "🎶 भजन" click in mjOpenFullPathReader so it opens ONLY uploaded bhajans at bottom!
+  var _origOpenReaderV94 = window.mjOpenFullPathReader;
+  window.mjOpenFullPathReader = function (kind, deityId) {
+    if (kind === 'bhajans' || kind === 'bhajan') {
+      window.mjOpenBottomBhajanTab();
+      return;
+    }
+    if (typeof _origOpenReaderV94 === 'function') {
+      return _origOpenReaderV94(kind, deityId);
+    }
+  };
+
+  // Ensure whenever user switches to Mandir tab, Darbar is at top and bottom Bhajan panel starts closed
+  var _origSwitchTabV94 = window.switchPrimaryTab;
+  if (typeof _origSwitchTabV94 === 'function') {
+    window.switchPrimaryTab = function (tab) {
+      var r = _origSwitchTabV94.apply(this, arguments);
+      if (tab === 'mandir' || tab === 'divya-mandir' || tab === 'shrine') {
+        hideLegacyBhajanClutterAboveDarbar();
+        var panel = document.getElementById('mjUploadedBhajanPanel');
+        if (panel) panel.style.display = 'none';
+        setTimeout(function () {
+          try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+        }, 60);
+      }
+      return r;
+    };
+  }
+
+  function bootV94() {
+    hideLegacyBhajanClutterAboveDarbar();
+    ensureUploadedBhajanPanel();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV94);
+  } else {
+    bootV94();
+  }
+  setTimeout(bootV94, 500);
+  setTimeout(bootV94, 1500);
+})();
+
+
+// ==================== MAHAJYOTISH v9.5.0: OFFICIAL TEMPLE LIVE DARSHAN HUB (INBUILT YOUTUBE PLAYER) ====================
+(function () {
+  'use strict';
+
+  var LIVE_TEMPLES = [
+    {
+      id: 'mahakaleshwar',
+      name: 'श्री महाकालेश्वर ज्योतिर्लिंग',
+      loc: 'उज्जैन, मध्य प्रदेश',
+      cat: 'jyotirlinga',
+      aarti: 'भस्म आरती 4:00 AM • संध्या आरती 7:00 PM',
+      img: './assets/img/art_12.webp?v=95',
+      handle: '@ShreeMahakaleshwarUjjain',
+      channelId: ''
+    },
+    {
+      id: 'somnath',
+      name: 'श्री सोमनाथ ज्योतिर्लिंग',
+      loc: 'वेरावल, गुजरात (प्रथम ज्योतिर्लिंग)',
+      cat: 'jyotirlinga',
+      aarti: 'प्रातः 7:00 AM • मध्याह्न 12:00 PM • सायं 7:00 PM',
+      img: './assets/img/art_12.webp?v=95',
+      handle: '@SomnathTempleOfficialChannel',
+      channelId: ''
+    },
+    {
+      id: 'kashi',
+      name: 'श्री काशी विश्वनाथ ज्योतिर्लिंग',
+      loc: 'वाराणसी, उत्तर प्रदेश',
+      cat: 'jyotirlinga',
+      aarti: 'मंगला 3:00 AM • सप्तऋषि 7:00 PM • शयन 10:30 PM',
+      img: './assets/img/art_12.webp?v=95',
+      handle: '@ShreeKashiVishwanathMandir',
+      channelId: ''
+    },
+    {
+      id: 'omkareshwar',
+      name: 'श्री ओंकारेश्वर ज्योतिर्लिंग',
+      loc: 'खंडवा, मध्य प्रदेश',
+      cat: 'jyotirlinga',
+      aarti: 'मंगला 5:00 AM • शयन आरती 9:30 PM',
+      img: './assets/img/art_12.webp?v=95',
+      handle: '@ShriOmkarOfficial',
+      channelId: 'UCsIZ3yYwCW4316fPX3V-4lg'
+    },
+    {
+      id: 'dwarkadhish',
+      name: 'श्री द्वारकाधीश मंदिर',
+      loc: 'द्वारका, गुजरात (चार धाम)',
+      cat: 'dham',
+      aarti: 'मंगला 6:30 AM • संध्या 7:30 PM • शयन 8:30 PM',
+      img: './assets/img/art_13.webp?v=95',
+      handle: '@shridwarkadhishmandirofficial',
+      channelId: ''
+    },
+    {
+      id: 'tirupati',
+      name: 'श्री तिरुपति बालाजी (SVBC TTD)',
+      loc: 'तिरुमला, आंध्र प्रदेश',
+      cat: 'dham',
+      aarti: 'सुप्रभातम • कल्याणोत्सव • सहस्रदीपालंकरण लाइव',
+      img: './assets/img/art_10.webp?v=95',
+      handle: '@svbcttd',
+      channelId: ''
+    },
+    {
+      id: 'vrindavan',
+      name: 'श्री इस्कॉन वृंदावन धाम',
+      loc: 'वृंदावन, उत्तर प्रदेश',
+      cat: 'dham',
+      aarti: 'मंगला आरती 4:30 AM • संध्या कीर्तन व दर्शन',
+      img: './assets/img/art_13.webp?v=95',
+      handle: '@ISKCONVrndavan',
+      channelId: ''
+    },
+    {
+      id: 'dagdusheth',
+      name: 'श्रीमंत दगडूशेठ हलवाई गणपति',
+      loc: 'पुणे, महाराष्ट्र',
+      cat: 'dham',
+      aarti: 'सुप्रभातम आरती 7:30 AM • महाआरती 8:00 PM',
+      img: './assets/img/art_15.webp?v=95',
+      handle: '@dagdushethganpati',
+      channelId: ''
+    },
+    {
+      id: 'salasar',
+      name: 'श्री सालासर बालाजी मंदिर',
+      loc: 'चूरू, राजस्थान',
+      cat: 'dham',
+      aarti: 'प्रातः व संध्या महाआरती लाइव दर्शन',
+      img: './assets/img/art_11.webp?v=95',
+      handle: '@salasarofficial',
+      channelId: ''
+    },
+    {
+      id: 'shirdi',
+      name: 'श्री शिरडी साईं बाबा समाधि मंदिर',
+      loc: 'शिरडी, महाराष्ट्र',
+      cat: 'dham',
+      aarti: 'काकड़ 4:30 AM • मध्याह्न 12:00 PM • धूप व शेज आरती',
+      img: './assets/img/art_10.webp?v=95',
+      handle: '@shirdilivedarshannow',
+      channelId: ''
+    }
+  ];
+
+  var curLiveCat = 'all';
+  var curLiveTemple = null;
+  var resolveCache = {};
+
+  function ensureLiveOverlay() {
+    var ov = document.getElementById('mjLiveDarshanOverlay');
+    if (ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'mjLiveDarshanOverlay';
+    ov.innerHTML =
+      '<div class="mj-live-topbar">' +
+        '<div class="mj-live-topbar-title"><span class="mj-live-dot"></span> लाइव मंदिर दर्शन व महाआरती</div>' +
+        '<button type="button" id="mjLiveCloseBtn" class="mj-live-back-btn">← वापस</button>' +
+      '</div>' +
+      '<div class="mj-live-scroll">' +
+        '<div id="mjLivePlayerStage">' +
+          '<div class="mj-live-iframe-wrap">' +
+            '<div id="mjLiveLoader" class="mj-live-loader"><span>🕉️ लाइव दर्शन कनेक्ट हो रहा है...</span></div>' +
+            '<iframe id="mjLiveIframe" src="about:blank" title="Live Temple Darshan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+          '</div>' +
+          '<div class="mj-live-player-meta">' +
+            '<div>' +
+              '<div id="mjLiveNowName" class="mj-live-player-name"></div>' +
+              '<div id="mjLiveNowSub" class="mj-live-player-sub"></div>' +
+            '</div>' +
+            '<div class="mj-live-player-btns">' +
+              '<button type="button" id="mjLiveRefreshBtn" class="mj-ubp-btn-close">🔄 रिफ्रेश</button>' +
+              '<button type="button" id="mjLiveStopPlayerBtn" class="mj-live-back-btn">✕ बंद</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mj-live-pill-row">' +
+          '<button type="button" class="mj-live-filter-btn active" data-cat="all">🛕 सभी मंदिर (' + LIVE_TEMPLES.length + ')</button>' +
+          '<button type="button" class="mj-live-filter-btn" data-cat="jyotirlinga">🔱 ज्योतिर्लिंग</button>' +
+          '<button type="button" class="mj-live-filter-btn" data-cat="dham">🙏 प्रमुख धाम व आरती</button>' +
+        '</div>' +
+        '<div id="mjLiveCardGrid" class="mj-live-grid"></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+
+    document.getElementById('mjLiveCloseBtn').onclick = function () {
+      window.mjCloseLiveDarshanHub();
+    };
+    document.getElementById('mjLiveStopPlayerBtn').onclick = function () {
+      stopLivePlayer();
+    };
+    document.getElementById('mjLiveRefreshBtn').onclick = function () {
+      if (curLiveTemple) {
+        delete resolveCache[curLiveTemple.id];
+        playTempleLive(curLiveTemple);
+      }
+    };
+    ov.querySelectorAll('.mj-live-filter-btn').forEach(function (btn) {
+      btn.onclick = function () {
+        curLiveCat = btn.getAttribute('data-cat') || 'all';
+        ov.querySelectorAll('.mj-live-filter-btn').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderLiveCards();
+      };
+    });
+
+    return ov;
+  }
+
+  function stopLivePlayer() {
+    curLiveTemple = null;
+    var stage = document.getElementById('mjLivePlayerStage');
+    var ifr = document.getElementById('mjLiveIframe');
+    if (ifr) ifr.src = 'about:blank';
+    if (stage) stage.classList.remove('active');
+    renderLiveCards();
+  }
+
+  async function playTempleLive(temple) {
+    if (!temple) return;
+    curLiveTemple = temple;
+    // Pause any running app audio
+    if (typeof window.dmStopAllAudio === 'function') {
+      try { window.dmStopAllAudio(); } catch (e) {}
+    }
+
+    var stage = document.getElementById('mjLivePlayerStage');
+    var loader = document.getElementById('mjLiveLoader');
+    var ifr = document.getElementById('mjLiveIframe');
+    var nm = document.getElementById('mjLiveNowName');
+    var sub = document.getElementById('mjLiveNowSub');
+
+    if (stage) stage.classList.add('active');
+    if (loader) {
+      loader.style.display = 'flex';
+      loader.innerHTML = '<span>🕉️ ' + temple.name + ' का लाइव दर्शन लोड हो रहा है...</span>';
+    }
+    if (nm) nm.textContent = '🔴 ' + temple.name + ' (' + temple.loc + ')';
+    if (sub) sub.textContent = '⏰ ' + temple.aarti;
+    renderLiveCards();
+
+    var scroller = document.querySelector('#mjLiveDarshanOverlay .mj-live-scroll');
+    if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+
+    var resolved = resolveCache[temple.id];
+    if (!resolved) {
+      try {
+        var qs = temple.channelId
+          ? ('channelId=' + encodeURIComponent(temple.channelId))
+          : ('handle=' + encodeURIComponent(temple.handle));
+        var res = await fetch('/api/live-darshan/resolve?' + qs);
+        resolved = await res.json();
+        if (resolved && resolved.ok) resolveCache[temple.id] = resolved;
+      } catch (e) {
+        resolved = null;
+      }
+    }
+
+    var embedUrl = '';
+    var commonParams = 'autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&fs=1';
+    if (resolved && resolved.liveVideoId) {
+      embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(resolved.liveVideoId) + '?' + commonParams;
+      if (sub) sub.textContent = '🔴 अभी लाइव प्रसारण जारी है • ' + temple.aarti;
+    } else if (resolved && resolved.channelId) {
+      if (resolved.latestVideoId) {
+        embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(resolved.latestVideoId) + '?' + commonParams;
+        if (sub) sub.textContent = '🪔 आज की ताज़ा आरती / लाइव दर्शन • ' + temple.aarti;
+      } else {
+        embedUrl = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(resolved.channelId) + '&' + commonParams;
+      }
+    } else if (temple.channelId) {
+      embedUrl = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(temple.channelId) + '&' + commonParams;
+    }
+
+    if (ifr && embedUrl) {
+      ifr.onload = function () {
+        if (loader) loader.style.display = 'none';
+      };
+      ifr.src = embedUrl;
+      setTimeout(function () { if (loader) loader.style.display = 'none'; }, 3000);
+    } else if (loader) {
+      loader.innerHTML = '<span>⚠️ इस समय लाइव स्ट्रीम उपलब्ध नहीं है। कृपया कुछ देर बाद "🔄 रिफ्रेश" दबाएँ।</span>';
+    }
+  }
+
+  function renderLiveCards() {
+    var grid = document.getElementById('mjLiveCardGrid');
+    if (!grid) return;
+    var list = LIVE_TEMPLES.filter(function (t) {
+      return curLiveCat === 'all' || t.cat === curLiveCat;
+    });
+    grid.innerHTML = '';
+    list.forEach(function (t) {
+      var card = document.createElement('div');
+      card.className = 'mj-live-card' + (curLiveTemple && curLiveTemple.id === t.id ? ' playing' : '');
+      card.innerHTML =
+        '<div class="mj-live-thumb">' +
+          '<img src="' + t.img + '" alt="' + t.name + '" loading="lazy" decoding="async" />' +
+          '<span class="mj-live-badge"><span class="mj-live-dot" style="width:6px;height:6px;background:#fff;"></span> LIVE</span>' +
+        '</div>' +
+        '<div class="mj-live-card-body">' +
+          '<div class="mj-live-card-title">' + t.name + '</div>' +
+          '<div class="mj-live-card-loc">📍 ' + t.loc + '</div>' +
+          '<div class="mj-live-card-time">' + t.aarti + '</div>' +
+          '<div class="mj-live-watch-cta"><span>' + (curLiveTemple && curLiveTemple.id === t.id ? '🔴 चल रहा है' : '▶ लाइव दर्शन देखें') + '</span></div>' +
+        '</div>';
+      card.onclick = function () { playTempleLive(t); };
+      grid.appendChild(card);
+    });
+  }
+
+  window.mjOpenLiveDarshanHub = function () {
+    var ov = ensureLiveOverlay();
+    ov.classList.add('open');
+    renderLiveCards();
+    // Highlight Live tab in bottom dock
+    document.querySelectorAll('#mjLuxuryBottomDock .mj-dock-btn').forEach(function (b) {
+      b.classList.toggle('active', b.id === 'mjDock_live');
+    });
+    try { history.pushState({ mjLiveHub: true }, '', '#live'); } catch (e) {}
+  };
+
+  window.mjCloseLiveDarshanHub = function () {
+    stopLivePlayer();
+    var ov = document.getElementById('mjLiveDarshanOverlay');
+    if (ov) ov.classList.remove('open');
+    var liveBtn = document.getElementById('mjDock_live');
+    if (liveBtn) liveBtn.classList.remove('active');
+  };
+
+  // Close Live Hub automatically when user taps any other bottom dock button
+  var _origDockGoV95 = window.mjDockGo;
+  if (typeof _origDockGoV95 === 'function') {
+    window.mjDockGo = function (tab) {
+      window.mjCloseLiveDarshanHub();
+      return _origDockGoV95.apply(this, arguments);
+    };
+  }
+
+  // Integrate smoothly with Step-by-Step Back button!
+  var _origStepBackV95 = window.mjStepBack;
+  if (typeof _origStepBackV95 === 'function') {
+    window.mjStepBack = function () {
+      var ov = document.getElementById('mjLiveDarshanOverlay');
+      if (ov && ov.classList.contains('open')) {
+        if (curLiveTemple) {
+          stopLivePlayer();
+          return true;
+        }
+        window.mjCloseLiveDarshanHub();
+        return true;
+      }
+      return _origStepBackV95.apply(this, arguments);
+    };
+  }
 })();

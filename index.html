@@ -34,7 +34,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   
-  <link rel="stylesheet" href="./assets/css/mahajyotish-theme.css?v=93" />
+  <link rel="stylesheet" href="./assets/css/mahajyotish-theme.css?v=95" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -1626,7 +1626,7 @@
         <div id="mjMandirStage" class="relative h-72 sm:h-80 rounded-2xl border-2 border-amber-400/50 bg-gradient-to-b from-amber-950/60 via-[#1f0a2e] to-black overflow-hidden flex flex-col items-center justify-center">
           <div id="mjFlowerLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
           <div class="text-center space-y-1 z-10">
-            <div id="mjDeityEmoji" class="mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-amber-400 dm-divya-halo bg-black"><img id="mjDeityPhotoImg" src="./assets/img/art_15.webp?v=93" alt="श्री गणेश जी" class="w-full h-full object-cover"  loading="lazy" decoding="async" /></div>
+            <div id="mjDeityEmoji" class="mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-amber-400 dm-divya-halo bg-black"><img id="mjDeityPhotoImg" src="./assets/img/art_15.webp?v=95" alt="श्री गणेश जी" class="w-full h-full object-cover"  loading="lazy" decoding="async" /></div>
             <div id="mjDeityTitle" class="text-lg font-extrabold text-amber-200">श्री सिद्धिविनायक गणेश जी</div>
             <div id="mjDeityMantra" class="text-xs text-amber-300/90 font-semibold">ॐ गं गणपतये नमः</div>
           </div>
@@ -4461,10 +4461,10 @@
 
       
       <!-- DEDICATED REAL OFFLINE MP3 BHAJAN LIBRARY (v4.5.0 — 5 Full-Length Studio Tracks + Direct MP3 Download) -->
-      <div id="dmRealMp3LibraryBox" class="rounded-3xl p-4 border-2 border-amber-400/65 bg-gradient-to-br from-[#2a0c0c]/90 via-[#1a0b26]/90 to-black space-y-3 shadow-xl">
+      <div id="dmRealMp3LibraryBox" class="hidden rounded-3xl p-4 border-2 border-amber-400/65 bg-gradient-to-br from-[#2a0c0c]/90 via-[#1a0b26]/90 to-black space-y-3 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-sm sm:text-base font-extrabold text-amber-200">🎵 रियल ऑफलाइन MP3 भजन संग्रह (5 फुल ट्रैक)</div>
+            <div class="text-sm sm:text-base font-extrabold text-amber-200">🎵 मेरे अपलोड किए गए भजन</div>
             <div class="text-[11px] text-amber-100/80">100% इन-ऐप ऑफलाइन प्ले • ऑटो-नेक्स्ट • डायरेक्ट MP3 डाउनलोड</div>
           </div>
           <div class="flex items-center gap-1.5">
@@ -5835,6 +5835,9 @@
     <button id="mjDock_divyamandir" type="button" onclick="window.mjDockGo('divyamandir')" class="mj-dock-btn">
       <span class="mj-di">🛕</span><span>मंदिर</span>
     </button>
+    <button id="mjDock_live" type="button" onclick="window.mjOpenLiveDarshanHub()" class="mj-dock-btn">
+      <span class="mj-di">🔴</span><span>लाइव</span>
+    </button>
   </nav>
 
 
@@ -5976,7 +5979,7 @@
 <div id="mjPathReaderModal" aria-modal="true" role="dialog">
   <div class="mpr-header">
     <button type="button" class="mpr-back" onclick="window.mjCloseFullPathReader()">← मंदिर</button>
-    <img id="mprDeityImg" class="mpr-deity-img" src="./assets/img/art_10.webp?v=93" alt="देवता" loading="lazy" decoding="async" />
+    <img id="mprDeityImg" class="mpr-deity-img" src="./assets/img/art_10.webp?v=95" alt="देवता" loading="lazy" decoding="async" />
     <div class="mpr-title-wrap">
       <div id="mprTitle" class="mpr-title">श्री राम चालीसा</div>
       <div id="mprSub" class="mpr-sub">संपूर्ण पाठ • स्पष्ट पठन मोड</div>
@@ -6037,7 +6040,7 @@
     </div>
     <div class="dprc-body">
       <div class="dprc-hero">
-        <img id="dprcImg" class="dprc-img" src="./assets/img/art_10.webp?v=93" alt="देवता" loading="lazy" decoding="async" />
+        <img id="dprcImg" class="dprc-img" src="./assets/img/art_10.webp?v=95" alt="देवता" loading="lazy" decoding="async" />
         <div style="min-width:0;flex:1;">
           <div id="dprcDate" style="font-size:14px;font-weight:900;color:#8B1E14;">—</div>
           <div id="dprcTithi" style="font-size:12px;font-weight:700;color:#2B1606;margin-top:2px;">—</div>
@@ -6085,8 +6088,8 @@
 
 <!-- MAHAJYOTISH_V92_HOME_DUALBACK_END -->
 
-  <script src="./assets/js/mj-core.js?v=93"></script>
-  <script src="./assets/js/mj-modules.js?v=93"></script>
-  <script src="./assets/js/mj-mandir-ui.js?v=93"></script>
+  <script src="./assets/js/mj-core.js?v=95"></script>
+  <script src="./assets/js/mj-modules.js?v=95"></script>
+  <script src="./assets/js/mj-mandir-ui.js?v=95"></script>
 </body>
 </html>
