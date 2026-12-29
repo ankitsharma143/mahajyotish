@@ -140,7 +140,7 @@
         '</div>' +
         gHtml +
         '<div class="mj-v11-grid2" style="margin-top:8px;">' +
-          '<button type="button" class="mj-v11-btn alt" id="mjManasResetBtn">↺ नई पूजा शुरू</button>' +
+          '<button type="button" class="mj-v11-btn" id="mjManasSingAartiBtn" style="background:linear-gradient(135deg,#ea580c,#b91c1c);color:#fffbeb;border-color:#fde047;">🎵 संगीतमय आरती गाएँ</button><button type="button" class="mj-v11-btn alt" id="mjManasResetBtn">↺ नई पूजा शुरू</button>' +
           '<button type="button" class="mj-v11-btn" id="mjManasFinishBtn">✅ पूजा पूर्ण करें</button>' +
         '</div>' +
       '</div>';
@@ -169,6 +169,29 @@
         if (cap) cap.textContent = msg;
       };
     });
+    var singBtn = box.querySelector('#mjManasSingAartiBtn');
+    if (singBtn) {
+      singBtn.onclick = function () {
+        var d = curDeity || DEITIES[0];
+        if (typeof window.mjStartMusicalAarti === 'function') {
+          var title = (d.name || 'श्री देव') + ' आरती';
+          var aartiTxt = d.aarti || '';
+          if (!aartiTxt) {
+            var cards = document.querySelectorAll('#mjV12List .mj-d-card');
+            cards.forEach(function (c) {
+              var nm = (c.querySelector('.mj-d-name') && c.querySelector('.mj-d-name').textContent) || '';
+              if (!aartiTxt && d.name && nm.indexOf(d.name.split(' ')[1] || d.name) >= 0) {
+                var ab = c.querySelector('.mj-d-aarti');
+                if (ab) aartiTxt = (ab.innerText || ab.textContent || '').trim();
+              }
+            });
+          }
+          window.mjStartMusicalAarti(title, aartiTxt, d.img || './assets/img/art_10.webp?v=155');
+        } else if (typeof window.mjPlayRealGhanti === 'function') {
+          window.mjPlayRealGhanti();
+        }
+      };
+    }
     box.querySelector('#mjManasResetBtn').onclick = function () { offeredMap = {}; renderManasPuja(); };
     box.querySelector('#mjManasFinishBtn').onclick = function () {
       var s = safeGet(STORE_SEVA, { totalOffers: 0, completedPujas: 0 });

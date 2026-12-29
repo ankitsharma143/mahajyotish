@@ -211,6 +211,7 @@
     ["Neon / Royal मोड", "Neon / Royal Mode"],
     ["हिंदी / English", "Hindi / English"],
     ["🎵 गाकर सुनें", "🎵 Sing Aarti"],
+    ["🎵 संगीतमय आरती गाएँ", "🎵 Sing Musical Aarti"],
     ["गाकर सुनें", "Sing Aarti"],
     ["🎵 संगीतमय आरती चल रही है • किसी भी पंक्ति पर टैप करें", "🎵 Musical Aarti playing • Tap any line to jump"],
     ["⏸ आरती रुकी हुई है — जारी रखने के लिए गाएँ दबाएँ", "⏸ Aarti paused — Tap Sing to resume"],
