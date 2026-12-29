@@ -1,0 +1,403 @@
+/* ============================================================================
+   MAHAJYOTISH v15.1.0 — Unified Design System, Compact Pro Hub, Clean Header
+   Controls, Standardized Z-Index Scale & Complete Full-App Neon OLED Mode
+   ============================================================================ */
+
+/* 1. HIDE 4 STACKED BULKY HOME BANNERS & 2 OVERLAPPING FLOATING FABS */
+#mjV10LaunchBanner,
+#mjV11Banner,
+#mjV12Banner,
+#mjV14Banner,
+#mjNeonToggleFab,
+#mjLangFab {
+  display: none !important;
+}
+
+/* 2. HEADER NEON TOGGLE BUTTON (ZERO OVERLAP, FITS NATIVELY IN TOP BAR) */
+#mjHeaderNeonBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+  color: #fef08a;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(76, 29, 149, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+#mjHeaderNeonBtn:active {
+  transform: scale(0.93);
+}
+body.mj-neon-mode #mjHeaderNeonBtn {
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+  border-color: #fef08a;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
+}
+
+/* 3. UNIFIED COMPACT HOME PRO HUB (2x3 LUXURY GRID + UTILITY STRIP) */
+#mjV13DailyCard {
+  margin: 0 0 10px !important;
+  border-radius: 18px !important;
+  padding: 13px 14px !important;
+}
+
+#mjV151ProHub {
+  margin: 0 0 14px;
+  padding: 12px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffdf5 0%, #fef3c7 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  box-shadow: 0 6px 20px rgba(146, 64, 14, 0.08);
+}
+
+.mj151-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mj151-hub-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #78350f;
+  letter-spacing: 0.01em;
+}
+
+.mj151-hub-badge {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #0284c7);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.mj151-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .mj151-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mj151-tile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 10px;
+  border-radius: 14px;
+  border: 1.25px solid rgba(180, 83, 9, 0.22);
+  background: rgba(255, 255, 255, 0.88);
+  color: #291506;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(120, 53, 15, 0.06);
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mj151-tile:active {
+  transform: scale(0.97);
+}
+
+.mj151-tile-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+.mj151-tile-ico.t-purple { background: linear-gradient(135deg, #ede9fe, #ddd6fe); border-color: rgba(124, 58, 237, 0.3); }
+.mj151-tile-ico.t-saffron { background: linear-gradient(135deg, #ffedd5, #fed7aa); border-color: rgba(234, 88, 12, 0.3); }
+.mj151-tile-ico.t-rose { background: linear-gradient(135deg, #ffe4e6, #fecdd3); border-color: rgba(225, 29, 72, 0.3); }
+.mj151-tile-ico.t-teal { background: linear-gradient(135deg, #ccfbf1, #99f6e4); border-color: rgba(13, 148, 136, 0.3); }
+.mj151-tile-ico.t-sky { background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-color: rgba(2, 132, 199, 0.3); }
+.mj151-tile-ico.t-amber { background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: rgba(217, 119, 6, 0.35); }
+
+.mj151-tile-txt {
+  min-width: 0;
+  flex: 1;
+}
+
+.mj151-tile-name {
+  font-size: 12.2px;
+  font-weight: 900;
+  line-height: 1.22;
+  color: #451a03;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mj151-tile-sub {
+  font-size: 10.2px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #78350f;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.mj151-util-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(180, 83, 9, 0.22);
+}
+
+.mj151-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 83, 9, 0.32);
+  background: rgba(255, 251, 235, 0.95);
+  color: #78350f;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mj151-chip:active { transform: scale(0.96); }
+
+/* 4. STANDARDIZED Z-INDEX HIERARCHY & SAFE BOTTOM CUSHION */
+header {
+  z-index: 4000 !important;
+}
+
+#mjLiveDarshanOverlay {
+  z-index: 9700 !important;
+  bottom: 64px !important;
+}
+
+#mjLuxuryBottomDock {
+  z-index: 9800 !important;
+}
+
+#mjV10StudioOverlay,
+#mjV11Overlay,
+#mjV12Overlay,
+#mjV13Overlay {
+  z-index: 9900 !important;
+}
+
+#mjV14Modal,
+#mjV15EphModal,
+#mjPathReaderModal {
+  z-index: 10050 !important;
+}
+
+#dpRedCornerBackdrop {
+  z-index: 10060 !important;
+}
+
+main,
+#dashboardView,
+section[id$="View"] {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 5. UNIFORM MODAL, OVERLAY HEADER & TOUCH CLOSE-BUTTON POLISH */
+.mj-v14-mbox,
+#mjV15EphModal > div,
+#dpRedCornerPopup {
+  border-radius: 20px !important;
+  padding: 16px !important;
+  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.55) !important;
+}
+
+.mj-v10-head,
+.mj-v11-head,
+.mj-v12-head,
+.mj-v13-head {
+  padding: 12px 14px !important;
+  backdrop-filter: blur(10px);
+}
+
+.mj-v10-close,
+.mj-v11-close,
+.mj-v12-close,
+.mj-v13-close,
+.dprc-close {
+  min-width: 38px !important;
+  min-height: 38px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.mj-v10-tabs,
+.mj-v11-tabs,
+.mj-v13-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.mj-v10-tabs::-webkit-scrollbar,
+.mj-v11-tabs::-webkit-scrollbar,
+.mj-v13-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* 6. COMPLETE FULL-APP NEON OLED DARK MODE (LEGACY + MODERN SURFACES) */
+body.mj-neon-mode,
+body.mj-neon-mode main,
+body.mj-neon-mode #dashboardView,
+body.mj-neon-mode section[id$="View"] {
+  background: #05050d !important;
+  color: #f1f5f9 !important;
+}
+
+body.mj-neon-mode header {
+  background: rgba(9, 11, 24, 0.94) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.16) !important;
+}
+
+body.mj-neon-mode #mjV151ProHub {
+  background: linear-gradient(145deg, #0b1120 0%, #111827 100%) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.14) !important;
+}
+
+body.mj-neon-mode .mj151-hub-title {
+  color: #7dd3fc !important;
+}
+
+body.mj-neon-mode .mj151-tile {
+  background: #131c31 !important;
+  border-color: rgba(125, 211, 252, 0.28) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35) !important;
+}
+
+body.mj-neon-mode .mj151-tile-ico {
+  background: rgba(56, 189, 248, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+}
+
+body.mj-neon-mode .mj151-tile-name {
+  color: #f8fafc !important;
+}
+
+body.mj-neon-mode .mj151-tile-sub {
+  color: #94a3b8 !important;
+}
+
+body.mj-neon-mode .mj151-util-strip {
+  border-top-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+body.mj-neon-mode .mj151-chip {
+  background: #1e293b !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  color: #e0f2fe !important;
+}
+
+/* Legacy parchment/cream cards, home groups & DrikPanchang calendar in Neon Mode */
+body.mj-neon-mode .gold-card,
+body.mj-neon-mode .gold-card-subtle,
+body.mj-neon-mode #dashboardView .mj-home-group,
+body.mj-neon-mode section[id$="View"] .rounded-2xl,
+body.mj-neon-mode section[id$="View"] .rounded-xl,
+body.mj-neon-mode #dpCalendarRoot.dp81-root,
+body.mj-neon-mode #dpCalendarRoot .dp81-daily-sheet,
+body.mj-neon-mode #dpCalendarRoot .dp81-cell,
+body.mj-neon-mode #dpCalendarRoot .dp81-fest-list,
+body.mj-neon-mode .dp81-fest-row,
+body.mj-neon-mode .dp81-search-drawer,
+body.mj-neon-mode .dp81-action-strip,
+body.mj-neon-mode .mj-geo-dropdown,
+body.mj-neon-mode #dpRedCornerPopup,
+body.mj-neon-mode #mjPathReaderModal {
+  background: #0f172a !important;
+  background-image: none !important;
+  border-color: rgba(56, 189, 248, 0.36) !important;
+  color: #f1f5f9 !important;
+}
+
+body.mj-neon-mode #dpCalendarRoot .dp81-cell.dp81-muted {
+  background: #090e1c !important;
+  color: #64748b !important;
+}
+
+body.mj-neon-mode #dpCalendarRoot .dp81-month-ribbon,
+body.mj-neon-mode .dprc-head,
+body.mj-neon-mode #mjPathReaderModal .mpr-header {
+  background: linear-gradient(135deg, #1e1b4b, #0f172a) !important;
+  color: #fef08a !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.4) !important;
+}
+
+/* Override Tailwind light parchment/white backgrounds in Neon Mode */
+body.mj-neon-mode [class*="bg-white"],
+body.mj-neon-mode [class*="bg-amber-50"],
+body.mj-neon-mode [class*="bg-orange-50"],
+body.mj-neon-mode [class*="bg-yellow-50"],
+body.mj-neon-mode [class*="bg-[#FFF"],
+body.mj-neon-mode [class*="bg-[#FEF"],
+body.mj-neon-mode [class*="bg-[#F5"] {
+  background-color: #111827 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Ensure dark ink texts on legacy parchment become legible in Neon Mode */
+body.mj-neon-mode [class*="text-stone-"],
+body.mj-neon-mode [class*="text-slate-8"],
+body.mj-neon-mode [class*="text-slate-9"],
+body.mj-neon-mode [class*="text-gray-8"],
+body.mj-neon-mode [class*="text-gray-9"],
+body.mj-neon-mode [class*="text-amber-9"],
+body.mj-neon-mode [class*="text-orange-9"],
+body.mj-neon-mode [class*="text-[#2"],
+body.mj-neon-mode [class*="text-[#3"],
+body.mj-neon-mode [class*="text-[#4"],
+body.mj-neon-mode [class*="text-[#5"] {
+  color: #e2e8f0 !important;
+}
+
+body.mj-neon-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.mj-neon-mode select,
+body.mj-neon-mode textarea,
+body.mj-neon-mode #mjHomeSearchInput {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+}
+
+body.mj-neon-mode table {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+body.mj-neon-mode th {
+  background: #1e293b !important;
+  color: #7dd3fc !important;
+}
+body.mj-neon-mode td {
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
