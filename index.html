@@ -32812,7 +32812,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     border: 1.5px solid #B8862D;
     color: #4E2A08 !important;
     font-size: 12px; font-weight: 800;
-    white-space: nowrap; shrink: 0; cursor: pointer;
+    white-space: nowrap; flex: 0 0 auto; flex-shrink: 0; cursor: pointer;
     transition: transform 0.12s ease, background 0.15s ease;
   }
   .sm-dev-chip img {
@@ -36084,6 +36084,472 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 })();
 </script>
 <!-- MAHAJYOTISH_V89_OVERFLOW_REDCORNER_BACK_END -->
+
+
+<!-- MAHAJYOTISH_V90_HD_AARTI_MANTRA_START -->
+<style id="mjV90HdDarbarAndChipStyles">
+  /* ===== 1. FIX DEITY NAME OVERFLOW ON TOP SCROLL STRIP (57044.png & 57045.png) ===== */
+  #smMandirShell .sm-dev-strip {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 6px 10px 10px !important;
+  }
+  #smMandirShell .sm-dev-chip {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    width: max-content !important;
+    max-width: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 12px 4px 5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #smMandirShell .sm-dev-chip img {
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+  }
+  #smMandirShell .sm-dev-chip span {
+    white-space: nowrap !important;
+    display: inline-block !important;
+    line-height: 1.2 !important;
+  }
+
+  /* ===== 2. CRISP HD MURTI PRESENTATION (ZERO BLURRY OVER-ZOOM!) ===== */
+  #smDarbarStage {
+    background: radial-gradient(circle at 50% 35%, #5A280E 0%, #2C1006 72%, #190803 100%) !important;
+  }
+  #smMainMurti {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: high-quality;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    filter: contrast(1.04) saturate(1.06) !important;
+  }
+
+  /* ===== 3. LIVE AARTI / MANTRA NOW-PLAYING BAR IN DARBAR ===== */
+  #mjDirectAartiPill {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 28;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(139, 30, 20, 0.94);
+    border: 1.5px solid #FDE68A;
+    color: #FFFFFF !important;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+  #mjDirectAartiPill.playing { display: inline-flex !important; }
+  #mjDirectAartiPill * { color: #FFFFFF !important; }
+  #mjDirectAartiPill button {
+    background: #FDE68A !important;
+    color: #2B1606 !important;
+    border: none;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* Crisp Mantra Cards inside Full-Page Reader */
+  #mprContent .mpr-mantra-item {
+    background: #FFF9E6;
+    border: 1.5px solid #D4B46A;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  #mprContent .mpr-mantra-item-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #8B1E14 !important;
+  }
+  #mprContent .mpr-mantra-item-text {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1A0E04 !important;
+    line-height: 1.65;
+  }
+  #mprContent .mpr-mantra-item-mean {
+    font-size: 12.5px;
+    color: #4A2E10 !important;
+    line-height: 1.45;
+  }
+</style>
+
+<script id="mjV90HdAartiMantraScript">
+// ==================== MAHAJYOTISH v9.0.0: DIRECT AARTI MP3 AUTO-PLAY + WORKING MANTRAS ====================
+(function(){
+  if (window.__mjV90Loaded) return;
+  window.__mjV90Loaded = true;
+
+  let directAudioEl = null;
+  let r2TrackCache = null;
+  let r2LastFetch = 0;
+
+  // Map deity keywords (Hindi + English) for smart matching against uploaded R2 MP3s & local files
+  const DEITY_AUDIO_MAP = [
+    { id: 'hanuman', keys: ['hanuman', 'हनुमान', 'bajrang', 'बजरंग', 'maruti'], localAarti: './assets/audio/aarti_hanuman.mp3', fallback: './assets/audio/bhajan_hanuman.mp3' },
+    { id: 'shiva',   keys: ['shiv', 'mahadev', 'shankar', 'bhole', 'शिव', 'महादेव', 'शंकर', 'काशी', 'bhairav', 'भैरव'], localAarti: './assets/audio/aarti_mahadev.mp3', fallback: './assets/audio/bhajan_mahadev.mp3' },
+    { id: 'ram',     keys: ['ram', 'sita', 'ayodhya', 'राम', 'सीता', 'अयोध्या'], localAarti: './assets/audio/aarti_ram.mp3', fallback: './assets/audio/bhajan_ram.mp3' },
+    { id: 'krishna', keys: ['krishna', 'radha', 'shyam', 'govind', 'khatu', 'कृष्ण', 'कृष्णा', 'राधा', 'श्याम', 'खाटू'], localAarti: './assets/audio/aarti_krishna.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
+    { id: 'durga',   keys: ['durga', 'mata', 'devi', 'ambe', 'kali', 'दुर्गा', 'माता', 'अम्बे', 'देवी', 'काली'], localAarti: './assets/audio/aarti_durga.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
+    { id: 'ganesh',  keys: ['ganesh', 'ganpati', 'vinayak', 'गणेश', 'गणपति', 'विनायक'], localAarti: './assets/audio/aarti_ganesh.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
+    { id: 'lakshmi', keys: ['lakshmi', 'mahalakshmi', 'लक्ष्मी', 'महालक्ष्मी'], localAarti: './assets/audio/aarti_lakshmi.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
+    { id: 'saraswati', keys: ['saraswati', 'sharda', 'सरस्वती', 'शारदा'], localAarti: './assets/audio/aarti_saraswati.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
+    { id: 'vishnu',  keys: ['vishnu', 'narayan', 'hari', 'satyanarayan', 'विष्णु', 'नारायण', 'हरि', 'सत्यनारायण'], localAarti: './assets/audio/aarti_vishnu.mp3', fallback: './assets/audio/bhajan_universal.mp3' },
+    { id: 'surya',   keys: ['surya', 'sun', 'सूर्य'], localAarti: './assets/audio/aarti_surya.mp3', fallback: './assets/audio/bhajan_universal.mp3' }
+  ];
+
+  function detectActiveDeityInfo() {
+    const title = (
+      document.getElementById('smTopDeityTitle')?.textContent ||
+      document.getElementById('dmShrineName')?.textContent ||
+      ''
+    ).trim();
+    const low = title.toLowerCase();
+    for (const d of DEITY_AUDIO_MAP) {
+      if (d.keys.some(k => low.includes(k))) return { ...d, title };
+    }
+    return { id: 'universal', keys: ['aarti', 'आरती'], localAarti: './assets/audio/aarti.mp3', fallback: './assets/audio/bhajan_universal.mp3', title: title || 'श्री देव आरती' };
+  }
+
+  async function fetchR2Tracks() {
+    const now = Date.now();
+    if (r2TrackCache && (now - r2LastFetch) < 25000) return r2TrackCache;
+    try {
+      const res = await fetch('/api/bhajan/list', { cache: 'no-cache' });
+      if (res.ok) {
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.tracks || data.files || data.items || []);
+        r2TrackCache = list;
+        r2LastFetch = now;
+        return list;
+      }
+    } catch (_) {}
+    return r2TrackCache || [];
+  }
+
+  function ensureDirectAudioEl() {
+    if (!directAudioEl) {
+      directAudioEl = document.createElement('audio');
+      directAudioEl.id = 'mjDirectAartiAudioV90';
+      directAudioEl.preload = 'auto';
+      directAudioEl.addEventListener('ended', () => setNowPlayingPill(false));
+      document.body.appendChild(directAudioEl);
+    }
+    return directAudioEl;
+  }
+
+  function setNowPlayingPill(isPlaying, label) {
+    const stage = document.getElementById('smDarbarStage');
+    let pill = document.getElementById('mjDirectAartiPill');
+    if (stage && !pill) {
+      pill = document.createElement('div');
+      pill.id = 'mjDirectAartiPill';
+      pill.innerHTML = '<span id="mjDirectAartiLbl">🪔 आरती चल रही है...</span><button type="button" onclick="window.mjStopDirectAarti()">⏹ रोकें</button>';
+      stage.appendChild(pill);
+    }
+    if (pill) {
+      const lbl = document.getElementById('mjDirectAartiLbl');
+      if (lbl && label) lbl.textContent = label;
+      pill.classList.toggle('playing', !!isPlaying);
+    }
+  }
+
+  window.mjStopDirectAarti = function() {
+    try {
+      if (directAudioEl) { directAudioEl.pause(); directAudioEl.currentTime = 0; }
+    } catch(_) {}
+    if (typeof window.dmStopAllAudio === 'function') { try { window.dmStopAllAudio(); } catch(_) {} }
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(_) {} }
+    setNowPlayingPill(false);
+  };
+
+  async function tryPlayAudioUrl(url) {
+    const aud = ensureDirectAudioEl();
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
+      aud.oncanplay = () => {
+        aud.play().then(() => done(true)).catch(() => done(false));
+      };
+      aud.onerror = () => done(false);
+      aud.src = url;
+      aud.load();
+      setTimeout(() => done(false), 3500);
+    });
+  }
+
+  // DIRECT AARTI MP3 PLAYBACK: Checks R2 Uploaded MP3s by Aarti/Deity name -> Local aarti_<deity>.mp3 -> Studio Fallback
+  window.mjPlayDirectAarti = async function(customDeityText) {
+    window.mjStopDirectAarti();
+    const info = detectActiveDeityInfo();
+    const searchTitle = (customDeityText || info.title || 'आरती').trim();
+    setNowPlayingPill(true, '🪔 ' + searchTitle + ' — आरती प्रारंभ...');
+
+    // Trigger Aarti bell + visual Thali glow if on Darbar
+    if (typeof window.dmPlayBell === 'function') { try { window.dmPlayBell(); } catch(_) {} }
+    if (typeof window.smStartAutoAarti === 'function') { try { window.smStartAutoAarti(); } catch(_) {} }
+
+    // Tier 1: Match uploaded R2 Cloud MP3 by Aarti + Deity name
+    const tracks = await fetchR2Tracks();
+    if (tracks.length) {
+      const getTrackName = (t) => String(t.title || t.name || t.filename || t.key || '').toLowerCase();
+      const getTrackUrl = (t) => t.url || (t.id ? ('/api/bhajan/file/' + encodeURIComponent(t.id)) : '');
+
+      // 1a. Exact match: BOTH deity keyword AND "aarti" / "आरती"
+      let match = tracks.find(t => {
+        const nm = getTrackName(t);
+        return (nm.includes('aarti') || nm.includes('arti') || nm.includes('आरती')) &&
+               info.keys.some(k => nm.includes(k));
+      });
+      // 1b. Any uploaded track matching "aarti" / "आरती"
+      if (!match) {
+        match = tracks.find(t => {
+          const nm = getTrackName(t);
+          return nm.includes('aarti') || nm.includes('arti') || nm.includes('आरती');
+        });
+      }
+      // 1c. Any uploaded track matching active deity name
+      if (!match) {
+        match = tracks.find(t => info.keys.some(k => getTrackName(t).includes(k)));
+      }
+      if (match && getTrackUrl(match)) {
+        const ok = await tryPlayAudioUrl(getTrackUrl(match));
+        if (ok) {
+          setNowPlayingPill(true, '🔊 ' + (match.title || match.name || searchTitle));
+          return true;
+        }
+      }
+    }
+
+    // Tier 2: Check local assets/audio/aarti_<deity>.mp3 or assets/audio/aarti.mp3
+    for (const candidate of [info.localAarti, './assets/audio/aarti.mp3']) {
+      if (candidate) {
+        const ok = await tryPlayAudioUrl(candidate);
+        if (ok) {
+          setNowPlayingPill(true, '🔊 ' + searchTitle + ' आरती');
+          return true;
+        }
+      }
+    }
+
+    // Tier 3: Instant bundled Studio MP3 fallback so Aarti ALWAYS starts immediately!
+    const okFb = await tryPlayAudioUrl(info.fallback);
+    if (okFb) {
+      setNowPlayingPill(true, '🔊 ' + searchTitle + ' आरती');
+      return true;
+    }
+
+    // Tier 4: Fallback to Hindi musical speech
+    if (typeof window.dmPlayShrineMusicalAudio === 'function') {
+      window.dmPlayShrineMusicalAudio('aarti');
+    }
+    return false;
+  };
+
+  // RELIABLE MANTRA PLAYBACK (Works on Android WebView + checks R2 Mantra MP3 too!)
+  window.mjPlayMantraNow = async function(mantraText, mantraTitle) {
+    window.mjStopDirectAarti();
+    const info = detectActiveDeityInfo();
+    const cleanText = String(mantraText || '').trim();
+    const cleanTitle = String(mantraTitle || info.title + ' मंत्र').trim();
+
+    if (typeof window.dmPlayBell === 'function') { try { window.dmPlayBell(); } catch(_) {} }
+    if (typeof window.showToast === 'function') window.showToast('🕉️ ' + cleanTitle + ' प्रारंभ हो रहा है...');
+
+    // Check if user uploaded a Mantra MP3 in R2 for this deity
+    const tracks = await fetchR2Tracks();
+    const match = tracks.find(t => {
+      const nm = String(t.title || t.name || t.filename || '').toLowerCase();
+      return (nm.includes('mantra') || nm.includes('मंत्र')) && info.keys.some(k => nm.includes(k));
+    });
+    if (match && (match.url || match.id)) {
+      const url = match.url || ('/api/bhajan/file/' + encodeURIComponent(match.id));
+      const ok = await tryPlayAudioUrl(url);
+      if (ok) {
+        setNowPlayingPill(true, '🕉️ ' + (match.title || cleanTitle));
+        return;
+      }
+    }
+
+    // Reliable Android WebView Hindi TTS with 80ms post-cancel delay
+    const speakStr = cleanText ? (cleanText + ' । ' + cleanText + ' । ' + cleanText) : 'ॐ नमः शिवाय । ॐ नमो भगवते वासुदेवाय ।';
+    if (window.speechSynthesis) {
+      try {
+        window.speechSynthesis.cancel();
+        setTimeout(() => {
+          try {
+            const u = new SpeechSynthesisUtterance(speakStr);
+            u.lang = 'hi-IN';
+            u.rate = 0.82;
+            u.pitch = 1.0;
+            u.onend = () => setNowPlayingPill(false);
+            window.speechSynthesis.speak(u);
+            setNowPlayingPill(true, '🕉️ ' + cleanTitle);
+          } catch(_) {}
+        }, 80);
+      } catch(_) {}
+    }
+  };
+
+  // Override dmPlaySingleMantra so clicking ANY Mantra button works 100% reliably
+  function patchMantraAndAartiHooks() {
+    // 1. Patch Sri Mandir floating Aarti button (.sm-btn-lt or onclick smStartAutoAarti) -> DIRECT AARTI MP3 PLAY!
+    const darbar = document.getElementById('smDarbarStage');
+    if (darbar) {
+      darbar.querySelectorAll('button').forEach(b => {
+        const txt = (b.textContent || '').trim();
+        if (txt.includes('आरती') && !b.dataset.v90AartiBound) {
+          b.dataset.v90AartiBound = '1';
+          b.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            window.mjPlayDirectAarti();
+          }, true);
+        }
+      });
+    }
+
+    // 2. Patch Bottom Path Bar (#mjSmPathBar):
+    //    - आरती -> Direct Aarti MP3 play + open Aarti reader!
+    //    - मंत्र -> Sync active deity + open Mantra reader with working click-to-play Mantra cards!
+    const pathBar = document.getElementById('mjSmPathBar');
+    if (pathBar && !pathBar.dataset.v90Bound) {
+      pathBar.dataset.v90Bound = '1';
+      pathBar.querySelectorAll('button').forEach(b => {
+        const oc = b.getAttribute('onclick') || '';
+        if (oc.includes("'aarti'")) {
+          b.setAttribute('onclick', "window.mjOpenFullPathReader('aarti'); window.mjPlayDirectAarti();");
+        }
+      });
+    }
+
+    // 3. Patch Full-Page Reader Play button so Aarti plays Direct MP3 & Mantra plays reliably!
+    const origPlayFull = window.mjPlayFullPathAudio;
+    if (typeof origPlayFull === 'function' && !window.__mjV90PlayPatched) {
+      window.__mjV90PlayPatched = true;
+      window.mjPlayFullPathAudio = function() {
+        const activeTab = document.querySelector('#mprTabs .mpr-tab.active')?.getAttribute('data-kind') || 'chalisa';
+        if (activeTab === 'aarti') {
+          window.mjPlayDirectAarti();
+          return;
+        }
+        if (activeTab === 'mantras') {
+          const firstMantra = document.querySelector('#mprContent .mpr-mantra-item-text')?.textContent
+            || document.getElementById('mprContent')?.innerText?.slice(0, 260) || '';
+          window.mjPlayMantraNow(firstMantra, document.getElementById('mprTitle')?.textContent || 'सिद्ध मंत्र');
+          return;
+        }
+        return origPlayFull.apply(this, arguments);
+      };
+    }
+
+    // 4. Patch dmPlaySingleMantra globally so EVERY mantra click speaks/plays reliably
+    window.dmPlaySingleMantra = function(idx) {
+      const cards = document.querySelectorAll('#mprContent .mpr-mantra-item, #dmShrineContentBox [onclick*="dmPlaySingleMantra"]');
+      let txt = '', title = 'सिद्ध मंत्र';
+      if (cards[idx]) {
+        const card = cards[idx].closest('.mpr-mantra-item') || cards[idx].parentElement;
+        txt = (card?.querySelector('.mpr-mantra-item-text')?.textContent || card?.innerText || '').replace(/🔊|सुनें|जप|प्ले/g, '').trim();
+        title = card?.querySelector('.mpr-mantra-item-title')?.textContent || 'सिद्ध मंत्र #' + (idx + 1);
+      }
+      window.mjPlayMantraNow(txt, title);
+    };
+
+    // 5. Enhance Mantra Reader rendering whenever Mantra tab opens so EVERY mantra is a clean clickable card!
+    const origSwitch = window.mjSwitchFullPathTab;
+    if (typeof origSwitch === 'function' && !window.__mjV90TabPatched) {
+      window.__mjV90TabPatched = true;
+      window.mjSwitchFullPathTab = function(kind) {
+        // Sync active Sri Mandir deity to DM before rendering!
+        const info = detectActiveDeityInfo();
+        if (typeof window.dmOpenDeity === 'function' && info.id !== 'universal') {
+          try {
+            window.__mjSuppressReaderAutoOpen = true;
+            // Map to exact DM deity IDs
+            const idMap = { shiva: 'shiva', hanuman: 'hanuman', ram: 'ram', krishna: 'krishna', durga: 'durga', ganesh: 'ganesh', lakshmi: 'lakshmi', saraswati: 'saraswati', vishnu: 'vishnu', surya: 'surya' };
+            if (idMap[info.id]) window.dmOpenDeity(idMap[info.id]);
+            // Keep Divya Mandir grid hidden? No, keep Sri Mandir visible underneath!
+            const sw = document.getElementById('dmShrineWrap');
+            const gw = document.getElementById('dmDeityGridWrap');
+            if (sw) sw.classList.add('hidden');
+            if (gw) gw.classList.remove('hidden');
+          } finally {
+            window.__mjSuppressReaderAutoOpen = false;
+          }
+        }
+        origSwitch.apply(this, arguments);
+
+        // If Aarti tab clicked inside reader -> auto-start Direct Aarti MP3!
+        if (kind === 'aarti') {
+          window.mjPlayDirectAarti();
+        }
+
+        // If Mantras tab -> ensure every mantra button has working click handler
+        if (kind === 'mantras') {
+          const box = document.getElementById('mprContent');
+          if (box) {
+            box.querySelectorAll('button').forEach((btn, i) => {
+              const oc = btn.getAttribute('onclick') || '';
+              if (oc.includes('dmPlaySingleMantra') || btn.textContent.includes('सुनें') || btn.textContent.includes('जप')) {
+                btn.onclick = (e) => {
+                  e.stopPropagation();
+                  const row = btn.closest('div')?.parentElement || btn.parentElement;
+                  const txt = (row?.innerText || '').replace(/🔊|🎵|सुनें|प्ले|जप|\+1/g, '').trim();
+                  window.mjPlayMantraNow(txt.slice(0, 260), 'सिद्ध मंत्र #' + (i + 1));
+                };
+              }
+            });
+          }
+        }
+      };
+    }
+
+    // 6. Also hook mjOpenFullPathReader so opening 'mantras' or 'aarti' runs our synced tab logic
+    const origOpen = window.mjOpenFullPathReader;
+    if (typeof origOpen === 'function' && !window.__mjV90OpenPatched) {
+      window.__mjV90OpenPatched = true;
+      window.mjOpenFullPathReader = function(kind, deityId) {
+        origOpen.apply(this, arguments);
+        if (typeof window.mjSwitchFullPathTab === 'function') {
+          window.mjSwitchFullPathTab(kind || 'chalisa');
+        }
+      };
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(patchMantraAndAartiHooks, 800));
+  } else {
+    setTimeout(patchMantraAndAartiHooks, 800);
+  }
+  setTimeout(patchMantraAndAartiHooks, 1800);
+})();
+</script>
+<!-- MAHAJYOTISH_V90_HD_AARTI_MANTRA_END -->
 
 </body>
 </html>
