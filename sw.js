@@ -1,6 +1,6 @@
-// MAHAJYOTISH v8.7.0 Network-First HTML + Offline-Ready Assets Service Worker
-const ASSET_CACHE = 'mj-assets-v87';
-const RUNTIME_CACHE = 'mj-runtime-v87';
+// MAHAJYOTISH v8.8.0 Network-First HTML + Offline-Ready Assets Service Worker
+const ASSET_CACHE = 'mj-assets-v88';
+const RUNTIME_CACHE = 'mj-runtime-v88';
 const PRECACHE = [
   "./manifest.json",
   "./icon-192.png",

@@ -35373,5 +35373,62 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 </script>
 <!-- MAHAJYOTISH_V87_SCROLL_CONTRAST_END -->
 
+
+<style id="mjScrollFixV88Styles">
+  /* ===== MAHAJYOTISH v8.8.0 — GUARANTEED MOBILE & WEBVIEW SMOOTH SCROLL FIX =====
+     Root cause fixed: having overflow-y:auto + overflow-x:hidden on BOTH html and body
+     creates a double scroll container that freezes touch scrolling on Android WebView/Chrome.
+     Fix: html is the ONLY vertical scroller; body is strictly overflow: visible! */
+  html {
+    overflow-y: auto !important;
+    overflow-x: clip !important;
+    height: auto !important;
+    min-height: 100% !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: auto !important;
+  }
+  body, body.dm-shrine-locked, body.overflow-hidden {
+    overflow: visible !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    position: static !important;
+    touch-action: auto !important;
+  }
+  main, section[id$="View"] {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    touch-action: auto !important;
+  }
+  /* Ensure bottom padding so last items scroll cleanly above the fixed bottom dock */
+  main {
+    padding-bottom: 96px !important;
+  }
+</style>
+<script id="mjScrollFixV88Script">
+(function(){
+  function forceSmoothScroll() {
+    try {
+      document.documentElement.style.setProperty('overflow-y', 'auto', 'important');
+      document.documentElement.style.setProperty('overflow-x', 'clip', 'important');
+      document.documentElement.style.setProperty('height', 'auto', 'important');
+      if (document.body) {
+        document.body.classList.remove('dm-shrine-locked', 'overflow-hidden');
+        document.body.style.setProperty('overflow', 'visible', 'important');
+        document.body.style.setProperty('overflow-y', 'visible', 'important');
+        document.body.style.setProperty('overflow-x', 'clip', 'important');
+        document.body.style.setProperty('height', 'auto', 'important');
+        document.body.style.setProperty('position', 'static', 'important');
+      }
+    } catch (e) {}
+  }
+  forceSmoothScroll();
+  window.addEventListener('load', forceSmoothScroll);
+  document.addEventListener('click', function(){ setTimeout(forceSmoothScroll, 60); }, true);
+})();
+</script>
+
 </body>
 </html>
