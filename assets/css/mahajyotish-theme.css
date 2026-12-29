@@ -2906,3 +2906,22 @@ html body #moduleScreenBar button * { color: #1A0E04 !important; }
   font-size: 11px;
   font-weight: 800;
 }
+
+
+.mj-live-search-wrap {
+  margin-bottom: 10px;
+}
+.mj-live-search-inp {
+  width: 100%;
+  background: #FFFDF5;
+  border: 1.5px solid #D4B46A;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2B1606;
+  outline: none;
+}
+.mj-live-search-inp:focus {
+  border-color: #8B1E14;
+}

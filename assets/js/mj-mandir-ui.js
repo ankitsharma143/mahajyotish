@@ -1245,17 +1245,17 @@
   window.__mjSriMandirV83Loaded = true;
 
   const SM_DEITIES = [
-    { key:'hanuman', dmId:'hanuman', name:'श्री हनुमान गढ़ी मंदिर', chip:'श्री हनुमान जी', img:'./assets/img/art_11.webp?v=95', mantra:'ॐ हं हनुमते नमः' },
-    { key:'shiva', dmId:'shiva', name:'श्री महादेव काशी दरबार', chip:'महादेव', img:'./assets/img/art_12.webp?v=95', mantra:'ॐ नमः शिवाय' },
-    { key:'ram', dmId:'ram', name:'श्री राम दरबार, अयोध्या', chip:'श्री राम दरबार', img:'./assets/img/art_10.webp?v=95', mantra:'श्री राम जय राम जय जय राम' },
-    { key:'krishna', dmId:'krishna', name:'श्री राधा कृष्ण वृंदावन', chip:'श्री कृष्णा', img:'./assets/img/art_13.webp?v=95', mantra:'ॐ नमो भगवते वासुदेवाय' },
-    { key:'ganesh', dmId:'ganesh', name:'श्री सिद्धिविनायक गणेश', chip:'श्री गणेश जी', img:'./assets/img/art_15.webp?v=95', mantra:'ॐ गं गणपतये नमः' },
-    { key:'durga', dmId:'durga', name:'माँ दुर्गा शक्तिपीठ', chip:'माँ दुर्गा', img:'./assets/img/art_14.webp?v=95', mantra:'ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे' },
-    { key:'lakshmi', dmId:'lakshmi', name:'माँ महालक्ष्मी दरबार', chip:'माँ लक्ष्मी', img:'./assets/img/art_16.webp?v=95', mantra:'ॐ श्रीं ह्रीं श्रीं कमले कमलालये' },
-    { key:'vishnu', dmId:'saraswati', name:'श्री विष्णु / माँ सरस्वती', chip:'श्री विष्णु', img:'./assets/img/art_17.webp?v=95', mantra:'ॐ नमो नारायणाय' },
-    { key:'surya', dmId:'ram', name:'श्री सूर्य देव मंदिर', chip:'सूर्य देव', img:'./assets/img/art_10.webp?v=95', mantra:'ॐ घृणि सूर्याय नमः' },
-    { key:'bhairav', dmId:'shiva', name:'श्री काल भैरव मंदिर', chip:'काल भैरव', img:'./assets/img/art_12.webp?v=95', mantra:'ॐ कालभैरवाय नमः' },
-    { key:'khatu', dmId:'krishna', name:'श्री खाटू श्याम जी दरबार', chip:'खाटू श्याम जी', img:'./assets/img/art_13.webp?v=95', mantra:'ॐ श्री श्याम देवाय नमः' }
+    { key:'hanuman', dmId:'hanuman', name:'श्री हनुमान गढ़ी मंदिर', chip:'श्री हनुमान जी', img:'./assets/img/art_11.webp?v=96', mantra:'ॐ हं हनुमते नमः' },
+    { key:'shiva', dmId:'shiva', name:'श्री महादेव काशी दरबार', chip:'महादेव', img:'./assets/img/art_12.webp?v=96', mantra:'ॐ नमः शिवाय' },
+    { key:'ram', dmId:'ram', name:'श्री राम दरबार, अयोध्या', chip:'श्री राम दरबार', img:'./assets/img/art_10.webp?v=96', mantra:'श्री राम जय राम जय जय राम' },
+    { key:'krishna', dmId:'krishna', name:'श्री राधा कृष्ण वृंदावन', chip:'श्री कृष्णा', img:'./assets/img/art_13.webp?v=96', mantra:'ॐ नमो भगवते वासुदेवाय' },
+    { key:'ganesh', dmId:'ganesh', name:'श्री सिद्धिविनायक गणेश', chip:'श्री गणेश जी', img:'./assets/img/art_15.webp?v=96', mantra:'ॐ गं गणपतये नमः' },
+    { key:'durga', dmId:'durga', name:'माँ दुर्गा शक्तिपीठ', chip:'माँ दुर्गा', img:'./assets/img/art_14.webp?v=96', mantra:'ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे' },
+    { key:'lakshmi', dmId:'lakshmi', name:'माँ महालक्ष्मी दरबार', chip:'माँ लक्ष्मी', img:'./assets/img/art_16.webp?v=96', mantra:'ॐ श्रीं ह्रीं श्रीं कमले कमलालये' },
+    { key:'vishnu', dmId:'saraswati', name:'श्री विष्णु / माँ सरस्वती', chip:'श्री विष्णु', img:'./assets/img/art_17.webp?v=96', mantra:'ॐ नमो नारायणाय' },
+    { key:'surya', dmId:'ram', name:'श्री सूर्य देव मंदिर', chip:'सूर्य देव', img:'./assets/img/art_10.webp?v=96', mantra:'ॐ घृणि सूर्याय नमः' },
+    { key:'bhairav', dmId:'shiva', name:'श्री काल भैरव मंदिर', chip:'काल भैरव', img:'./assets/img/art_12.webp?v=96', mantra:'ॐ कालभैरवाय नमः' },
+    { key:'khatu', dmId:'krishna', name:'श्री खाटू श्याम जी दरबार', chip:'खाटू श्याम जी', img:'./assets/img/art_13.webp?v=96', mantra:'ॐ श्री श्याम देवाय नमः' }
   ];
 
   let activeDeityKey = 'hanuman';
@@ -2035,14 +2035,14 @@
   // 2. Map Dev/Devi puja days to REAL Deity Portraits (NO elephant, NO trishul!)
   function pickRealDeityImgForDay(vratStr, tStr, dow){
     const txt = (vratStr || '') + ' ' + (tStr || '');
-    if (/गणेश|चतुर्थी/.test(txt)) return { img: './assets/img/art_15.webp?v=95', alt: 'श्री गणेश जी' };
-    if (/महाशिवरात्रि|शिवरात्रि/.test(txt)) return { img: './assets/img/art_12.webp?v=95', alt: 'भगवान शिव' };
-    if (/हनुमान/.test(txt)) return { img: './assets/img/art_11.webp?v=95', alt: 'श्री हनुमान जी' };
-    if (/राम|दशहरा|सूर्य|संक्रांति/.test(txt)) return { img: './assets/img/art_10.webp?v=95', alt: 'श्री राम / सूर्य देव' };
-    if (/कृष्ण|जन्माष्टमी|राधा|गोवर्धन|श्याम/.test(txt)) return { img: './assets/img/art_13.webp?v=95', alt: 'श्री कृष्ण' };
-    if (/दुर्गा|नवरात्रि|माता|अष्टमी|नवमी|काली/.test(txt)) return { img: './assets/img/art_14.webp?v=95', alt: 'माँ दुर्गा' };
-    if (/दीपावली|दिवाली|धनतेरस|लक्ष्मी|शरद पूर्णिमा/.test(txt)) return { img: './assets/img/art_16.webp?v=95', alt: 'माँ लक्ष्मी' };
-    if (/सरस्वती|बसंत|विष्णु|सत्यनारायण/.test(txt)) return { img: './assets/img/art_17.webp?v=95', alt: 'माँ सरस्वती / श्री विष्णु' };
+    if (/गणेश|चतुर्थी/.test(txt)) return { img: './assets/img/art_15.webp?v=96', alt: 'श्री गणेश जी' };
+    if (/महाशिवरात्रि|शिवरात्रि/.test(txt)) return { img: './assets/img/art_12.webp?v=96', alt: 'भगवान शिव' };
+    if (/हनुमान/.test(txt)) return { img: './assets/img/art_11.webp?v=96', alt: 'श्री हनुमान जी' };
+    if (/राम|दशहरा|सूर्य|संक्रांति/.test(txt)) return { img: './assets/img/art_10.webp?v=96', alt: 'श्री राम / सूर्य देव' };
+    if (/कृष्ण|जन्माष्टमी|राधा|गोवर्धन|श्याम/.test(txt)) return { img: './assets/img/art_13.webp?v=96', alt: 'श्री कृष्ण' };
+    if (/दुर्गा|नवरात्रि|माता|अष्टमी|नवमी|काली/.test(txt)) return { img: './assets/img/art_14.webp?v=96', alt: 'माँ दुर्गा' };
+    if (/दीपावली|दिवाली|धनतेरस|लक्ष्मी|शरद पूर्णिमा/.test(txt)) return { img: './assets/img/art_16.webp?v=96', alt: 'माँ लक्ष्मी' };
+    if (/सरस्वती|बसंत|विष्णु|सत्यनारायण/.test(txt)) return { img: './assets/img/art_17.webp?v=96', alt: 'माँ सरस्वती / श्री विष्णु' };
     return null;
   }
 
@@ -2116,7 +2116,7 @@
   function getActiveDeityObj() {
     // Sync from Sri Mandir Darbar or Divya Mandir grid
     const smName = (document.getElementById('smTopDeityTitle')?.textContent || document.getElementById('dmShrineName')?.textContent || '').trim();
-    const smImg = document.getElementById('smMainMurti')?.getAttribute('src') || document.getElementById('dmShrineImg')?.getAttribute('src') || './assets/img/art_10.webp?v=95';
+    const smImg = document.getElementById('smMainMurti')?.getAttribute('src') || document.getElementById('dmShrineImg')?.getAttribute('src') || './assets/img/art_10.webp?v=96';
 
     // Try matching deity in window.DM_DATA if exposed, or via DOM fallback
     if (window.DM_DATA && Array.isArray(window.DM_DATA.deities)) {
@@ -2146,7 +2146,7 @@
 
     const dObj = getActiveDeityObj();
     const dName = (document.getElementById('dmShrineName')?.textContent || dObj.name || 'श्री देव दरबार').trim();
-    const dImg = document.getElementById('dmShrineImg')?.getAttribute('src') || dObj.img || './assets/img/art_10.webp?v=95';
+    const dImg = document.getElementById('dmShrineImg')?.getAttribute('src') || dObj.img || './assets/img/art_10.webp?v=96';
 
     const imgEl = document.getElementById('mprDeityImg');
     const titleEl = document.getElementById('mprTitle');
@@ -3524,114 +3524,635 @@
 })();
 
 
-// ==================== MAHAJYOTISH v9.5.0: OFFICIAL TEMPLE LIVE DARSHAN HUB (INBUILT YOUTUBE PLAYER) ====================
+// ==================== MAHAJYOTISH v9.6.0: 62 OFFICIAL INDIAN TEMPLE LIVE DARSHAN HUB (INBUILT YOUTUBE PLAYER) ====================
 (function () {
   'use strict';
 
   var LIVE_TEMPLES = [
-    {
-      id: 'mahakaleshwar',
-      name: 'श्री महाकालेश्वर ज्योतिर्लिंग',
-      loc: 'उज्जैन, मध्य प्रदेश',
-      cat: 'jyotirlinga',
-      aarti: 'भस्म आरती 4:00 AM • संध्या आरती 7:00 PM',
-      img: './assets/img/art_12.webp?v=95',
-      handle: '@ShreeMahakaleshwarUjjain',
-      channelId: ''
-    },
-    {
-      id: 'somnath',
-      name: 'श्री सोमनाथ ज्योतिर्लिंग',
-      loc: 'वेरावल, गुजरात (प्रथम ज्योतिर्लिंग)',
-      cat: 'jyotirlinga',
-      aarti: 'प्रातः 7:00 AM • मध्याह्न 12:00 PM • सायं 7:00 PM',
-      img: './assets/img/art_12.webp?v=95',
-      handle: '@SomnathTempleOfficialChannel',
-      channelId: ''
-    },
-    {
-      id: 'kashi',
-      name: 'श्री काशी विश्वनाथ ज्योतिर्लिंग',
-      loc: 'वाराणसी, उत्तर प्रदेश',
-      cat: 'jyotirlinga',
-      aarti: 'मंगला 3:00 AM • सप्तऋषि 7:00 PM • शयन 10:30 PM',
-      img: './assets/img/art_12.webp?v=95',
-      handle: '@ShreeKashiVishwanathMandir',
-      channelId: ''
-    },
-    {
-      id: 'omkareshwar',
-      name: 'श्री ओंकारेश्वर ज्योतिर्लिंग',
-      loc: 'खंडवा, मध्य प्रदेश',
-      cat: 'jyotirlinga',
-      aarti: 'मंगला 5:00 AM • शयन आरती 9:30 PM',
-      img: './assets/img/art_12.webp?v=95',
-      handle: '@ShriOmkarOfficial',
-      channelId: 'UCsIZ3yYwCW4316fPX3V-4lg'
-    },
-    {
-      id: 'dwarkadhish',
-      name: 'श्री द्वारकाधीश मंदिर',
-      loc: 'द्वारका, गुजरात (चार धाम)',
-      cat: 'dham',
-      aarti: 'मंगला 6:30 AM • संध्या 7:30 PM • शयन 8:30 PM',
-      img: './assets/img/art_13.webp?v=95',
-      handle: '@shridwarkadhishmandirofficial',
-      channelId: ''
-    },
-    {
-      id: 'tirupati',
-      name: 'श्री तिरुपति बालाजी (SVBC TTD)',
-      loc: 'तिरुमला, आंध्र प्रदेश',
-      cat: 'dham',
-      aarti: 'सुप्रभातम • कल्याणोत्सव • सहस्रदीपालंकरण लाइव',
-      img: './assets/img/art_10.webp?v=95',
-      handle: '@svbcttd',
-      channelId: ''
-    },
-    {
-      id: 'vrindavan',
-      name: 'श्री इस्कॉन वृंदावन धाम',
-      loc: 'वृंदावन, उत्तर प्रदेश',
-      cat: 'dham',
-      aarti: 'मंगला आरती 4:30 AM • संध्या कीर्तन व दर्शन',
-      img: './assets/img/art_13.webp?v=95',
-      handle: '@ISKCONVrndavan',
-      channelId: ''
-    },
-    {
-      id: 'dagdusheth',
-      name: 'श्रीमंत दगडूशेठ हलवाई गणपति',
-      loc: 'पुणे, महाराष्ट्र',
-      cat: 'dham',
-      aarti: 'सुप्रभातम आरती 7:30 AM • महाआरती 8:00 PM',
-      img: './assets/img/art_15.webp?v=95',
-      handle: '@dagdushethganpati',
-      channelId: ''
-    },
-    {
-      id: 'salasar',
-      name: 'श्री सालासर बालाजी मंदिर',
-      loc: 'चूरू, राजस्थान',
-      cat: 'dham',
-      aarti: 'प्रातः व संध्या महाआरती लाइव दर्शन',
-      img: './assets/img/art_11.webp?v=95',
-      handle: '@salasarofficial',
-      channelId: ''
-    },
-    {
-      id: 'shirdi',
-      name: 'श्री शिरडी साईं बाबा समाधि मंदिर',
-      loc: 'शिरडी, महाराष्ट्र',
-      cat: 'dham',
-      aarti: 'काकड़ 4:30 AM • मध्याह्न 12:00 PM • धूप व शेज आरती',
-      img: './assets/img/art_10.webp?v=95',
-      handle: '@shirdilivedarshannow',
-      channelId: ''
-    }
-  ];
+  {
+    "id": "mahakaleshwar",
+    "name": "श्री महाकालेश्वर ज्योतिर्लिंग",
+    "loc": "उज्जैन, मध्य प्रदेश",
+    "cat": "jyotirlinga",
+    "aarti": "भस्म आरती 4:00 AM • संध्या आरती 7:00 PM",
+    "img": "./assets/img/art_12.webp?v=96",
+    "handle": "@ShreeMahakaleshwarUjjain",
+    "channelId": ""
+  },
+  {
+    "id": "somnath",
+    "name": "श्री सोमनाथ ज्योतिर्लिंग",
+    "loc": "वेरावल, गुजरात (प्रथम ज्योतिर्लिंग)",
+    "cat": "jyotirlinga",
+    "aarti": "प्रातः 7:00 AM • मध्याह्न 12:00 PM • सायं 7:00 PM",
+    "img": "./assets/img/art_12.webp?v=96",
+    "handle": "@SomnathTempleOfficialChannel",
+    "channelId": ""
+  },
+  {
+    "id": "kashi",
+    "name": "श्री काशी विश्वनाथ ज्योतिर्लिंग",
+    "loc": "वाराणसी, उत्तर प्रदेश",
+    "cat": "jyotirlinga",
+    "aarti": "मंगला 3:00 AM • सप्तऋषि 7:00 PM • शयन 10:30 PM",
+    "img": "./assets/img/art_12.webp?v=96",
+    "handle": "@ShreeKashiVishwanathMandir",
+    "channelId": ""
+  },
+  {
+    "id": "omkareshwar",
+    "name": "श्री ओंकारेश्वर ज्योतिर्लिंग",
+    "loc": "खंडवा, मध्य प्रदेश",
+    "cat": "jyotirlinga",
+    "aarti": "मंगला 5:00 AM • शयन आरती 9:30 PM",
+    "img": "./assets/img/art_12.webp?v=96",
+    "handle": "@ShriOmkarOfficial",
+    "channelId": "UCsIZ3yYwCW4316fPX3V-4lg"
+  },
+  {
+    "id": "srisailam",
+    "name": "श्री मल्लिकार्जुन ज्योतिर्लिंग",
+    "loc": "श्रीशैलम, आंध्र प्रदेश",
+    "cat": "jyotirlinga",
+    "aarti": "रुद्र होमम • चंडी होमम • एकांत सेवा लाइव",
+    "img": "./assets/img/art_12.webp?v=96",
+    "handle": "@SrisailaTv",
+    "channelId": ""
+  },
+  {
+    "id": "trimbakeshwar",
+    "name": "श्री त्र्यंबकेश्वर ज्योतिर्लिंग",
+    "loc": "नासिक, महाराष्ट्र",
+    "cat": "jyotirlinga",
+    "aarti": "दैनिक रुद्राभिषेक व गर्भगृह लाइव दर्शन",
+    "img": "./assets/img/art_12.webp?v=96",
+    "handle": "@trimbakeshwarlivedarshan",
+    "channelId": ""
+  },
+  {
+    "id": "ambaji",
+    "name": "श्री अम्बाजी माता शक्तिपीठ",
+    "loc": "बनासकांठा, गुजरात",
+    "cat": "devi",
+    "aarti": "प्रातः व संध्या महाआरती लाइव दर्शन",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@officialambajitemple",
+    "channelId": ""
+  },
+  {
+    "id": "pavagadh",
+    "name": "श्री महाकाली माता, पावागढ़",
+    "loc": "पंचमहल, गुजरात",
+    "cat": "devi",
+    "aarti": "माँ कालिका प्रातः व सायं लाइव दर्शन",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@pavagadh_official",
+    "channelId": ""
+  },
+  {
+    "id": "kanakadurga",
+    "name": "श्री कनक दुर्गा माता मंदिर",
+    "loc": "इंद्रकीलाद्री, विजयवाड़ा",
+    "cat": "devi",
+    "aarti": "चंडी होमम • श्री चक्र अर्चना लाइव",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@Kanakadurgatemple",
+    "channelId": ""
+  },
+  {
+    "id": "mahalaxmi_kolhapur",
+    "name": "श्री महालक्ष्मी अंबाबाई मंदिर",
+    "loc": "कोल्हापुर, महाराष्ट्र",
+    "cat": "devi",
+    "aarti": "काकड़ आरती • शेज आरती लाइव दर्शन",
+    "img": "./assets/img/art_16.webp?v=96",
+    "handle": "@mahalaxmilivedarshankolhapur",
+    "channelId": ""
+  },
+  {
+    "id": "vaishnodevi",
+    "name": "श्री माता वैष्णो देवी दरबार",
+    "loc": "कटरा, जम्मू-कश्मीर",
+    "cat": "devi",
+    "aarti": "प्रातः व संध्या अटका आरती लाइव",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@shrimatavaishnodevi",
+    "channelId": ""
+  },
+  {
+    "id": "chintpurni",
+    "name": "श्री माता चिंतपूर्णी शक्तिपीठ",
+    "loc": "ऊना, हिमाचल प्रदेश",
+    "cat": "devi",
+    "aarti": "माँ चिंतपूर्णी दरबार दैनिक लाइव दर्शन",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@matachintpurnitemplelive51",
+    "channelId": ""
+  },
+  {
+    "id": "chhatarpur",
+    "name": "श्री आद्या कात्यायनी छतरपुर मंदिर",
+    "loc": "नई दिल्ली",
+    "cat": "devi",
+    "aarti": "प्रातः व संध्या माँ कात्यायनी आरती लाइव",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@JKSGROUP891",
+    "channelId": ""
+  },
+  {
+    "id": "khodaldham",
+    "name": "श्री खोडलधाम मंदिर",
+    "loc": "कागवड, राजकोट (गुजरात)",
+    "cat": "devi",
+    "aarti": "माँ खोड़ियार दैनिक लाइव दर्शन व आरती",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@shreekhodaldhamtrust2957",
+    "channelId": ""
+  },
+  {
+    "id": "chamunda_dhamanva",
+    "name": "श्री चामुंडा माताजी मंदिर",
+    "loc": "गुजरात",
+    "cat": "devi",
+    "aarti": "माँ चामुंडा दैनिक लाइव दर्शन",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@ChamundaMatajiDhamanva",
+    "channelId": ""
+  },
+  {
+    "id": "chamundeshwari",
+    "name": "श्री चामुंडेश्वरी मंदिर",
+    "loc": "श्रीरंगपटना / मैसूर, कर्नाटक",
+    "cat": "devi",
+    "aarti": "माँ चामुंडेश्वरी विशेष पूजा व आरती",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@chamundeshwaritemplesriran8210",
+    "channelId": ""
+  },
+  {
+    "id": "jhandewalan",
+    "name": "श्री झंडेवालान माता मंदिर",
+    "loc": "करोल बाग, नई दिल्ली",
+    "cat": "devi",
+    "aarti": "प्रातः व संध्या आरती लाइव दर्शन",
+    "img": "./assets/img/art_14.webp?v=96",
+    "handle": "@KrishnaGyanSagar",
+    "channelId": ""
+  },
+  {
+    "id": "dwarkadhish",
+    "name": "श्री द्वारकाधीश मंदिर (चार धाम)",
+    "loc": "द्वारका, गुजरात",
+    "cat": "krishna",
+    "aarti": "मंगला 6:30 AM • संध्या 7:30 PM • शयन 8:30 PM",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@shridwarkadhishmandirofficial",
+    "channelId": ""
+  },
+  {
+    "id": "jagannath_puri",
+    "name": "श्री जगन्नाथ पुरी धाम (चार धाम)",
+    "loc": "पुरी, ओडिशा",
+    "cat": "krishna",
+    "aarti": "मंगला आलती व 24×7 लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@JayJagannathTVofficial",
+    "channelId": ""
+  },
+  {
+    "id": "tirupati",
+    "name": "श्री तिरुपति बालाजी (SVBC TTD)",
+    "loc": "तिरुमला, आंध्र प्रदेश",
+    "cat": "krishna",
+    "aarti": "सुप्रभातम • कल्याणोत्सव • सहस्रदीपालंकरण",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@svbcttd",
+    "channelId": ""
+  },
+  {
+    "id": "tirupati_hd",
+    "name": "श्री तिरुपति बालाजी (SVBC LIVE TV)",
+    "loc": "तिरुमला, आंध्र प्रदेश",
+    "cat": "krishna",
+    "aarti": "24×7 श्रीवारी लाइव स्ट्रीमिंग व वेद पारायण",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@svbcttdlivetv",
+    "channelId": ""
+  },
+  {
+    "id": "ayodhya_ram",
+    "name": "श्री राम जन्मभूमि मंदिर, अयोध्या",
+    "loc": "अयोध्या धाम, उत्तर प्रदेश",
+    "cat": "krishna",
+    "aarti": "दैनिक प्रातः श्रृंगार आरती लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@DoordarshanUttarPradesh",
+    "channelId": ""
+  },
+  {
+    "id": "bankebihari",
+    "name": "श्री बांके बिहारी जी मंदिर",
+    "loc": "वृंदावन धाम, उत्तर प्रदेश",
+    "cat": "krishna",
+    "aarti": "श्रृंगार व शयन आरती लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@bankebiharilive",
+    "channelId": ""
+  },
+  {
+    "id": "dakor",
+    "name": "श्री रणछोड़रायजी मंदिर, डाकोर",
+    "loc": "डाकोर, गुजरात",
+    "cat": "krishna",
+    "aarti": "मंगला, श्रृंगार व शयन आरती लाइव",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@RanchhodraijiLiveDarshanDakor",
+    "channelId": ""
+  },
+  {
+    "id": "shrinathji",
+    "name": "श्रीनाथजी मंदिर, नाथद्वारा",
+    "loc": "नाथद्वारा, राजस्थान",
+    "cat": "krishna",
+    "aarti": "मंगला, राजभोग व संध्या झांकी दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@ShrinathjiDarshanDAILY",
+    "channelId": ""
+  },
+  {
+    "id": "guruvayur",
+    "name": "श्री गुरुवायूर कृष्ण मंदिर",
+    "loc": "गुरुवायूर, केरल",
+    "cat": "krishna",
+    "aarti": "दीपाराधना व प्रातः लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@guruvayur_devotees_online",
+    "channelId": ""
+  },
+  {
+    "id": "pandharpur",
+    "name": "श्री विट्ठल रुक्मिणी मंदिर",
+    "loc": "पंढरपुर, महाराष्ट्र",
+    "cat": "krishna",
+    "aarti": "काकड़ आरती व दैनिक अलंकार दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@vitthalDarshanpandharpur",
+    "channelId": ""
+  },
+  {
+    "id": "govinddevji",
+    "name": "श्री गोविंद देव जी मंदिर",
+    "loc": "जयपुर, राजस्थान",
+    "cat": "krishna",
+    "aarti": "मंगला व धूप झांकी लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@HariHarVibe",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_vrindavan",
+    "name": "इस्कॉन वृंदावन (कृष्ण बलराम)",
+    "loc": "वृंदावन, उत्तर प्रदेश",
+    "cat": "krishna",
+    "aarti": "मंगला आरती 4:30 AM • संध्या कीर्तन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@ISKCONVrndavan",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_mayapur",
+    "name": "इस्कॉन मायापुर (वर्ल्ड HQ)",
+    "loc": "श्रीधाम मायापुर, पश्चिम बंगाल",
+    "cat": "krishna",
+    "aarti": "मंगला, दर्शन, राजभोग व संध्या आरती",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@MayapurTVOfficial",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_bangalore",
+    "name": "इस्कॉन बैंगलोर (हरे कृष्ण हिल)",
+    "loc": "बेंगलुरु, कर्नाटक",
+    "cat": "krishna",
+    "aarti": "राधा कृष्ण लाइव दर्शन व संकीर्तन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskconbangalore",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_juhu",
+    "name": "इस्कॉन जुहू (राधा रासबिहारी)",
+    "loc": "मुंबई, महाराष्ट्र",
+    "cat": "krishna",
+    "aarti": "4:20 AM से 9:00 PM लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@ISKCONJuhuTemple",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_chowpatty",
+    "name": "इस्कॉन चौपाटी (राधा गोपीनाथ)",
+    "loc": "मुंबई, महाराष्ट्र",
+    "cat": "krishna",
+    "aarti": "दैनिक आरती व श्रीमद्भागवत कथा",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskconchowpattyhindi",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_kolkata",
+    "name": "इस्कॉन कोलकाता (राधा गोविंद)",
+    "loc": "कोलकाता, पश्चिम बंगाल",
+    "cat": "krishna",
+    "aarti": "मंगला, राजभोग व संध्या आरती लाइव",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@ISKCONKolkataOfficial",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_hyderabad",
+    "name": "इस्कॉन हैदराबाद (आबिड्स)",
+    "loc": "हैदराबाद, तेलंगाना",
+    "cat": "krishna",
+    "aarti": "मंगला, श्रृंगार व गौर आरती लाइव",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@ISKCONHyderabadAbids",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_noida",
+    "name": "इस्कॉन नोएडा (गोविंद धाम)",
+    "loc": "नोएडा, उत्तर प्रदेश",
+    "cat": "krishna",
+    "aarti": "मंगला व श्रृंगार आरती लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@ISKCONNOIDAofficial",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_ujjain",
+    "name": "इस्कॉन उज्जैन (राधा मदनमोहन)",
+    "loc": "उज्जैन, मध्य प्रदेश",
+    "cat": "krishna",
+    "aarti": "दैनिक दर्शन आरती व कीर्तन लाइव",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskconujjain",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_ahmedabad",
+    "name": "इस्कॉन अहमदाबाद",
+    "loc": "अहमदाबाद, गुजरात",
+    "cat": "krishna",
+    "aarti": "श्री राधा गोविंद धाम लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskconahmedabad",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_dwarka",
+    "name": "इस्कॉन द्वारका (रुक्मिणी द्वारकाधीश)",
+    "loc": "नई दिल्ली",
+    "cat": "krishna",
+    "aarti": "प्रातः व संध्या आरती लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskcon.dwarkalive",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_pune",
+    "name": "इस्कॉन पुणे (NVCC / BCEC)",
+    "loc": "पुणे, महाराष्ट्र",
+    "cat": "krishna",
+    "aarti": "लाइव कीर्तन, दर्शन व कथा",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskconpunebcec",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_jaipur",
+    "name": "इस्कॉन जयपुर (गुप्त वृंदावन)",
+    "loc": "जयपुर, राजस्थान",
+    "cat": "krishna",
+    "aarti": "श्री गिरिधारी दाऊजी लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskcon_Jaipur",
+    "channelId": ""
+  },
+  {
+    "id": "iskcon_delhi",
+    "name": "इस्कॉन दिल्ली (चिराग दिल्ली)",
+    "loc": "नई दिल्ली",
+    "cat": "krishna",
+    "aarti": "गुरु पूजा, कीर्तन व लाइव दर्शन",
+    "img": "./assets/img/art_13.webp?v=96",
+    "handle": "@iskcon-chirag-delhi",
+    "channelId": ""
+  },
+  {
+    "id": "salangpur",
+    "name": "श्री कष्टभंजन देव हनुमानजी",
+    "loc": "सालंगपुर धाम, गुजरात",
+    "cat": "hanuman_ganesh",
+    "aarti": "मंगला, श्रृंगार व संध्या आरती लाइव",
+    "img": "./assets/img/art_11.webp?v=96",
+    "handle": "@salangpurhanumanji",
+    "channelId": ""
+  },
+  {
+    "id": "salasar",
+    "name": "श्री सालासर बालाजी मंदिर",
+    "loc": "चूरू, राजस्थान",
+    "cat": "hanuman_ganesh",
+    "aarti": "प्रातः व संध्या महाआरती लाइव दर्शन",
+    "img": "./assets/img/art_11.webp?v=96",
+    "handle": "@salasarofficial",
+    "channelId": ""
+  },
+  {
+    "id": "mahavir_patna",
+    "name": "श्री महावीर मंदिर, पटना",
+    "loc": "पटना, बिहार",
+    "cat": "hanuman_ganesh",
+    "aarti": "प्रातः से रात्रि तक 12 घंटे लाइव दर्शन",
+    "img": "./assets/img/art_11.webp?v=96",
+    "handle": "@mahavirmandirpatna",
+    "channelId": ""
+  },
+  {
+    "id": "bageshwar",
+    "name": "श्री बागेश्वर धाम सरकार",
+    "loc": "छतरपुर, मध्य प्रदेश",
+    "cat": "hanuman_ganesh",
+    "aarti": "श्री हनुमंत कथा व दिव्य दरबार लाइव",
+    "img": "./assets/img/art_11.webp?v=96",
+    "handle": "@BageshwarDhamSarkar",
+    "channelId": ""
+  },
+  {
+    "id": "balaji_dwarka",
+    "name": "श्री दक्षिणमुखी बालाजी सिद्धपीठ",
+    "loc": "द्वारका, नई दिल्ली",
+    "cat": "hanuman_ganesh",
+    "aarti": "दैनिक बालाजी आरती व सुंदरकांड लाइव",
+    "img": "./assets/img/art_11.webp?v=96",
+    "handle": "@shribalajisidhpeethmandir9616",
+    "channelId": ""
+  },
+  {
+    "id": "dagdusheth",
+    "name": "श्रीमंत दगडूशेठ हलवाई गणपति",
+    "loc": "पुणे, महाराष्ट्र",
+    "cat": "hanuman_ganesh",
+    "aarti": "सुप्रभातम आरती 7:30 AM • महाआरती 8:00 PM",
+    "img": "./assets/img/art_15.webp?v=96",
+    "handle": "@dagdushethganpati",
+    "channelId": ""
+  },
+  {
+    "id": "siddhivinayak",
+    "name": "श्री सिद्धिविनायक गणपति मंदिर",
+    "loc": "प्रभादेवी, मुंबई",
+    "cat": "hanuman_ganesh",
+    "aarti": "काकड़ आरती व दैनिक लाइव दर्शन",
+    "img": "./assets/img/art_15.webp?v=96",
+    "handle": "@mayurbhakti",
+    "channelId": ""
+  },
+  {
+    "id": "parmarth_ganga",
+    "name": "श्री परमार्थ निकेतन गंगा आरती",
+    "loc": "ऋषिकेश, उत्तराखंड",
+    "cat": "ganga_other",
+    "aarti": "प्रतिदिन संध्या दिव्य गंगा आरती लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@ParmarthNiketan",
+    "channelId": ""
+  },
+  {
+    "id": "harkipauri_ganga",
+    "name": "श्री हर की पौड़ी गंगा आरती",
+    "loc": "हरिद्वार, उत्तराखंड (गंगा सभा)",
+    "cat": "ganga_other",
+    "aarti": "प्रातः व संध्या माँ गंगा महाआरती लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@ShriGangaSabhaRegHaridwar",
+    "channelId": ""
+  },
+  {
+    "id": "kashi_ganga",
+    "name": "श्री दशाश्वमेध घाट गंगा आरती",
+    "loc": "काशी वाराणसी, उत्तर प्रदेश",
+    "cat": "ganga_other",
+    "aarti": "विश्व प्रसिद्ध संध्या गंगा आरती लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@Panditmohit255",
+    "channelId": ""
+  },
+  {
+    "id": "shirdi",
+    "name": "श्री शिरडी साईं बाबा समाधि मंदिर",
+    "loc": "शिरडी, महाराष्ट्र",
+    "cat": "ganga_other",
+    "aarti": "काकड़ 4:30 AM • मध्याह्न • धूप व शेज आरती",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@shirdilivedarshannow",
+    "channelId": ""
+  },
+  {
+    "id": "vadtal",
+    "name": "श्री स्वामीनारायण मंदिर, वडताल",
+    "loc": "वडताल धाम, गुजरात",
+    "cat": "ganga_other",
+    "aarti": "24×7 लाइव गर्भगृह दर्शन व महापूजा",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@vadtaldham",
+    "channelId": ""
+  },
+  {
+    "id": "bhuj_mandir",
+    "name": "श्री स्वामीनारायण मंदिर, भुज",
+    "loc": "भुज, कच्छ (गुजरात)",
+    "cat": "ganga_other",
+    "aarti": "नरनारायण देव व घनश्याम महाराज लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@bhujmandir",
+    "channelId": ""
+  },
+  {
+    "id": "kalupur",
+    "name": "श्री स्वामीनारायण मंदिर, कालूपुर",
+    "loc": "अहमदाबाद, गुजरात",
+    "cat": "ganga_other",
+    "aarti": "प्रथम स्वामीनारायण मंदिर लाइव दर्शन",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@SwaminarayanLiveDarshan",
+    "channelId": ""
+  },
+  {
+    "id": "baps_ahmedabad",
+    "name": "BAPS स्वामीनारायण मंदिर",
+    "loc": "शाहीबाग, अहमदाबाद",
+    "cat": "ganga_other",
+    "aarti": "दैनिक आरती व संध्या सत्संग लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@BAPSAhmedabad",
+    "channelId": ""
+  },
+  {
+    "id": "maninagar",
+    "name": "श्री स्वामीनारायण गादी संस्थान",
+    "loc": "मणिनगर, अहमदाबाद",
+    "cat": "ganga_other",
+    "aarti": "दैनिक श्रृंगार दर्शन व कीर्तन लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@SwaminarayanGadi",
+    "channelId": ""
+  },
+  {
+    "id": "rajkot_gurukul",
+    "name": "श्री स्वामीनारायण गुरुकुल, राजकोट",
+    "loc": "राजकोट, गुजरात",
+    "cat": "ganga_other",
+    "aarti": "महानिराजन आरती व कथा लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@rajkotgurukul",
+    "channelId": ""
+  },
+  {
+    "id": "mantralayam",
+    "name": "श्री राघवेंद्र स्वामी मठ, मंत्रालयम",
+    "loc": "मंत्रालयम, आंध्र प्रदेश",
+    "cat": "ganga_other",
+    "aarti": "मूल रामदेव पूजा व रथोत्सव लाइव",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@MantralayaVahini",
+    "channelId": ""
+  },
+  {
+    "id": "sabarimala",
+    "name": "श्री अय्यप्पा स्वामी, सबरीमाला",
+    "loc": "पत्तनमतिट्टा, केरल",
+    "cat": "ganga_other",
+    "aarti": "सन्निधानम लाइव दर्शन व पूजा",
+    "img": "./assets/img/art_12.webp?v=96",
+    "handle": "@SabarimalaLive",
+    "channelId": ""
+  },
+  {
+    "id": "golden_temple",
+    "name": "श्री हरिमंदिर साहिब (स्वर्ण मंदिर)",
+    "loc": "अमृतसर, पंजाब (SGPC Official)",
+    "cat": "ganga_other",
+    "aarti": "24×7 लाइव गुरबाणी कीर्तन व हुकमनामा",
+    "img": "./assets/img/art_10.webp?v=96",
+    "handle": "@SGPCSriAmritsar",
+    "channelId": ""
+  }
+];
 
   var curLiveCat = 'all';
+  var curLiveQuery = '';
   var curLiveTemple = null;
   var resolveCache = {};
 
@@ -3642,7 +4163,7 @@
     ov.id = 'mjLiveDarshanOverlay';
     ov.innerHTML =
       '<div class="mj-live-topbar">' +
-        '<div class="mj-live-topbar-title"><span class="mj-live-dot"></span> लाइव मंदिर दर्शन व महाआरती</div>' +
+        '<div class="mj-live-topbar-title"><span class="mj-live-dot"></span> लाइव मंदिर दर्शन (' + LIVE_TEMPLES.length + ' मंदिर)</div>' +
         '<button type="button" id="mjLiveCloseBtn" class="mj-live-back-btn">← वापस</button>' +
       '</div>' +
       '<div class="mj-live-scroll">' +
@@ -3662,10 +4183,16 @@
             '</div>' +
           '</div>' +
         '</div>' +
+        '<div class="mj-live-search-wrap">' +
+          '<input id="mjLiveSearchInput" type="search" placeholder="🔍 मंदिर या शहर खोजें (उज्जैन, सोमनाथ, अयोध्या, वृंदावन, गंगा आरती...)" class="mj-live-search-inp" />' +
+        '</div>' +
         '<div class="mj-live-pill-row">' +
-          '<button type="button" class="mj-live-filter-btn active" data-cat="all">🛕 सभी मंदिर (' + LIVE_TEMPLES.length + ')</button>' +
-          '<button type="button" class="mj-live-filter-btn" data-cat="jyotirlinga">🔱 ज्योतिर्लिंग</button>' +
-          '<button type="button" class="mj-live-filter-btn" data-cat="dham">🙏 प्रमुख धाम व आरती</button>' +
+          '<button type="button" class="mj-live-filter-btn active" data-cat="all">🛕 सभी (' + LIVE_TEMPLES.length + ')</button>' +
+          '<button type="button" class="mj-live-filter-btn" data-cat="jyotirlinga">🔱 ज्योतिर्लिंग (6)</button>' +
+          '<button type="button" class="mj-live-filter-btn" data-cat="devi">🌺 माता / शक्तिपीठ (11)</button>' +
+          '<button type="button" class="mj-live-filter-btn" data-cat="krishna">🦚 कृष्ण / राम / इस्कॉन (25)</button>' +
+          '<button type="button" class="mj-live-filter-btn" data-cat="hanuman_ganesh">🚩 हनुमान / गणेश (7)</button>' +
+          '<button type="button" class="mj-live-filter-btn" data-cat="ganga_other">🪔 गंगा आरती व अन्य (13)</button>' +
         '</div>' +
         '<div id="mjLiveCardGrid" class="mj-live-grid"></div>' +
       '</div>';
@@ -3683,6 +4210,13 @@
         playTempleLive(curLiveTemple);
       }
     };
+    var sInp = document.getElementById('mjLiveSearchInput');
+    if (sInp) {
+      sInp.addEventListener('input', function () {
+        curLiveQuery = (sInp.value || '').trim().toLowerCase();
+        renderLiveCards();
+      });
+    }
     ov.querySelectorAll('.mj-live-filter-btn').forEach(function (btn) {
       btn.onclick = function () {
         curLiveCat = btn.getAttribute('data-cat') || 'all';
@@ -3708,7 +4242,6 @@
   async function playTempleLive(temple) {
     if (!temple) return;
     curLiveTemple = temple;
-    // Pause any running app audio
     if (typeof window.dmStopAllAudio === 'function') {
       try { window.dmStopAllAudio(); } catch (e) {}
     }
@@ -3750,13 +4283,11 @@
     if (resolved && resolved.liveVideoId) {
       embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(resolved.liveVideoId) + '?' + commonParams;
       if (sub) sub.textContent = '🔴 अभी लाइव प्रसारण जारी है • ' + temple.aarti;
+    } else if (resolved && resolved.latestVideoId) {
+      embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(resolved.latestVideoId) + '?' + commonParams;
+      if (sub) sub.textContent = '🪔 आज की ताज़ा आरती / लाइव दर्शन • ' + temple.aarti;
     } else if (resolved && resolved.channelId) {
-      if (resolved.latestVideoId) {
-        embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(resolved.latestVideoId) + '?' + commonParams;
-        if (sub) sub.textContent = '🪔 आज की ताज़ा आरती / लाइव दर्शन • ' + temple.aarti;
-      } else {
-        embedUrl = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(resolved.channelId) + '&' + commonParams;
-      }
+      embedUrl = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(resolved.channelId) + '&' + commonParams;
     } else if (temple.channelId) {
       embedUrl = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(temple.channelId) + '&' + commonParams;
     }
@@ -3776,9 +4307,17 @@
     var grid = document.getElementById('mjLiveCardGrid');
     if (!grid) return;
     var list = LIVE_TEMPLES.filter(function (t) {
-      return curLiveCat === 'all' || t.cat === curLiveCat;
+      var catOk = (curLiveCat === 'all' || t.cat === curLiveCat);
+      if (!catOk) return false;
+      if (!curLiveQuery) return true;
+      var hay = (t.name + ' ' + t.loc + ' ' + t.aarti + ' ' + t.id + ' ' + t.handle).toLowerCase();
+      return hay.indexOf(curLiveQuery) !== -1;
     });
     grid.innerHTML = '';
+    if (!list.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#5A3A1A;font-weight:700;">कोई मंदिर नहीं मिला — कृपया दूसरा नाम खोजें।</div>';
+      return;
+    }
     list.forEach(function (t) {
       var card = document.createElement('div');
       card.className = 'mj-live-card' + (curLiveTemple && curLiveTemple.id === t.id ? ' playing' : '');
@@ -3802,7 +4341,6 @@
     var ov = ensureLiveOverlay();
     ov.classList.add('open');
     renderLiveCards();
-    // Highlight Live tab in bottom dock
     document.querySelectorAll('#mjLuxuryBottomDock .mj-dock-btn').forEach(function (b) {
       b.classList.toggle('active', b.id === 'mjDock_live');
     });
@@ -3817,18 +4355,16 @@
     if (liveBtn) liveBtn.classList.remove('active');
   };
 
-  // Close Live Hub automatically when user taps any other bottom dock button
-  var _origDockGoV95 = window.mjDockGo;
-  if (typeof _origDockGoV95 === 'function') {
+  var _origDockGoV96 = window.mjDockGo;
+  if (typeof _origDockGoV96 === 'function') {
     window.mjDockGo = function (tab) {
       window.mjCloseLiveDarshanHub();
-      return _origDockGoV95.apply(this, arguments);
+      return _origDockGoV96.apply(this, arguments);
     };
   }
 
-  // Integrate smoothly with Step-by-Step Back button!
-  var _origStepBackV95 = window.mjStepBack;
-  if (typeof _origStepBackV95 === 'function') {
+  var _origStepBackV96 = window.mjStepBack;
+  if (typeof _origStepBackV96 === 'function') {
     window.mjStepBack = function () {
       var ov = document.getElementById('mjLiveDarshanOverlay');
       if (ov && ov.classList.contains('open')) {
@@ -3839,7 +4375,7 @@
         window.mjCloseLiveDarshanHub();
         return true;
       }
-      return _origStepBackV95.apply(this, arguments);
+      return _origStepBackV96.apply(this, arguments);
     };
   }
 })();
