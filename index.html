@@ -35114,5 +35114,264 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 </script>
 <!-- MAHAJYOTISH_V86_CLEAN_THEME_READER_END -->
 
+
+<!-- MAHAJYOTISH_V87_SCROLL_CONTRAST_START -->
+<style id="mjV87ScrollAndContrastStyles">
+  /* ==========================================================================
+     MAHAJYOTISH v8.7.0 — 100% UNLOCKED SCROLLING + CRYSTAL-CLEAR LIGHT-YELLOW
+     BACKGROUND WITH CRISP BLACK / DARK-BLUE / MAROON-RED TEXT EVERYWHERE
+     ========================================================================== */
+
+  /* 1. PERMANENTLY UNLOCK SCROLLING ACROSS THE ENTIRE APP (FIXES FROZEN SCROLL!) */
+  html, body, body.dm-shrine-locked {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    position: static !important;
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+    background: #F8ECC2 !important;
+    background-image: none !important;
+    color: #111827 !important;
+  }
+  main {
+    overflow: visible !important;
+    height: auto !important;
+  }
+  /* Neutralize old v4.9.0 fixed-lock on #dmShrineWrap that trapped scroll */
+  #dmShrineWrap:not(.hidden) {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  /* 2. HIGHEST-SPECIFICITY SOFT GOLDEN HEADER (OVERRIDES OLD RED HEADER 100%) */
+  html body > header,
+  html body header.sticky,
+  html body header.mj-app-header {
+    background: linear-gradient(180deg, #F6E2A2 0%, #E8C774 100%) !important;
+    background-image: linear-gradient(180deg, #F6E2A2 0%, #E8C774 100%) !important;
+    border-bottom: 1.5px solid #CCA24B !important;
+    box-shadow: 0 2px 10px rgba(85, 50, 10, 0.14) !important;
+    color: #111827 !important;
+  }
+  html body > header h1,
+  html body > header .mystic-title {
+    color: #991B1B !important;
+    font-size: 15px !important;
+    white-space: nowrap !important;
+  }
+  html body > header p {
+    color: #1E293B !important;
+  }
+
+  /* 3. GLOBAL LIGHT-YELLOW CARDS EVERYWHERE (INCLUDING #moduleScreenBar, .gold-card, .btn-outline-gold) */
+  html body .gold-card,
+  html body .gold-card-subtle,
+  html body .glass-card,
+  html body .amk-card,
+  html body .dsh-card,
+  html body .dp-card,
+  html body #moduleScreenBar,
+  html body #moduleScreenBar > div,
+  html body main [class*="bg-gradient-"],
+  html body main [class*="bg-slate-9"],
+  html body main [class*="bg-gray-9"],
+  html body main [class*="bg-purple-9"],
+  html body main [class*="bg-indigo-9"],
+  html body main [class*="bg-black"],
+  html body main [class*="bg-[#0"],
+  html body main [class*="bg-[#1"],
+  html body main [class*="bg-[#2"],
+  html body main [class*="bg-[#3"],
+  html body main [class*="bg-[#4"] {
+    background: #FFFBE8 !important;
+    background-image: none !important;
+    border-color: #D9B96E !important;
+    color: #111827 !important;
+    box-shadow: 0 2px 8px rgba(85, 50, 10, 0.08) !important;
+  }
+
+  /* 4. CRYSTAL-CLEAR BLACK / DARK-BLUE / MAROON-RED TEXT ON ALL LIGHT CARDS */
+  html body main p,
+  html body main span,
+  html body main div,
+  html body main li,
+  html body main label,
+  html body main td,
+  html body main th,
+  html body #moduleScreenBar,
+  html body #moduleScreenBar * {
+    color: #111827 !important;
+    text-shadow: none !important;
+  }
+  html body main h1,
+  html body main h2,
+  html body main h3,
+  html body main h4,
+  html body main b,
+  html body main strong,
+  html body #moduleScreenTitle {
+    color: #991B1B !important;
+  }
+
+  /* 5. HIGH-CONTRAST BUTTONS (FIXES DARK PURPLE BUTTONS WITH BLACK TEXT IN 57027.png!) */
+  html body button.btn-purple,
+  html body button.btn-gold,
+  html body button[type="submit"],
+  html body main button[class*="bg-purple-"],
+  html body main button[class*="bg-indigo-"],
+  html body main button[class*="bg-amber-400"],
+  html body main button[class*="bg-amber-500"],
+  html body main button[class*="bg-emerald-6"],
+  html body main button[class*="from-purple-"],
+  html body main button[class*="from-indigo-"],
+  html body main button[class*="from-amber-"],
+  html body main button[class*="from-orange-"] {
+    background: linear-gradient(135deg, #991B1B 0%, #B45309 100%) !important;
+    background-image: linear-gradient(135deg, #991B1B 0%, #B45309 100%) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #7F1D1D !important;
+  }
+  html body button.btn-purple *,
+  html body button.btn-gold *,
+  html body button[type="submit"] *,
+  html body main button[class*="bg-purple-"] *,
+  html body main button[class*="bg-indigo-"] *,
+  html body main button[class*="bg-amber-400"] *,
+  html body main button[class*="bg-amber-500"] *,
+  html body main button[class*="bg-emerald-6"] *,
+  html body main button[class*="from-purple-"] *,
+  html body main button[class*="from-indigo-"] *,
+  html body main button[class*="from-amber-"] *,
+  html body main button[class*="from-orange-"] * {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+  }
+
+  /* Outline / Secondary Buttons (e.g. गैलरी से अपलोड करें, बायां हाथ) -> Light Cream + Crisp Dark-Blue/Black Text */
+  html body button.btn-outline-gold,
+  html body main button[class*="border-amber-"] {
+    background: #FFFDF4 !important;
+    background-image: none !important;
+    border: 1.5px solid #B45309 !important;
+    color: #0F172A !important;
+  }
+  html body button.btn-outline-gold *,
+  html body main button[class*="border-amber-"] * {
+    color: #0F172A !important;
+    stroke: #0F172A !important;
+  }
+
+  /* Selected Hand / Active Toggle Pill inside Scanner & Forms */
+  html body main button.active,
+  html body main button[aria-pressed="true"],
+  html body #mjHomeFilterChips button.mj-chip-active {
+    background: #991B1B !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border-color: #7F1D1D !important;
+  }
+  html body main button.active *,
+  html body main button[aria-pressed="true"] *,
+  html body #mjHomeFilterChips button.mj-chip-active * {
+    color: #FFFFFF !important;
+  }
+
+  /* Back to Dashboard Button on #moduleScreenBar */
+  html body #moduleScreenBar button {
+    background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%) !important;
+    color: #111827 !important;
+    border: 1.5px solid #B45309 !important;
+    font-weight: 800 !important;
+  }
+  html body #moduleScreenBar button * {
+    color: #111827 !important;
+  }
+
+  /* 6. RE-PROTECT INTENTIONAL COLORED SURFACES (SRI MANDIR STAGE, CALENDAR HERO, COUNTDOWN, FAB) */
+  html body #smDarbarStage { background: #2b0c06 !important; }
+  html body #smDarbarStage .sm-top-bar { background: linear-gradient(180deg, #F0D28B 0%, #DFB763 100%) !important; }
+  html body #smDarbarStage .sm-deity-pill-title,
+  html body #smDarbarStage .sm-side-lbl,
+  html body #smMandirShell .sm-dev-chip.active,
+  html body #smMandirShell .sm-dev-chip.active span { color: #FFFFFF !important; }
+  html body #smDarbarStage .sm-drag-hint,
+  html body #smDarbarStage .sm-oil-tag,
+  html body #smToastBadge { color: #FEF08A !important; }
+
+  html body #dpCalendarRoot .dp81-hero { background: linear-gradient(135deg, #74781A 0%, #636814 100%) !important; }
+  html body #dpCalendarRoot .dp81-hero * { background: transparent !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-hero .dp81-hindu-maas,
+  html body #dpCalendarRoot .dp81-hero .dp81-big-date,
+  html body #dpCalendarRoot .dp81-hero .dp81-samvat { color: #FEF08A !important; }
+  html body #dpCalendarRoot .dp81-hero .dp81-moon-wrap { background: radial-gradient(circle at 32% 32%, #ffffff 0%, #d4d4d8 52%, #52525b 100%) !important; }
+  html body #dpCalendarRoot .dp81-hero .dp81-city-btn { background: rgba(0,0,0,0.28) !important; color: #FEF9C3 !important; }
+  html body #dpCalendarRoot .dp81-week-head { background: #D97706 !important; }
+  html body #dpCalendarRoot .dp81-week-head * { background: transparent !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-week-head .dp81-wh-sun { background: #991B1B !important; }
+  html body #dpCalendarRoot .dp81-fest-banner,
+  html body #dpLiveCountdownBar { background: #6F7319 !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-fest-banner *,
+  html body #dpLiveCountdownBar * { background: transparent !important; color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-cell.dp81-selected { background: #6E7314 !important; }
+  html body #dpCalendarRoot .dp81-cell.dp81-selected .dp81-cnum { color: #FFFFFF !important; }
+  html body #dpCalendarRoot .dp81-cell.dp81-selected .dp81-ctithi { color: #FEF9C3 !important; }
+
+  /* Floating Read-Report Button (रिपोर्ट सुनें) */
+  html body #mjSpeakReportFab,
+  html body button[id*="Speak"],
+  html body button[onclick*="speak"] {
+    color: #FFFFFF !important;
+  }
+</style>
+
+<script id="mjV87ScrollUnlockScript">
+// ==================== MAHAJYOTISH v8.7.0: PERMANENT SCROLL UNLOCK + INSTANT SW UPDATE ====================
+(function(){
+  if (window.__mjV87ScrollUnlockLoaded) return;
+  window.__mjV87ScrollUnlockLoaded = true;
+
+  function unlockBodyScroll() {
+    if (document.body) {
+      document.body.classList.remove('dm-shrine-locked', 'overflow-hidden');
+      document.body.style.overflowY = 'auto';
+      document.body.style.height = 'auto';
+    }
+    if (document.documentElement) {
+      document.documentElement.style.overflowY = 'auto';
+      document.documentElement.style.height = 'auto';
+    }
+  }
+
+  unlockBodyScroll();
+  document.addEventListener('DOMContentLoaded', unlockBodyScroll);
+  document.addEventListener('click', () => setTimeout(unlockBodyScroll, 60), true);
+  setInterval(unlockBodyScroll, 1500);
+
+  // Force Service Worker to check for latest v87 immediately and auto-refresh once on new version
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(r => { try { r.update(); } catch(_) {} });
+    }).catch(() => {});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!reloaded) {
+        reloaded = true;
+        window.location.reload();
+      }
+    });
+  }
+})();
+</script>
+<!-- MAHAJYOTISH_V87_SCROLL_CONTRAST_END -->
+
 </body>
 </html>
