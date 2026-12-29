@@ -21997,625 +21997,6 @@
 
 
 
-
-<style id="mjDrikEyeComfortV85Styles">
-  /* =========================================================================
-     MAHAJYOTISH v8.5.0 — SOFT EYE-COMFORT DRIK PANCHANG FULL-APP THEME
-     - Zero eye strain: muted warm parchment (#F3E4BC / #FBF2D8) like 56984.png
-     - 100% readable inner screens: converts ALL .gold-card & dark boxes to soft parchment
-     - Permanently hides #mjOfflineBadge so bottom nav is never covered
-     - Preserves Sri Mandir interactive darbar (#smMandirShell) & Drik Calendar (#dpCalendarRoot)
-     ========================================================================= */
-
-  /* 1. Never show offline pill over bottom nav */
-  #mjOfflineBadge,
-  .offline-banner,
-  [id*="offlineBadge" i] {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-
-  /* 2. Soft, eye-friendly warm parchment global background (zero glare) */
-  :root {
-    --dp-bg-soft: #F3E4BC;
-    --dp-card-soft: #FBF2D8;
-    --dp-card-tint: #F6E7BE;
-    --dp-border-soft: #D9BF80;
-    --dp-crimson: #A81C22;
-    --dp-crimson-dark: #8A151A;
-    --dp-olive: #6F7319;
-    --dp-ink: #382006;
-    --dp-ink-muted: #5C3B14;
-  }
-
-  html, body {
-    background: var(--dp-bg-soft) !important;
-    background-image: none !important;
-    color: var(--dp-ink) !important;
-  }
-
-  /* 3. Top Header & Bottom Dock -> Classic Drik Crimson (#A81C22) */
-  header, header.sticky, .mj-app-header {
-    background: var(--dp-crimson) !important;
-    border-bottom: 1.5px solid #D9BF80 !important;
-    box-shadow: 0 3px 10px rgba(90, 18, 20, 0.25) !important;
-  }
-  header *, header h1, header p, header span {
-    color: #FFFFFF !important;
-  }
-  header #mjGlobalStepBackBtn {
-    background: #FBF2D8 !important;
-    color: #8A151A !important;
-    border: 1.5px solid #FFFFFF !important;
-  }
-  header #mjGlobalStepBackBtn * {
-    color: #8A151A !important;
-  }
-
-  #mjLuxuryBottomDock {
-    background: linear-gradient(180deg, #A81C22 0%, #8A151A 100%) !important;
-    border-top: 1.5px solid #D9BF80 !important;
-    box-shadow: 0 -4px 14px rgba(80, 16, 18, 0.28) !important;
-  }
-  #mjLuxuryBottomDock button {
-    color: #FBF2D8 !important;
-  }
-  #mjLuxuryBottomDock button[data-active="true"],
-  #mjLuxuryBottomDock button.active,
-  #mjLuxuryBottomDock button.ring-1,
-  #mjLuxuryBottomDock button.bg-amber-500\/20 {
-    background: var(--dp-olive) !important;
-    border: 1.5px solid #F6E7BE !important;
-    color: #FFFFFF !important;
-  }
-
-  /* 4. Home Screen (#dashboardView) -> Soft matte warm parchment (no harsh yellow!) */
-  #dashboardView #mjHomeFilterChips button {
-    background: var(--dp-card-soft) !important;
-    border: 1px solid var(--dp-border-soft) !important;
-    color: var(--dp-ink) !important;
-    font-weight: 700 !important;
-  }
-  #dashboardView #mjHomeFilterChips button.mj-chip-active {
-    background: var(--dp-crimson) !important;
-    border-color: var(--dp-crimson-dark) !important;
-    color: #FFFFFF !important;
-  }
-
-  #dashboardView .mj-grp-hdr {
-    background: #EEDCA8 !important;
-    border: 1px solid var(--dp-border-soft) !important;
-    border-left: 4px solid var(--dp-crimson) !important;
-    box-shadow: none !important;
-  }
-  #dashboardView .mj-grp-hdr div:first-child > div:first-child {
-    color: var(--dp-crimson) !important;
-  }
-  #dashboardView .mj-grp-hdr div:first-child > div:last-child {
-    color: var(--dp-ink-muted) !important;
-  }
-  #dashboardView .mj-grp-hdr > span {
-    background: var(--dp-olive) !important;
-    border-color: #575A11 !important;
-    color: #FFFFFF !important;
-  }
-
-  #dashboardView .mj-home-group button,
-  #dashboardView .mj-home-card {
-    background: var(--dp-card-soft) !important;
-    background-image: none !important;
-    border: 1px solid var(--dp-border-soft) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 1px 4px rgba(84, 52, 12, 0.08) !important;
-    color: var(--dp-ink) !important;
-  }
-  #dashboardView .mj-home-group button:active,
-  #dashboardView .mj-home-card:active {
-    background: #EFE0B4 !important;
-  }
-  #dashboardView .mj-home-group button h2,
-  #dashboardView .mj-home-group button h3,
-  #dashboardView .mj-home-group button .font-bold,
-  #dashboardView .mj-home-group button .font-extrabold,
-  #dashboardView .mj-home-group button .text-sm,
-  #dashboardView .mj-home-group button .text-base,
-  #dashboardView .mj-home-card h3 {
-    color: var(--dp-crimson) !important;
-  }
-  #dashboardView .mj-home-group button p,
-  #dashboardView .mj-home-group button .text-\[11px\],
-  #dashboardView .mj-home-group button .text-\[10px\],
-  #dashboardView .mj-home-group button .text-xs {
-    color: var(--dp-ink) !important;
-  }
-  #dashboardView .mj-home-group button span[class*="rounded-full"] {
-    background: #F2E2B5 !important;
-    border: 1px solid #D4B56A !important;
-    color: #8A151A !important;
-  }
-
-  /* Soften Side Drawer to match */
-  #mjSacredDrawer {
-    background: var(--dp-card-soft) !important;
-    border-right: 1.5px solid var(--dp-border-soft) !important;
-  }
-  .mj-drw-home {
-    background: #EEDCA8 !important;
-    color: var(--dp-crimson) !important;
-    border-bottom: 1px solid var(--dp-border-soft) !important;
-  }
-  .mj-drw-cat {
-    color: var(--dp-crimson) !important;
-    border-top: 1px solid #E5CF95 !important;
-  }
-  .mj-drw-item {
-    color: var(--dp-ink) !important;
-  }
-  .mj-drw-item:active, .mj-drw-item:hover {
-    background: #EFE0B4 !important;
-    color: var(--dp-crimson) !important;
-  }
-
-  /* 5. Module Top Back Bar (#moduleScreenBar) -> Soft Parchment (no dark purple!) */
-  #moduleScreenBar {
-    background: var(--dp-card-tint) !important;
-    background-image: none !important;
-    border: 1px solid var(--dp-border-soft) !important;
-    box-shadow: 0 2px 6px rgba(74, 42, 8, 0.08) !important;
-  }
-  #moduleScreenBar #moduleScreenTitle {
-    color: var(--dp-crimson) !important;
-    text-shadow: none !important;
-  }
-  #moduleScreenBar #moduleBackBtn {
-    background: var(--dp-crimson) !important;
-    background-image: none !important;
-    color: #FFFFFF !important;
-    border: 1px solid #8A151A !important;
-    box-shadow: 0 2px 6px rgba(138, 21, 26, 0.22) !important;
-  }
-  #moduleScreenBar #moduleBackBtn * {
-    color: #FFFFFF !important;
-  }
-
-  /* 6. ALL INNER SCREENS & SUB-MENUS: Convert .gold-card, .gold-card-subtle & ALL dark boxes
-        to Soft Warm Parchment (#FBF2D8) — excluding Sri Mandir Darbar (#smMandirShell) */
-  section[id$="View"]:not(#dashboardView) .gold-card:not(#smMandirShell):not(#smDarbarStage),
-  section[id$="View"]:not(#dashboardView) .gold-card-subtle,
-  section[id$="View"]:not(#dashboardView) [class*="bg-slate-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-purple-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-indigo-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-violet-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-fuchsia-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-cyan-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-pink-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-rose-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-amber-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-emerald-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-teal-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-blue-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-zinc-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-gray-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-black/"],
-  section[id$="View"]:not(#dashboardView) [class*="from-slate-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-purple-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-indigo-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-violet-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-fuchsia-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-cyan-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-pink-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-rose-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-amber-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-emerald-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-teal-9"],
-  section[id$="View"]:not(#dashboardView) [class*="from-blue-9"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-white/5"],
-  section[id$="View"]:not(#dashboardView) [class*="bg-white/10"] {
-    background: var(--dp-card-soft) !important;
-    background-image: none !important;
-    border-color: var(--dp-border-soft) !important;
-    color: var(--dp-ink) !important;
-    box-shadow: 0 2px 8px rgba(74, 42, 8, 0.08) !important;
-  }
-
-  /* Nested cards inside .gold-card get subtle warm tint so hierarchy is crystal clear */
-  section[id$="View"]:not(#dashboardView) .gold-card .gold-card-subtle,
-  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-black/"],
-  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-purple-9"],
-  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-slate-9"],
-  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-indigo-9"],
-  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-white/5"],
-  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-white/10"] {
-    background: var(--dp-card-tint) !important;
-    background-image: none !important;
-    border: 1px solid #DFC689 !important;
-    color: var(--dp-ink) !important;
-  }
-
-  /* Pill badges inside inner cards (e.g. Lahiri Ayanamsha, Mind Reader Matrix) */
-  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-amber-400/"],
-  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-cyan-500/"],
-  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-purple-500/"],
-  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-emerald-500/"],
-  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-pink-500/"],
-  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-indigo-500/"] {
-    background: #EFE0B4 !important;
-    border: 1px solid #D4B56A !important;
-    color: #5C2808 !important;
-  }
-
-  /* 7. CRYSTAL-CLEAR READABLE TEXT EVERYWHERE INSIDE INNER VIEWS */
-  section[id$="View"]:not(#dashboardView) h1,
-  section[id$="View"]:not(#dashboardView) h2,
-  section[id$="View"]:not(#dashboardView) h3,
-  section[id$="View"]:not(#dashboardView) h4,
-  section[id$="View"]:not(#dashboardView) .mystic-title {
-    color: var(--dp-crimson) !important;
-    text-shadow: none !important;
-    -webkit-text-fill-color: var(--dp-crimson) !important;
-  }
-
-  section[id$="View"]:not(#dashboardView) p,
-  section[id$="View"]:not(#dashboardView) label,
-  section[id$="View"]:not(#dashboardView) li,
-  section[id$="View"]:not(#dashboardView) td,
-  section[id$="View"]:not(#dashboardView) th,
-  section[id$="View"]:not(#dashboardView) [class*="text-purple-"],
-  section[id$="View"]:not(#dashboardView) [class*="text-amber-1"],
-  section[id$="View"]:not(#dashboardView) [class*="text-amber-2"],
-  section[id$="View"]:not(#dashboardView) [class*="text-amber-3"],
-  section[id$="View"]:not(#dashboardView) [class*="text-slate-1"],
-  section[id$="View"]:not(#dashboardView) [class*="text-slate-2"],
-  section[id$="View"]:not(#dashboardView) [class*="text-slate-3"],
-  section[id$="View"]:not(#dashboardView) [class*="text-cyan-1"],
-  section[id$="View"]:not(#dashboardView) [class*="text-cyan-2"],
-  section[id$="View"]:not(#dashboardView) [class*="text-cyan-3"],
-  section[id$="View"]:not(#dashboardView) [class*="text-emerald-1"],
-  section[id$="View"]:not(#dashboardView) [class*="text-emerald-2"],
-  section[id$="View"]:not(#dashboardView) [class*="text-emerald-3"],
-  section[id$="View"]:not(#dashboardView) [class*="text-fuchsia-"],
-  section[id$="View"]:not(#dashboardView) [class*="text-pink-1"],
-  section[id$="View"]:not(#dashboardView) [class*="text-pink-2"],
-  section[id$="View"]:not(#dashboardView) [class*="text-indigo-1"],
-  section[id$="View"]:not(#dashboardView) [class*="text-indigo-2"],
-  section[id$="View"]:not(#dashboardView) [class*="text-blue-2"],
-  section[id$="View"]:not(#dashboardView) .text-white {
-    color: var(--dp-ink) !important;
-    opacity: 1 !important;
-  }
-
-  /* 8. Inputs, Selects, Textareas -> Crisp Pure White with Dark Ink */
-  section[id$="View"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-  section[id$="View"] select,
-  section[id$="View"] textarea {
-    background: #FFFFFF !important;
-    color: #2B1805 !important;
-    border: 1.5px solid #CFAF66 !important;
-    box-shadow: inset 0 1px 2px rgba(74, 42, 8, 0.05) !important;
-  }
-  section[id$="View"] input::placeholder,
-  section[id$="View"] textarea::placeholder {
-    color: #7D5E3A !important;
-  }
-
-  /* 9. Buttons inside Inner Screens -> Clear, High-Contrast Drik Style */
-  section[id$="View"] .btn-gold {
-    background: linear-gradient(180deg, #E5B44B 0%, #CFA034 100%) !important;
-    color: #2E1404 !important;
-    border: 1px solid #B58420 !important;
-    font-weight: 800 !important;
-  }
-  section[id$="View"] .btn-gold * {
-    color: #2E1404 !important;
-  }
-
-  section[id$="View"] .btn-outline-gold {
-    background: #F4E4B5 !important;
-    color: #8A151A !important;
-    border: 1.5px solid #C9A452 !important;
-    font-weight: 700 !important;
-  }
-  section[id$="View"] .btn-outline-gold * {
-    color: #8A151A !important;
-  }
-
-  section[id$="View"] .btn-purple,
-  section[id$="View"] button[class*="bg-emerald-6"],
-  section[id$="View"] button[class*="bg-emerald-7"],
-  section[id$="View"] button[class*="bg-red-6"],
-  section[id$="View"] button[class*="bg-crimson"],
-  section[id$="View"] button[class*="bg-amber-6"],
-  section[id$="View"] button[class*="from-emerald-6"],
-  section[id$="View"] button[class*="from-purple-6"],
-  section[id$="View"] button[class*="from-indigo-6"] {
-    background: var(--dp-crimson) !important;
-    background-image: none !important;
-    color: #FFFFFF !important;
-    border: 1px solid #8A151A !important;
-  }
-  section[id$="View"] .btn-purple *,
-  section[id$="View"] button[class*="bg-emerald-6"] *,
-  section[id$="View"] button[class*="bg-emerald-7"] *,
-  section[id$="View"] button[class*="bg-red-6"] *,
-  section[id$="View"] button[class*="bg-amber-6"] *,
-  section[id$="View"] button[class*="from-emerald-6"] *,
-  section[id$="View"] button[class*="from-purple-6"] *,
-  section[id$="View"] button[class*="from-indigo-6"] * {
-    color: #FFFFFF !important;
-  }
-
-  /* GPS button -> Drik Olive Green with crisp white text */
-  section[id$="View"] button[onclick*="GPS"],
-  section[id$="View"] button[id*="Gps"],
-  section[id$="View"] button[class*="mj-loc-gps"] {
-    background: var(--dp-olive) !important;
-    color: #FFFFFF !important;
-    border: 1px solid #52560E !important;
-  }
-  section[id$="View"] button[onclick*="GPS"] *,
-  section[id$="View"] button[id*="Gps"] *,
-  section[id$="View"] button[class*="mj-loc-gps"] * {
-    color: #FFFFFF !important;
-  }
-
-  /* Floating "रिपोर्ट सुनें" Voice FAB -> Clean Crimson Pill with White Text */
-  #mjVoiceFab,
-  #voiceReadFab,
-  button[id*="voice" i][class*="fixed"] {
-    background: linear-gradient(135deg, #A81C22, #7E1318) !important;
-    color: #FFFFFF !important;
-    border: 1.5px solid #F6E7BE !important;
-  }
-  #mjVoiceFab *, #voiceReadFab * {
-    color: #FFFFFF !important;
-  }
-
-  /* 10. PRESERVE SRI MANDIR INTERACTIVE DARBAR & DRIK CALENDAR HERO COLORS */
-  #smMandirShell, #smDarbarStage {
-    background: #240905 !important;
-    color: #FFFFFF !important;
-  }
-  #smMandirShell .sm-title-pill,
-  #smMandirShell .sm-title-pill *,
-  #smMandirShell .sm-side-label,
-  #smMandirShell .sm-tithi-ribbon,
-  #smMandirShell .sm-tithi-ribbon * {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-  }
-  #dpHeroBanner, #dpHeroBanner *,
-  .dp-fest-banner, .dp-fest-banner *,
-  .dp-day-hdr, .dp-day-hdr *,
-  .dp-cell.dp-selected, .dp-cell.dp-selected * {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-  }
-  .dp-cell.dp-selected {
-    background: #6F7319 !important;
-  }
-  .dp-cell {
-    background: #F7DF9C !important;
-  }
-  .dp-cell.dp-other-month {
-    background: #EFE0B4 !important;
-  }
-</style>
-
-
-<style id="mjRealDeityCalendarV86Styles">
-  /* Real circular HD deity thumbnails inside Calendar Grid Cells */
-  .dp86-deity-ico {
-    position: absolute;
-    left: 2px;
-    bottom: 2px;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1.2px solid #B21F24;
-    box-shadow: 0 1px 3px rgba(60, 20, 4, 0.35);
-    background: #FFF8E6;
-    z-index: 3;
-    pointer-events: none;
-  }
-  .dp81-cell.dp81-selected .dp86-deity-ico {
-    border-color: #FEF08A;
-  }
-  /* Selected Day Real Deity Puja Card right below Calendar */
-  #dp86DailyDeityCard {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 9px 12px;
-    background: #FBF2D8;
-    border-top: 1px solid #D9BF80;
-    border-bottom: 1.5px solid #D9BF80;
-  }
-  #dp86DailyDeityCard img {
-    width: 54px;
-    height: 54px;
-    border-radius: 10px;
-    object-fit: cover;
-    border: 2px solid #B21F24;
-    box-shadow: 0 2px 6px rgba(90, 30, 8, 0.25);
-    flex-shrink: 0;
-  }
-  .dp86-fest-thumb {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1.2px solid #B21F24;
-    vertical-align: middle;
-    margin-right: 6px;
-    flex-shrink: 0;
-  }
-</style>
-<script id="mjRealDeityCalendarV86Script">
-(function(){
-  if (window.__mjRealDeityCalV86) return;
-  window.__mjRealDeityCalV86 = true;
-
-  // Real bundled HD deity images mapped by puja/vrat/festival & weekday
-  const DEITY_IMG = {
-    ganesh:   { img: './assets/img/art_15.jpg', hi: 'श्री गणेश जी',         en: 'Lord Ganesha' },
-    shivling: { img: './assets/img/art_09.jpg', hi: 'श्री शिवलिंग (महादेव)', en: 'Lord Shiva (Shivling)' },
-    mahadev:  { img: './assets/img/art_12.jpg', hi: 'भगवान शिव (महादेव)',   en: 'Lord Mahadev' },
-    hanuman:  { img: './assets/img/art_11.jpg', hi: 'श्री हनुमान जी',       en: 'Lord Hanuman' },
-    ram:      { img: './assets/img/art_10.jpg', hi: 'श्री राम दरबार',       en: 'Shri Ram Darbar' },
-    krishna:  { img: './assets/img/art_13.jpg', hi: 'श्री कृष्ण / श्याम जी', en: 'Lord Krishna' },
-    durga:    { img: './assets/img/art_14.jpg', hi: 'माँ दुर्गा भवानी',     en: 'Maa Durga' },
-    lakshmi:  { img: './assets/img/art_16.jpg', hi: 'माँ महालक्ष्मी जी',    en: 'Maa Mahalakshmi' },
-    vishnu:   { img: './assets/img/art_17.jpg', hi: 'श्री हरि विष्णु / सरस्वती', en: 'Lord Vishnu & Saraswati' }
-  };
-
-  function getDeityForDay(dpDay, dow) {
-    const tStr = String((dpDay && dpDay.tithi) || '');
-    const vStr = String((dpDay && dpDay.vrat) || '');
-    const all = (tStr + ' ' + vStr).toLowerCase();
-
-    // Priority 1: Specific Vrat / Festival / Tithi Deity
-    if (/गणेश|चतुर्थी|संकष्टी|विनायक|ganesh|chaturthi/.test(all)) return DEITY_IMG.ganesh;
-    if (/शिवरात्रि|प्रदोष|त्रयोदशी|शिव|महाकाल|shiv|pradosh|trayodashi/.test(all)) return DEITY_IMG.shivling;
-    if (/राम|रामनवमी|ram/.test(all)) return DEITY_IMG.ram;
-    if (/कृष्ण|जन्माष्टमी|श्याम|krishna|janmashtami/.test(all)) return DEITY_IMG.krishna;
-    if (/हनुमान|बजरंग|hanuman/.test(all)) return DEITY_IMG.hanuman;
-    if (/दुर्गा|नवरात्रि|अष्टमी|नवमी|काली|durga|navratri/.test(all)) return DEITY_IMG.durga;
-    if (/लक्ष्मी|दीपावली|दिवाली|धनतेरस|lakshmi|diwali/.test(all)) return DEITY_IMG.lakshmi;
-    if (/एकादशी|विष्णु|सरस्वती|बसंत|ekadashi|vishnu|saraswati/.test(all)) return DEITY_IMG.vishnu;
-
-    // Priority 2: Weekday (Vaar) Presiding Deity
-    const varMap = [
-      DEITY_IMG.ram,      // 0: Sunday (Ravivar - Surya / Shri Ram)
-      DEITY_IMG.mahadev,  // 1: Monday (Somvar - Mahadev)
-      DEITY_IMG.hanuman,  // 2: Tuesday (Mangalvar - Hanuman ji)
-      DEITY_IMG.ganesh,   // 3: Wednesday (Budhvar - Ganesh ji)
-      DEITY_IMG.vishnu,   // 4: Thursday (Guruvar - Shri Hari Vishnu)
-      DEITY_IMG.lakshmi,  // 5: Friday (Shukravar - Maa Mahalakshmi)
-      DEITY_IMG.hanuman   // 6: Saturday (Shanivar - Hanuman / Shani)
-    ];
-    return varMap[dow] || DEITY_IMG.ganesh;
-  }
-
-  function applyRealDeityImagesToCalendar() {
-    if (typeof window.__dpGetStateV80 !== 'function') return;
-    const st = window.__dpGetStateV80();
-    const y = st.year, m = st.month, selDay = st.day;
-    const grid = document.getElementById('dpMonthGrid');
-    if (!grid) return;
-
-    const isEn = (window.currentLang === 'en' || localStorage.getItem('mj_lang') === 'en');
-    const firstDow = new Date(y, m, 1).getDay();
-    const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const cells = grid.querySelectorAll('button.dp81-cell');
-
-    cells.forEach((cell, idx) => {
-      if (cell.classList.contains('dp81-muted')) return;
-      const d = idx - firstDow + 1;
-      if (d < 1 || d > daysInMonth) return;
-
-      const dpDay = st.calcDay(y, m, d);
-      const tStr = String(dpDay.tithi || '');
-      const vStr = String(dpDay.vrat || '');
-      const dow = new Date(y, m, d).getDay();
-
-      // Determine if this cell has a special puja/vrat/festival OR replace Ganesh/Shivling SVG with real HD image
-      const isSpecial = (
-        tStr.includes('चतुर्थी') ||
-        tStr.includes('त्रयोदशी') ||
-        tStr.includes('एकादशी') ||
-        tStr.includes('अष्टमी') ||
-        vStr.trim().length > 0
-      );
-
-      if (isSpecial) {
-        const deity = getDeityForDay(dpDay, dow);
-        // Remove old cartoon SVG icon at bottom-left if present
-        const oldBl = cell.querySelector('.dp84-ico-bl');
-        if (oldBl) oldBl.remove();
-        const oldImg = cell.querySelector('.dp86-deity-ico');
-        if (oldImg) oldImg.remove();
-
-        const img = document.createElement('img');
-        img.className = 'dp86-deity-ico';
-        img.src = deity.img;
-        img.alt = isEn ? deity.en : deity.hi;
-        img.title = (isEn ? deity.en : deity.hi) + (vStr ? (' • ' + vStr) : '');
-        cell.appendChild(img);
-      }
-    });
-
-    // Update Selected Day's Real Deity Puja Card right below Kalash Strip
-    const selDp = st.calcDay(y, m, selDay);
-    const selDow = new Date(y, m, selDay).getDay();
-    const selDeity = getDeityForDay(selDp, selDow);
-    const kalashStrip = document.getElementById('dp84KalashStrip') || grid;
-
-    let card = document.getElementById('dp86DailyDeityCard');
-    if (!card && kalashStrip && kalashStrip.parentNode) {
-      card = document.createElement('div');
-      card.id = 'dp86DailyDeityCard';
-      kalashStrip.insertAdjacentElement('afterend', card);
-    }
-    if (card) {
-      const vratClean = String(selDp.vrat || '').replace(/[🐘🔱]/g, '').trim();
-      const heading = isEn ? ("Today's Deity Puja: " + selDeity.en) : ('आज की प्रमुख पूजा: ' + selDeity.hi);
-      const subText = vratClean
-        ? vratClean
-        : (isEn ? (selDp.tithi + ' • Daily Devotion & Aarti') : (selDp.tithi + ' • दैनिक पूजन एवं आरती'));
-      card.innerHTML = `
-        <img src="${selDeity.img}" alt="${selDeity.hi}" />
-        <div style="min-width:0;flex:1;">
-          <div style="font-size:13.5px;font-weight:900;color:#A81C22;line-height:1.25;">${heading}</div>
-          <div style="font-size:11.5px;font-weight:600;color:#382006;margin-top:2px;line-height:1.3;">${subText}</div>
-        </div>
-      `;
-    }
-
-    // Also upgrade Month Festivals List rows with real deity thumbnails and strip any 🐘/🔱
-    const festRows = document.querySelectorAll('#dpMonthFestivalsList > *, .dp81-fest-row');
-    festRows.forEach(row => {
-      if (row.dataset.v86Enhanced) return;
-      row.dataset.v86Enhanced = '1';
-      const txt = row.textContent || '';
-      if (txt.includes('🐘') || txt.includes('🔱')) {
-        row.innerHTML = row.innerHTML.replace(/[🐘🔱]/g, '');
-      }
-      const dObj = getDeityForDay({ tithi: txt, vrat: txt }, 0);
-      const thumb = document.createElement('img');
-      thumb.className = 'dp86-fest-thumb';
-      thumb.src = dObj.img;
-      thumb.alt = dObj.hi;
-      row.insertBefore(thumb, row.firstChild);
-    });
-  }
-
-  // Hook into dpSelectDay, dpRenderAll, and MutationObserver on dpMonthGrid
-  const gridCheck = setInterval(() => {
-    const grid = document.getElementById('dpMonthGrid');
-    if (!grid) return;
-    clearInterval(gridCheck);
-    applyRealDeityImagesToCalendar();
-    const obs = new MutationObserver(() => {
-      setTimeout(applyRealDeityImagesToCalendar, 40);
-    });
-    obs.observe(grid, { childList: true });
-  }, 300);
-
-  ['dpSelectDay', 'dpPrevMonth', 'dpNextMonth', 'dpGoToday'].forEach(fn => {
-    if (typeof window[fn] === 'function') {
-      const orig = window[fn];
-      window[fn] = function() {
-        const res = orig.apply(this, arguments);
-        setTimeout(applyRealDeityImagesToCalendar, 80);
-        return res;
-      };
-    }
-  });
-})();
-</script>
-
 </body></html>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -29669,9 +29050,21 @@
 
   // Subtle offline status pill
   function updateOfflinePill() {
-    if (typeof document === 'undefined') return;
-    const badge = document.getElementById('mjOfflineBadge');
-    if (badge) badge.remove();
+    if (typeof document === 'undefined' || !document.body) return;
+    let badge = document.getElementById('mjOfflineBadge');
+    const isOffline = false; // Disabled permanently in v8.5.0 so bottom dock stays unobstructed
+    if (isOffline) {
+      if (!badge && document.createElement) {
+        badge = document.createElement('div');
+        badge.id = 'mjOfflineBadge';
+        badge.className = 'fixed bottom-3 left-1/2 -translate-x-1/2 z-[9995] px-3.5 py-1.5 rounded-full bg-emerald-950/95 border border-emerald-400/70 text-emerald-100 text-[11px] font-bold shadow-xl pointer-events-none whitespace-nowrap';
+        badge.textContent = '📴 ऑफ़लाइन मोड सक्रिय — सभी 512 तीर्थ, भजन और महाकोश उपलब्ध';
+        document.body.appendChild(badge);
+      }
+      if (badge) badge.classList.remove('hidden');
+    } else if (badge) {
+      badge.classList.add('hidden');
+    }
   }
   if (typeof window !== 'undefined' && window.addEventListener) {
     window.addEventListener('online', updateOfflinePill);
@@ -31042,13 +30435,13 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     }
 
     // Major Lunar Hindu Festivals & Vrats
-    if (m === 1 && tithiIdx === 28) { vrat = 'महाशिवरात्रि महापर्व (रात्रि चार प्रहर पूजा)'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1], { deity:'भगवान महादेव (महाशिवरात्रि)' }); }
+    if (m === 1 && tithiIdx === 28) { vrat = '🔱 महाशिवरात्रि महापर्व (रात्रि चार प्रहर पूजा)'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🔱'; puja = Object.assign({}, VAR_PUJA[1], { deity:'भगवान महादेव (महाशिवरात्रि)' }); }
     else if (m === 2 && tithiIdx === 14) { vrat = '🎨 होली / होलिका दहन (फाल्गुन पूर्णिमा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🎨'; puja.img = './assets/img/art_13.jpg'; }
     else if (m === 3 && tithiIdx === 8) { vrat = '🏹 श्री राम नवमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'मर्यादा पुरुषोत्तम श्री राम' }); }
     else if (m === 3 && tithiIdx === 14) { vrat = '🚩 श्री हनुमान जन्मोत्सव'; holidayType = '🎉 प्रमुख हिंदू पर्व'; badge = '🚩'; puja = Object.assign({}, VAR_PUJA[2]); }
     else if (m === 7 && tithiIdx === 14) { vrat = '🧵 रक्षाबंधन (श्रावण पूर्णिमा)'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🧵'; puja.img = './assets/img/art_10.jpg'; }
     else if (m === 7 && tithiIdx === 22) { vrat = '🦚 श्रीकृष्ण जन्माष्टमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🦚'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री राधा कृष्ण (जन्माष्टमी)', img:'./assets/img/art_13.jpg', mantra:'ॐ नमो भगवते वासुदेवाय • हरे कृष्ण' }); }
-    else if (m === 8 && tithiIdx === 3) { vrat = 'गणेश चतुर्थी महापर्व'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[3]); }
+    else if (m === 8 && tithiIdx === 3) { vrat = '🐘 गणेश चतुर्थी महापर्व'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
     else if (m === 9 && tithiIdx === 9) { vrat = '🏹 विजयादशमी (दशहरा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'श्री राम एवं माँ दुर्गा (विजयादशमी)', img:'./assets/img/art_14.jpg' }); }
     else if (m === 9 && tithiIdx === 29) { vrat = '🪔 दीपावली महापर्व (लक्ष्मी-गणेश पूजा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[5], { deity:'माँ महालक्ष्मी एवं श्री गणेश' }); }
     else if (m === 10 && tithiIdx === 10) { vrat = '🙏 देवउठनी एकादशी व तुलसी विवाह'; holidayType = '🎉 प्रमुख व्रत व पर्व'; badge = '🙏'; puja = Object.assign({}, VAR_PUJA[4]); }
@@ -31056,9 +30449,9 @@ ${p.varName} • ${p.paksha} ${p.tithi}
       if (tithiIdx === 14) { vrat = '🌕 पूर्णिमा व्रत व श्री सत्यनारायण पूजा'; holidayType = '🙏 मासिक व्रत'; badge = '🌕'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री सत्यनारायण भगवान' }); }
       else if (tithiIdx === 29) { vrat = '🌑 अमावस्या (पितृ तर्पण व पवित्र स्नान)'; holidayType = '🙏 मासिक पर्व'; badge = '🌑'; }
       else if (tithiIdx === 10 || tithiIdx === 25) { vrat = '🙏 एकादशी व्रत (श्री हरि विष्णु आराधना)'; holidayType = '🙏 एकादशी व्रत'; badge = '🙏'; puja = Object.assign({}, VAR_PUJA[4]); }
-      else if (tithiIdx === 12 || tithiIdx === 27) { vrat = 'प्रदोष व्रत (महादेव संध्या पूजा)'; holidayType = '🙏 प्रदोष व्रत'; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1]); }
-      else if (tithiIdx === 3) { vrat = 'विनायक चतुर्थी व्रत'; holidayType = '🙏 गणेश व्रत'; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[3]); }
-      else if (tithiIdx === 18) { vrat = 'संकष्टी चतुर्थी (चंद्रोदय अर्घ्य)'; holidayType = '🙏 गणेश व्रत'; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[3]); }
+      else if (tithiIdx === 12 || tithiIdx === 27) { vrat = '🔱 प्रदोष व्रत (महादेव संध्या पूजा)'; holidayType = '🙏 प्रदोष व्रत'; badge = '🔱'; puja = Object.assign({}, VAR_PUJA[1]); }
+      else if (tithiIdx === 3) { vrat = '🐘 विनायक चतुर्थी व्रत'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
+      else if (tithiIdx === 18) { vrat = '🐘 संकष्टी चतुर्थी (चंद्रोदय अर्घ्य)'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
       else if (tithiIdx === 28) { vrat = '🕉️ मासिक शिवरात्रि व्रत'; holidayType = '🙏 शिव व्रत'; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1]); }
       else if (tithiIdx === 7 || tithiIdx === 22) { vrat = '🌺 दुर्गाष्टमी / कालाष्टमी पूजा'; holidayType = '🙏 शक्ति उपासना'; badge = '🌺'; puja.img = './assets/img/art_14.jpg'; }
     }
@@ -34670,6 +34063,302 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 })();
 </script>
 <!-- MAHAJYOTISH_V84_PIXEL_DP_END -->
+
+<!-- MAHAJYOTISH_V85_EYE_COMFORT_START -->
+<style id="mjEyeComfortV85Styles">
+  /* ===== 1. PERMANENTLY HIDE STUCK OFFLINE BANNER ===== */
+  #mjOfflineBadge, #offlineBanner, .offline-banner {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* ===== 2. SOFT, EYE-COMFORT DRIKPANCHANG PALETTE (ZERO HARSH BRIGHT YELLOW) ===== */
+  :root {
+    --dp-bg: #F6E6B8;
+    --dp-card: #FBF1D2;
+    --dp-card-soft: #F7E8BC;
+    --dp-border: #DFC27A;
+    --dp-crimson: #A81C22;
+    --dp-olive: #6F7319;
+    --dp-text: #3B2208;
+    --dp-muted: #5C3A14;
+  }
+  html, body {
+    background: var(--dp-bg) !important;
+    background-image: none !important;
+    color: var(--dp-text) !important;
+  }
+
+  /* ===== 3. CLEAN, UNCROWDED TOP HEADER (FIXES MAHAJY... TRUNCATION IN 57016.png) ===== */
+  header > div {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    gap: 6px !important;
+  }
+  header img[alt*="MAHAJYOTISH"], header .w-10.h-10, header .w-9.h-9.rounded-full {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  header h1, header .font-extrabold {
+    font-size: 14px !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+  header p {
+    font-size: 9.5px !important;
+    opacity: 0.9 !important;
+  }
+  header #mjDrawerMenuBtn, header #mjGlobalStepBackBtn, header #openToolsDrawerBtn {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* ===== 4. STICKY DRIKPANCHANG HERO HEADER ON SCROLL (MATCHES 57015.png!) ===== */
+  #dpCalendarRoot.dp81-root {
+    overflow: visible !important;
+  }
+  #dpCalendarRoot .dp81-sticky-pack {
+    position: sticky !important;
+    top: 48px !important;
+    z-index: 32 !important;
+    box-shadow: 0 4px 12px rgba(60, 30, 5, 0.25);
+  }
+
+  /* ===== 5. SOFT HOME CARDS (GENTLE ON EYES, ZERO EYE STRAIN) ===== */
+  #dashboardView .mj-grp-hdr {
+    background: #EFE0AE !important;
+    border: 1px solid var(--dp-border) !important;
+    border-left: 4px solid var(--dp-crimson) !important;
+  }
+  #dashboardView .mj-home-group button,
+  #dashboardView .mj-home-card {
+    background: var(--dp-card) !important;
+    background-image: none !important;
+    border: 1px solid var(--dp-border) !important;
+    box-shadow: 0 2px 5px rgba(85, 50, 10, 0.09) !important;
+    color: var(--dp-text) !important;
+  }
+  #dashboardView .mj-home-group button:active,
+  #dashboardView .mj-home-card:active {
+    background: #F1DE9E !important;
+  }
+
+  /* ===== 6. TOTAL READABILITY FIX FOR ALL INNER SCREENS & DAILY PANCHANG SHEET ===== */
+  /* Converts EVERY dark/black/purple/maroon inner card (except Sri Mandir Sanctum & Hero Banners) to Soft Parchment */
+  section[id$="View"]:not(#dashboardView) [class*="bg-slate-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-purple-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-indigo-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-emerald-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-rose-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-amber-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-orange-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-black"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#0"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#1"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#2"],
+  section[id$="View"]:not(#dashboardView) [class*="from-slate-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-purple-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-indigo-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-orange-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-amber-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-emerald-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-rose-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-cyan-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-violet-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-fuchsia-9"],
+  section[id$="View"]:not(#dashboardView) [class*="via-[#"],
+  section[id$="View"]:not(#dashboardView) .glass-card,
+  section[id$="View"]:not(#dashboardView) .dp-card,
+  section[id$="View"]:not(#dashboardView) .dp-card-head,
+  section[id$="View"]:not(#dashboardView) .dp-row,
+  #dpDailySheet > div,
+  #dpDailySheet [class*="rounded-"],
+  #dpDailySheet [class*="bg-"] {
+    background: var(--dp-card) !important;
+    background-image: none !important;
+    border-color: var(--dp-border) !important;
+    color: var(--dp-text) !important;
+    box-shadow: 0 1px 4px rgba(80, 48, 10, 0.08) !important;
+  }
+
+  /* Guarantee crisp dark brown / crimson text inside all inner parchment cards */
+  section[id$="View"]:not(#dashboardView) p,
+  section[id$="View"]:not(#dashboardView) span,
+  section[id$="View"]:not(#dashboardView) div,
+  section[id$="View"]:not(#dashboardView) li,
+  section[id$="View"]:not(#dashboardView) label,
+  section[id$="View"]:not(#dashboardView) td,
+  section[id$="View"]:not(#dashboardView) th,
+  #dpDailySheet * {
+    color: var(--dp-text) !important;
+    text-shadow: none !important;
+  }
+  section[id$="View"]:not(#dashboardView) h1,
+  section[id$="View"]:not(#dashboardView) h2,
+  section[id$="View"]:not(#dashboardView) h3,
+  section[id$="View"]:not(#dashboardView) h4,
+  section[id$="View"]:not(#dashboardView) b,
+  section[id$="View"]:not(#dashboardView) strong,
+  #dpDailySheet b, #dpDailySheet strong {
+    color: var(--dp-crimson) !important;
+  }
+
+  /* Re-protect intentional dark/colored surfaces (Sri Mandir Sanctum, DrikPanchang Top/Hero/Week/Fest, Primary Buttons) */
+  #smMandirShell, #smDarbarStage { background: #2b0c06 !important; }
+  #smDarbarStage .sm-top-bar { background: linear-gradient(180deg, #E8C785 0%, #D9B063 100%) !important; }
+  #smMandirShell .sm-deity-pill-title, #smMandirShell .sm-side-lbl, #smMandirShell .sm-dev-chip.active, #smMandirShell .sm-dev-chip.active span { color: #FFFFFF !important; }
+  #smDarbarStage .sm-drag-hint, #smDarbarStage .sm-oil-tag, #smToastBadge { color: #FEF08A !important; }
+  #smDarbarStage #smChadhavaDrawer { background: rgba(255, 248, 230, 0.98) !important; }
+  #smDarbarStage #smChadhavaDrawer * { color: #4A1C05 !important; }
+
+  #dpCalendarRoot .dp81-topbar, #dpCalendarRoot .dp81-topbar * { background-color: #B21F24 !important; color: #FFFFFF !important; }
+  #dpCalendarRoot .dp81-topbtn { background: rgba(255,255,255,0.16) !important; color: #FFFFFF !important; }
+  #dpCalendarRoot .dp81-action-strip { background: linear-gradient(180deg, #FBECC2 0%, #F4DC96 100%) !important; }
+  #dpCalendarRoot .dp81-hero { background: linear-gradient(135deg, #74781A 0%, #636814 100%) !important; }
+  #dpCalendarRoot .dp81-hero * { background: transparent !important; color: #FFFFFF !important; }
+  #dpCalendarRoot .dp81-hero .dp81-hindu-maas,
+  #dpCalendarRoot .dp81-hero .dp81-big-date,
+  #dpCalendarRoot .dp81-hero .dp81-samvat { color: #FDE68A !important; }
+  #dpCalendarRoot .dp81-hero .dp81-moon-wrap { background: radial-gradient(circle at 32% 32%, #ffffff 0%, #d4d4d8 52%, #52525b 100%) !important; }
+  #dpCalendarRoot .dp81-hero .dp81-city-btn { background: rgba(0,0,0,0.25) !important; color: #FEF9C3 !important; }
+  #dpCalendarRoot .dp81-week-head { background: #D96B00 !important; }
+  #dpCalendarRoot .dp81-week-head * { background: transparent !important; color: #FFFFFF !important; }
+  #dpCalendarRoot .dp81-week-head .dp81-wh-sun { background: #C62828 !important; }
+  #dpCalendarRoot .dp81-fest-banner, #dpCalendarRoot .dp81-details-header { color: #FFFFFF !important; }
+  #dpCalendarRoot .dp81-fest-banner { background: #6F7319 !important; }
+  #dpCalendarRoot .dp81-details-header { background: #B21F24 !important; }
+  #dpCalendarRoot .dp81-fest-row { background: #F9E3A6 !important; }
+  #dpCalendarRoot .dp81-fest-row:nth-child(even) { background: #F4D88F !important; }
+  #dpCalendarRoot .dp81-fest-nm { color: #B21F24 !important; }
+  #dpCalendarRoot .dp81-cell.dp81-selected { background: #6E7314 !important; }
+  #dpCalendarRoot .dp81-cell.dp81-selected .dp81-cnum { color: #FFFFFF !important; }
+  #dpCalendarRoot .dp81-cell.dp81-selected .dp81-ctithi { color: #FEF9C3 !important; }
+
+  #dpLiveCountdownBar { background: #6F7319 !important; border-color: #52560E !important; }
+  #dpLiveCountdownBar, #dpLiveCountdownBar * { color: #FFFFFF !important; background: transparent !important; }
+  #dpLiveCountdownBar button { background: #FDE68A !important; color: #4A1C05 !important; }
+
+  /* Crisp Primary Action Buttons across inner screens */
+  section[id$="View"]:not(#dashboardView) button[type="submit"],
+  section[id$="View"]:not(#dashboardView) button[class*="bg-amber-400"],
+  section[id$="View"]:not(#dashboardView) button[class*="bg-amber-500"],
+  section[id$="View"]:not(#dashboardView) button[class*="from-amber-"],
+  section[id$="View"]:not(#dashboardView) button[class*="from-orange-"],
+  section[id$="View"]:not(#dashboardView) button[class*="bg-emerald-6"],
+  #dpDailySheet button[onclick*="dpOpenDayDeity"] {
+    background: linear-gradient(135deg, #B21F24 0%, #D96B00 100%) !important;
+    color: #FFFFFF !important;
+    border-color: #8E171B !important;
+  }
+  section[id$="View"]:not(#dashboardView) button[type="submit"] *,
+  section[id$="View"]:not(#dashboardView) button[class*="bg-amber-400"] *,
+  section[id$="View"]:not(#dashboardView) button[class*="bg-emerald-6"] * {
+    color: #FFFFFF !important;
+  }
+
+  /* Real Miniature Circular Dev/Devi Image inside Calendar Cells (v8.5.0) */
+  .dp85-dev-mini {
+    position: absolute;
+    bottom: 2px; left: 2px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #B21F24;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    z-index: 5;
+    pointer-events: none;
+  }
+</style>
+
+<script id="mjEyeComfortV85Script">
+// ==================== MAHAJYOTISH v8.5.0: STICKY CALENDAR HEADER + REAL DEITY IMAGES IN CELLS ====================
+(function(){
+  if (window.__mjEyeComfortV85Loaded) return;
+  window.__mjEyeComfortV85Loaded = true;
+
+  // 1. Wrap topbar + action-strip + hero in a single sticky pack (exact 57015.png scroll!)
+  function setupStickyCalendarHeader(){
+    const root = document.getElementById('dpCalendarRoot');
+    if (!root || document.getElementById('dp81StickyPack')) return;
+    const tb = root.querySelector('.dp81-topbar');
+    const act = root.querySelector('.dp81-action-strip');
+    const hero = root.querySelector('.dp81-hero');
+    if (tb && act && hero) {
+      const pack = document.createElement('div');
+      pack.id = 'dp81StickyPack';
+      pack.className = 'dp81-sticky-pack';
+      root.insertBefore(pack, tb);
+      pack.appendChild(tb);
+      pack.appendChild(act);
+      pack.appendChild(hero);
+    }
+  }
+
+  // 2. Map Dev/Devi puja days to REAL Deity Portraits (NO elephant, NO trishul!)
+  function pickRealDeityImgForDay(vratStr, tStr, dow){
+    const txt = (vratStr || '') + ' ' + (tStr || '');
+    if (/गणेश|चतुर्थी/.test(txt)) return { img: './assets/img/art_15.jpg', alt: 'श्री गणेश जी' };
+    if (/महाशिवरात्रि|शिवरात्रि/.test(txt)) return { img: './assets/img/art_12.jpg', alt: 'भगवान शिव' };
+    if (/हनुमान/.test(txt)) return { img: './assets/img/art_11.jpg', alt: 'श्री हनुमान जी' };
+    if (/राम|दशहरा|सूर्य|संक्रांति/.test(txt)) return { img: './assets/img/art_10.jpg', alt: 'श्री राम / सूर्य देव' };
+    if (/कृष्ण|जन्माष्टमी|राधा|गोवर्धन|श्याम/.test(txt)) return { img: './assets/img/art_13.jpg', alt: 'श्री कृष्ण' };
+    if (/दुर्गा|नवरात्रि|माता|अष्टमी|नवमी|काली/.test(txt)) return { img: './assets/img/art_14.jpg', alt: 'माँ दुर्गा' };
+    if (/दीपावली|दिवाली|धनतेरस|लक्ष्मी|शरद पूर्णिमा/.test(txt)) return { img: './assets/img/art_16.jpg', alt: 'माँ लक्ष्मी' };
+    if (/सरस्वती|बसंत|विष्णु|सत्यनारायण/.test(txt)) return { img: './assets/img/art_17.jpg', alt: 'माँ सरस्वती / श्री विष्णु' };
+    return null;
+  }
+
+  function enhanceCellsWithRealDeityImages(){
+    setupStickyCalendarHeader();
+    if (typeof window.__dpGetStateV80 !== 'function') return;
+    const st = window.__dpGetStateV80();
+    const y = st.year, m = st.month;
+    const grid = document.getElementById('dpMonthGrid');
+    if (!grid) return;
+
+    grid.querySelectorAll('button.dp81-cell:not(.dp81-muted)').forEach(btn => {
+      const mDay = (btn.getAttribute('onclick') || '').match(/dpSelectDay\(\d+,\s*\d+,\s*(\d+)\)/);
+      if (!mDay) return;
+      const d = Number(mDay[1]);
+      const dpDay = st.calcDay(y, m, d);
+      const tStr = String(dpDay.tithi || '');
+      const vratStr = String(dpDay.vrat || '');
+
+      // Keep Shivling SVG on Pradosh (त्रयोदशी), Shankh on Ekadashi, Moons on Amavasya/Purnima;
+      // On Chaturthi (Ganesh) and ALL Dev/Devi Puja festivals, place the REAL circular deity photo!
+      const isPradoshOnly = tStr.includes('त्रयोदशी') && !/शिवरात्रि/.test(vratStr);
+      const isEkadashiOnly = tStr.includes('एकादशी') && !/कृष्ण|राम|हनुमान|दुर्गा|लक्ष्मी/.test(vratStr);
+      if (isPradoshOnly || isEkadashiOnly) return;
+
+      const deity = pickRealDeityImgForDay(vratStr, tStr, new Date(y, m, d).getDay());
+      if (deity) {
+        // Remove any old bottom-left SVG (e.g., crude Ganesh icon) and insert REAL Ganesh / Dev-Devi photo!
+        const oldBl = btn.querySelector('.dp84-ico-bl');
+        if (oldBl) oldBl.remove();
+        if (!btn.querySelector('.dp85-dev-mini')) {
+          const im = document.createElement('img');
+          im.src = deity.img;
+          im.alt = deity.alt;
+          im.title = deity.alt;
+          im.className = 'dp85-dev-mini';
+          btn.appendChild(im);
+        }
+      }
+    });
+  }
+
+  const prevEnh = window.__dpUltraEnhance;
+  window.__dpUltraEnhance = function(){
+    if (typeof prevEnh === 'function') { try { prevEnh(); } catch(_){} }
+    try { enhanceCellsWithRealDeityImages(); } catch(_){}
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(enhanceCellsWithRealDeityImages, 600));
+  else setTimeout(enhanceCellsWithRealDeityImages, 600);
+})();
+</script>
+<!-- MAHAJYOTISH_V85_EYE_COMFORT_END -->
 
 </body>
 </html>
