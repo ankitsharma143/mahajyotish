@@ -1479,6 +1479,15 @@ Provide exactly 4 distinct flattering colors in best_colors.`;
           headers: hdrs
         });
       }
+      if (p.startsWith('/assets/')) {
+        const hdrs = new Headers(assetRes.headers);
+        hdrs.set('Cache-Control', 'public, max-age=31536000, immutable');
+        return new Response(assetRes.body, {
+          status: assetRes.status,
+          statusText: assetRes.statusText,
+          headers: hdrs
+        });
+      }
       return assetRes;
     }
     return new Response('MAHAJYOTISH Worker Active — Static ASSETS binding missing.', { status: 200 });
