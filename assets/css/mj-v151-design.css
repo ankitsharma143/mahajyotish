@@ -401,3 +401,102 @@ body.mj-neon-mode td {
   color: #e2e8f0 !important;
   border-color: rgba(148, 163, 184, 0.2) !important;
 }
+
+
+/* ==================== v15.6.0 VISUAL POLISH & OVERFLOW FIXES ==================== */
+#mjV151ProHub .mj151-tile {
+  overflow: hidden !important;
+  padding: 9px 9px !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+#mjV151ProHub .mj151-tile-ico {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 16px !important;
+}
+#mjV151ProHub .mj151-tile-txt {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  flex: 1 1 0% !important;
+  overflow: hidden !important;
+}
+#mjV151ProHub .mj151-tile-name {
+  display: block !important;
+  width: 100% !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  color: #451a03 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#mjV151ProHub .mj151-tile-sub {
+  display: block !important;
+  width: 100% !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: #78350f !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin-top: 2px !important;
+}
+
+/* Fix Daily Briefing badge contrast */
+#mjV13DailyCard .mj-v13-badge {
+  color: #fffbeb !important;
+  background: #8b1e14 !important;
+}
+
+/* Fix Header Hindi/EN button contrast */
+header #langHiBtn,
+header #langEnBtn {
+  color: #fef08a !important;
+  font-weight: 800 !important;
+}
+
+/* Fix Theme Chips (स्वर्ण / केसरिया / नीलम) contrast */
+.mj-theme-chip:not(.active) {
+  color: #7c2d12 !important;
+  font-weight: 800 !important;
+}
+.mj-theme-chip.active {
+  color: #fffbeb !important;
+}
+
+/* Fix pastel jump pills contrast & hide ugly dark horizontal scrollbar */
+#dashboardView .overflow-x-auto {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+#dashboardView .overflow-x-auto::-webkit-scrollbar {
+  display: none !important;
+  height: 0 !important;
+}
+#dashboardView button[onclick*="mjScrollToGroup"] {
+  color: #1e293b !important;
+  font-weight: 800 !important;
+}
+#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-[#8"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-red-"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="bg-amber-9"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="from-red"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="from-amber-8"],
+#dashboardView button[onclick*="mjScrollToGroup"][class*="from-orange-8"] {
+  color: #fffbeb !important;
+}
+
+/* Keep Neon Mode text bright inside fixed tiles */
+body.mj-neon-mode #mjV151ProHub .mj151-tile-name {
+  color: #f8fafc !important;
+}
+body.mj-neon-mode #mjV151ProHub .mj151-tile-sub {
+  color: #94a3b8 !important;
+}
+body.mj-neon-mode .mj-theme-chip:not(.active) {
+  color: #cbd5e1 !important;
+}

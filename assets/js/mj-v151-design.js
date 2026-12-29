@@ -63,7 +63,7 @@
     hub.innerHTML =
       '<div class="mj151-hub-head">' +
         '<div class="mj151-hub-title">✨ महाज्योतिष प्रो हब — भक्ति, ज्योतिष व साधना</div>' +
-        '<span class="mj151-hub-badge">v15.5 PRO</span>' +
+        '<span class="mj151-hub-badge">v15.6 PRO</span>' +
       '</div>' +
       '<div class="mj151-grid">' +
         '<button type="button" class="mj151-tile" data-mj151-act="v10">' +
@@ -160,6 +160,16 @@
     wireHeaderControls();
     buildUnifiedProHub();
     updateHeaderNeonIcon();
+    var hiH = document.getElementById('langHiBtn');
+    var enH = document.getElementById('langEnBtn');
+    if (hiH && enH) {
+      var curL = 'hi';
+      try { curL = localStorage.getItem('mj_v14_lang') || 'hi'; } catch (e) {}
+      hiH.style.background = curL === 'hi' ? '#f59e0b' : 'transparent';
+      hiH.style.color = curL === 'hi' ? '#1e1b4b' : '#fef08a';
+      enH.style.background = curL === 'en' ? '#f59e0b' : 'transparent';
+      enH.style.color = curL === 'en' ? '#1e1b4b' : '#fef08a';
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV151);
