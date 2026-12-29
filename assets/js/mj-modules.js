@@ -1301,7 +1301,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
           persistPhotosSoon();
           const curImg = document.getElementById('btImg_' + p.id);
           if (curImg) {
-            curImg.onerror = function() { curImg.src = p.i || './assets/img/art_12.webp?v=120'; };
+            curImg.onerror = function() { curImg.src = p.i || './assets/img/art_12.webp?v=130'; };
             applyRealPhoto(curImg, finalUrl, p);
           }
         }
@@ -1947,24 +1947,24 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 
   // Weekday Deity + Real Image + Complete Puja Vidhi, Mantra, Bhog & Daan
   const VAR_PUJA = [
-    { deity:'सूर्यदेव एवं श्री राम', dmId:'ram', img:'./assets/img/art_10.webp?v=120', mantra:'ॐ घृणि सूर्याय नमः', bhog:'गुड़, गेहूँ व लाल पुष्प', daan:'ताँबा, गुड़ या लाल वस्त्र दान', vidhi:'प्रातः स्नान कर तांबे के लोटे में जल, रोली व लाल फूल डालकर उगते सूर्य को अर्घ्य दें और आदित्य हृदय स्तोत्र या राम नाम जपें।' },
-    { deity:'भगवान शिव (महादेव)', dmId:'shiva', img:'./assets/img/art_12.webp?v=120', mantra:'ॐ नमः शिवाय', bhog:'कच्चा दूध, बेलपत्र, धतूरा व सफ़ेद मिठाई', daan:'चावल, दूध या सफ़ेद वस्त्र दान', vidhi:'शिवलिंग पर शुद्ध जल व गाय के कच्चे दूध से अभिषेक करें, 3-पत्ती वाला बेलपत्र अर्पित करें और 108 बार महामृत्युंजय या पंचाक्षरी मंत्र जपें।' },
-    { deity:'श्री हनुमान जी (बजरंगबली)', dmId:'hanuman', img:'./assets/img/art_11.webp?v=120', mantra:'ॐ हं हनुमते नमः', bhog:'बूंदी के लड्डू, गुड़-चना व सिंदूर', daan:'लाल मसूर की दाल या गुड़ दान', vidhi:'चमेली के तेल का दीपक जलाकर श्री हनुमान चालीसा व संकटमोचन अष्टक का पाठ करें, लाल पुष्प चढ़ाएँ।' },
-    { deity:'श्री गणेश जी (गजानन)', dmId:'ganesh', img:'./assets/img/art_15.webp?v=120', mantra:'ॐ गं गणपतये नमः', bhog:'मोदक, बेसन लड्डू व 21 दूर्वा', daan:'हरी मूंग, हरा वस्त्र या गौ-सेवा', vidhi:'प्रथम पूज्य गणेश जी को सिंदूर तिलक लगाएँ, 21 दूर्वा की माला अर्पित करें और गणपति अथर्वशीर्ष या गणेश चालीसा का पाठ करें।' },
-    { deity:'भगवान श्री हरि विष्णु', dmId:'saraswati', img:'./assets/img/art_17.webp?v=120', mantra:'ॐ नमो भगवते वासुदेवाय', bhog:'केला, पीली मिठाई व तुलसी दल', daan:'चने की दाल, हल्दी या पीला वस्त्र दान', vidhi:'पीले वस्त्र धारण कर केले के वृक्ष व श्री हरि की पूजा करें, तुलसी पत्र सहित भोग लगाएँ और विष्णु सहस्रनाम सुनें।' },
-    { deity:'माँ लक्ष्मी एवं माँ दुर्गा', dmId:'lakshmi', img:'./assets/img/art_16.webp?v=120', mantra:'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद', bhog:'खीर, कमल पुष्प व बताशा', daan:'सफ़ेद मिठाई या कन्या पूजन', vidhi:'संध्या काल में मुख्य द्वार व पूजा घर में शुद्ध घी का दीपक जलाएँ, श्रीसूक्त व लक्ष्मी आरती का पाठ करें।' },
-    { deity:'शनिदेव एवं श्री हनुमान', dmId:'hanuman', img:'./assets/img/art_11.webp?v=120', mantra:'ॐ शं शनैश्चराय नमः', bhog:'काले तिल, उड़द व गुड़', daan:'सरसों का तेल, काला तिल या ज़रूरतमंद को भोजन', vidhi:'संध्या समय पीपल के नीचे सरसों के तेल का दीपक जलाएँ, सुंदरकांड या शनि चालीसा का पाठ करें।' }
+    { deity:'सूर्यदेव एवं श्री राम', dmId:'ram', img:'./assets/img/art_10.webp?v=130', mantra:'ॐ घृणि सूर्याय नमः', bhog:'गुड़, गेहूँ व लाल पुष्प', daan:'ताँबा, गुड़ या लाल वस्त्र दान', vidhi:'प्रातः स्नान कर तांबे के लोटे में जल, रोली व लाल फूल डालकर उगते सूर्य को अर्घ्य दें और आदित्य हृदय स्तोत्र या राम नाम जपें।' },
+    { deity:'भगवान शिव (महादेव)', dmId:'shiva', img:'./assets/img/art_12.webp?v=130', mantra:'ॐ नमः शिवाय', bhog:'कच्चा दूध, बेलपत्र, धतूरा व सफ़ेद मिठाई', daan:'चावल, दूध या सफ़ेद वस्त्र दान', vidhi:'शिवलिंग पर शुद्ध जल व गाय के कच्चे दूध से अभिषेक करें, 3-पत्ती वाला बेलपत्र अर्पित करें और 108 बार महामृत्युंजय या पंचाक्षरी मंत्र जपें।' },
+    { deity:'श्री हनुमान जी (बजरंगबली)', dmId:'hanuman', img:'./assets/img/art_11.webp?v=130', mantra:'ॐ हं हनुमते नमः', bhog:'बूंदी के लड्डू, गुड़-चना व सिंदूर', daan:'लाल मसूर की दाल या गुड़ दान', vidhi:'चमेली के तेल का दीपक जलाकर श्री हनुमान चालीसा व संकटमोचन अष्टक का पाठ करें, लाल पुष्प चढ़ाएँ।' },
+    { deity:'श्री गणेश जी (गजानन)', dmId:'ganesh', img:'./assets/img/art_15.webp?v=130', mantra:'ॐ गं गणपतये नमः', bhog:'मोदक, बेसन लड्डू व 21 दूर्वा', daan:'हरी मूंग, हरा वस्त्र या गौ-सेवा', vidhi:'प्रथम पूज्य गणेश जी को सिंदूर तिलक लगाएँ, 21 दूर्वा की माला अर्पित करें और गणपति अथर्वशीर्ष या गणेश चालीसा का पाठ करें।' },
+    { deity:'भगवान श्री हरि विष्णु', dmId:'saraswati', img:'./assets/img/art_17.webp?v=130', mantra:'ॐ नमो भगवते वासुदेवाय', bhog:'केला, पीली मिठाई व तुलसी दल', daan:'चने की दाल, हल्दी या पीला वस्त्र दान', vidhi:'पीले वस्त्र धारण कर केले के वृक्ष व श्री हरि की पूजा करें, तुलसी पत्र सहित भोग लगाएँ और विष्णु सहस्रनाम सुनें।' },
+    { deity:'माँ लक्ष्मी एवं माँ दुर्गा', dmId:'lakshmi', img:'./assets/img/art_16.webp?v=130', mantra:'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद', bhog:'खीर, कमल पुष्प व बताशा', daan:'सफ़ेद मिठाई या कन्या पूजन', vidhi:'संध्या काल में मुख्य द्वार व पूजा घर में शुद्ध घी का दीपक जलाएँ, श्रीसूक्त व लक्ष्मी आरती का पाठ करें।' },
+    { deity:'शनिदेव एवं श्री हनुमान', dmId:'hanuman', img:'./assets/img/art_11.webp?v=130', mantra:'ॐ शं शनैश्चराय नमः', bhog:'काले तिल, उड़द व गुड़', daan:'सरसों का तेल, काला तिल या ज़रूरतमंद को भोजन', vidhi:'संध्या समय पीपल के नीचे सरसों के तेल का दीपक जलाएँ, सुंदरकांड या शनि चालीसा का पाठ करें।' }
   ];
 
   // National & Bank Holidays + Fixed Festivals
   const FIXED_HOLIDAYS = {
-    '01-01': { name:'नव वर्ष दिवस', type:'अंतर्राष्ट्रीय पर्व', isHoliday:false, img:'./assets/img/art_15.webp?v=120' },
-    '01-14': { name:'मकर संक्रांति / पोंगल / उत्तरायण', type:'प्रमुख हिंदू पर्व • अवकाश', isHoliday:true, img:'./assets/img/art_10.webp?v=120' },
-    '01-26': { name:'गणतंत्र दिवस (Republic Day)', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_10.webp?v=120' },
-    '05-01': { name:'मज़दूर दिवस / महाराष्ट्र दिवस', type:'🏛️ बैंक/राज्य अवकाश', isHoliday:true, img:'./assets/img/art_15.webp?v=120' },
-    '08-15': { name:'स्वतंत्रता दिवस (Independence Day)', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_10.webp?v=120' },
-    '10-02': { name:'गांधी जयंती', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_17.webp?v=120' },
-    '12-25': { name:'क्रिसमस दिवस', type:'🏛️ राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_16.webp?v=120' }
+    '01-01': { name:'नव वर्ष दिवस', type:'अंतर्राष्ट्रीय पर्व', isHoliday:false, img:'./assets/img/art_15.webp?v=130' },
+    '01-14': { name:'मकर संक्रांति / पोंगल / उत्तरायण', type:'प्रमुख हिंदू पर्व • अवकाश', isHoliday:true, img:'./assets/img/art_10.webp?v=130' },
+    '01-26': { name:'गणतंत्र दिवस (Republic Day)', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_10.webp?v=130' },
+    '05-01': { name:'मज़दूर दिवस / महाराष्ट्र दिवस', type:'🏛️ बैंक/राज्य अवकाश', isHoliday:true, img:'./assets/img/art_15.webp?v=130' },
+    '08-15': { name:'स्वतंत्रता दिवस (Independence Day)', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_10.webp?v=130' },
+    '10-02': { name:'गांधी जयंती', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_17.webp?v=130' },
+    '12-25': { name:'क्रिसमस दिवस', type:'🏛️ राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_16.webp?v=130' }
   };
 
   let dpState = {
@@ -2061,13 +2061,13 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 
     // Major Lunar Hindu Festivals & Vrats
     if (m === 1 && tithiIdx === 28) { vrat = '🔱 महाशिवरात्रि महापर्व (रात्रि चार प्रहर पूजा)'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🔱'; puja = Object.assign({}, VAR_PUJA[1], { deity:'भगवान महादेव (महाशिवरात्रि)' }); }
-    else if (m === 2 && tithiIdx === 14) { vrat = '🎨 होली / होलिका दहन (फाल्गुन पूर्णिमा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🎨'; puja.img = './assets/img/art_13.webp?v=120'; }
+    else if (m === 2 && tithiIdx === 14) { vrat = '🎨 होली / होलिका दहन (फाल्गुन पूर्णिमा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🎨'; puja.img = './assets/img/art_13.webp?v=130'; }
     else if (m === 3 && tithiIdx === 8) { vrat = '🏹 श्री राम नवमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'मर्यादा पुरुषोत्तम श्री राम' }); }
     else if (m === 3 && tithiIdx === 14) { vrat = '🚩 श्री हनुमान जन्मोत्सव'; holidayType = '🎉 प्रमुख हिंदू पर्व'; badge = '🚩'; puja = Object.assign({}, VAR_PUJA[2]); }
-    else if (m === 7 && tithiIdx === 14) { vrat = '🧵 रक्षाबंधन (श्रावण पूर्णिमा)'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🧵'; puja.img = './assets/img/art_10.webp?v=120'; }
-    else if (m === 7 && tithiIdx === 22) { vrat = '🦚 श्रीकृष्ण जन्माष्टमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🦚'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री राधा कृष्ण (जन्माष्टमी)', img:'./assets/img/art_13.webp?v=120', mantra:'ॐ नमो भगवते वासुदेवाय • हरे कृष्ण' }); }
+    else if (m === 7 && tithiIdx === 14) { vrat = '🧵 रक्षाबंधन (श्रावण पूर्णिमा)'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🧵'; puja.img = './assets/img/art_10.webp?v=130'; }
+    else if (m === 7 && tithiIdx === 22) { vrat = '🦚 श्रीकृष्ण जन्माष्टमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🦚'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री राधा कृष्ण (जन्माष्टमी)', img:'./assets/img/art_13.webp?v=130', mantra:'ॐ नमो भगवते वासुदेवाय • हरे कृष्ण' }); }
     else if (m === 8 && tithiIdx === 3) { vrat = '🐘 गणेश चतुर्थी महापर्व'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
-    else if (m === 9 && tithiIdx === 9) { vrat = '🏹 विजयादशमी (दशहरा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'श्री राम एवं माँ दुर्गा (विजयादशमी)', img:'./assets/img/art_14.webp?v=120' }); }
+    else if (m === 9 && tithiIdx === 9) { vrat = '🏹 विजयादशमी (दशहरा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'श्री राम एवं माँ दुर्गा (विजयादशमी)', img:'./assets/img/art_14.webp?v=130' }); }
     else if (m === 9 && tithiIdx === 29) { vrat = '🪔 दीपावली महापर्व (लक्ष्मी-गणेश पूजा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[5], { deity:'माँ महालक्ष्मी एवं श्री गणेश' }); }
     else if (m === 10 && tithiIdx === 10) { vrat = '🙏 देवउठनी एकादशी व तुलसी विवाह'; holidayType = '🎉 प्रमुख व्रत व पर्व'; badge = '🙏'; puja = Object.assign({}, VAR_PUJA[4]); }
     else if (!vrat) {
@@ -2078,7 +2078,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
       else if (tithiIdx === 3) { vrat = '🐘 विनायक चतुर्थी व्रत'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
       else if (tithiIdx === 18) { vrat = '🐘 संकष्टी चतुर्थी (चंद्रोदय अर्घ्य)'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
       else if (tithiIdx === 28) { vrat = '🕉️ मासिक शिवरात्रि व्रत'; holidayType = '🙏 शिव व्रत'; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1]); }
-      else if (tithiIdx === 7 || tithiIdx === 22) { vrat = '🌺 दुर्गाष्टमी / कालाष्टमी पूजा'; holidayType = '🙏 शक्ति उपासना'; badge = '🌺'; puja.img = './assets/img/art_14.webp?v=120'; }
+      else if (tithiIdx === 7 || tithiIdx === 22) { vrat = '🌺 दुर्गाष्टमी / कालाष्टमी पूजा'; holidayType = '🙏 शक्ति उपासना'; badge = '🌺'; puja.img = './assets/img/art_14.webp?v=130'; }
     }
 
     // Shubh Karya Checker (6 Daily Life Activities)

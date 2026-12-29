@@ -1,4 +1,4 @@
-/* MAHAJYOTISH v12.0.0 — Precision Astrology, Bhakti & Gen-Z Studio */
+/* MAHAJYOTISH v13.0.0 — Precision Astrology, Bhakti & Gen-Z Studio */
 (function () {
   'use strict';
 

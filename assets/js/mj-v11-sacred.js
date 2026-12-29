@@ -1,4 +1,4 @@
-/* MAHAJYOTISH v12.0.0 — Manas Puja, Authentic 15x15 Ram Shalaka, 49 Hanuman Chakra, 78-Card Tarot, Bhava Chalit, Pratyantar Dasha, D2/D3/D7/D12/D60 & Pure Panchang Guard */
+/* MAHAJYOTISH v13.0.0 — Manas Puja, Authentic 15x15 Ram Shalaka, 49 Hanuman Chakra, 78-Card Tarot, Bhava Chalit, Pratyantar Dasha, D2/D3/D7/D12/D60 & Pure Panchang Guard */
 (function () {
   'use strict';
 
@@ -644,7 +644,7 @@
     ov.innerHTML =
       '<div class="mj-v11-hdr">' +
         '<button type="button" class="mj-v11-back" id="mjV11CloseBtn">← होम</button>' +
-        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v12.0.0 • 100% असली इंटरैक्टिव</div></div>' +
+        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v13.0.0 • 100% असली इंटरैक्टिव</div></div>' +
       '</div>' +
       '<div class="mj-v11-tabs">' +
         '<button type="button" class="mj-v11-tbtn active" data-t="manas">🛕 मानस पूजा</button>' +
@@ -694,7 +694,7 @@
     var b = document.createElement('div');
     b.id = 'mjV11Banner';
     b.innerHTML =
-      '<div class="v11-b-pill">🛕 नया v12.0.0 — संपूर्ण भक्ति, प्रश्नावली व महा-ज्योतिष</div>' +
+      '<div class="v11-b-pill">🛕 नया v13.0.0 — संपूर्ण भक्ति, प्रश्नावली व महा-ज्योतिष</div>' +
       '<div class="v11-b-title">मानस पूजा थाली • असली रामशलाका • 78 टैरो • भाव चलित व D60</div>' +
       '<div class="v11-b-sub">बिना ₹1 खर्च किए मन से फल, फूल, प्रसाद, अभिषेक, आरती व मानसिक दान करें — और 225-अक्षर रामशलाका, 49 हनुमान चक्र व 78 टैरो देखें।</div>' +
       '<div class="v11-b-chips">' +

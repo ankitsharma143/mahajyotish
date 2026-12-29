@@ -1,0 +1,242 @@
+/* MAHAJYOTISH v13.0.0 — Daily Retention, Calm Focus, Om Drone, Gratitude Journal & Sanatan Quiz */
+#mjV13DailyCard {
+  margin: 10px 12px 12px;
+  padding: 14px 15px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffdf5 0%, #fff3cf 100%);
+  border: 1.5px solid #d4b46a;
+  color: #2b1606;
+  box-shadow: 0 6px 20px rgba(43, 22, 6, 0.09);
+}
+.mj-v13-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mj-v13-badge {
+  font-size: 10.8px;
+  font-weight: 900;
+  color: #fff8e6;
+  background: #8b1e14;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.mj-v13-xp {
+  font-size: 11.2px;
+  font-weight: 800;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.mj-v13-vibe {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #7c180f;
+  margin-bottom: 4px;
+}
+.mj-v13-meta {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #4a260a;
+  margin-bottom: 10px;
+}
+.mj-v13-quick-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.mj-v13-qbtn {
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px solid #cfa956;
+  background: #fff9e6;
+  color: #4a260a;
+  font-size: 10.8px;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.mj-v13-qbtn:active { transform: scale(0.96); }
+
+/* Fullscreen Overlay */
+#mjV13Overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #fbf1d2;
+  color: #2b1606;
+  display: none;
+  flex-direction: column;
+}
+#mjV13Overlay.open { display: flex; }
+
+.mj-v13-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #312e81, #5b21b6 60%, #8b1e14);
+  color: #fff8e6;
+  border-bottom: 2px solid #e7c56e;
+  flex-shrink: 0;
+}
+.mj-v13-back {
+  background: rgba(255, 248, 230, 0.2);
+  border: 1px solid rgba(255, 224, 130, 0.65);
+  color: #fff8e6;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.mj-v13-tabs {
+  display: flex;
+  gap: 7px;
+  padding: 9px 12px;
+  overflow-x: auto;
+  background: #f5e6bc;
+  border-bottom: 1px solid #d4b46a;
+  flex-shrink: 0;
+}
+.mj-v13-tabs::-webkit-scrollbar { display: none; }
+.mj-v13-tbtn {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #c9a24c;
+  background: #fffdf5;
+  color: #4a260a;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mj-v13-tbtn.active {
+  background: #4c1d95;
+  border-color: #4c1d95;
+  color: #fff8e6;
+}
+.mj-v13-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 13px 12px 92px;
+}
+.mj-v13-pane { display: none; }
+.mj-v13-pane.active { display: block; }
+
+.mj-v13-card {
+  background: #fffdf5;
+  border: 1px solid #dec27b;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(43, 22, 6, 0.06);
+}
+.mj-v13-card h3 {
+  margin: 0 0 6px;
+  font-size: 15.2px;
+  font-weight: 900;
+  color: #4c1d95;
+}
+.mj-v13-note {
+  margin: 0 0 9px;
+  font-size: 12.2px;
+  line-height: 1.48;
+  color: #5b3a1c;
+}
+.mj-v13-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #4c1d95, #7c180f);
+  color: #fff8e6;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mj-v13-btn.alt {
+  background: #f3e2b2;
+  color: #4a260a;
+  border: 1px solid #c9a24c;
+}
+.mj-v13-btn.full { width: 100%; }
+.mj-v13-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* 4-7-8 Breathing Circle */
+.mj-breath-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0;
+}
+.mj-breath-circle {
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ede9fe 0%, #8b5cf6 65%, #4c1d95 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+  transition: transform 1s ease-in-out;
+}
+.mj-breath-circle.inhale { transform: scale(1.22); }
+.mj-breath-circle.hold { transform: scale(1.22); }
+.mj-breath-circle.exhale { transform: scale(0.86); }
+
+/* Focus Timer */
+.mj-focus-time {
+  font-size: 40px;
+  font-weight: 900;
+  color: #4c1d95;
+  text-align: center;
+  margin: 8px 0;
+}
+
+/* Journal items */
+.mj-jrn-item {
+  border: 1px solid #dfc581;
+  background: #fff9e6;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 8px;
+  font-size: 12.2px;
+}
+.mj-jrn-item.done {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+.mj-quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  margin-top: 7px;
+  border-radius: 11px;
+  border: 1px solid #cfa956;
+  background: #fff9e6;
+  color: #2b1606;
+  font-size: 12.6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mj-quiz-opt.right { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.mj-quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
