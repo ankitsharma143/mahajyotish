@@ -723,13 +723,24 @@ export default {
         }
 
         let latestVideoId = liveVideoId;
-        if (!isLiveNow && handleRaw) {
+        if (!isLiveNow && (handleRaw || channelId)) {
+          const basePrefix = handleRaw ? ('https://www.youtube.com/' + handleRaw) : ('https://www.youtube.com/channel/' + channelId);
+          // Tier 2: Check past live streams (/streams) for this exact temple
           try {
-            const stResp = await fetch('https://www.youtube.com/' + handleRaw + '/streams', { headers: ytHeaders, redirect: 'follow' });
+            const stResp = await fetch(basePrefix + '/streams', { headers: ytHeaders, redirect: 'follow' });
             const stPage = await stResp.text();
             const vMatch = stPage.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
             if (vMatch) latestVideoId = vMatch[1];
           } catch (e2) {}
+          // Tier 3: If /streams has none, check latest darshan/aarti video (/videos) on this exact temple channel
+          if (!latestVideoId) {
+            try {
+              const vidResp = await fetch(basePrefix + '/videos', { headers: ytHeaders, redirect: 'follow' });
+              const vidPage = await vidResp.text();
+              const vMatch2 = vidPage.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+              if (vMatch2) latestVideoId = vMatch2[1];
+            } catch (e3) {}
+          }
         }
 
         return new Response(JSON.stringify({
