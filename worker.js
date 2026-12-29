@@ -730,7 +730,7 @@ export default {
 
       if (results.length < 6) {
         try {
-          const nomRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=10&q=${encodeURIComponent(q)}`, {
+          const nomRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=hi,en&limit=12&q=${encodeURIComponent(q)}`, {
             headers: { 'Accept': 'application/json', 'User-Agent': 'MAHAJYOTISH-App/1.0' },
             signal: AbortSignal.timeout(7000)
           });
@@ -767,6 +767,32 @@ export default {
       }
 
       return jsonRes({ results: results.slice(0, 15) });
+    }
+
+
+    // 1c. Reverse Geocode GPS Coordinates -> Village / Town / City Name (v8.0.0)
+    if (path === '/api/reverse-place' && request.method === 'GET') {
+      const lat = Number(url.searchParams.get('lat'));
+      const lon = Number(url.searchParams.get('lon'));
+      if (Number.isNaN(lat) || Number.isNaN(lon)) return jsonRes({ error: 'Invalid coordinates' }, 400);
+      try {
+        const nomRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&accept-language=hi,en&lat=${lat}&lon=${lon}`, {
+          headers: { 'Accept': 'application/json', 'User-Agent': 'MAHAJYOTISH-App/8.0' },
+          signal: AbortSignal.timeout(7000)
+        });
+        if (nomRes.ok) {
+          const d = await nomRes.json();
+          const a = d.address || {};
+          const place = a.village || a.hamlet || a.town || a.city || a.suburb || a.county || a.state_district || 'मेरी लोकेशन';
+          const dist = a.state_district || a.county || '';
+          const state = a.state || '';
+          const cc = String(a.country_code || 'IN').toUpperCase();
+          const display = [place, dist && dist !== place ? dist : '', state].filter(Boolean).join(', ') || d.display_name || 'मेरी लोकेशन';
+          const tz = cc === 'IN' ? 5.5 : Math.round((lon / 15) * 2) / 2;
+          return jsonRes({ display: display.slice(0, 88), lat: lat.toFixed(4), lon: lon.toFixed(4), tz, countryCode: cc });
+        }
+      } catch (_) {}
+      return jsonRes({ display: `मेरी लोकेशन (${lat.toFixed(2)}, ${lon.toFixed(2)})`, lat: lat.toFixed(4), lon: lon.toFixed(4), tz: 5.5 });
     }
 
     // 2. Palm Analysis

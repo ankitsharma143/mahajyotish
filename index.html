@@ -1817,29 +1817,33 @@
     <section id="panchangView" class="hidden space-y-5 pb-6">
       <!-- ==================== v7.8.0 DRIKPANCHANG-STYLE ROYAL HINDU CALENDAR & COMPLETE PANCHANG ==================== -->
       <div id="dpCalendarRoot" class="dp-shell">
-        <!-- Saffron Royal Header -->
-        <div class="dp-banner space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200/90">🕉️ दृक् पंचांग शैली • संपूर्ण भारतीय कैलेंडर</div>
-              <h2 id="dpMonthHeading" class="text-lg sm:text-xl font-extrabold text-white leading-tight">दिसंबर 2026 • पौष मास</h2>
-              <div id="dpSamvatSub" class="text-[11px] text-amber-100/90 font-semibold">विक्रम संवत 2083 • शक संवत 1948</div>
+        <!-- Sacred Royal Kumkum-Saffron Header (DrikPanchang v8.0.0 Redesign) -->
+        <div class="dp-banner space-y-3">
+          <!-- Row 1: Clean Prev | Dual Hindi+English+Hindu Maas Title | Next -->
+          <div class="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+            <button type="button" onclick="window.dpChangeMonth(-1)" class="dp-nav-btn">◀ पिछला</button>
+            <div class="text-center min-w-0 px-1">
+              <div class="text-[10px] font-extrabold tracking-wide text-amber-200/95">🕉️ दृक् पंचांग • भारतीय हिंदू कैलेंडर</div>
+              <h2 id="dpMonthHeading" class="text-base sm:text-xl font-black text-white leading-tight truncate mt-0.5">दिसंबर 2026 • December 2026</h2>
+              <div id="dpHinduMaasLine" class="text-[11px] sm:text-xs font-extrabold text-yellow-200 mt-0.5 truncate">मार्गशीर्ष – पौष मास (Margashirsha – Pausha)</div>
+              <div id="dpSamvatSub" class="text-[10px] text-amber-100/85 font-semibold mt-0.5">विक्रम संवत् 2083 • शक संवत् 1948</div>
             </div>
-            <select id="dpCitySelect" onchange="window.dpSetCity(this.value)" class="px-2.5 py-1.5 rounded-xl bg-black/50 border border-amber-300/60 text-amber-100 text-xs font-bold outline-none"></select>
+            <button type="button" onclick="window.dpChangeMonth(1)" class="dp-nav-btn">अगला ▶</button>
           </div>
 
-          <!-- Month / Today Navigation -->
-          <div class="flex items-center justify-between gap-1.5">
-            <button type="button" onclick="window.dpChangeMonth(-1)" class="px-3 py-1.5 rounded-xl bg-black/45 border border-amber-300/50 text-amber-100 text-xs font-extrabold active:scale-95">◀ पिछला माह</button>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="window.dpGoToday()" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold active:scale-95">📍 आज</button>
-              <input id="dpDatePicker" type="date" onchange="window.dpPickDate(this.value)" class="px-2 py-1 rounded-xl bg-black/50 border border-amber-300/50 text-amber-100 text-[11px] font-bold" />
-            </div>
-            <button type="button" onclick="window.dpChangeMonth(1)" class="px-3 py-1.5 rounded-xl bg-black/45 border border-amber-300/50 text-amber-100 text-xs font-extrabold active:scale-95">अगला माह ▶</button>
+          <!-- Row 2: Today + Date Picker + Quick City Select -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="window.dpGoToday()" class="py-2 px-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-red-950 text-xs font-black shadow-sm active:scale-95">📍 आज (Today)</button>
+            <input id="dpDatePicker" type="date" onchange="window.dpPickDate(this.value)" class="py-1.5 px-2 rounded-xl bg-white/95 border border-amber-300 text-stone-900 text-[11px] font-bold text-center outline-none" />
+            <select id="dpCitySelect" onchange="window.dpSetCity(this.value)" class="py-1.5 px-2 rounded-xl bg-white/95 border border-amber-300 text-stone-900 text-[11px] font-bold outline-none truncate"></select>
+          </div>
+
+          <!-- Row 3: Universal Village / Town / City Live Search Bar -->
+          <div class="mj-geo-wrap flex items-center gap-1.5">
+            <input id="dpVillageSearchV80" type="text" placeholder="🔍 अपना गाँव, कस्बा, पिनकोड या शहर खोजें (सटीक सूर्योदय हेतु)..." class="flex-1 rounded-xl px-3 py-2 bg-white/95 border border-amber-300 text-xs text-stone-900 placeholder-stone-500 font-semibold outline-none shadow-inner" />
           </div>
         </div>
 
-        <!-- Monthly Calendar Grid (Every cell shows Date + Tithi + Vrat badge!) -->
         <div class="dp-grid-head">
           <div>रवि</div><div>सोम</div><div>मंगल</div><div>बुध</div><div>गुरु</div><div>शुक्र</div><div>शनि</div>
         </div>
@@ -21925,6 +21929,8 @@
     </div>
   </div>
 
+
+
 </body></html>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -30494,6 +30500,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     }
 
     renderDailySheet(calcDayPanchang(sel, city), city);
+    if (typeof window.__dpUltraEnhance === 'function') { try { window.__dpUltraEnhance(); } catch(_){} }
   }
 
   function renderDailySheet(p, city) {
@@ -30632,6 +30639,31 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     const pts = val.split('-').map(Number);
     if (pts.length === 3) window.dpSelectDay(pts[0], pts[1] - 1, pts[2]);
   };
+  window.dpSetCustomLocation = function(name, lat, lon) {
+    try {
+      const cleanName = String(name || 'लखनऊ').split(',')[0].trim().slice(0, 36) || 'लखनऊ';
+      const nLat = parseFloat(lat), nLon = parseFloat(lon);
+      if (isNaN(nLat) || isNaN(nLon)) return;
+      let idx = CITIES.findIndex(c => c.name === cleanName && Math.abs(c.lat - nLat) < 0.05 && Math.abs(c.lon - nLon) < 0.05);
+      if (idx === -1) {
+        CITIES.unshift({ name: cleanName, lat: nLat, lon: nLon, full: String(name || cleanName) });
+        idx = 0;
+      }
+      dpState.cityIdx = idx;
+      try { localStorage.setItem('mj_dp_custom_loc_v80', JSON.stringify({ name: cleanName, full: String(name || cleanName), lat: nLat, lon: nLon })); } catch(_){}
+      renderAll();
+    } catch(e){}
+  };
+  window.__dpGetStateV80 = function() {
+    const sel = dpState.selected || new Date(dpState.year, dpState.month, 1);
+    const city = CITIES[dpState.cityIdx] || CITIES[0];
+    return {
+      year: dpState.year, month: dpState.month, day: sel.getDate(),
+      city: city,
+      panchang: calcDayPanchang(sel, city),
+      calcDay: (y, m, d) => calcDayPanchang(new Date(y, m, d), city)
+    };
+  };
   window.dpSetCity = function(idx) {
     dpState.cityIdx = parseInt(idx, 10) || 0;
     renderAll();
@@ -30653,6 +30685,1158 @@ ${p.varName} • ${p.paksha} ${p.tithi}
   setTimeout(() => { try { window.dpInit(); } catch(e){} }, 120);
 })();
 </script>
+
+
+
+<!-- MAHAJYOTISH_V80_ULTRA_START -->
+<style id="mjUltraV80Styles">
+  /* ===== AUTHENTIC DRIKPANCHANG SACRED IVORY & KUMKUM-SAFFRON THEME (v8.0.0) ===== */
+  #dpCalendarRoot.dp-shell {
+    background: #fff9f0 !important;
+    border: 2px solid #d97706 !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45) !important;
+  }
+  #dpCalendarRoot .dp-banner {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 52%, #d97706 100%) !important;
+    border-bottom: 3px solid #fbbf24 !important;
+    padding: 14px 12px !important;
+  }
+  #dpCalendarRoot .dp-nav-btn {
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(253, 224, 71, 0.65);
+    color: #fffbeb;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  #dpCalendarRoot .dp-nav-btn:hover, #dpCalendarRoot .dp-nav-btn:active {
+    background: rgba(251, 191, 36, 0.35);
+    transform: scale(0.96);
+  }
+  #dpCalendarRoot .dp-grid-head {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    background: #fef3c7 !important;
+    border-bottom: 2px solid #f59e0b !important;
+    padding: 2px 4px !important;
+  }
+  #dpCalendarRoot .dp-grid-head div {
+    text-align: center !important;
+    padding: 8px 2px !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    color: #7c2d12 !important;
+    letter-spacing: 0.02em;
+  }
+  #dpCalendarRoot .dp-grid-head div:first-child {
+    color: #dc2626 !important;
+  }
+  #dpCalendarRoot .dp-grid-body {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 8px 6px !important;
+    background: #f5e9d3 !important;
+  }
+  #dpCalendarRoot .dp-cell {
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    border-radius: 12px !important;
+    padding: 5px 4px !important;
+    background: #fffdf8 !important;
+    border: 1.5px solid #e6d2b0 !important;
+    box-shadow: 0 1px 3px rgba(120, 53, 15, 0.09) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+    text-align: left !important;
+    color: #1c1917 !important;
+    transition: transform 0.12s ease, box-shadow 0.15s ease !important;
+  }
+  @media (min-width: 640px) {
+    #dpCalendarRoot .dp-cell { height: 84px !important; min-height: 84px !important; max-height: 84px !important; padding: 6px 6px !important; }
+  }
+  #dpCalendarRoot .dp-cell:active { transform: scale(0.95); }
+  #dpCalendarRoot .dp-cell.dp-empty,
+  #dpCalendarRoot .dp-cell[disabled] {
+    background: rgba(255, 253, 248, 0.42) !important;
+    border: 1px dashed #e2cda8 !important;
+    box-shadow: none !important;
+    opacity: 0.55 !important;
+  }
+  /* Make internal text crisp dark-on-ivory */
+  #dpCalendarRoot .dp-cell * { color: #292524 !important; }
+  #dpCalendarRoot .dp-cell .dp-dnum,
+  #dpCalendarRoot .dp-cell > div:first-child span:first-child {
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1.05 !important;
+    color: #1c1917 !important;
+  }
+  #dpCalendarRoot .dp-cell .dp-tithi,
+  #dpCalendarRoot .dp-cell > div:nth-child(2) {
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    color: #9a3412 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #dpCalendarRoot .dp-cell .dp-fest-dot,
+  #dpCalendarRoot .dp-cell .dp-fest-tag,
+  #dpCalendarRoot .dp-cell > div:last-child {
+    font-size: 8.5px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  /* Sunday column soft rose tint */
+  #dpCalendarRoot .dp-cell.dp-sun {
+    background: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+  }
+  #dpCalendarRoot .dp-cell.dp-sun .dp-dnum,
+  #dpCalendarRoot .dp-cell.dp-sun > div:first-child span:first-child {
+    color: #dc2626 !important;
+  }
+  /* Festival / Vrat subtle saffron highlight */
+  #dpCalendarRoot .dp-cell.dp-has-fest {
+    background: #fffbeb !important;
+    border-color: #f59e0b !important;
+  }
+  /* Today glowing saffron ring */
+  #dpCalendarRoot .dp-cell.dp-today {
+    background: #ffedd5 !important;
+    border: 2px solid #ea580c !important;
+    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25) !important;
+  }
+  /* Selected Day Royal Maroon pop */
+  #dpCalendarRoot .dp-cell.dp-selected,
+  #dpCalendarRoot .dp-cell.dp-active {
+    background: linear-gradient(145deg, #7f1d1d, #991b1b) !important;
+    border: 2px solid #fbbf24 !important;
+    box-shadow: 0 6px 16px rgba(127, 29, 29, 0.45) !important;
+  }
+  #dpCalendarRoot .dp-cell.dp-selected *,
+  #dpCalendarRoot .dp-cell.dp-active * {
+    color: #fffbeb !important;
+  }
+  #dpCalendarRoot .dp-cell.dp-selected .dp-tithi,
+  #dpCalendarRoot .dp-cell.dp-active .dp-tithi {
+    color: #fde68a !important;
+  }
+  /* Muhurat Finder Highlight */
+  #dpCalendarRoot .dp-cell.dp-muhurat-hit {
+    box-shadow: 0 0 0 2.5px #059669 !important;
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+  }
+  /* Daily Sheet container transition to dark-royal readable cards below ivory grid */
+  #dpDailySheet, #dpMonthFestivals {
+    background: linear-gradient(180deg, #1b0a24 0%, #12061c 100%);
+    padding: 12px 10px !important;
+  }
+
+  /* ===== UNIVERSAL GEO SEARCH DROPDOWN & MANDIR FX ===== */
+  .mj-geo-wrap { position: relative; }
+  .mj-geo-dropdown {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 98;
+    margin-top: 4px; max-height: 240px; overflow-y: auto;
+    background: linear-gradient(180deg, #1b0b33, #0e0620);
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    border-radius: 14px; box-shadow: 0 14px 32px rgba(0,0,0,0.78);
+  }
+  .mj-geo-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 9px 12px; font-size: 12px;
+    color: #fef3c7; border-bottom: 1px solid rgba(251, 191, 36, 0.14);
+    background: transparent; cursor: pointer;
+  }
+  .mj-geo-item:hover, .mj-geo-item:active { background: rgba(251, 191, 36, 0.2); }
+  .mj-geo-item:last-child { border-bottom: none; }
+  @keyframes mjPetalFall {
+    0% { transform: translateY(-20px) scale(0.8) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(130px) scale(1.15) rotate(220deg); opacity: 0; }
+  }
+  .mj-petal-fx {
+    position: absolute; top: 0; z-index: 30; pointer-events: none;
+    font-size: 20px; animation: mjPetalFall 1.6s ease-out forwards;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
+  }
+  .mj-mala-ring {
+    background: radial-gradient(circle at 30% 30%, #fbbf24, #b45309 65%, #451a03);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.45), inset 0 2px 6px rgba(255,255,255,0.45);
+    transition: transform 0.08s ease;
+  }
+  .mj-mala-ring:active { transform: scale(0.92); }
+</style>
+
+<script id="mjUltraV80Script">
+// ==================== MAHAJYOTISH v8.0.0 ULTRA: SACRED DRIKPANCHANG + UNIVERSAL VILLAGE/CITY SEARCH + MANDIR ULTRA ====================
+(function(){
+  if (window.__mjUltraV80Loaded) return;
+  window.__mjUltraV80Loaded = true;
+
+  // -------------------------------------------------------------------------
+  // 0. DUAL HINDI + ENGLISH + HINDU LUNAR MAAS LABELS (e.g., ज्येष्ठ – आषाढ़)
+  // -------------------------------------------------------------------------
+  const HI_MONTHS = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const HINDU_MAAS_PAIR = [
+    'पौष – माघ मास (Pausha – Magha)',
+    'माघ – फाल्गुन मास (Magha – Phalguna)',
+    'फाल्गुन – चैत्र मास (Phalguna – Chaitra)',
+    'चैत्र – वैशाख मास (Chaitra – Vaishakha)',
+    'वैशाख – ज्येष्ठ मास (Vaishakha – Jyeshtha)',
+    'ज्येष्ठ – आषाढ़ मास (Jyeshtha – Ashadha)',
+    'आषाढ़ – श्रावण मास (Ashadha – Shravana)',
+    'श्रावण – भाद्रपद मास (Shravana – Bhadrapada)',
+    'भाद्रपद – आश्विन मास (Bhadrapada – Ashwin)',
+    'आश्विन – कार्तिक मास (Ashwin – Kartik)',
+    'कार्तिक – मार्गशीर्ष मास (Kartik – Margashirsha)',
+    'मार्गशीर्ष – पौष मास (Margashirsha – Pausha)'
+  ];
+
+  // -------------------------------------------------------------------------
+  // 1. UNIVERSAL VILLAGE / TOWN / CITY LIVE SEARCH ENGINE (ALL INDIA + GLOBAL)
+  // -------------------------------------------------------------------------
+  const OFFLINE_PLACES = [
+    { d:'लखनऊ, उत्तर प्रदेश, भारत', k:'lucknow up', lat:26.8467, lon:80.9462, tz:5.5 },
+    { d:'अयोध्या, उत्तर प्रदेश, भारत', k:'ayodhya faizabad up', lat:26.7922, lon:82.1998, tz:5.5 },
+    { d:'वाराणसी (काशी), उत्तर प्रदेश, भारत', k:'varanasi kashi banaras up', lat:25.3176, lon:82.9739, tz:5.5 },
+    { d:'प्रयागराज (इलाहाबाद), उत्तर प्रदेश, भारत', k:'prayagraj allahabad up', lat:25.4358, lon:81.8463, tz:5.5 },
+    { d:'मथुरा, उत्तर प्रदेश, भारत', k:'mathura vrindavan up', lat:27.4924, lon:77.6737, tz:5.5 },
+    { d:'वृंदावन, मथुरा, उत्तर प्रदेश', k:'vrindavan mathura up', lat:27.5650, lon:77.6593, tz:5.5 },
+    { d:'कानपुर, उत्तर प्रदेश, भारत', k:'kanpur up', lat:26.4499, lon:80.3319, tz:5.5 },
+    { d:'आगरा, उत्तर प्रदेश, भारत', k:'agra up', lat:27.1767, lon:78.0081, tz:5.5 },
+    { d:'गोरखपुर, उत्तर प्रदेश, भारत', k:'gorakhpur up', lat:26.7606, lon:83.3732, tz:5.5 },
+    { d:'मेरठ, उत्तर प्रदेश, भारत', k:'meerut up', lat:28.9845, lon:77.7064, tz:5.5 },
+    { d:'बरेली, उत्तर प्रदेश, भारत', k:'bareilly up', lat:28.3670, lon:79.4304, tz:5.5 },
+    { d:'अलीगढ़, उत्तर प्रदेश, भारत', k:'aligarh up', lat:27.8974, lon:78.0880, tz:5.5 },
+    { d:'मुरादाबाद, उत्तर प्रदेश, भारत', k:'moradabad up', lat:28.8386, lon:78.7733, tz:5.5 },
+    { d:'सहारनपुर, उत्तर प्रदेश, भारत', k:'saharanpur up', lat:29.9680, lon:77.5552, tz:5.5 },
+    { d:'झाँसी, उत्तर प्रदेश, भारत', k:'jhansi up', lat:25.4484, lon:78.5685, tz:5.5 },
+    { d:'नोएडा, गौतम बुद्ध नगर, उत्तर प्रदेश', k:'noida greater noida up', lat:28.5355, lon:77.3910, tz:5.5 },
+    { d:'गाज़ियाबाद, उत्तर प्रदेश, भारत', k:'ghaziabad up', lat:28.6692, lon:77.4538, tz:5.5 },
+    { d:'नई दिल्ली, भारत', k:'new delhi ncr', lat:28.6139, lon:77.2090, tz:5.5 },
+    { d:'उज्जैन, मध्य प्रदेश, भारत', k:'ujjain mahakal mp', lat:23.1765, lon:75.7885, tz:5.5 },
+    { d:'इंदौर, मध्य प्रदेश, भारत', k:'indore mp', lat:22.7196, lon:75.8577, tz:5.5 },
+    { d:'भोपाल, मध्य प्रदेश, भारत', k:'bhopal mp', lat:23.2599, lon:77.4126, tz:5.5 },
+    { d:'जबलपुर, मध्य प्रदेश, भारत', k:'jabalpur mp', lat:23.1815, lon:79.9864, tz:5.5 },
+    { d:'ग्वालियर, मध्य प्रदेश, भारत', k:'gwalior mp', lat:26.2183, lon:78.1828, tz:5.5 },
+    { d:'जयपुर, राजस्थान, भारत', k:'jaipur rajasthan', lat:26.9124, lon:75.7873, tz:5.5 },
+    { d:'जोधपुर, राजस्थान, भारत', k:'jodhpur rajasthan', lat:26.2389, lon:73.0243, tz:5.5 },
+    { d:'उदयपुर, राजस्थान, भारत', k:'udaipur rajasthan', lat:24.5854, lon:73.7125, tz:5.5 },
+    { d:'सीकर (खाटू श्यामजी), राजस्थान', k:'sikar khatu shyam rajasthan', lat:27.3672, lon:75.4050, tz:5.5 },
+    { d:'कोटा, राजस्थान, भारत', k:'kota rajasthan', lat:25.2138, lon:75.8648, tz:5.5 },
+    { d:'पटना, बिहार, भारत', k:'patna bihar', lat:25.5941, lon:85.1376, tz:5.5 },
+    { d:'गया, बिहार, भारत', k:'gaya bodhgaya bihar', lat:24.7914, lon:85.0002, tz:5.5 },
+    { d:'मुजफ्फरपुर, बिहार, भारत', k:'muzaffarpur bihar', lat:26.1209, lon:85.3647, tz:5.5 },
+    { d:'दरभंगा, बिहार, भारत', k:'darbhanga bihar', lat:26.1542, lon:85.8918, tz:5.5 },
+    { d:'राँची, झारखंड, भारत', k:'ranchi jharkhand', lat:23.3441, lon:85.3096, tz:5.5 },
+    { d:'देवघर (बैद्यनाथ धाम), झारखंड', k:'deoghar baidyanath jharkhand', lat:24.4852, lon:86.6948, tz:5.5 },
+    { d:'हरिद्वार, उत्तराखंड, भारत', k:'haridwar uttarakhand', lat:29.9457, lon:78.1642, tz:5.5 },
+    { d:'देहरादून, उत्तराखंड, भारत', k:'dehradun uttarakhand', lat:30.3165, lon:78.0322, tz:5.5 },
+    { d:'ऋषिकेश, उत्तराखंड, भारत', k:'rishikesh uttarakhand', lat:30.0869, lon:78.2676, tz:5.5 },
+    { d:'बद्रीनाथ, चमोली, उत्तराखंड', k:'badrinath chamoli uttarakhand', lat:30.7433, lon:79.4938, tz:5.5 },
+    { d:'केदारनाथ, रुद्रप्रयाग, उत्तराखंड', k:'kedarnath rudraprayag uttarakhand', lat:30.7346, lon:79.0669, tz:5.5 },
+    { d:'मुंबई, महाराष्ट्र, भारत', k:'mumbai bombay maharashtra', lat:19.0760, lon:72.8777, tz:5.5 },
+    { d:'पुणे, महाराष्ट्र, भारत', k:'pune maharashtra', lat:18.5204, lon:73.8567, tz:5.5 },
+    { d:'नागपुर, महाराष्ट्र, भारत', k:'nagpur maharashtra', lat:21.1458, lon:79.0882, tz:5.5 },
+    { d:'नासिक (त्र्यंबकेश्वर), महाराष्ट्र', k:'nashik trimbakeshwar maharashtra', lat:19.9975, lon:73.7898, tz:5.5 },
+    { d:'शिरडी, अहमदनगर, महाराष्ट्र', k:'shirdi maharashtra', lat:19.7645, lon:74.4762, tz:5.5 },
+    { d:'अहमदाबाद, गुजरात, भारत', k:'ahmedabad gujarat', lat:23.0225, lon:72.5714, tz:5.5 },
+    { d:'सूरत, गुजरात, भारत', k:'surat gujarat', lat:21.1702, lon:72.8311, tz:5.5 },
+    { d:'द्वारका, गुजरात, भारत', k:'dwarka gujarat', lat:22.2442, lon:68.9685, tz:5.5 },
+    { d:'सोमनाथ, गिर सोमनाथ, गुजरात', k:'somnath gujarat', lat:20.8880, lon:70.4012, tz:5.5 },
+    { d:'कोलकाता, पश्चिम बंगाल, भारत', k:'kolkata calcutta west bengal', lat:22.5726, lon:88.3639, tz:5.5 },
+    { d:'पुरी (जगन्नाथ धाम), ओडिशा', k:'puri jagannath odisha', lat:19.8135, lon:85.8312, tz:5.5 },
+    { d:'भुवनेश्वर, ओडिशा, भारत', k:'bhubaneswar odisha', lat:20.2961, lon:85.8245, tz:5.5 },
+    { d:'गुवाहाटी (कामाख्या), असम', k:'guwahati kamakhya assam', lat:26.1445, lon:91.7362, tz:5.5 },
+    { d:'बेंगलुरु, कर्नाटक, भारत', k:'bengaluru bangalore karnataka', lat:12.9716, lon:77.5946, tz:5.5 },
+    { d:'हैदराबाद, तेलंगाना, भारत', k:'hyderabad telangana', lat:17.3850, lon:78.4867, tz:5.5 },
+    { d:'तिरुपति, आंध्र प्रदेश, भारत', k:'tirupati balaji andhra', lat:13.6288, lon:79.4192, tz:5.5 },
+    { d:'चेन्नई, तमिलनाडु, भारत', k:'chennai madras tamil nadu', lat:13.0827, lon:80.2707, tz:5.5 },
+    { d:'रामेश्वरम, तमिलनाडु, भारत', k:'rameswaram tamil nadu', lat:9.2876, lon:79.3129, tz:5.5 },
+    { d:'चंडीगढ़, भारत', k:'chandigarh punjab haryana', lat:30.7333, lon:76.7794, tz:5.5 },
+    { d:'अमृतसर, पंजाब, भारत', k:'amritsar punjab', lat:31.6340, lon:74.8723, tz:5.5 },
+    { d:'जम्मू (माता वैष्णो देवी), J&K', k:'jammu katra vaishno devi', lat:32.9916, lon:74.9319, tz:5.5 },
+    { d:'शिमला, हिमाचल प्रदेश, भारत', k:'shimla himachal', lat:31.1048, lon:77.1734, tz:5.5 },
+    { d:'रायपुर, छत्तीसगढ़, भारत', k:'raipur chhattisgarh', lat:21.2514, lon:81.6296, tz:5.5 },
+    { d:'गुरुग्राम, हरियाणा, भारत', k:'gurugram gurgaon haryana', lat:28.4595, lon:77.0266, tz:5.5 },
+    { d:'फरीदाबाद, हरियाणा, भारत', k:'faridabad haryana', lat:28.4089, lon:77.3178, tz:5.5 },
+    { d:'कुरुक्षेत्र, हरियाणा, भारत', k:'kurukshetra haryana', lat:29.9695, lon:76.8783, tz:5.5 }
+  ];
+
+  const geoCache = new Map();
+
+  function getRecentPlaces(){
+    try { return JSON.parse(localStorage.getItem('mj_recent_places_v80') || '[]'); } catch(_) { return []; }
+  }
+  function saveRecentPlace(item){
+    try {
+      const rec = getRecentPlaces().filter(x => x.display !== item.display);
+      rec.unshift(item);
+      localStorage.setItem('mj_recent_places_v80', JSON.stringify(rec.slice(0, 6)));
+      localStorage.setItem('mj_home_place_v80', JSON.stringify(item));
+    } catch(_){}
+  }
+
+  async function searchPlacesUniversal(query){
+    const q = String(query || '').trim();
+    if (q.length < 2) return getRecentPlaces();
+    const key = q.toLowerCase();
+    if (geoCache.has(key)) return geoCache.get(key);
+
+    const results = [];
+    const seen = new Set();
+    const pushItem = (display, lat, lon, tz=5.5, src='live') => {
+      const k = `${Number(lat).toFixed(2)},${Number(lon).toFixed(2)}`;
+      if (!display || isNaN(Number(lat)) || isNaN(Number(lon)) || seen.has(k)) return;
+      seen.add(k);
+      results.push({ display: String(display).slice(0, 88), lat: Number(lat).toFixed(4), lon: Number(lon).toFixed(4), tz: Number(tz) || 5.5, src });
+    };
+
+    OFFLINE_PLACES.forEach(p => {
+      if (p.d.toLowerCase().includes(key) || p.k.includes(key)) {
+        pushItem(p.d, p.lat, p.lon, p.tz, 'fast');
+      }
+    });
+
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5500);
+      const r = await fetch(`/api/search-place?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (r.ok) {
+        const j = await r.json();
+        (j.results || []).forEach(x => pushItem(x.display, x.lat, x.lon, x.tz || 5.5, 'live'));
+      }
+    } catch(_){}
+
+    if (results.length < 4) {
+      try {
+        const r2 = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&language=en&format=json`);
+        if (r2.ok) {
+          const j2 = await r2.json();
+          (j2.results || []).forEach(x => {
+            const parts = [x.name, x.admin2, x.admin1, x.country].filter(Boolean);
+            pushItem(parts.join(', '), x.latitude, x.longitude, x.country_code === 'IN' ? 5.5 : 0, 'live');
+          });
+        }
+      } catch(_){}
+    }
+    if (results.length < 3) {
+      try {
+        const r3 = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8`);
+        if (r3.ok) {
+          const j3 = await r3.json();
+          (j3.features || []).forEach(f => {
+            const p = f.properties || {}, c = (f.geometry && f.geometry.coordinates) || [];
+            const parts = [p.name, p.county || p.city, p.state, p.country].filter(Boolean);
+            pushItem(parts.join(', '), c[1], c[0], p.countrycode === 'IN' ? 5.5 : 0, 'live');
+          });
+        }
+      } catch(_){}
+    }
+
+    const finalRes = results.slice(0, 12);
+    geoCache.set(key, finalRes);
+    return finalRes;
+  }
+
+  async function detectGpsPlace(btnEl, onSelect){
+    if (!navigator.geolocation) {
+      alert('आपके ब्राउज़र में GPS लोकेशन उपलब्ध नहीं है। कृपया गाँव या शहर का नाम टाइप करें।');
+      return;
+    }
+    const oldTxt = btnEl ? btnEl.textContent : '';
+    if (btnEl) { btnEl.textContent = '⏳'; btnEl.disabled = true; }
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      const lat = pos.coords.latitude, lon = pos.coords.longitude;
+      let item = { display: `मेरी लोकेशन (${lat.toFixed(2)}, ${lon.toFixed(2)})`, lat: lat.toFixed(4), lon: lon.toFixed(4), tz: 5.5 };
+      try {
+        const r = await fetch(`/api/reverse-place?lat=${lat}&lon=${lon}`);
+        if (r.ok) {
+          const j = await r.json();
+          if (j.display) item = j;
+        }
+      } catch(_){
+        try {
+          const r2 = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&accept-language=hi,en&lat=${lat}&lon=${lon}`);
+          if (r2.ok) {
+            const d = await r2.json();
+            const a = d.address || {};
+            const nm = a.village || a.town || a.city || a.state_district || 'मेरी लोकेशन';
+            item.display = [nm, a.state].filter(Boolean).join(', ');
+          }
+        } catch(__){}
+      }
+      if (btnEl) { btnEl.textContent = oldTxt || '📍 GPS'; btnEl.disabled = false; }
+      saveRecentPlace(item);
+      if (typeof onSelect === 'function') onSelect(item);
+    }, () => {
+      if (btnEl) { btnEl.textContent = oldTxt || '📍 GPS'; btnEl.disabled = false; }
+      alert('GPS लोकेशन अनुमति नहीं मिली। आप सीधे गाँव, कस्बा या शहर का नाम लिखकर खोज सकते हैं।');
+    }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 });
+  }
+
+  function applyPlaceToSelect(sel, item){
+    if (!sel || !item) return;
+    const val = `${item.lat},${item.lon},${item.tz || 5.5}`;
+    let found = false;
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].textContent.includes(item.display.split(',')[0]) && sel.options[i].value.startsWith(String(item.lat).slice(0,4))) {
+        sel.selectedIndex = i; found = true; break;
+      }
+    }
+    if (!found) {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `📍 ${item.display}`;
+      opt.dataset.lat = item.lat;
+      opt.dataset.lon = item.lon;
+      opt.dataset.tz = item.tz || 5.5;
+      sel.insertBefore(opt, sel.firstChild);
+      sel.selectedIndex = 0;
+    }
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function attachUniversalSearch(inputEl, opts){
+    if (!inputEl || inputEl.dataset.mjGeoBound === '1') return;
+    inputEl.dataset.mjGeoBound = '1';
+    const selectEl = opts.selectId ? document.getElementById(opts.selectId) : null;
+    const onSelect = opts.onSelect || null;
+
+    const parent = inputEl.parentElement;
+    if (parent) parent.classList.add('mj-geo-wrap');
+
+    if (!opts.noGps && parent && !parent.querySelector('.mj-geo-gps-btn')) {
+      const gpsBtn = document.createElement('button');
+      gpsBtn.type = 'button';
+      gpsBtn.title = 'मेरी वर्तमान गाँव/शहर लोकेशन (GPS)';
+      gpsBtn.className = 'mj-geo-gps-btn shrink-0 px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold border border-emerald-300/60 shadow-sm';
+      gpsBtn.textContent = '📍 GPS';
+      gpsBtn.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        detectGpsPlace(gpsBtn, (item) => {
+          inputEl.value = item.display;
+          inputEl.dataset.lat = item.lat;
+          inputEl.dataset.lon = item.lon;
+          if (selectEl) applyPlaceToSelect(selectEl, item);
+          if (onSelect) onSelect(item);
+        });
+      });
+      inputEl.insertAdjacentElement('afterend', gpsBtn);
+    }
+
+    const dd = document.createElement('div');
+    dd.className = 'mj-geo-dropdown hidden';
+    parent.appendChild(dd);
+
+    let timer = null;
+    function renderDropdown(items, loading){
+      if (loading) {
+        dd.innerHTML = `<div class="p-3 text-xs text-amber-200 text-center">🔍 गाँव / कस्बा / शहर खोजा जा रहा है...</div>`;
+        dd.classList.remove('hidden');
+        return;
+      }
+      if (!items || !items.length) {
+        dd.innerHTML = `<div class="p-3 text-xs text-purple-200/85 text-center">कोई परिणाम नहीं मिला — कृपया गाँव/जिला/पिनकोड हिंदी या English में लिखें।</div>`;
+        dd.classList.remove('hidden');
+        return;
+      }
+      dd.innerHTML = items.map((it, idx) => `
+        <button type="button" data-idx="${idx}" class="mj-geo-item">
+          <span class="font-bold truncate">📍 ${it.display}</span>
+          <span class="text-[10px] text-amber-300/85 shrink-0">${Number(it.lat).toFixed(2)}°, ${Number(it.lon).toFixed(2)}°</span>
+        </button>
+      `).join('');
+      dd.classList.remove('hidden');
+      dd.querySelectorAll('.mj-geo-item').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          const chosen = items[Number(btn.dataset.idx)];
+          if (!chosen) return;
+          saveRecentPlace(chosen);
+          inputEl.value = chosen.display;
+          inputEl.dataset.lat = chosen.lat;
+          inputEl.dataset.lon = chosen.lon;
+          dd.classList.add('hidden');
+          if (selectEl) applyPlaceToSelect(selectEl, chosen);
+          if (onSelect) onSelect(chosen);
+        });
+      });
+    }
+
+    inputEl.addEventListener('focus', () => {
+      const q = inputEl.value.trim();
+      if (q.length < 2) {
+        const rec = getRecentPlaces();
+        if (rec.length) renderDropdown(rec, false);
+      }
+    });
+    inputEl.addEventListener('input', () => {
+      clearTimeout(timer);
+      const q = inputEl.value.trim();
+      if (q.length < 2) { dd.classList.add('hidden'); return; }
+      renderDropdown([], true);
+      timer = setTimeout(async () => {
+        const res = await searchPlacesUniversal(q);
+        renderDropdown(res, false);
+      }, 280);
+    });
+    inputEl.addEventListener('blur', () => {
+      setTimeout(() => dd.classList.add('hidden'), 220);
+    });
+  }
+
+  function wireAllAppLocationFields(){
+    const pairs = [
+      ['kundliCitySearch', 'kundliCitySelect'],
+      ['panchangCitySearch', 'panchangCitySelect'],
+      ['milanBoyCitySearch', 'milanBoyCity'],
+      ['milanGirlCitySearch', 'milanGirlCity'],
+      ['babyCitySearch', 'babyCitySelect'],
+      ['marriageCitySearch', 'marriageCitySelect'],
+      ['fpCitySearch', 'fpCitySelect']
+    ];
+    pairs.forEach(([inpId, selId]) => {
+      const inp = document.getElementById(inpId);
+      if (inp) {
+        inp.placeholder = 'कोई भी गाँव / कस्बा / शहर / पिनकोड लिखें...';
+        attachUniversalSearch(inp, { selectId: selId });
+      }
+    });
+
+    ['amkCity', 'mfPlaceInput'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.placeholder = 'गाँव / शहर खोजें (हिंदी या English)...';
+        attachUniversalSearch(el, {});
+      }
+    });
+
+    const dpInp = document.getElementById('dpVillageSearchV80');
+    if (dpInp) {
+      attachUniversalSearch(dpInp, {
+        onSelect: (item) => {
+          if (typeof window.dpSetCustomLocation === 'function') window.dpSetCustomLocation(item.display, item.lat, item.lon);
+        }
+      });
+    }
+
+    const vsSel = document.getElementById('vsCitySelect');
+    if (vsSel && !document.getElementById('vsCitySearchV80')) {
+      const box = document.createElement('div');
+      box.className = 'mj-geo-wrap flex gap-1.5 mb-2';
+      box.innerHTML = `<input id="vsCitySearchV80" type="text" placeholder="🔍 कोई भी गाँव / कस्बा / शहर खोजें..." class="flex-1 rounded-xl px-3 py-2 bg-slate-950/90 border border-emerald-400/45 text-xs text-white placeholder-emerald-200/55" />`;
+      vsSel.parentElement.insertBefore(box, vsSel);
+      attachUniversalSearch(document.getElementById('vsCitySearchV80'), {
+        selectId: 'vsCitySelect',
+        onSelect: (item) => {
+          if (typeof window.dpSetCustomLocation === 'function') window.dpSetCustomLocation(item.display, item.lat, item.lon);
+        }
+      });
+    }
+  }
+
+  window.mjGeoV80 = { search: searchPlacesUniversal, detectGps: detectGpsPlace, attach: attachUniversalSearch, wireAll: wireAllAppLocationFields };
+
+  // -------------------------------------------------------------------------
+  // 2. DRIKPANCHANG ULTRA (DUAL MONTH HEADER, LIVE COUNTDOWN, RASHI, VRAT KATHA, MUHURAT FINDER, SHARE CARD)
+  // -------------------------------------------------------------------------
+  const RASHIS = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+  const VRAT_KATHAS = {
+    'एकादशी': {
+      title: 'एकादशी व्रत कथा व पारण विधि',
+      katha: 'पद्म पुराण के अनुसार एकादशी तिथि स्वयं भगवान श्रीहरि विष्णु की प्रिया है। इस दिन अन्न का त्याग कर फलाहार, तुलसी दल से विष्णु पूजन, ॐ नमो भगवते वासुदेवाय जप व विष्णु सहस्रनाम पाठ करने से समस्त पाप नष्ट होते हैं और घर में सुख-समृद्धि आती है।',
+      parana: 'द्वादशी तिथि (अगले दिन सूर्योदय के बाद प्रातः 06:35 से 08:50 के मध्य तुलसी जल व सात्विक भोजन से पारण करें)।'
+    },
+    'प्रदोष': {
+      title: 'प्रदोष व्रत कथा व पूजा समय',
+      katha: 'स्कंद पुराण के अनुसार त्रयोदशी की संध्या (प्रदोष काल) में भगवान शिव कैलाश के रजत भवन में नृत्य करते हैं। इस दिन सूर्यास्त से 45 मिनट पूर्व व 45 मिनट बाद तक शिवलिंग पर जल, बेलपत्र व कच्चा दूध अर्पित करने से रोग, ऋण व कष्ट दूर होते हैं।',
+      parana: 'संध्या प्रदोष पूजन के पश्चात सात्विक फलाहार या अगले दिन प्रातः स्नान-दान के बाद पारण करें।'
+    },
+    'चतुर्थी': {
+      title: 'गणेश चतुर्थी / संकष्टी व्रत कथा',
+      katha: 'चतुर्थी तिथि के स्वामी प्रथम पूज्य विघ्नहर्ता श्री गणेश हैं। इस दिन दूर्वा, सिंदूर व मोदक अर्पित कर संकट नाशन गणेश स्तोत्र का पाठ करने से कार्यों की बाधाएँ दूर होती हैं। संकष्टी चतुर्थी पर चंद्रोदय के दर्शन कर अर्घ्य देने से व्रत पूर्ण होता है।',
+      parana: 'रात्रि चंद्रोदय दर्शन व अर्घ्य के बाद फलाहार से पारण करें।'
+    },
+    'पूर्णिमा': {
+      title: 'पूर्णिमा व्रत कथा व सत्यनारायण पूजा',
+      katha: 'पूर्णिमा के दिन चंद्रमा अपनी 16 कलाओं से पूर्ण रहता है। इस दिन श्री सत्यनारायण भगवान की कथा, पवित्र नदी या गंगाजल मिश्रित स्नान, दीपदान व खीर का भोग लगाने से माँ लक्ष्मी की स्थायी कृपा प्राप्त होती है।',
+      parana: 'संध्या चंद्र दर्शन व सत्यनारायण प्रसाद ग्रहण कर व्रत पूर्ण करें।'
+    },
+    'अमावस्या': {
+      title: 'अमावस्या पितृ तर्पण व दान विधि',
+      katha: 'अमावस्या तिथि पितरों को समर्पित है। इस दिन प्रातः स्नान के बाद दक्षिण दिशा की ओर जल व काले तिल से तर्पण, पीपल वृक्ष के नीचे सरसों के तेल का दीपक तथा अन्न-वस्त्र दान करने से पितृ दोष शांत होता है।',
+      parana: 'ब्राह्मण/जरूरतमंद को भोजन व दान के पश्चात स्वयं सात्विक भोजन करें।'
+    },
+    'शिवरात्रि': {
+      title: 'महाशिवरात्रि / मासिक शिवरात्रि कथा',
+      katha: 'शिव पुराण के अनुसार चतुर्दशी की रात्रि में भगवान शिव और माता पार्वती का दिव्य मिलन हुआ तथा प्रथम ज्योतिर्लिंग प्रकट हुआ। चार प्रहर की रात्रि पूजा व रुद्राभिषेक से अखंड सौभाग्य व मोक्ष की प्राप्ति होती है।',
+      parana: 'अगले दिन प्रातः सूर्योदय के बाद शिव जी को भोग लगाकर पारण करें।'
+    }
+  };
+
+  function getVratKathaForDay(p){
+    const txt = (p.tithi || '') + ' ' + (p.fests || []).map(f => f.name).join(' ');
+    if (/एकादशी/i.test(txt)) return VRAT_KATHAS['एकादशी'];
+    if (/प्रदोष|त्रयोदशी/i.test(txt)) return VRAT_KATHAS['प्रदोष'];
+    if (/महाशिवरात्रि|शिवरात्रि/i.test(txt)) return VRAT_KATHAS['शिवरात्रि'];
+    if (/चतुर्थी/i.test(txt)) return VRAT_KATHAS['चतुर्थी'];
+    if (/पूर्णिमा/i.test(txt)) return VRAT_KATHAS['पूर्णिमा'];
+    if (/अमावस्या/i.test(txt)) return VRAT_KATHAS['अमावस्या'];
+    return null;
+  }
+
+  function parseMin(str){
+    const m = String(str || '').match(/(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  }
+
+  function calcLiveCountdown(p){
+    const now = new Date();
+    const curMin = now.getHours() * 60 + now.getMinutes();
+    let activeChogh = null;
+    const allC = [...(p.dayChogh || []), ...(p.nightChogh || [])];
+    for (const c of allC) {
+      const parts = String(c.time || '').split('–');
+      if (parts.length === 2) {
+        const s = parseMin(parts[0]), e = parseMin(parts[1]);
+        if (s !== null && e !== null) {
+          const inRange = e >= s ? (curMin >= s && curMin < e) : (curMin >= s || curMin < e);
+          if (inRange) {
+            const rem = e >= curMin ? (e - curMin) : (1440 - curMin + e);
+            activeChogh = { name: c.name, type: c.type, rem };
+            break;
+          }
+        }
+      }
+    }
+    let activeHora = null;
+    for (const h of (p.horas || [])) {
+      const parts = String(h.time || '').split('–');
+      if (parts.length === 2) {
+        const s = parseMin(parts[0]), e = parseMin(parts[1]);
+        if (s !== null && e !== null && curMin >= s && curMin < e) {
+          activeHora = { lord: h.lord, rem: e - curMin };
+          break;
+        }
+      }
+    }
+    let rahuActive = false, rahuRem = 0;
+    const rp = String(p.rahu || '').split('–');
+    if (rp.length === 2) {
+      const rs = parseMin(rp[0]), re = parseMin(rp[1]);
+      if (rs !== null && re !== null && curMin >= rs && curMin < re) {
+        rahuActive = true; rahuRem = re - curMin;
+      }
+    }
+    return { activeChogh, activeHora, rahuActive, rahuRem };
+  }
+
+  window.dpSetUserRashiV80 = function(idx){
+    try { localStorage.setItem('mj_user_rashi_v80', String(idx)); } catch(_){}
+    if (typeof window.__dpUltraEnhance === 'function') window.__dpUltraEnhance();
+  };
+
+  let activeMuhuratFilter = '';
+  window.dpFilterMuhuratV80 = function(karya){
+    activeMuhuratFilter = (activeMuhuratFilter === karya) ? '' : karya;
+    if (typeof window.__dpUltraEnhance === 'function') window.__dpUltraEnhance();
+  };
+
+  window.dpSharePanchangCard = function(){
+    if (typeof window.__dpGetStateV80 !== 'function') return;
+    const st = window.__dpGetStateV80();
+    const p = st.panchang;
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = 1350;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, '#7f1d1d'); g.addColorStop(0.45, '#2a081e'); g.addColorStop(1, '#1f0b2e');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 10; ctx.strokeRect(36, 36, 1008, 1278);
+    ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.lineWidth = 3; ctx.strokeRect(56, 56, 968, 1238);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 40px sans-serif';
+    ctx.fillText('🕉️ MAHAJYOTISH — दृक् पंचांग कार्ड 🕉️', 540, 130);
+
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 50px sans-serif';
+    ctx.fillText(`${st.day} ${HI_MONTHS[st.month]} (${EN_MONTHS[st.month]}) ${st.year}`, 540, 210);
+
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(`${HINDU_MAAS_PAIR[st.month]} • 📍 ${st.city.full || st.city.name}`, 540, 270);
+
+    const rows = [
+      ['तिथि', p.tithi || ''],
+      ['नक्षत्र', p.nakshatra || ''],
+      ['योग / करण', `${p.yoga || ''} • ${p.karana || ''}`],
+      ['सूर्योदय / सूर्यास्त', `🌅 ${p.sunrise || ''}   |   🌇 ${p.sunset || ''}`],
+      ['अभिजित मुहूर्त', `✨ ${p.abhijit || ''}`],
+      ['राहुकाल', `⚠️ ${p.rahu || ''}`],
+      ['दिशा शूल', `🧭 ${p.dishaShool || ''}`],
+      ['प्रमुख देवता', `🙏 ${p.puja ? p.puja.deity : ''}`],
+      ['विशेष मंत्र', p.puja ? p.puja.mantra : '']
+    ];
+    let y = 365;
+    rows.forEach(([k, v]) => {
+      ctx.fillStyle = 'rgba(255,255,255,0.09)';
+      ctx.fillRect(95, y - 42, 890, 74);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(k, 125, y + 6);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = '28px sans-serif';
+      ctx.fillText(String(v).slice(0, 42), 955, y + 6);
+      y += 92;
+    });
+
+    const fests = (p.fests || []).map(f => f.name).join(' • ');
+    if (fests) {
+      ctx.textAlign = 'center'; ctx.fillStyle = '#34d399'; ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('🎉 ' + fests.slice(0, 56), 540, 1235);
+    }
+    ctx.textAlign = 'center'; ctx.fillStyle = '#fcd34d'; ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('MAHAJYOTISH App • By Mahaindustries (+91 7500343487)', 540, 1280);
+
+    c.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], `MAHAJYOTISH_Panchang_${st.day}_${st.month+1}_${st.year}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ title: 'आज का दैनिक पंचांग', text: `🕉️ आज का पंचांग (${st.city.name}) — MAHAJYOTISH`, files: [file] }); return; } catch(_){}
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = file.name;
+      a.click();
+    }, 'image/png');
+  };
+
+  window.__dpUltraEnhance = function(){
+    const root = document.getElementById('dpCalendarRoot');
+    if (!root || typeof window.__dpGetStateV80 !== 'function') return;
+
+    const st = window.__dpGetStateV80();
+    const p = st.panchang;
+
+    // 1. Update Dual Hindi + English Month & Dual Hindu Lunar Maas (e.g. ज्येष्ठ – आषाढ़)
+    const mh = document.getElementById('dpMonthHeading');
+    if (mh) mh.textContent = `${HI_MONTHS[st.month]} ${st.year} • ${EN_MONTHS[st.month]} ${st.year}`;
+    const hm = document.getElementById('dpHinduMaasLine');
+    if (hm) hm.textContent = HINDU_MAAS_PAIR[st.month] || '';
+    const sv = document.getElementById('dpSamvatSub');
+    if (sv) {
+      const vikram = st.month < 3 ? (st.year + 56) : (st.year + 57);
+      const shaka = st.month < 3 ? (st.year - 79) : (st.year - 78);
+      sv.textContent = `विक्रम संवत् ${vikram} • शक संवत् ${shaka} • 📍 ${st.city.name}`;
+    }
+
+    // Bind Village search if not yet bound
+    const dpInp = document.getElementById('dpVillageSearchV80');
+    if (dpInp && dpInp.dataset.mjGeoBound !== '1') {
+      attachUniversalSearch(dpInp, {
+        onSelect: (item) => {
+          if (typeof window.dpSetCustomLocation === 'function') window.dpSetCustomLocation(item.display, item.lat, item.lon);
+        }
+      });
+    }
+
+    // Tag Sunday & Festival cells cleanly on the grid for Sacred Ivory CSS
+    const grid = document.getElementById('dpMonthGrid');
+    if (grid) {
+      const cells = [...grid.children];
+      cells.forEach((cell, idx) => {
+        if (idx % 7 === 0 && !cell.classList.contains('dp-empty')) cell.classList.add('dp-sun');
+      });
+    }
+
+    const dailySheet = document.getElementById('dpDailySheet');
+    if (!dailySheet) return;
+
+    // 2. Live Countdown Bar + Share Button
+    let liveBar = document.getElementById('dpLiveCountdownBar');
+    if (!liveBar) {
+      liveBar = document.createElement('div');
+      liveBar.id = 'dpLiveCountdownBar';
+      dailySheet.insertBefore(liveBar, dailySheet.firstChild);
+    }
+    const lc = calcLiveCountdown(p);
+    liveBar.className = 'mb-3 p-3 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-indigo-950/90 to-amber-950/85 border border-amber-400/45 flex flex-wrap items-center justify-between gap-2';
+    liveBar.innerHTML = `
+      <div class="space-y-0.5 text-xs">
+        <div class="font-extrabold text-amber-200 flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          ${lc.rahuActive ? `⚠️ अभी राहुकाल चल रहा है (${lc.rahuRem} मिनट शेष)` : (lc.activeChogh ? `✨ अभी: ${lc.activeChogh.name} चौघड़िया (${lc.activeChogh.rem} मि. शेष)` : '🌅 दैनिक शुभ मुहूर्त सक्रिय')}
+        </div>
+        <div class="text-[11px] text-purple-100/90">
+          ${lc.activeHora ? `🪐 वर्तमान होरा: <b>${lc.activeHora.lord}</b> (${lc.activeHora.rem} मि. शेष) • ` : ''}📍 ${st.city.full || st.city.name} (${Number(st.city.lat).toFixed(2)}°N, ${Number(st.city.lon).toFixed(2)}°E)
+        </div>
+      </div>
+      <button type="button" onclick="window.dpSharePanchangCard()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-[11px] font-extrabold shadow">📤 व्हाट्सऐप पंचांग कार्ड</button>
+    `;
+
+    // 3. Monthly Muhurat Finder Bar (right below grid, crisp ivory bar)
+    if (grid) {
+      let mfBar = document.getElementById('dpMuhuratFinderBar');
+      if (!mfBar) {
+        mfBar = document.createElement('div');
+        mfBar.id = 'dpMuhuratFinderBar';
+        grid.insertAdjacentElement('afterend', mfBar);
+      }
+      const karyas = ['विवाह', 'गृह प्रवेश', 'वाहन खरीद', 'नया व्यापार', 'मुंडन', 'यात्रा'];
+      const daysInM = new Date(st.year, st.month + 1, 0).getDate();
+      const matchedDays = [];
+      if (activeMuhuratFilter) {
+        for (let d = 1; d <= daysInM; d++) {
+          const dp = st.calcDay(st.year, st.month, d);
+          const hit = (dp.shubhKarya || []).find(k => k.name.includes(activeMuhuratFilter) && k.ok);
+          if (hit) matchedDays.push(d);
+        }
+      }
+      mfBar.className = 'p-2.5 bg-amber-50 border-t-2 border-b-2 border-amber-300 space-y-2';
+      mfBar.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] font-extrabold text-red-950">
+          <span>🗓️ इस माह के शुभ मुहूर्त खोजें (तारीखें हाईलाइट होंगी):</span>
+          ${activeMuhuratFilter ? `<button type="button" onclick="window.dpFilterMuhuratV80('')" class="text-red-700 underline">हटाएँ</button>` : ''}
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${karyas.map(k => `<button type="button" onclick="window.dpFilterMuhuratV80('${k}')" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border ${activeMuhuratFilter===k ? 'bg-emerald-700 text-white border-emerald-800 shadow-sm' : 'bg-white text-stone-800 border-amber-300'}">${k}</button>`).join('')}
+        </div>
+        ${activeMuhuratFilter ? `<div class="text-[11px] text-emerald-900 font-bold flex flex-wrap gap-1 items-center"><span>${activeMuhuratFilter} के शुभ दिन:</span> ${matchedDays.length ? matchedDays.map(d => `<button type="button" onclick="window.dpSelectDay(${st.year},${st.month},${d})" class="px-2 py-0.5 rounded-lg bg-emerald-700 text-white font-extrabold">${d}</button>`).join('') : 'इस माह सीमित मुहूर्त'}</div>` : ''}
+      `;
+      grid.querySelectorAll('button').forEach(b => {
+        b.classList.remove('dp-muhurat-hit');
+        if (activeMuhuratFilter) {
+          const m = (b.getAttribute('onclick') || '').match(/dpSelectDay\(\d+,\s*\d+,\s*(\d+)\)/);
+          if (m && matchedDays.includes(Number(m[1]))) b.classList.add('dp-muhurat-hit');
+        }
+      });
+    }
+
+    // 4. Personal Rashi Chandrabala & Tarabala + Vrat Katha Card
+    let extraBox = document.getElementById('dpUltraExtraBox');
+    if (!extraBox) {
+      extraBox = document.createElement('div');
+      extraBox.id = 'dpUltraExtraBox';
+      extraBox.className = 'mt-3 space-y-3';
+      dailySheet.appendChild(extraBox);
+    }
+    const savedRashi = Number(localStorage.getItem('mj_user_rashi_v80') || '0');
+    const moonRashiIdx = Math.max(0, RASHIS.findIndex(r => (p.moonRashi || '').includes(r)));
+    const diff = ((moonRashiIdx - savedRashi) + 12) % 12 + 1;
+    const isGoodChandra = [1, 3, 6, 7, 10, 11].includes(diff);
+    const chandraLabel = isGoodChandra ? '🟢 उत्तम चंद्रबल (आज नए कार्य व यात्रा शुभ)' : (diff === 8 ? '🔴 अष्टम चंद्र (सावधानी रखें, महामृत्युंजय मंत्र जपें)' : '🟡 मध्यम चंद्रबल (नियमित कार्य करें, बड़ा निवेश टालें)');
+    const katha = getVratKathaForDay(p);
+
+    extraBox.innerHTML = `
+      <div id="dpRashiStrengthCard" class="p-3 rounded-2xl bg-gradient-to-br from-indigo-950/90 to-purple-950/85 border border-purple-400/40 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-extrabold text-amber-200">🌙 आपकी राशि का चंद्रबल व ताराबल</span>
+          <select onchange="window.dpSetUserRashiV80(this.value)" class="px-2.5 py-1 rounded-xl bg-black/60 border border-amber-300/50 text-amber-100 text-xs font-bold">
+            ${RASHIS.map((r,i) => `<option value="${i}" ${i===savedRashi?'selected':''}>${r} राशि</option>`).join('')}
+          </select>
+        </div>
+        <div class="text-xs text-white font-semibold">${chandraLabel}</div>
+        <div class="text-[11px] text-purple-200/85">आज चंद्रमा <b>${p.moonRashi || RASHIS[moonRashiIdx]}</b> राशि में है (आपकी राशि से ${diff}वाँ भाव) • नक्षत्र: <b>${p.nakshatra || ''}</b></div>
+      </div>
+      ${katha ? `
+      <div id="dpVratKathaCard" class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-950/85 to-rose-950/80 border border-amber-400/50 space-y-2">
+        <div class="text-xs font-extrabold text-amber-300">📖 ${katha.title}</div>
+        <p class="text-xs text-amber-50/95 leading-relaxed">${katha.katha}</p>
+        <div class="p-2 rounded-xl bg-black/45 border border-emerald-400/35 text-[11px] text-emerald-200"><b>⏰ पारण समय:</b> ${katha.parana}</div>
+      </div>` : ''}
+    `;
+  };
+
+  // -------------------------------------------------------------------------
+  // 3. DIVYA MANDIR ULTRA: PUJA THALI + 108 JAP MALA + SANKALP & DARSHAN CARD
+  // -------------------------------------------------------------------------
+  function playSoftBell(freq){
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq || 784, ctx.currentTime);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.46);
+    } catch(_){}
+  }
+
+  window.dmUltraOffer = function(type, emoji, label){
+    const stage = document.getElementById('dmAltarStage');
+    playSoftBell(type === 'diya' ? 660 : 880);
+    if (navigator.vibrate) try { navigator.vibrate(20); } catch(_){}
+    if (stage) {
+      for (let i = 0; i < 8; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'mj-petal-fx';
+        sp.textContent = emoji;
+        sp.style.left = (8 + Math.random() * 80) + '%';
+        sp.style.animationDelay = (i * 0.09) + 's';
+        stage.appendChild(sp);
+        setTimeout(() => sp.remove(), 1900);
+      }
+    }
+    const cnt = Number(localStorage.getItem('mj_punya_v80') || '0') + 1;
+    try { localStorage.setItem('mj_punya_v80', String(cnt)); } catch(_){}
+    const msg = document.getElementById('dmUltraOfferMsg');
+    if (msg) msg.textContent = `✨ ${label} अर्पित! आज के कुल अर्पण: ${cnt}`;
+  };
+
+  window.dmUltraMalaTap = function(){
+    if (navigator.vibrate) try { navigator.vibrate(25); } catch(_){}
+    let beads = Number(localStorage.getItem('mj_mala_beads_v80') || '0') + 1;
+    let malas = Number(localStorage.getItem('mj_mala_total_v80') || '0');
+    let celebrated = false;
+    if (beads >= 108) {
+      beads = 0; malas += 1; celebrated = true;
+      playSoftBell(528);
+      if (navigator.vibrate) try { navigator.vibrate([80, 50, 120]); } catch(_){}
+    } else {
+      playSoftBell(960);
+    }
+    try {
+      localStorage.setItem('mj_mala_beads_v80', String(beads));
+      localStorage.setItem('mj_mala_total_v80', String(malas));
+    } catch(_){}
+    const bEl = document.getElementById('dmMalaBeadCount');
+    const mEl = document.getElementById('dmMalaFullCount');
+    const bar = document.getElementById('dmMalaProgressBar');
+    if (bEl) bEl.textContent = `${beads} / 108`;
+    if (mEl) mEl.textContent = `पूरी मालाएँ: ${malas}`;
+    if (bar) bar.style.width = `${Math.round((beads / 108) * 100)}%`;
+    if (celebrated) {
+      const msg = document.getElementById('dmUltraOfferMsg');
+      if (msg) msg.textContent = `🐚 शुभम्! 108 जप की 1 पूर्ण माला संपन्न हुई (कुल ${malas} मालाएँ)।`;
+    }
+  };
+
+  window.dmUltraSaveSankalp = function(){
+    const nm = (document.getElementById('dmSankalpName')?.value || '').trim();
+    const gotra = (document.getElementById('dmSankalpGotra')?.value || '').trim();
+    const wish = (document.getElementById('dmSankalpWish')?.value || '').trim();
+    if (!nm || !wish) { alert('कृपया अपना नाम और मनोकामना/संकल्प लिखें।'); return; }
+    const deity = (document.querySelector('#dmShrineWrap h2, #dmShrineWrap h3')?.textContent || 'दिव्य दरबार').trim();
+    const list = JSON.parse(localStorage.getItem('mj_sankalp_list_v80') || '[]');
+    list.unshift({ nm, gotra, wish, deity, dt: new Date().toLocaleDateString('hi-IN') });
+    localStorage.setItem('mj_sankalp_list_v80', JSON.stringify(list.slice(0, 10)));
+    window.dmUltraOffer('coconut', '🥥', 'डिजिटल श्रीफल व संकल्प');
+    renderSankalpList();
+    if (document.getElementById('dmSankalpWish')) document.getElementById('dmSankalpWish').value = '';
+  };
+
+  function renderSankalpList(){
+    const box = document.getElementById('dmSankalpSavedList');
+    if (!box) return;
+    const list = JSON.parse(localStorage.getItem('mj_sankalp_list_v80') || '[]');
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.slice(0, 3).map(s => `
+      <div class="p-2 rounded-xl bg-black/45 border border-amber-400/25 text-[11px] text-amber-100">
+        <b>🥥 ${s.nm}</b> ${s.gotra ? `(${s.gotra} गोत्र)` : ''} • <span class="text-amber-300">${s.dt}</span><div class="text-purple-100/90 mt-0.5">${s.wish}</div>
+      </div>
+    `).join('');
+  }
+
+  window.dmDownloadDarshanCard = function(){
+    const deity = (document.querySelector('#dmShrineWrap h2, #dmShrineWrap h3')?.textContent || 'दिव्य मंदिर दर्शन').trim();
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = 1080;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 1080, 1080);
+    g.addColorStop(0, '#3b071e'); g.addColorStop(0.5, '#1e0a36'); g.addColorStop(1, '#3b1806');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 12; ctx.strokeRect(36, 36, 1008, 1008);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 42px sans-serif';
+    ctx.fillText('🙏 शुभ दैनिक दर्शन — MAHAJYOTISH 🙏', 540, 130);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 58px sans-serif';
+    ctx.fillText(deity.slice(0, 34), 540, 230);
+
+    const imgEl = document.getElementById('dmShrineImg');
+    const finalize = () => {
+      ctx.fillStyle = '#fcd34d'; ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(`दिनांक: ${new Date().toLocaleDateString('hi-IN')} • मंगलमय दिन की शुभकामनाएँ`, 540, 880);
+      ctx.fillStyle = '#e9d5ff'; ctx.font = '26px sans-serif';
+      ctx.fillText('MAHAJYOTISH App • दिव्य मंदिर व 512 तीर्थ दर्शन', 540, 955);
+      c.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'MAHAJYOTISH_Darshan_Card.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ title: deity, text: `🙏 ${deity} — शुभ दर्शन`, files: [file] }); return; } catch(_){}
+        }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+      }, 'image/png');
+    };
+    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+      try {
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(290, 275, 500, 520, 28); ctx.clip();
+        ctx.drawImage(imgEl, 290, 275, 500, 520);
+        ctx.restore();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.strokeRect(290, 275, 500, 520);
+      } catch(_){}
+    }
+    finalize();
+  };
+
+  function injectDivyaMandirUltra(){
+    const wrap = document.getElementById('dmShrineWrap');
+    if (!wrap || document.getElementById('dmUltraSuiteV80')) return;
+    const beads = Number(localStorage.getItem('mj_mala_beads_v80') || '0');
+    const malas = Number(localStorage.getItem('mj_mala_total_v80') || '0');
+    const suite = document.createElement('div');
+    suite.id = 'dmUltraSuiteV80';
+    suite.className = 'mt-3 space-y-3';
+    suite.innerHTML = `
+      <div id="dmUltraPujaBar" class="p-3 rounded-2xl bg-gradient-to-r from-amber-950/85 via-rose-950/80 to-purple-950/85 border border-amber-400/45 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-amber-200">🪷 इंटरैक्टिव पूजा थाली (1-टैप वर्चुअल अर्पण)</span>
+          <button type="button" onclick="window.dmDownloadDarshanCard()" class="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 text-[10px] font-extrabold">📸 दर्शन कार्ड</button>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px] font-bold">
+          <button type="button" onclick="window.dmUltraOffer('flower','🌺','पुष्प वर्षा')" class="py-2 rounded-xl bg-rose-900/70 border border-rose-400/40 text-rose-100">🌺 पुष्प</button>
+          <button type="button" onclick="window.dmUltraOffer('leaf','🍃','बेलपत्र/तुलसी')" class="py-2 rounded-xl bg-emerald-900/70 border border-emerald-400/40 text-emerald-100">🍃 बेलपत्र</button>
+          <button type="button" onclick="window.dmUltraOffer('diya','🪔','दीप आरती')" class="py-2 rounded-xl bg-amber-900/70 border border-amber-400/45 text-amber-100">🪔 दीप</button>
+          <button type="button" onclick="window.dmUltraOffer('dhoop','💨','धूप-अगरबत्ती')" class="py-2 rounded-xl bg-indigo-900/70 border border-indigo-400/40 text-indigo-100">💨 धूप</button>
+          <button type="button" onclick="window.dmUltraOffer('prasad','🍬','भोग प्रसाद')" class="py-2 rounded-xl bg-orange-900/70 border border-orange-400/40 text-orange-100">🍬 प्रसाद</button>
+          <button type="button" onclick="window.dmUltraOffer('coconut','🥥','श्रीफल अर्पण')" class="py-2 rounded-xl bg-yellow-900/70 border border-yellow-400/40 text-yellow-100">🥥 श्रीफल</button>
+        </div>
+        <div id="dmUltraOfferMsg" class="text-[11px] text-emerald-300 font-semibold"></div>
+      </div>
+
+      <div id="dmUltraMalaBox" class="p-3.5 rounded-2xl bg-gradient-to-br from-slate-950/90 to-amber-950/75 border border-amber-400/40 flex items-center justify-between gap-3">
+        <div class="flex-1 space-y-1.5">
+          <div class="text-xs font-extrabold text-amber-200">📿 108 मनका डिजिटल जप माला</div>
+          <div class="flex items-center gap-3 text-xs">
+            <span id="dmMalaBeadCount" class="font-extrabold text-white text-sm">${beads} / 108</span>
+            <span id="dmMalaFullCount" class="text-[11px] text-emerald-300 font-bold">पूरी मालाएँ: ${malas}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-amber-400/25">
+            <div id="dmMalaProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all" style="width:${Math.round((beads/108)*100)}%"></div>
+          </div>
+        </div>
+        <button type="button" onclick="window.dmUltraMalaTap()" class="mj-mala-ring w-16 h-16 rounded-full flex flex-col items-center justify-center text-slate-950 font-extrabold text-xs shrink-0 border-2 border-amber-200">
+          <span class="text-lg leading-none">📿</span><span>जपें</span>
+        </button>
+      </div>
+
+      <details id="dmUltraSankalpBox" class="p-3 rounded-2xl bg-black/45 border border-purple-400/35">
+        <summary class="cursor-pointer text-xs font-extrabold text-amber-200">🥥 डिजिटल संकल्प व मनोकामना अर्पण (खोलें)</summary>
+        <div class="mt-2.5 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="dmSankalpName" type="text" placeholder="आपका नाम" class="rounded-xl px-2.5 py-2 bg-slate-950/85 border border-amber-400/35 text-xs text-white" />
+            <input id="dmSankalpGotra" type="text" placeholder="गोत्र (वैकल्पिक)" class="rounded-xl px-2.5 py-2 bg-slate-950/85 border border-amber-400/35 text-xs text-white" />
+          </div>
+          <input id="dmSankalpWish" type="text" placeholder="अपनी मनोकामना / प्रार्थना लिखें..." class="w-full rounded-xl px-2.5 py-2 bg-slate-950/85 border border-amber-400/35 text-xs text-white" />
+          <button type="button" onclick="window.dmUltraSaveSankalp()" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-xs font-extrabold">🥥 संकल्प व श्रीफल अर्पण करें</button>
+          <div id="dmSankalpSavedList" class="space-y-1.5"></div>
+        </div>
+      </details>
+    `;
+    const header = document.getElementById('dmStickyDarbarHeader');
+    if (header && header.parentElement) header.insertAdjacentElement('afterend', suite);
+    else wrap.prepend(suite);
+    renderSankalpList();
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. 512 TEERTH NEARBY VILLAGE/CITY DISTANCE BAR
+  // -------------------------------------------------------------------------
+  const STATE_COORDS = {
+    'उत्तराखंड':[30.06,79.01], 'उत्तर प्रदेश':[26.85,80.95], 'मध्य प्रदेश':[23.25,77.41],
+    'राजस्थान':[26.91,75.78], 'बिहार':[25.59,85.13], 'झारखंड':[23.61,85.27],
+    'महाराष्ट्र':[19.75,75.71], 'गुजरात':[22.25,71.19], 'पश्चिम बंगाल':[22.98,87.85],
+    'ओडिशा':[20.95,85.09], 'असम':[26.20,92.93], 'तमिलनाडु':[11.12,78.65],
+    'आंध्र प्रदेश':[15.91,79.74], 'तेलंगाना':[18.11,79.01], 'कर्नाटक':[15.31,75.71],
+    'केरल':[10.85,76.27], 'हिमाचल':[31.10,77.17], 'पंजाब':[31.14,75.34],
+    'हरियाणा':[29.05,76.08], 'जम्मू':[32.72,74.85], 'दिल्ली':[28.61,77.21],
+    'छत्तीसगढ़':[21.27,81.86], 'गोवा':[15.29,74.12], 'नेपाल':[27.71,85.32]
+  };
+  function haversineKm(lat1, lon1, lat2, lon2){
+    const R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
+  }
+
+  function injectTeerthNearbyBar(){
+    const chips = document.getElementById('btourCatChips');
+    if (!chips || document.getElementById('btUltraNearBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'btUltraNearBar';
+    bar.className = 'mj-geo-wrap mb-2 p-2.5 rounded-2xl bg-gradient-to-r from-emerald-950/85 to-indigo-950/85 border border-emerald-400/40 space-y-1.5';
+    bar.innerHTML = `
+      <div class="text-[11px] font-extrabold text-emerald-200">📍 अपने गाँव/शहर के सबसे नज़दीकी तीर्थ खोजें:</div>
+      <div class="flex gap-1.5">
+        <input id="btNearVillageInput" type="text" placeholder="अपना गाँव / शहर लिखें या GPS दबाएँ..." class="flex-1 rounded-xl px-3 py-1.5 bg-black/60 border border-emerald-400/45 text-xs text-white" />
+      </div>
+      <div id="btNearResultText" class="text-[11px] text-amber-200"></div>
+    `;
+    chips.parentElement.insertBefore(bar, chips);
+    attachUniversalSearch(document.getElementById('btNearVillageInput'), {
+      onSelect: (item) => {
+        const lat = Number(item.lat), lon = Number(item.lon);
+        let bestState = 'उत्तर प्रदेश', bestKm = 99999;
+        Object.entries(STATE_COORDS).forEach(([st, [slat, slon]]) => {
+          const km = haversineKm(lat, lon, slat, slon);
+          if (km < bestKm) { bestKm = km; bestState = st; }
+        });
+        const searchInp = document.getElementById('btourSearchInput');
+        if (searchInp) {
+          searchInp.value = bestState;
+          searchInp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const txt = document.getElementById('btNearResultText');
+        if (txt) txt.textContent = `✨ ${item.display} के नज़दीकी प्रमुख तीर्थ (${bestState} क्षेत्र, लगभग ${Math.max(15, bestKm)} km दायरे में) दिखाए जा रहे हैं।`;
+      }
+    });
+  }
+
+  function bootV80(){
+    try { wireAllAppLocationFields(); } catch(_){}
+    try { injectDivyaMandirUltra(); } catch(_){}
+    try { injectTeerthNearbyBar(); } catch(_){}
+    try {
+      const saved = JSON.parse(localStorage.getItem('mj_dp_custom_loc_v80') || 'null');
+      if (saved && saved.lat && saved.lon && typeof window.dpSetCustomLocation === 'function') {
+        window.dpSetCustomLocation(saved.full || saved.name, saved.lat, saved.lon);
+      } else if (typeof window.__dpUltraEnhance === 'function') {
+        window.__dpUltraEnhance();
+      }
+    } catch(_){}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV80);
+  else bootV80();
+  setTimeout(bootV80, 900);
+  setInterval(() => {
+    if (document.getElementById('dpLiveCountdownBar') && typeof window.__dpUltraEnhance === 'function') {
+      try { window.__dpUltraEnhance(); } catch(_){}
+    }
+  }, 30000);
+})();
+</script>
+<!-- MAHAJYOTISH_V80_ULTRA_END -->
 
 </body>
 </html>
