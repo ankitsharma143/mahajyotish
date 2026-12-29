@@ -1,4 +1,4 @@
-/* MAHAJYOTISH v13.0.0 — Manas Puja, Authentic 15x15 Ram Shalaka, 49 Hanuman Chakra, 78-Card Tarot, Bhava Chalit, Pratyantar Dasha, D2/D3/D7/D12/D60 & Pure Panchang Guard */
+/* MAHAJYOTISH v15.0.0 — Manas Puja, Authentic 15x15 Ram Shalaka, 49 Hanuman Chakra, 78-Card Tarot, Bhava Chalit, Pratyantar Dasha, D2/D3/D7/D12/D60 & Pure Panchang Guard */
 (function () {
   'use strict';
 
@@ -445,6 +445,27 @@
   // 4. DEEP JYOTISH: BHAVA CHALIT + PRATYANTAR DASHA + SHODASHVARGA (D2/D3/D7/D12/D60)
   // =========================================================================
   function calcPlanetLongs(dobStr, lagnaIdx) {
+    if (window.mjAstroEngine && typeof window.mjAstroEngine.computeAllPlanets === 'function') {
+      var eph = window.mjAstroEngine.computeAllPlanets(new Date(dobStr + 'T06:30:00Z'), 28.6139, 77.2090);
+      return eph.planets.map(function (pl) {
+        var sign = pl.signIdx;
+        var deg = pl.degInSign;
+        var house = ((sign - lagnaIdx + 12) % 12) + 1;
+        var chalitHouse = house;
+        if (deg < 3.5) chalitHouse = ((house + 10) % 12) + 1;
+        else if (deg > 26.5) chalitHouse = (house % 12) + 1;
+        var d2 = (sign % 2 === 0) ? (deg < 15 ? 'कर्क (चंद्र)' : 'सिंह (सूर्य)') : (deg < 15 ? 'सिंह (सूर्य)' : 'कर्क (चंद्र)');
+        var d3Sign = (sign + Math.floor(deg / 10) * 4) % 12;
+        var d7Sign = (sign + (sign % 2 === 0 ? 0 : 6) + Math.floor(deg / (30 / 7))) % 12;
+        var d12Sign = (sign + Math.floor(deg / 2.5)) % 12;
+        var d60Sign = (sign + Math.floor(deg / 0.5)) % 12;
+        return {
+          name: pl.name + (pl.retro ? ' (व)' : ''), sign: pl.signHi, deg: deg.toFixed(1),
+          house: house, chalitHouse: chalitHouse, shifted: chalitHouse !== house,
+          d2: d2, d3: RASHIS[d3Sign], d7: RASHIS[d7Sign], d12: RASHIS[d12Sign], d60: RASHIS[d60Sign]
+        };
+      });
+    }
     var p = dobStr.split('-');
     var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
     var seed = y * 365.25 + m * 30.44 + d;
@@ -644,7 +665,7 @@
     ov.innerHTML =
       '<div class="mj-v11-hdr">' +
         '<button type="button" class="mj-v11-back" id="mjV11CloseBtn">← होम</button>' +
-        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v13.0.0 • 100% असली इंटरैक्टिव</div></div>' +
+        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v15.0.0 • 100% असली इंटरैक्टिव</div></div>' +
       '</div>' +
       '<div class="mj-v11-tabs">' +
         '<button type="button" class="mj-v11-tbtn active" data-t="manas">🛕 मानस पूजा</button>' +
@@ -694,7 +715,7 @@
     var b = document.createElement('div');
     b.id = 'mjV11Banner';
     b.innerHTML =
-      '<div class="v11-b-pill">🛕 नया v13.0.0 — संपूर्ण भक्ति, प्रश्नावली व महा-ज्योतिष</div>' +
+      '<div class="v11-b-pill">🛕 नया v15.0.0 — संपूर्ण भक्ति, प्रश्नावली व महा-ज्योतिष</div>' +
       '<div class="v11-b-title">मानस पूजा थाली • असली रामशलाका • 78 टैरो • भाव चलित व D60</div>' +
       '<div class="v11-b-sub">बिना ₹1 खर्च किए मन से फल, फूल, प्रसाद, अभिषेक, आरती व मानसिक दान करें — और 225-अक्षर रामशलाका, 49 हनुमान चक्र व 78 टैरो देखें।</div>' +
       '<div class="v11-b-chips">' +

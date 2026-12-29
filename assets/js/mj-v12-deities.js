@@ -1,4 +1,4 @@
-/* MAHAJYOTISH v13.0.0 — 36 Hindu Deities Encyclopedia + REAL LOUD Ghanti & Shankh Engine */
+/* MAHAJYOTISH v15.0.0 — 36 Hindu Deities Encyclopedia + REAL LOUD Ghanti & Shankh Engine */
 (function () {
   'use strict';
 
@@ -22,7 +22,7 @@
     var ctx = getAudioCtx();
     if (!ctx || !window.fetch) return;
     _loading[kind] = true;
-    var url = './assets/audio/' + kind + '.mp3?v=130';
+    var url = './assets/audio/' + kind + '.mp3?v=150';
     fetch(url).then(function (r) { return r.arrayBuffer(); })
       .then(function (ab) { return ctx.decodeAudioData(ab); })
       .then(function (buf) { _buffers[kind] = buf; _loading[kind] = false; })
@@ -53,7 +53,7 @@
     } catch (e) {}
     // Instant HTML5 fallback at FULL volume
     try {
-      var a = new Audio('./assets/audio/' + kind + '.mp3?v=130');
+      var a = new Audio('./assets/audio/' + kind + '.mp3?v=150');
       a.volume = 1.0;
       a.play().catch(function () {});
     } catch (e2) {}
@@ -238,7 +238,7 @@
     var b = document.createElement('div');
     b.id = 'mjV12Banner';
     b.innerHTML =
-      '<div class="v12-pill">🔔 नया v13.0.0 • रियल लाउड घंटी/शंख + 36 देवी-देवता</div>' +
+      '<div class="v12-pill">🔔 नया v15.0.0 • रियल लाउड घंटी/शंख + 36 देवी-देवता</div>' +
       '<div class="v12-title">सभी 36 हिंदू देवी-देवता, अपने-अपने मंत्र व संपूर्ण आरतियाँ</div>' +
       '<div class="v12-sub">अब घंटी व शंख पर टैप करने पर +7 dB लाउड असली मंदिर आवाज़ बजेगी — त्रिदेव, देवियाँ, खाटू श्याम, जगन्नाथ, अय्यप्पा, धन्वंतरि व सभी 9 नवग्रह एक साथ।</div>' +
       '<div class="v12-actions">' +
