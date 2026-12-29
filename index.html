@@ -21933,71 +21933,7 @@
             }
             await window.triggerUniversalFileDownload(currentPdfBlob, currentPdfFilename, 'application/pdf');
           } else if (currentPdfSourceEl) {
-            const txtHtml = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${escapeHtml(currentPdfFilename)}</title></head><body style="font-family:sans-serif;padding:24px;line-height:1.6;"><h2>MAHAJYOTISH Report</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(currentPdfSourceEl.innerText)}</pre>
-
-  <!-- ==================== SLEEK 4-TAB BOTTOM NAVIGATION BAR (v3.3.0) ==================== -->
-  <nav id="mjBottomNav" class="no-print fixed bottom-0 left-0 right-0 z-[55] border-t border-amber-400/30 bg-[#0b0618]/95 backdrop-blur-md shadow-[0_-6px_24px_rgba(0,0,0,0.65)]">
-    <div class="max-w-xl mx-auto grid grid-cols-4 h-14 text-[10px] sm:text-[11px] font-semibold">
-      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('dashboard')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
-        <span class="text-lg leading-none">🏠</span><span>होम ग्रिड</span>
-      </button>
-      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('divyamandir')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
-        <span class="text-lg leading-none">🛕</span><span>मंदिर</span>
-      </button>
-      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('guru')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
-        <span class="text-lg leading-none">🤖</span><span>AI पंडित</span>
-      </button>
-      <button type="button" onclick="window.switchPrimaryTab && window.switchPrimaryTab('panchang')" class="flex flex-col items-center justify-center gap-0.5 text-amber-200 hover:bg-white/5 active:scale-95 transition">
-        <span class="text-lg leading-none">📅</span><span>पंचांग</span>
-      </button>
-    </div>
-  </nav>
-
-
-  <!-- ==================== MODAL: CROSS-DEVICE CLOUD SYNC & RESTORE (v4.0.0) ==================== -->
-  <div id="mjCloudSyncModal" class="no-print hidden fixed inset-0 z-[85] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="gold-card rounded-2xl max-w-md w-full p-5 space-y-4 border-2 border-cyan-400/55 my-auto text-xs text-purple-100">
-      <div class="flex items-center justify-between border-b border-cyan-400/30 pb-2.5">
-        <h3 class="mystic-title text-base font-extrabold text-amber-200">☁️ क्लाउड प्रोफ़ाइल सिंक व रीस्टोर</h3>
-        <button type="button" onclick="el('mjCloudSyncModal').classList.add('hidden')" class="text-amber-200 font-bold text-lg px-2">✕</button>
-      </div>
-      <p class="text-[11px] text-purple-200/85 leading-relaxed">अपने कॉइन्स, सहेजी रिपोर्ट्स, 108 जप स्ट्रीक और मनोकामना पर्ची को Cloudflare क्लाउड में सुरक्षित सिंक करें या किसी नए फोन में तुरंत रीस्टोर करें।</p>
-      <div class="space-y-2">
-        <label class="block text-amber-200 font-bold">सिंक आईडी (फ़ोन नंबर या ईमेल)</label>
-        <input id="mjCloudSyncIdInput" type="text" placeholder="जैसे: 7500343487 या आपका नाम" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-cyan-400/45 text-amber-50" />
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="window.mjSaveToCloudSync && window.mjSaveToCloudSync()" class="btn-gold py-2 rounded-xl font-extrabold text-xs">☁️ क्लाउड में सेव करें</button>
-          <button type="button" onclick="window.mjLoadFromCloudSync && window.mjLoadFromCloudSync()" class="px-3 py-2 rounded-xl font-extrabold text-xs bg-cyan-500/25 border border-cyan-300/60 text-cyan-100">📥 क्लाउड से रीस्टोर</button>
-        </div>
-      </div>
-      <div id="mjCloudSyncStatus" class="hidden p-2.5 rounded-xl bg-black/50 border border-amber-400/35 text-[11px] text-amber-100 break-all"></div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: AI MASTER CROSS-VERIFICATION FUSION BOOKLET (v4.0.0) ==================== -->
-  <div id="mjMasterFusionModal" class="no-print hidden fixed inset-0 z-[85] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="gold-card rounded-2xl max-w-2xl w-full p-5 space-y-4 border-2 border-amber-400/65 my-auto text-xs text-purple-100 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-amber-400/30 pb-2.5">
-        <h3 class="mystic-title text-base sm:text-lg font-extrabold text-amber-200">👑 AI मास्टर क्रॉस-वेरिफ़िकेशन महाकुंडली बुकलेट (3-in-1)</h3>
-        <button type="button" onclick="el('mjMasterFusionModal').classList.add('hidden')" class="text-amber-200 font-bold text-lg px-2">✕</button>
-      </div>
-      <p class="text-[11px] text-purple-200/85">यह इंजन आपकी <strong>जन्म कुंडली + हथेली रेखाएँ + सिग्नेचर/अंकज्योतिष</strong> तीनों का क्रॉस-वेरिफ़िकेशन करके एक संपूर्ण प्रिंटेबल रॉयल महाकुंडली बुकलेट PDF तैयार करता है।</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <input id="mfNameInput" type="text" placeholder="पूरा नाम" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-amber-50" />
-        <input id="mfDobInput" type="date" value="2000-01-15" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-amber-50" />
-        <input id="mfPlaceInput" type="text" placeholder="जन्म स्थान (शहर)" value="Uttar Pradesh, India" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-amber-50" />
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="window.runMasterFusionCrossVerify && window.runMasterFusionCrossVerify()" class="btn-gold px-4 py-2 rounded-xl font-extrabold text-xs">✨ मास्टर फ़्यूज़न महाकुंडली बनाएं</button>
-        <button type="button" onclick="window.generateAndShowPdfModal && window.generateAndShowPdfModal('mfBookletOutput', 'MAHAJYOTISH_Royal_Master_Booklet')" class="btn-outline-gold px-4 py-2 rounded-xl font-bold text-xs">📄 रॉयल PDF बुकलेट डाउनलोड</button>
-      </div>
-      <div id="mfBookletOutput" class="hidden rounded-2xl p-4 bg-black/55 border border-amber-400/40 space-y-3 text-xs leading-relaxed"></div>
-    </div>
-  </div>
-
-
-
-</body></html>`;
+            const txtHtml = `<!DOCTYPE html>\x3chtml lang="hi"><head><meta charset="UTF-8"><title>${escapeHtml(currentPdfFilename)}</title><\/head>\x3cbody style="font-family:sans-serif;padding:24px;line-height:1.6;"><h2>MAHAJYOTISH Report</h2><pre style="white-space:pre-wrap;font-family:inherit;">${escapeHtml(currentPdfSourceEl.innerText)}</pre></bo' + 'dy></ht' + 'ml>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -26792,7 +26728,7 @@
         try { s = JSON.parse(localStorage.getItem('mj_sankalp_v43') || JSON.stringify(s)); } catch (e) {}
         const w = window.open('', '_blank');
         if (w && w.document) {
-          w.document.write('<html><body style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #d97706;"><h1>MAHAJYOTISH साधना संकल्प प्रमाण-पत्र</h1><h2>' + s.days + ' दिवसीय संकल्प</h2><p>पूर्ण दिन: <b>' + s.done + ' / ' + s.days + '</b></p><p>प्रारंभ तिथि: ' + (s.start || '') + '</p><p>🙏 ईश्वर की कृपा एवं सकारात्मक ऊर्जा सदैव बनी रहे।</p></body></html>');
+          w.document.write('\x3chtml>\x3cbody style="font-family:sans-serif;text-align:center;padding:40px;border:8px double #d97706;"><h1>MAHAJYOTISH साधना संकल्प प्रमाण-पत्र</h1><h2>' + s.days + ' दिवसीय संकल्प</h2><p>पूर्ण दिन: <b>' + s.done + ' / ' + s.days + '</b></p><p>प्रारंभ तिथि: ' + (s.start || '') + '</p><p>🙏 ईश्वर की कृपा एवं सकारात्मक ऊर्जा सदैव बनी रहे।</p><\/body><\/html>');
           w.document.close();
           if (w.print) w.print();
         }
@@ -28168,9 +28104,9 @@
         const arr = btGetDiary();
         const w = window.open('', '_blank');
         if (w && w.document) {
-          w.document.write('<html><body style="font-family:sans-serif;padding:24px;"><h1>📖 मेरी पावन दर्शन डायरी (MAHAJYOTISH)</h1>' +
+          w.document.write('\x3chtml>\x3cbody style="font-family:sans-serif;padding:24px;"><h1>📖 मेरी पावन दर्शन डायरी (MAHAJYOTISH)</h1>' +
             arr.map((e) => '<div style="border:1px solid #d97706;padding:12px;margin:10px 0;border-radius:10px;"><h3>' + e.place + ' (' + e.date + ')</h3><p>' + e.note + '</p></div>').join('') +
-            '</body></html>');
+            '<\/body><\/html>');
           w.document.close();
           if (w.print) w.print();
         }
@@ -34359,6 +34295,824 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 })();
 </script>
 <!-- MAHAJYOTISH_V85_EYE_COMFORT_END -->
+
+
+<!-- MAHAJYOTISH_V86_CLEAN_THEME_READER_START -->
+<style id="mjCleanYellowV86Styles">
+  /* ==========================================================================
+     MAHAJYOTISH v8.6.0 — SOFT EYE-COMFORT SRI-MANDIR YELLOW + MAROON + BLACK
+     ZERO ODD LOUD RED • ZERO DARK-ON-DARK • ZERO WHITE-ON-CREAM
+     ========================================================================== */
+  :root {
+    --mj-bg: #F6E6B4;          /* Soothing matte warm yellow parchment */
+    --mj-bg-deep: #EED591;     /* Soft golden header / dock */
+    --mj-card: #FFF9E6;        /* Crisp warm cream-yellow card */
+    --mj-card-alt: #FBF0CC;    /* Subtle secondary warm card */
+    --mj-border: #D9B96E;      /* Soft temple gold border */
+    --mj-maroon: #8B1E14;      /* Rich traditional sindoor-maroon (NOT odd bright red!) */
+    --mj-maroon-dark: #6E140D; /* Deep maroon for active pills */
+    --mj-saffron: #B85200;     /* Warm readable saffron accent */
+    --mj-olive: #6B6F18;       /* Calm DrikPanchang olive-gold */
+    --mj-ink: #1A1006;         /* Ultra-clear near-black espresso text */
+    --mj-muted: #4A2E10;       /* Readable warm brown secondary text */
+  }
+
+  html, body {
+    background: var(--mj-bg) !important;
+    background-image: none !important;
+    color: var(--mj-ink) !important;
+    border: none !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  /* ===== 1. REPLACE ODD LOUD RED HEADER WITH SOFT SRI-MANDIR SANDALWOOD-GOLD HEADER ===== */
+  header, header.sticky, body > header {
+    background: linear-gradient(180deg, #F5DE9B 0%, #E7C470 100%) !important;
+    background-image: linear-gradient(180deg, #F5DE9B 0%, #E7C470 100%) !important;
+    border-bottom: 1.5px solid #C99F45 !important;
+    box-shadow: 0 2px 10px rgba(90, 55, 10, 0.14) !important;
+    color: var(--mj-ink) !important;
+  }
+  header h1, header .mystic-title, header [class*="font-extrabold"] {
+    color: var(--mj-maroon) !important;
+    text-shadow: none !important;
+    font-size: 15px !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+  header p {
+    color: var(--mj-muted) !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+  }
+  header #mjDrawerMenuBtn,
+  header #mjGlobalStepBackBtn,
+  header #openToolsDrawerBtn {
+    background: #FFF8E3 !important;
+    border: 1.5px solid #C99F45 !important;
+    color: var(--mj-maroon) !important;
+    box-shadow: 0 1px 4px rgba(90, 55, 10, 0.12) !important;
+  }
+  header #mjDrawerMenuBtn *,
+  header #mjGlobalStepBackBtn *,
+  header #openToolsDrawerBtn * {
+    color: var(--mj-maroon) !important;
+    stroke: var(--mj-maroon) !important;
+  }
+  /* Crisp Hindi / EN Pill Toggle on Soft Gold Header */
+  header #langHiBtn, header #langEnBtn {
+    color: var(--mj-ink) !important;
+    background: transparent !important;
+  }
+  header #langHiBtn.bg-amber-400, header #langEnBtn.bg-amber-400,
+  header #langHiBtn.active, header #langEnBtn.active,
+  header #langHiBtn[aria-pressed="true"], header #langEnBtn[aria-pressed="true"] {
+    background: var(--mj-maroon) !important;
+    color: #FFFFFF !important;
+  }
+  header .rounded-full.bg-black\/40, header [class*="bg-[#"] {
+    background: #FFF8E3 !important;
+    border-color: #C99F45 !important;
+  }
+
+  /* ===== 2. REPLACE ODD LOUD RED BOTTOM DOCK WITH SOFT SRI-MANDIR GOLDEN DOCK ===== */
+  #mjLuxuryBottomDock {
+    background: linear-gradient(180deg, #F6E1A4 0%, #E7C36E 100%) !important;
+    border: 1.5px solid #C99F45 !important;
+    box-shadow: 0 -2px 14px rgba(85, 50, 10, 0.18) !important;
+  }
+  #mjLuxuryBottomDock button {
+    color: var(--mj-ink) !important;
+    background: transparent !important;
+  }
+  #mjLuxuryBottomDock button span {
+    color: var(--mj-ink) !important;
+    font-weight: 800 !important;
+  }
+  #mjLuxuryBottomDock button.active,
+  #mjLuxuryBottomDock button[aria-current="page"],
+  #mjLuxuryBottomDock button.mj-dock-active {
+    background: var(--mj-maroon) !important;
+    border-color: #FDE68A !important;
+    color: #FFFFFF !important;
+  }
+  #mjLuxuryBottomDock button.active span,
+  #mjLuxuryBottomDock button[aria-current="page"] span,
+  #mjLuxuryBottomDock button.mj-dock-active span {
+    color: #FFFFFF !important;
+  }
+
+  /* ===== 3. HOME SCREEN: FIX DARK PURPLE GREETING CARD + SOFT EYE-COMFORT CARDS ===== */
+  #dashboardView [class*="bg-[#"],
+  #dashboardView [class*="from-purple-"],
+  #dashboardView [class*="from-indigo-"],
+  #dashboardView [class*="from-slate-"],
+  #dashboardView [class*="bg-slate-9"],
+  #dashboardView [class*="bg-purple-9"],
+  #dashboardView [class*="bg-black"],
+  #dashboardView .gold-card,
+  #dashboardView .glass-card {
+    background: var(--mj-card) !important;
+    background-image: none !important;
+    border: 1px solid var(--mj-border) !important;
+    color: var(--mj-ink) !important;
+    box-shadow: 0 2px 6px rgba(90, 55, 10, 0.08) !important;
+  }
+  #dashboardView p, #dashboardView span, #dashboardView div, #dashboardView label {
+    color: var(--mj-ink) !important;
+    text-shadow: none !important;
+  }
+  #dashboardView h1, #dashboardView h2, #dashboardView h3, #dashboardView h4,
+  #dashboardView .mj-grp-hdr h3, #dashboardView .mj-home-card h4,
+  #dashboardView .mj-home-group button h4, #dashboardView b, #dashboardView strong {
+    color: var(--mj-maroon) !important;
+  }
+  #dashboardView .mj-grp-hdr {
+    background: #EFE0AE !important;
+    border: 1px solid var(--mj-border) !important;
+    border-left: 4px solid var(--mj-maroon) !important;
+  }
+  #dashboardView #mjHomeFilterChips button.mj-chip-active,
+  #dashboardView #mjHomeFilterChips button.active {
+    background: var(--mj-maroon) !important;
+    color: #FFFFFF !important;
+    border-color: var(--mj-maroon-dark) !important;
+  }
+  #dashboardView #mjHomeFilterChips button.mj-chip-active *,
+  #dashboardView #mjHomeFilterChips button.active * {
+    color: #FFFFFF !important;
+  }
+  #dashboardView .mj-grp-badge {
+    background: var(--mj-olive) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* ===== 4. BULLETPROOF READABILITY FOR EVERY INNER SCREEN, DAILY SHEET & MANDIR ===== */
+  /* Wipe EVERY dark gradient / dark bg inside ALL app views (except explicit sanctuaries) */
+  section[id$="View"]:not(#dashboardView) [class*="bg-gradient-"],
+  section[id$="View"]:not(#dashboardView) [class*="from-"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-slate-"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-gray-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-zinc-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-purple-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-indigo-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-emerald-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-teal-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-cyan-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-rose-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-red-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-amber-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-orange-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-black"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#0"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#1"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#2"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#3"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-[#4"],
+  section[id$="View"]:not(#dashboardView) .gold-card,
+  section[id$="View"]:not(#dashboardView) .glass-card,
+  #dpDailySheet > div,
+  #dpDailySheet div[class*="rounded-"],
+  #dpDailySheet div[class*="bg-"],
+  #dmShrineWrap,
+  #dmStickyDarbarHeader,
+  #dmStickyDarbarHeader > div,
+  #dmUltraSuiteV80,
+  #dmUltraSuiteV80 > div,
+  #dmShrineContentBox {
+    background: var(--mj-card) !important;
+    background-image: none !important;
+    border-color: var(--mj-border) !important;
+    color: var(--mj-ink) !important;
+    box-shadow: 0 1px 4px rgba(85, 50, 10, 0.08) !important;
+  }
+
+  /* Guarantee 100% crisp Near-Black text & Maroon-Red headings everywhere (fixes white-on-cream 0/108 & Chalisa!) */
+  section[id$="View"]:not(#dashboardView) p,
+  section[id$="View"]:not(#dashboardView) span,
+  section[id$="View"]:not(#dashboardView) div,
+  section[id$="View"]:not(#dashboardView) li,
+  section[id$="View"]:not(#dashboardView) label,
+  section[id$="View"]:not(#dashboardView) td,
+  section[id$="View"]:not(#dashboardView) th,
+  section[id$="View"]:not(#dashboardView) input,
+  section[id$="View"]:not(#dashboardView) select,
+  section[id$="View"]:not(#dashboardView) textarea,
+  #dpDailySheet *,
+  #dmShrineWrap *,
+  #dmUltraSuiteV80 * {
+    color: var(--mj-ink) !important;
+    text-shadow: none !important;
+  }
+
+  section[id$="View"]:not(#dashboardView) h1,
+  section[id$="View"]:not(#dashboardView) h2,
+  section[id$="View"]:not(#dashboardView) h3,
+  section[id$="View"]:not(#dashboardView) h4,
+  section[id$="View"]:not(#dashboardView) b,
+  section[id$="View"]:not(#dashboardView) strong,
+  #dpDailySheet b, #dpDailySheet strong,
+  #dmShrineName, #dmUltraSuiteV80 .dm-jap-count, #dmJapCountV80 {
+    color: var(--mj-maroon) !important;
+  }
+
+  /* Inputs & Selects on Yellow Parchment */
+  section[id$="View"] input,
+  section[id$="View"] select,
+  section[id$="View"] textarea {
+    background: #FFFFFF !important;
+    border: 1.5px solid #CFA54E !important;
+    color: #1A1006 !important;
+  }
+  section[id$="View"] input::placeholder,
+  section[id$="View"] textarea::placeholder {
+    color: #6B4C24 !important;
+    opacity: 1 !important;
+  }
+
+  /* ===== 5. CALENDAR TOPBAR & BANNERS (SOFT GOLDEN TOPBAR — ZERO ODD LOUD RED!) ===== */
+  #dpCalendarRoot .dp81-topbar {
+    background: linear-gradient(180deg, #F3D993 0%, #E4BE68 100%) !important;
+    border-bottom: 1.5px solid #C99F45 !important;
+    color: var(--mj-maroon) !important;
+  }
+  #dpCalendarRoot .dp81-topbar * {
+    background-color: transparent !important;
+    color: var(--mj-maroon) !important;
+  }
+  #dpCalendarRoot .dp81-topbtn {
+    background: #FFF8E3 !important;
+    border: 1px solid #C99F45 !important;
+    color: var(--mj-maroon) !important;
+  }
+  #dpCalendarRoot .dp81-action-strip {
+    background: linear-gradient(180deg, #FBECC2 0%, #F4DC96 100%) !important;
+  }
+  #dpCalendarRoot .dp81-hero {
+    background: linear-gradient(135deg, #74781A 0%, #636814 100%) !important;
+  }
+  #dpCalendarRoot .dp81-hero * {
+    background: transparent !important;
+    color: #FFFFFF !important;
+  }
+  #dpCalendarRoot .dp81-hero .dp81-hindu-maas,
+  #dpCalendarRoot .dp81-hero .dp81-big-date,
+  #dpCalendarRoot .dp81-hero .dp81-samvat {
+    color: #FEF08A !important;
+  }
+  #dpCalendarRoot .dp81-hero .dp81-moon-wrap {
+    background: radial-gradient(circle at 32% 32%, #ffffff 0%, #d4d4d8 52%, #52525b 100%) !important;
+  }
+  #dpCalendarRoot .dp81-hero .dp81-city-btn {
+    background: rgba(0,0,0,0.28) !important;
+    color: #FEF9C3 !important;
+  }
+  #dpCalendarRoot .dp81-week-head {
+    background: #D97706 !important;
+  }
+  #dpCalendarRoot .dp81-week-head * {
+    background: transparent !important;
+    color: #FFFFFF !important;
+  }
+  #dpCalendarRoot .dp81-week-head .dp81-wh-sun {
+    background: #9B2218 !important;
+  }
+  #dpCalendarRoot .dp81-fest-banner {
+    background: #6F7319 !important;
+    color: #FFFFFF !important;
+  }
+  #dpCalendarRoot .dp81-details-header {
+    background: #EFE0AE !important;
+    color: var(--mj-maroon) !important;
+    border-top: 1.5px solid #C99F45 !important;
+    border-bottom: 1.5px solid #C99F45 !important;
+  }
+  #dpCalendarRoot .dp81-fest-row { background: #F9E3A6 !important; }
+  #dpCalendarRoot .dp81-fest-row:nth-child(even) { background: #F4D88F !important; }
+  #dpCalendarRoot .dp81-fest-dt { color: #1A1006 !important; }
+  #dpCalendarRoot .dp81-fest-nm { color: #8B1E14 !important; }
+  #dpCalendarRoot .dp81-cell.dp81-selected { background: #6E7314 !important; }
+  #dpCalendarRoot .dp81-cell.dp81-selected .dp81-cnum { color: #FFFFFF !important; }
+  #dpCalendarRoot .dp81-cell.dp81-selected .dp81-ctithi { color: #FEF9C3 !important; }
+
+  #dpLiveCountdownBar {
+    background: #6F7319 !important;
+    border-color: #52560E !important;
+  }
+  #dpLiveCountdownBar, #dpLiveCountdownBar * {
+    color: #FFFFFF !important;
+    background: transparent !important;
+  }
+  #dpLiveCountdownBar button {
+    background: #FDE68A !important;
+    color: #2A1506 !important;
+  }
+
+  /* ===== 6. RE-PROTECT SRI MANDIR INTERACTIVE DARBAR STAGE ===== */
+  #smMandirShell { background: var(--mj-bg) !important; }
+  #smDarbarStage { background: #2b0c06 !important; }
+  #smDarbarStage .sm-top-bar { background: linear-gradient(180deg, #F0D28B 0%, #DFB763 100%) !important; }
+  #smMandirShell .sm-deity-pill-title,
+  #smMandirShell .sm-side-lbl,
+  #smMandirShell .sm-dev-chip.active,
+  #smMandirShell .sm-dev-chip.active span { color: #FFFFFF !important; }
+  #smDarbarStage .sm-drag-hint,
+  #smDarbarStage .sm-oil-tag,
+  #smToastBadge { color: #FEF08A !important; }
+  #smDarbarStage #smChadhavaDrawer { background: rgba(255, 249, 230, 0.98) !important; }
+  #smDarbarStage #smChadhavaDrawer * { color: #1A1006 !important; }
+
+  /* ===== 7. CLEAN PRIMARY ACTION BUTTONS (HIGH-CONTRAST WHITE ON WARM MAROON/SAFFRON) ===== */
+  section[id$="View"]:not(#dashboardView) button[type="submit"],
+  section[id$="View"]:not(#dashboardView) button.btn-gold,
+  section[id$="View"]:not(#dashboardView) button[class*="bg-amber-400"],
+  section[id$="View"]:not(#dashboardView) button[class*="bg-amber-500"],
+  section[id$="View"]:not(#dashboardView) button[class*="bg-emerald-6"],
+  #dpDailySheet button[onclick*="dpOpenDayDeity"],
+  #dmShrineWrap button.dm-sub-tab,
+  #dmShrineWrap button[onclick*="dmPlayShrineMusicalAudio"] {
+    background: linear-gradient(135deg, #8B1E14 0%, #B85200 100%) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #6E140D !important;
+  }
+  section[id$="View"]:not(#dashboardView) button[type="submit"] *,
+  section[id$="View"]:not(#dashboardView) button.btn-gold *,
+  section[id$="View"]:not(#dashboardView) button[class*="bg-amber-400"] *,
+  section[id$="View"]:not(#dashboardView) button[class*="bg-emerald-6"] *,
+  #dpDailySheet button[onclick*="dpOpenDayDeity"] *,
+  #dmShrineWrap button.dm-sub-tab *,
+  #dmShrineWrap button[onclick*="dmPlayShrineMusicalAudio"] * {
+    color: #FFFFFF !important;
+  }
+  /* Soft secondary buttons on Puja Thali */
+  #dmUltraSuiteV80 button {
+    background: #FFF9E6 !important;
+    border: 1.5px solid #CFA54E !important;
+    color: #1A1006 !important;
+    font-weight: 800 !important;
+  }
+  #dmUltraSuiteV80 button[onclick*="dmJap"] {
+    background: linear-gradient(135deg, #D97706 0%, #8B1E14 100%) !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FDE68A !important;
+  }
+  #dmUltraSuiteV80 button[onclick*="dmJap"] * {
+    color: #FFFFFF !important;
+  }
+
+  /* ===== 8. CLEAN MANDIR PATH ACTION BAR + HIDE CRAMPED INLINE SCROLL BOX ===== */
+  #mjSmPathBar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px 8px;
+    background: #F4DE9A;
+    border-top: 1.5px solid #CFA54E;
+    border-bottom: 1.5px solid #CFA54E;
+  }
+  #mjSmPathBar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 4px;
+    border-radius: 12px;
+    background: #FFF9E6 !important;
+    border: 1.5px solid #CFA54E !important;
+    color: #8B1E14 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 5px rgba(85, 50, 10, 0.10);
+    cursor: pointer;
+  }
+  #mjSmPathBar button:active {
+    background: #8B1E14 !important;
+    color: #FFFFFF !important;
+  }
+  #mjSmPathBar button span.ico { font-size: 17px; line-height: 1; }
+
+  /* Hide the cramped bottom scroll box inside #dmShrineWrap so user reads in Full-Page Reader! */
+  #dmUniqueScrollBody {
+    display: none !important;
+  }
+
+  /* ===== 9. DEDICATED FULL-PAGE CHALISA / AARTI / BHAJAN / MANTRA / PURAN READER ===== */
+  #mjPathReaderModal {
+    position: fixed;
+    inset: 0;
+    z-index: 10060;
+    background: #F6E6B4;
+    display: none;
+    flex-direction: column;
+    font-family: inherit;
+    color: #1A1006;
+  }
+  #mjPathReaderModal.open {
+    display: flex !important;
+  }
+  .mpr-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, #F5DE9B 0%, #E7C470 100%);
+    border-bottom: 1.5px solid #C99F45;
+    flex-shrink: 0;
+  }
+  .mpr-back {
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: #8B1E14;
+    color: #FFFFFF !important;
+    font-size: 12px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mpr-deity-img {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #8B1E14;
+    flex-shrink: 0;
+  }
+  .mpr-title-wrap { flex: 1; min-width: 0; }
+  .mpr-title {
+    font-size: 14px; font-weight: 900;
+    color: #8B1E14 !important;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mpr-sub {
+    font-size: 10.5px; font-weight: 700;
+    color: #3B2208 !important;
+  }
+  .mpr-font-btn {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: #FFF9E6;
+    border: 1.5px solid #C99F45;
+    color: #8B1E14 !important;
+    font-weight: 900; font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .mpr-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    padding: 8px 10px;
+    background: #EFE0AE;
+    border-bottom: 1px solid #D9B96E;
+    flex-shrink: 0;
+  }
+  .mpr-tab {
+    padding: 7px 4px;
+    border-radius: 10px;
+    background: #FFF9E6;
+    border: 1px solid #CFA54E;
+    color: #1A1006 !important;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+  }
+  .mpr-tab.active {
+    background: #8B1E14 !important;
+    color: #FFFFFF !important;
+    border-color: #6E140D !important;
+  }
+  .mpr-audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #FBF0CC;
+    border-bottom: 1px solid #D9B96E;
+    flex-shrink: 0;
+  }
+  .mpr-act-btn {
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: #FFF9E6;
+    border: 1.5px solid #CFA54E;
+    color: #1A1006 !important;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mpr-act-btn.primary {
+    background: linear-gradient(135deg, #8B1E14 0%, #B85200 100%) !important;
+    color: #FFFFFF !important;
+    border-color: #6E140D !important;
+  }
+  .mpr-body {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 12px 40px;
+  }
+  .mpr-paper {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #FFFDF4;
+    border: 1.5px solid #D9B96E;
+    border-radius: 16px;
+    padding: 18px 16px;
+    box-shadow: 0 3px 12px rgba(85, 50, 10, 0.08);
+  }
+  .mpr-heading {
+    font-size: 18px;
+    font-weight: 900;
+    color: #8B1E14 !important;
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px dashed #D9B96E;
+  }
+  .mpr-text {
+    white-space: pre-line;
+    color: #140B04 !important;
+    font-size: 18px;
+    line-height: 1.95;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .mpr-mantra-card {
+    background: #FFF9E6;
+    border: 1.5px solid #D9B96E;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .mpr-mantra-txt {
+    font-size: 17px;
+    font-weight: 800;
+    color: #8B1E14 !important;
+    line-height: 1.6;
+  }
+  .mpr-mantra-mean {
+    font-size: 13.5px;
+    color: #1A1006 !important;
+    margin-top: 4px;
+    line-height: 1.55;
+  }
+</style>
+
+<!-- DEDICATED FULL-PAGE CHALISA / AARTI / BHAJAN / MANTRA / PURAN READER -->
+<div id="mjPathReaderModal" aria-modal="true" role="dialog">
+  <div class="mpr-header">
+    <button type="button" class="mpr-back" onclick="window.mjCloseFullPathReader()">← मंदिर</button>
+    <img id="mprDeityImg" class="mpr-deity-img" src="./assets/img/art_10.jpg" alt="देवता" />
+    <div class="mpr-title-wrap">
+      <div id="mprTitle" class="mpr-title">श्री राम चालीसा</div>
+      <div id="mprSub" class="mpr-sub">संपूर्ण पाठ • स्पष्ट पठन मोड</div>
+    </div>
+    <button type="button" class="mpr-font-btn" onclick="window.mjPathFontDelta(-2)" title="अक्षर छोटे करें">A-</button>
+    <button type="button" class="mpr-font-btn" onclick="window.mjPathFontDelta(2)" title="अक्षर बड़े करें">A+</button>
+  </div>
+
+  <div class="mpr-tabs" id="mprTabs">
+    <button type="button" class="mpr-tab active" data-kind="chalisa" onclick="window.mjSwitchFullPathTab('chalisa')">📜 चालीसा</button>
+    <button type="button" class="mpr-tab" data-kind="aarti" onclick="window.mjSwitchFullPathTab('aarti')">🪔 आरती</button>
+    <button type="button" class="mpr-tab" data-kind="bhajans" onclick="window.mjSwitchFullPathTab('bhajans')">🎶 भजन</button>
+    <button type="button" class="mpr-tab" data-kind="mantras" onclick="window.mjSwitchFullPathTab('mantras')">🕉️ मंत्र</button>
+    <button type="button" class="mpr-tab" data-kind="puran" onclick="window.mjSwitchFullPathTab('puran')">📖 पुराण</button>
+  </div>
+
+  <div class="mpr-audio-bar">
+    <button type="button" class="mpr-act-btn primary" onclick="window.mjPlayFullPathAudio()">🔊 सुनें (Play)</button>
+    <button type="button" class="mpr-act-btn" onclick="window.mjStopFullPathAudio()">⏹ रोकें</button>
+    <button type="button" class="mpr-act-btn" onclick="window.dmPlayBell && window.dmPlayBell()">🔔 घंटी</button>
+    <button type="button" class="mpr-act-btn" onclick="window.dmPlayShankh && window.dmPlayShankh()">🐚 शंख</button>
+    <button type="button" class="mpr-act-btn" onclick="window.mjCopyFullPathText()">📋 कॉपी</button>
+  </div>
+
+  <div class="mpr-body" id="mprScrollBody">
+    <div class="mpr-paper">
+      <div id="mprHeading" class="mpr-heading">📜 संपूर्ण पाठ</div>
+      <div id="mprContent" class="mpr-text"></div>
+    </div>
+  </div>
+</div>
+
+<script id="mjCleanYellowV86Script">
+// ==================== MAHAJYOTISH v8.6.0: FULL-PAGE SACRED PATH READER & CLEAN MANDIR ====================
+(function(){
+  if (window.__mjCleanYellowV86Loaded) return;
+  window.__mjCleanYellowV86Loaded = true;
+
+  let mprFontSize = 18;
+  let mprCurKind = 'chalisa';
+  let mprCurDeityId = null;
+
+  const KIND_LABELS = {
+    chalisa: '📜 संपूर्ण चालीसा',
+    aarti: '🪔 संपूर्ण आरती',
+    bhajans: '🎶 भक्ति भजन',
+    mantras: '🕉️ सिद्ध मंत्र व जाप',
+    puran: '📖 पौराणिक कथा व महिमा'
+  };
+
+  function getActiveDeityObj() {
+    // Sync from Sri Mandir Darbar or Divya Mandir grid
+    const smName = (document.getElementById('smTopDeityTitle')?.textContent || document.getElementById('dmShrineName')?.textContent || '').trim();
+    const smImg = document.getElementById('smMainMurti')?.getAttribute('src') || document.getElementById('dmShrineImg')?.getAttribute('src') || './assets/img/art_10.jpg';
+
+    // Try matching deity in window.DM_DATA if exposed, or via DOM fallback
+    if (window.DM_DATA && Array.isArray(window.DM_DATA.deities)) {
+      if (mprCurDeityId) {
+        const byId = window.DM_DATA.deities.find(d => d.id === mprCurDeityId);
+        if (byId) return byId;
+      }
+      if (smName) {
+        const byName = window.DM_DATA.deities.find(d => smName.includes(d.name) || d.name.includes(smName));
+        if (byName) return byName;
+      }
+      return window.DM_DATA.deities[0];
+    }
+    return { id: mprCurDeityId || 'ram', name: smName || 'श्री राम दरबार', img: smImg };
+  }
+
+  function renderFullPathContent(kind) {
+    mprCurKind = kind || 'chalisa';
+    document.querySelectorAll('#mprTabs .mpr-tab').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-kind') === mprCurKind);
+    });
+
+    // Call underlying dmSwitchShrineSub so #dmShrineContentBox gets populated with the authentic text
+    if (typeof window.__origDmSwitchShrineSubV86 === 'function') {
+      try { window.__origDmSwitchShrineSubV86(mprCurKind); } catch(_) {}
+    }
+
+    const dObj = getActiveDeityObj();
+    const dName = (document.getElementById('dmShrineName')?.textContent || dObj.name || 'श्री देव दरबार').trim();
+    const dImg = document.getElementById('dmShrineImg')?.getAttribute('src') || dObj.img || './assets/img/art_10.jpg';
+
+    const imgEl = document.getElementById('mprDeityImg');
+    const titleEl = document.getElementById('mprTitle');
+    const headEl = document.getElementById('mprHeading');
+    const contentEl = document.getElementById('mprContent');
+
+    if (imgEl) imgEl.src = dImg;
+    if (titleEl) titleEl.textContent = dName + ' — ' + (KIND_LABELS[mprCurKind] || 'पाठ').replace(/^[^\s]+\s/, '');
+    if (headEl) headEl.textContent = dName + ' • ' + (KIND_LABELS[mprCurKind] || 'संपूर्ण पाठ');
+
+    const srcBox = document.getElementById('dmShrineContentBox');
+    if (contentEl && srcBox) {
+      // Extract clean readable text/structure from srcBox without dark/invisible classes
+      const clone = srcBox.cloneNode(true);
+      // Remove duplicate top header bar inside srcBox
+      const firstHeader = clone.querySelector('.border-b');
+      if (firstHeader) firstHeader.remove();
+      // Strip all tailwind text-amber-50 / text-white / bg-black classes so our crisp #140B04 black text applies 100%
+      clone.querySelectorAll('*').forEach(el => {
+        el.removeAttribute('style');
+        if (el.tagName === 'BUTTON') {
+          el.className = 'mpr-act-btn primary';
+          el.style.marginTop = '6px';
+        } else {
+          el.className = '';
+        }
+      });
+      contentEl.innerHTML = clone.innerHTML || '<p>कृपया ऊपर से अपने आराध्य देव चुनें।</p>';
+      contentEl.style.fontSize = mprFontSize + 'px';
+    }
+    const sc = document.getElementById('mprScrollBody');
+    if (sc) sc.scrollTop = 0;
+  }
+
+  window.mjOpenFullPathReader = function(kind, deityId) {
+    if (deityId) mprCurDeityId = deityId;
+    // Ensure underlying curDeity is synced if opened from Sri Mandir top strip
+    if (!document.getElementById('dmShrineName')?.textContent && typeof window.dmOpenDeity === 'function') {
+      try { window.__mjSuppressReaderAutoOpen = true; window.dmOpenDeity(mprCurDeityId || 'ram'); } finally { window.__mjSuppressReaderAutoOpen = false; }
+    }
+    renderFullPathContent(kind || 'chalisa');
+    const modal = document.getElementById('mjPathReaderModal');
+    if (modal) modal.classList.add('open');
+  };
+
+  window.mjSwitchFullPathTab = function(kind) {
+    renderFullPathContent(kind);
+  };
+
+  window.mjCloseFullPathReader = function() {
+    window.mjStopFullPathAudio();
+    const modal = document.getElementById('mjPathReaderModal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.mjPathFontDelta = function(delta) {
+    mprFontSize = Math.max(14, Math.min(28, mprFontSize + delta));
+    const contentEl = document.getElementById('mprContent');
+    if (contentEl) contentEl.style.fontSize = mprFontSize + 'px';
+  };
+
+  window.mjPlayFullPathAudio = function() {
+    if (mprCurKind === 'chalisa' || mprCurKind === 'aarti' || mprCurKind === 'bhajans') {
+      if (typeof window.dmPlayShrineMusicalAudio === 'function') {
+        window.dmPlayShrineMusicalAudio(mprCurKind);
+        return;
+      }
+    }
+    // Fallback TTS for Mantra / Puran
+    const txt = (document.getElementById('mprContent')?.innerText || '').trim();
+    if (txt && window.speechSynthesis) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt.slice(0, 1800));
+        u.lang = 'hi-IN';
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch(_) {}
+    }
+  };
+
+  window.mjStopFullPathAudio = function() {
+    if (typeof window.dmStopAllAudio === 'function') {
+      try { window.dmStopAllAudio(); } catch(_) {}
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch(_) {}
+    }
+  };
+
+  window.mjCopyFullPathText = function() {
+    const title = document.getElementById('mprHeading')?.textContent || '';
+    const txt = (document.getElementById('mprContent')?.innerText || '').trim();
+    const full = title + '\n\n' + txt + '\n\n— MAHAJYOTISH';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(() => {
+        if (typeof window.showToast === 'function') window.showToast('✅ संपूर्ण पाठ कॉपी हो गया!');
+      }).catch(() => {});
+    }
+  };
+
+  // Mount the 5-Button Sacred Path Bar right below Sri Mandir Darbar (#smDarbarStage)
+  function mountMandirPathBar() {
+    const shell = document.getElementById('smMandirShell');
+    const stage = document.getElementById('smDarbarStage');
+    if (!shell || !stage || document.getElementById('mjSmPathBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'mjSmPathBar';
+    bar.innerHTML =
+      '<button type="button" onclick="window.mjOpenFullPathReader(\'chalisa\')"><span class="ico">📜</span><span>चालीसा</span></button>' +
+      '<button type="button" onclick="window.mjOpenFullPathReader(\'aarti\')"><span class="ico">🪔</span><span>आरती</span></button>' +
+      '<button type="button" onclick="window.mjOpenFullPathReader(\'bhajans\')"><span class="ico">🎶</span><span>भजन</span></button>' +
+      '<button type="button" onclick="window.mjOpenFullPathReader(\'mantras\')"><span class="ico">🕉️</span><span>मंत्र</span></button>' +
+      '<button type="button" onclick="window.mjOpenFullPathReader(\'puran\')"><span class="ico">📖</span><span>पुराण</span></button>';
+    stage.insertAdjacentElement('afterend', bar);
+  }
+
+  // Intercept dmSwitchShrineSub so clicking Chalisa/Aarti/Bhajan/Mantra/Puran inside #dmShrineWrap
+  // ALSO opens the clean Full-Page Reader instead of a tiny squeezed box!
+  function hookMandirTabs() {
+    mountMandirPathBar();
+    if (typeof window.dmSwitchShrineSub === 'function' && !window.__origDmSwitchShrineSubV86) {
+      window.__origDmSwitchShrineSubV86 = window.dmSwitchShrineSub;
+      window.dmSwitchShrineSub = function(sub) {
+        window.__origDmSwitchShrineSubV86(sub);
+        // Only auto-open full-page reader when user explicitly clicks a tab (not on initial deity open)
+        if (!window.__mjSuppressReaderAutoOpen && window.__mjUserClickedSubTab) {
+          window.__mjUserClickedSubTab = false;
+          window.mjOpenFullPathReader(sub);
+        }
+      };
+    }
+    // Tag explicit user clicks on .dm-sub-tab buttons
+    document.querySelectorAll('.dm-sub-tab').forEach(btn => {
+      if (btn.dataset.v86Hooked) return;
+      btn.dataset.v86Hooked = '1';
+      btn.addEventListener('click', () => { window.__mjUserClickedSubTab = true; }, true);
+    });
+  }
+
+  // Hook into Hardware/Top Back button (mjStepBack) so Back closes the Full-Page Reader first
+  const prevStepBack = window.mjStepBack;
+  if (typeof prevStepBack === 'function') {
+    window.mjStepBack = function() {
+      const modal = document.getElementById('mjPathReaderModal');
+      if (modal && modal.classList.contains('open')) {
+        window.mjCloseFullPathReader();
+        return;
+      }
+      return prevStepBack.apply(this, arguments);
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(hookMandirTabs, 700));
+  } else {
+    setTimeout(hookMandirTabs, 700);
+  }
+  setTimeout(hookMandirTabs, 1600);
+})();
+</script>
+<!-- MAHAJYOTISH_V86_CLEAN_THEME_READER_END -->
 
 </body>
 </html>
