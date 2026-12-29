@@ -868,6 +868,29 @@
     border-bottom: 1px solid rgba(251, 191, 36, .16);
   }
 
+
+  /* === MAHAJYOTISH v7.7.0: LEFT-EDGE SWIPE BACK INDICATOR === */
+  #mjSwipeBackEdge {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translate(-110%, -50%);
+    z-index: 99998;
+    width: 40px;
+    height: 54px;
+    border-radius: 0 28px 28px 0;
+    background: linear-gradient(135deg, rgba(245,158,11,.95), rgba(251,191,36,.95));
+    color: #0b0714;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 4px 0 20px rgba(245,158,11,.55);
+    pointer-events: none;
+    transition: transform .12s ease;
+  }
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -27565,7 +27588,7 @@
 
       // Wire Android Hardware Back / Gesture Back (popstate) to step-by-step mjStepBack!
       if (typeof window.addEventListener === 'function') {
-        window.addEventListener('popstate', () => {
+        window.addEventListener('__disabled_old_popstate', () => {
           if (mjNavStack.length > 1 || (typeof tratakFsActive !== 'undefined' && tratakFsActive)) {
             window.mjStepBack();
           }
@@ -29772,6 +29795,259 @@ ${p.varName} • ${p.paksha} ${p.tithi}
   } else {
     window.mjBuildGroupedHome();
   }
+})();
+</script>
+
+
+  <!-- v7.7.0 LEFT-EDGE SWIPE BACK VISUAL INDICATOR -->
+  <div id="mjSwipeBackEdge" aria-hidden="true">‹</div>
+
+<script>
+// ==================== MAHAJYOTISH v7.7.0: UNIVERSAL STEP-BY-STEP BACK & SWIPE GESTURE ENGINE ====================
+(function(){
+  const stack = ['dashboard'];
+  let steppingBack = false;
+  window.__mjNavStackV77 = stack;
+
+  function syncBackUI() {
+    const b = document.getElementById('mjGlobalStepBackBtn');
+    const top = stack[stack.length - 1] || 'dashboard';
+    const hasOpenModal = isModalOpen();
+    if (b) {
+      if (stack.length > 1 || top !== 'dashboard' || hasOpenModal) b.classList.remove('hidden');
+      else b.classList.add('hidden');
+    }
+    if (typeof window.mjUpdateDockActive === 'function') {
+      const baseScreen = top.includes(':') ? top.split(':')[0] : top;
+      const dockKey = baseScreen === 'dm_shrine' ? 'divyamandir'
+        : (baseScreen === 'btour_mode' ? 'bhaktitourism'
+        : (baseScreen === 'amk_tab' ? 'astromahakosh'
+        : (baseScreen === 'dsh_tab' ? 'dailysuperhub' : baseScreen)));
+      window.mjUpdateDockActive(dockKey);
+    }
+  }
+
+  function isModalOpen() {
+    const mapM = document.getElementById('btMapModal');
+    if (mapM && !mapM.classList.contains('hidden')) return 'map';
+    const phoM = document.getElementById('btPhotoModal');
+    if (phoM && !phoM.classList.contains('hidden')) return 'photo';
+    const cldM = document.getElementById('mjCloudModal');
+    if (cldM && !cldM.classList.contains('hidden')) return 'cloud';
+    const tratakFs = document.querySelector && document.querySelector('.tratak-fake-fs');
+    if (tratakFs) return 'tratak';
+    return '';
+  }
+
+  function pushStep(tok) {
+    if (steppingBack) return;
+    if (tok === 'dashboard') {
+      // Home is ALWAYS the clean root screen!
+      stack.length = 0;
+      stack.push('dashboard');
+      syncBackUI();
+      return;
+    }
+    if (stack[stack.length - 1] !== tok) {
+      stack.push(tok);
+      if (stack.length > 40) stack.splice(1, 1); // Always preserve stack[0] === 'dashboard'!
+      try { if (history && history.pushState) history.pushState({ mjV77: tok, depth: stack.length }, ''); } catch(e){}
+    }
+    syncBackUI();
+  }
+
+  // 1. Wrap switchPrimaryTab (covers Home cards AND Bottom Navigation Dock tabs: Home, Scan, Kundli, Calendar, Temple)
+  const _baseSwitch = window.switchPrimaryTab;
+  window.switchPrimaryTab = function(tab) {
+    const target = String(tab || 'dashboard');
+    pushStep(target);
+    if (typeof _baseSwitch === 'function') _baseSwitch.apply(this, arguments);
+    syncBackUI();
+  };
+
+  // 2. Wrap Divya Mandir deity entry & back-to-grid
+  if (typeof window.dmOpenDeity === 'function') {
+    const _baseOpenDeity = window.dmOpenDeity;
+    window.dmOpenDeity = function(id) {
+      pushStep('dm_shrine:' + id);
+      const r = _baseOpenDeity.apply(this, arguments);
+      syncBackUI();
+      return r;
+    };
+  }
+  if (typeof window.dmBackToGrid === 'function') {
+    const _baseDmGrid = window.dmBackToGrid;
+    window.dmBackToGrid = function() {
+      if (!steppingBack && stack[stack.length - 1] && stack[stack.length - 1].startsWith('dm_shrine:')) {
+        stack.pop();
+      }
+      const r = _baseDmGrid.apply(this, arguments);
+      syncBackUI();
+      return r;
+    };
+  }
+
+  // 3. Wrap sub-tabs inside Bhakti Tourism, Astro Mahakosh & Daily Super Hub
+  if (typeof window.btourSwitchMode === 'function') {
+    const _baseBtMode = window.btourSwitchMode;
+    window.btourSwitchMode = function(mode) {
+      if (mode && mode !== 'explore') pushStep('btour_mode:' + mode);
+      const r = _baseBtMode.apply(this, arguments);
+      syncBackUI();
+      return r;
+    };
+  }
+  if (typeof window.amkSwitchTab === 'function') {
+    const _baseAmkTab = window.amkSwitchTab;
+    window.amkSwitchTab = function(tab) {
+      if (tab && tab !== 'vedic') pushStep('amk_tab:' + tab);
+      const r = _baseAmkTab.apply(this, arguments);
+      syncBackUI();
+      return r;
+    };
+  }
+  if (typeof window.dshSwitchTab === 'function') {
+    const _baseDshTab = window.dshSwitchTab;
+    window.dshSwitchTab = function(tab) {
+      if (tab && tab !== 'panchang') pushStep('dsh_tab:' + tab);
+      const r = _baseDshTab.apply(this, arguments);
+      syncBackUI();
+      return r;
+    };
+  }
+
+  // 4. Push history state when opening In-App Map or Photo Lightbox so Android back closes modal first!
+  if (typeof window.mjOpenMapUrl === 'function') {
+    const _baseMap = window.mjOpenMapUrl;
+    window.mjOpenMapUrl = function() {
+      try { if (history && history.pushState) history.pushState({ mjV77: 'modal:map' }, ''); } catch(e){}
+      const r = _baseMap.apply(this, arguments);
+      syncBackUI();
+      return r;
+    };
+  }
+  if (typeof window.btOpenPhotoZoom === 'function') {
+    const _baseZoom = window.btOpenPhotoZoom;
+    window.btOpenPhotoZoom = function() {
+      try { if (history && history.pushState) history.pushState({ mjV77: 'modal:photo' }, ''); } catch(e){}
+      const r = _baseZoom.apply(this, arguments);
+      syncBackUI();
+      return r;
+    };
+  }
+
+  // 5. Master Step-By-Step Back Function (Always lands on Home last!)
+  window.mjStepBack = function() {
+    // Step A: Close any active modal / fullscreen first
+    const openM = isModalOpen();
+    if (openM === 'map') { if (window.mjCloseMapModal) window.mjCloseMapModal(); syncBackUI(); return; }
+    if (openM === 'photo') { const el = document.getElementById('btPhotoModal'); if (el) el.classList.add('hidden'); syncBackUI(); return; }
+    if (openM === 'cloud') { const el = document.getElementById('mjCloudModal'); if (el) el.classList.add('hidden'); syncBackUI(); return; }
+    if (openM === 'tratak') { if (window.tratakToggleFullscreen) window.tratakToggleFullscreen(); syncBackUI(); return; }
+
+    // Step B: If already at Home root, stay cleanly on Home
+    if (stack.length <= 1) {
+      stack.length = 0;
+      stack.push('dashboard');
+      steppingBack = true;
+      try { if (typeof _baseSwitch === 'function') _baseSwitch('dashboard'); } finally { steppingBack = false; }
+      syncBackUI();
+      return;
+    }
+
+    const popped = stack.pop();
+    const prev = stack[stack.length - 1] || 'dashboard';
+    steppingBack = true;
+    try {
+      if (popped.startsWith('dm_shrine:') && prev === 'divyamandir') {
+        if (typeof window.dmBackToGrid === 'function') window.dmBackToGrid();
+      } else if (prev.startsWith('dm_shrine:')) {
+        if (typeof _baseSwitch === 'function') _baseSwitch('divyamandir');
+        if (typeof window.dmOpenDeity === 'function') window.dmOpenDeity(prev.split(':')[1]);
+      } else if (popped.startsWith('btour_mode:') && prev === 'bhaktitourism') {
+        if (typeof window.btourSwitchMode === 'function') window.btourSwitchMode('explore');
+      } else if (prev.startsWith('btour_mode:')) {
+        if (typeof _baseSwitch === 'function') _baseSwitch('bhaktitourism');
+        if (typeof window.btourSwitchMode === 'function') window.btourSwitchMode(prev.split(':')[1]);
+      } else if (popped.startsWith('amk_tab:') && prev === 'astromahakosh') {
+        if (typeof window.amkSwitchTab === 'function') window.amkSwitchTab('vedic');
+      } else if (prev.startsWith('amk_tab:')) {
+        if (typeof _baseSwitch === 'function') _baseSwitch('astromahakosh');
+        if (typeof window.amkSwitchTab === 'function') window.amkSwitchTab(prev.split(':')[1]);
+      } else if (popped.startsWith('dsh_tab:') && prev === 'dailysuperhub') {
+        if (typeof window.dshSwitchTab === 'function') window.dshSwitchTab('panchang');
+      } else if (prev.startsWith('dsh_tab:')) {
+        if (typeof _baseSwitch === 'function') _baseSwitch('dailysuperhub');
+        if (typeof window.dshSwitchTab === 'function') window.dshSwitchTab(prev.split(':')[1]);
+      } else {
+        // Ensure Darbar lock is cleared if leaving divyamandir
+        if (popped.startsWith('dm_shrine:') && typeof window.dmBackToGrid === 'function') {
+          try { window.dmBackToGrid(); } catch(e){}
+        }
+        if (typeof _baseSwitch === 'function') _baseSwitch(prev);
+      }
+    } finally {
+      steppingBack = false;
+    }
+    syncBackUI();
+  };
+
+  // 6. Native Android System Back / Gesture (popstate)
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('popstate', function() {
+      if (stack.length > 1 || isModalOpen()) {
+        window.mjStepBack();
+      }
+    });
+  }
+
+  // 7. Smooth In-App Touch Left-Edge Swipe-Right Back Gesture (works on touchscreens & WebViews)
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    let sx = 0, sy = 0, tracking = false;
+    const edgeEl = document.getElementById('mjSwipeBackEdge');
+
+    document.addEventListener('touchstart', function(ev) {
+      if (!ev.touches || ev.touches.length !== 1) return;
+      const t = ev.touches[0];
+      if (t.clientX <= 38 && (stack.length > 1 || isModalOpen())) {
+        sx = t.clientX;
+        sy = t.clientY;
+        tracking = true;
+      } else {
+        tracking = false;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function(ev) {
+      if (!tracking || !ev.touches || ev.touches.length !== 1) return;
+      const t = ev.touches[0];
+      const dx = t.clientX - sx;
+      const dy = Math.abs(t.clientY - sy);
+      if (dy > 60) { tracking = false; if (edgeEl) edgeEl.style.transform = 'translate(-110%, -50%)'; return; }
+      if (dx > 12 && edgeEl) {
+        const pct = Math.min(0, -110 + (dx / 75) * 110);
+        edgeEl.style.transform = 'translate(' + pct + '%, -50%)';
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function(ev) {
+      if (edgeEl) edgeEl.style.transform = 'translate(-110%, -50%)';
+      if (!tracking) return;
+      tracking = false;
+      const t = ev.changedTouches && ev.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - sx;
+      const dy = Math.abs(t.clientY - sy);
+      if (dx >= 65 && dy <= 55) {
+        try { if (navigator && navigator.vibrate) navigator.vibrate(12); } catch(e){}
+        window.mjStepBack();
+      }
+    }, { passive: true });
+  }
+
+  // Seed initial root history entry so first screen press never exits accidentally
+  try { if (history && history.replaceState) history.replaceState({ mjV77: 'dashboard', depth: 1 }, ''); } catch(e){}
+  syncBackUI();
 })();
 </script>
 
