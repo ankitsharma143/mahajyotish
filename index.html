@@ -22402,6 +22402,220 @@
   }
 </style>
 
+
+<style id="mjRealDeityCalendarV86Styles">
+  /* Real circular HD deity thumbnails inside Calendar Grid Cells */
+  .dp86-deity-ico {
+    position: absolute;
+    left: 2px;
+    bottom: 2px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.2px solid #B21F24;
+    box-shadow: 0 1px 3px rgba(60, 20, 4, 0.35);
+    background: #FFF8E6;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .dp81-cell.dp81-selected .dp86-deity-ico {
+    border-color: #FEF08A;
+  }
+  /* Selected Day Real Deity Puja Card right below Calendar */
+  #dp86DailyDeityCard {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    background: #FBF2D8;
+    border-top: 1px solid #D9BF80;
+    border-bottom: 1.5px solid #D9BF80;
+  }
+  #dp86DailyDeityCard img {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #B21F24;
+    box-shadow: 0 2px 6px rgba(90, 30, 8, 0.25);
+    flex-shrink: 0;
+  }
+  .dp86-fest-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.2px solid #B21F24;
+    vertical-align: middle;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+</style>
+<script id="mjRealDeityCalendarV86Script">
+(function(){
+  if (window.__mjRealDeityCalV86) return;
+  window.__mjRealDeityCalV86 = true;
+
+  // Real bundled HD deity images mapped by puja/vrat/festival & weekday
+  const DEITY_IMG = {
+    ganesh:   { img: './assets/img/art_15.jpg', hi: 'श्री गणेश जी',         en: 'Lord Ganesha' },
+    shivling: { img: './assets/img/art_09.jpg', hi: 'श्री शिवलिंग (महादेव)', en: 'Lord Shiva (Shivling)' },
+    mahadev:  { img: './assets/img/art_12.jpg', hi: 'भगवान शिव (महादेव)',   en: 'Lord Mahadev' },
+    hanuman:  { img: './assets/img/art_11.jpg', hi: 'श्री हनुमान जी',       en: 'Lord Hanuman' },
+    ram:      { img: './assets/img/art_10.jpg', hi: 'श्री राम दरबार',       en: 'Shri Ram Darbar' },
+    krishna:  { img: './assets/img/art_13.jpg', hi: 'श्री कृष्ण / श्याम जी', en: 'Lord Krishna' },
+    durga:    { img: './assets/img/art_14.jpg', hi: 'माँ दुर्गा भवानी',     en: 'Maa Durga' },
+    lakshmi:  { img: './assets/img/art_16.jpg', hi: 'माँ महालक्ष्मी जी',    en: 'Maa Mahalakshmi' },
+    vishnu:   { img: './assets/img/art_17.jpg', hi: 'श्री हरि विष्णु / सरस्वती', en: 'Lord Vishnu & Saraswati' }
+  };
+
+  function getDeityForDay(dpDay, dow) {
+    const tStr = String((dpDay && dpDay.tithi) || '');
+    const vStr = String((dpDay && dpDay.vrat) || '');
+    const all = (tStr + ' ' + vStr).toLowerCase();
+
+    // Priority 1: Specific Vrat / Festival / Tithi Deity
+    if (/गणेश|चतुर्थी|संकष्टी|विनायक|ganesh|chaturthi/.test(all)) return DEITY_IMG.ganesh;
+    if (/शिवरात्रि|प्रदोष|त्रयोदशी|शिव|महाकाल|shiv|pradosh|trayodashi/.test(all)) return DEITY_IMG.shivling;
+    if (/राम|रामनवमी|ram/.test(all)) return DEITY_IMG.ram;
+    if (/कृष्ण|जन्माष्टमी|श्याम|krishna|janmashtami/.test(all)) return DEITY_IMG.krishna;
+    if (/हनुमान|बजरंग|hanuman/.test(all)) return DEITY_IMG.hanuman;
+    if (/दुर्गा|नवरात्रि|अष्टमी|नवमी|काली|durga|navratri/.test(all)) return DEITY_IMG.durga;
+    if (/लक्ष्मी|दीपावली|दिवाली|धनतेरस|lakshmi|diwali/.test(all)) return DEITY_IMG.lakshmi;
+    if (/एकादशी|विष्णु|सरस्वती|बसंत|ekadashi|vishnu|saraswati/.test(all)) return DEITY_IMG.vishnu;
+
+    // Priority 2: Weekday (Vaar) Presiding Deity
+    const varMap = [
+      DEITY_IMG.ram,      // 0: Sunday (Ravivar - Surya / Shri Ram)
+      DEITY_IMG.mahadev,  // 1: Monday (Somvar - Mahadev)
+      DEITY_IMG.hanuman,  // 2: Tuesday (Mangalvar - Hanuman ji)
+      DEITY_IMG.ganesh,   // 3: Wednesday (Budhvar - Ganesh ji)
+      DEITY_IMG.vishnu,   // 4: Thursday (Guruvar - Shri Hari Vishnu)
+      DEITY_IMG.lakshmi,  // 5: Friday (Shukravar - Maa Mahalakshmi)
+      DEITY_IMG.hanuman   // 6: Saturday (Shanivar - Hanuman / Shani)
+    ];
+    return varMap[dow] || DEITY_IMG.ganesh;
+  }
+
+  function applyRealDeityImagesToCalendar() {
+    if (typeof window.__dpGetStateV80 !== 'function') return;
+    const st = window.__dpGetStateV80();
+    const y = st.year, m = st.month, selDay = st.day;
+    const grid = document.getElementById('dpMonthGrid');
+    if (!grid) return;
+
+    const isEn = (window.currentLang === 'en' || localStorage.getItem('mj_lang') === 'en');
+    const firstDow = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const cells = grid.querySelectorAll('button.dp81-cell');
+
+    cells.forEach((cell, idx) => {
+      if (cell.classList.contains('dp81-muted')) return;
+      const d = idx - firstDow + 1;
+      if (d < 1 || d > daysInMonth) return;
+
+      const dpDay = st.calcDay(y, m, d);
+      const tStr = String(dpDay.tithi || '');
+      const vStr = String(dpDay.vrat || '');
+      const dow = new Date(y, m, d).getDay();
+
+      // Determine if this cell has a special puja/vrat/festival OR replace Ganesh/Shivling SVG with real HD image
+      const isSpecial = (
+        tStr.includes('चतुर्थी') ||
+        tStr.includes('त्रयोदशी') ||
+        tStr.includes('एकादशी') ||
+        tStr.includes('अष्टमी') ||
+        vStr.trim().length > 0
+      );
+
+      if (isSpecial) {
+        const deity = getDeityForDay(dpDay, dow);
+        // Remove old cartoon SVG icon at bottom-left if present
+        const oldBl = cell.querySelector('.dp84-ico-bl');
+        if (oldBl) oldBl.remove();
+        const oldImg = cell.querySelector('.dp86-deity-ico');
+        if (oldImg) oldImg.remove();
+
+        const img = document.createElement('img');
+        img.className = 'dp86-deity-ico';
+        img.src = deity.img;
+        img.alt = isEn ? deity.en : deity.hi;
+        img.title = (isEn ? deity.en : deity.hi) + (vStr ? (' • ' + vStr) : '');
+        cell.appendChild(img);
+      }
+    });
+
+    // Update Selected Day's Real Deity Puja Card right below Kalash Strip
+    const selDp = st.calcDay(y, m, selDay);
+    const selDow = new Date(y, m, selDay).getDay();
+    const selDeity = getDeityForDay(selDp, selDow);
+    const kalashStrip = document.getElementById('dp84KalashStrip') || grid;
+
+    let card = document.getElementById('dp86DailyDeityCard');
+    if (!card && kalashStrip && kalashStrip.parentNode) {
+      card = document.createElement('div');
+      card.id = 'dp86DailyDeityCard';
+      kalashStrip.insertAdjacentElement('afterend', card);
+    }
+    if (card) {
+      const vratClean = String(selDp.vrat || '').replace(/[🐘🔱]/g, '').trim();
+      const heading = isEn ? ("Today's Deity Puja: " + selDeity.en) : ('आज की प्रमुख पूजा: ' + selDeity.hi);
+      const subText = vratClean
+        ? vratClean
+        : (isEn ? (selDp.tithi + ' • Daily Devotion & Aarti') : (selDp.tithi + ' • दैनिक पूजन एवं आरती'));
+      card.innerHTML = `
+        <img src="${selDeity.img}" alt="${selDeity.hi}" />
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:13.5px;font-weight:900;color:#A81C22;line-height:1.25;">${heading}</div>
+          <div style="font-size:11.5px;font-weight:600;color:#382006;margin-top:2px;line-height:1.3;">${subText}</div>
+        </div>
+      `;
+    }
+
+    // Also upgrade Month Festivals List rows with real deity thumbnails and strip any 🐘/🔱
+    const festRows = document.querySelectorAll('#dpMonthFestivalsList > *, .dp81-fest-row');
+    festRows.forEach(row => {
+      if (row.dataset.v86Enhanced) return;
+      row.dataset.v86Enhanced = '1';
+      const txt = row.textContent || '';
+      if (txt.includes('🐘') || txt.includes('🔱')) {
+        row.innerHTML = row.innerHTML.replace(/[🐘🔱]/g, '');
+      }
+      const dObj = getDeityForDay({ tithi: txt, vrat: txt }, 0);
+      const thumb = document.createElement('img');
+      thumb.className = 'dp86-fest-thumb';
+      thumb.src = dObj.img;
+      thumb.alt = dObj.hi;
+      row.insertBefore(thumb, row.firstChild);
+    });
+  }
+
+  // Hook into dpSelectDay, dpRenderAll, and MutationObserver on dpMonthGrid
+  const gridCheck = setInterval(() => {
+    const grid = document.getElementById('dpMonthGrid');
+    if (!grid) return;
+    clearInterval(gridCheck);
+    applyRealDeityImagesToCalendar();
+    const obs = new MutationObserver(() => {
+      setTimeout(applyRealDeityImagesToCalendar, 40);
+    });
+    obs.observe(grid, { childList: true });
+  }, 300);
+
+  ['dpSelectDay', 'dpPrevMonth', 'dpNextMonth', 'dpGoToday'].forEach(fn => {
+    if (typeof window[fn] === 'function') {
+      const orig = window[fn];
+      window[fn] = function() {
+        const res = orig.apply(this, arguments);
+        setTimeout(applyRealDeityImagesToCalendar, 80);
+        return res;
+      };
+    }
+  });
+})();
+</script>
+
 </body></html>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -30828,13 +31042,13 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     }
 
     // Major Lunar Hindu Festivals & Vrats
-    if (m === 1 && tithiIdx === 28) { vrat = '🔱 महाशिवरात्रि महापर्व (रात्रि चार प्रहर पूजा)'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🔱'; puja = Object.assign({}, VAR_PUJA[1], { deity:'भगवान महादेव (महाशिवरात्रि)' }); }
+    if (m === 1 && tithiIdx === 28) { vrat = 'महाशिवरात्रि महापर्व (रात्रि चार प्रहर पूजा)'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1], { deity:'भगवान महादेव (महाशिवरात्रि)' }); }
     else if (m === 2 && tithiIdx === 14) { vrat = '🎨 होली / होलिका दहन (फाल्गुन पूर्णिमा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🎨'; puja.img = './assets/img/art_13.jpg'; }
     else if (m === 3 && tithiIdx === 8) { vrat = '🏹 श्री राम नवमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'मर्यादा पुरुषोत्तम श्री राम' }); }
     else if (m === 3 && tithiIdx === 14) { vrat = '🚩 श्री हनुमान जन्मोत्सव'; holidayType = '🎉 प्रमुख हिंदू पर्व'; badge = '🚩'; puja = Object.assign({}, VAR_PUJA[2]); }
     else if (m === 7 && tithiIdx === 14) { vrat = '🧵 रक्षाबंधन (श्रावण पूर्णिमा)'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🧵'; puja.img = './assets/img/art_10.jpg'; }
     else if (m === 7 && tithiIdx === 22) { vrat = '🦚 श्रीकृष्ण जन्माष्टमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🦚'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री राधा कृष्ण (जन्माष्टमी)', img:'./assets/img/art_13.jpg', mantra:'ॐ नमो भगवते वासुदेवाय • हरे कृष्ण' }); }
-    else if (m === 8 && tithiIdx === 3) { vrat = '🐘 गणेश चतुर्थी महापर्व'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
+    else if (m === 8 && tithiIdx === 3) { vrat = 'गणेश चतुर्थी महापर्व'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[3]); }
     else if (m === 9 && tithiIdx === 9) { vrat = '🏹 विजयादशमी (दशहरा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'श्री राम एवं माँ दुर्गा (विजयादशमी)', img:'./assets/img/art_14.jpg' }); }
     else if (m === 9 && tithiIdx === 29) { vrat = '🪔 दीपावली महापर्व (लक्ष्मी-गणेश पूजा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[5], { deity:'माँ महालक्ष्मी एवं श्री गणेश' }); }
     else if (m === 10 && tithiIdx === 10) { vrat = '🙏 देवउठनी एकादशी व तुलसी विवाह'; holidayType = '🎉 प्रमुख व्रत व पर्व'; badge = '🙏'; puja = Object.assign({}, VAR_PUJA[4]); }
@@ -30842,9 +31056,9 @@ ${p.varName} • ${p.paksha} ${p.tithi}
       if (tithiIdx === 14) { vrat = '🌕 पूर्णिमा व्रत व श्री सत्यनारायण पूजा'; holidayType = '🙏 मासिक व्रत'; badge = '🌕'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री सत्यनारायण भगवान' }); }
       else if (tithiIdx === 29) { vrat = '🌑 अमावस्या (पितृ तर्पण व पवित्र स्नान)'; holidayType = '🙏 मासिक पर्व'; badge = '🌑'; }
       else if (tithiIdx === 10 || tithiIdx === 25) { vrat = '🙏 एकादशी व्रत (श्री हरि विष्णु आराधना)'; holidayType = '🙏 एकादशी व्रत'; badge = '🙏'; puja = Object.assign({}, VAR_PUJA[4]); }
-      else if (tithiIdx === 12 || tithiIdx === 27) { vrat = '🔱 प्रदोष व्रत (महादेव संध्या पूजा)'; holidayType = '🙏 प्रदोष व्रत'; badge = '🔱'; puja = Object.assign({}, VAR_PUJA[1]); }
-      else if (tithiIdx === 3) { vrat = '🐘 विनायक चतुर्थी व्रत'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
-      else if (tithiIdx === 18) { vrat = '🐘 संकष्टी चतुर्थी (चंद्रोदय अर्घ्य)'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
+      else if (tithiIdx === 12 || tithiIdx === 27) { vrat = 'प्रदोष व्रत (महादेव संध्या पूजा)'; holidayType = '🙏 प्रदोष व्रत'; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1]); }
+      else if (tithiIdx === 3) { vrat = 'विनायक चतुर्थी व्रत'; holidayType = '🙏 गणेश व्रत'; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[3]); }
+      else if (tithiIdx === 18) { vrat = 'संकष्टी चतुर्थी (चंद्रोदय अर्घ्य)'; holidayType = '🙏 गणेश व्रत'; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[3]); }
       else if (tithiIdx === 28) { vrat = '🕉️ मासिक शिवरात्रि व्रत'; holidayType = '🙏 शिव व्रत'; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1]); }
       else if (tithiIdx === 7 || tithiIdx === 22) { vrat = '🌺 दुर्गाष्टमी / कालाष्टमी पूजा'; holidayType = '🙏 शक्ति उपासना'; badge = '🌺'; puja.img = './assets/img/art_14.jpg'; }
     }
