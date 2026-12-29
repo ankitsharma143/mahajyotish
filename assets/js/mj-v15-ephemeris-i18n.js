@@ -192,6 +192,41 @@
 
   // Longest-first phrase & domain glossary for 100% accurate Vedic + Bhakti + UI English
   var DICT = [
+    // v15.1 Pro Hub & v15.2 Musical Aarti Singer UI translations
+    ["महाज्योतिष प्रो हब — भक्ति, ज्योतिष व साधना", "MAHAJYOTISH Pro Hub — Bhakti, Jyotish & Sadhana"],
+    ["महाज्योतिष प्रो हब", "MAHAJYOTISH Pro Hub"],
+    ["प्रो ज्योतिष लैब", "Pro Jyotish Lab"],
+    ["Past Verifier • अष्टकवर्ग • लो-शू", "Past Verifier • Ashtakavarga • Lo-Shu"],
+    ["मानस पूजा • टैरो", "Manas Puja • Tarot"],
+    ["16-उपचार • रामशलाका • 78 कार्ड", "16-Upachar • Ram Shalaka • 78 Cards"],
+    ["36 देवी-देवता कोष", "36 Deities Encyclopedia"],
+    ["आरती • मंत्र • असली घंटी व शंख", "Aarti • Mantra • Real Bell & Conch"],
+    ["दैनिक साधना व फोकस", "Daily Sadhana & Focus"],
+    ["432Hz ॐ • श्वास • जर्नल • क्विज़", "432Hz Om • Breath • Journal • Quiz"],
+    ["लाइव ग्रह स्थिति", "Live Planetary Ephemeris"],
+    ["ऑफ़लाइन लाहिरी एफेमेरिस", "Offline Lahiri Ephemeris"],
+    ["व्रत कैलेंडर व BTR", "Vrat Calendar & BTR"],
+    ["2027 .ics एक्सपोर्ट • समय सुधार", "2027 .ics Export • Time Rectification"],
+    ["जन्म समय सुधार (BTR)", "Birth Time Rectification (BTR)"],
+    ["Neon / Royal मोड", "Neon / Royal Mode"],
+    ["हिंदी / English", "Hindi / English"],
+    ["🎵 गाकर सुनें", "🎵 Sing Aarti"],
+    ["गाकर सुनें", "Sing Aarti"],
+    ["🎵 संगीतमय आरती चल रही है • किसी भी पंक्ति पर टैप करें", "🎵 Musical Aarti playing • Tap any line to jump"],
+    ["⏸ आरती रुकी हुई है — जारी रखने के लिए गाएँ दबाएँ", "⏸ Aarti paused — Tap Sing to resume"],
+    ["🙏 आरती पूर्ण हुई — जय हो!", "🙏 Aarti complete — Jai Ho!"],
+    ["हारमोनियम • मंजीरा • तानपूरा के साथ", "With Harmonium • Manjira • Tanpura"],
+    ["⏸ रोकें", "⏸ Pause"],
+    ["▶ गाएँ", "▶ Sing"],
+    ["⏮ फिर से", "⏮ Restart"],
+    ["🔔 घंटी", "🔔 Bell"],
+    ["🎵 संगीत ON", "🎵 Music ON"],
+    ["🔇 संगीत OFF", "🔇 Music OFF"],
+    ["🐢 धीमी", "🐢 Slow"],
+    ["🎵 सामान्य", "🎵 Normal"],
+    ["⚡ तेज़", "⚡ Fast"],
+    ["पंक्ति ", "Line "],
+
     ['संपूर्ण वैदिक जन्म कुंडली', 'Complete Vedic Birth Chart'],
     ['उत्तर भारतीय लग्न कुंडली', 'North Indian Lagna Chart'],
     ['नवग्रह स्थिति तालिका', 'Navagraha Position Table'],
@@ -402,6 +437,14 @@
     processSubtree(document.body, curLang);
     var fab = document.getElementById('mjLangFab');
     if (fab) fab.textContent = curLang === 'en' ? '🇮🇳 हिंदी' : '🌐 EN';
+    var hiH = document.getElementById('langHiBtn');
+    var enH = document.getElementById('langEnBtn');
+    if (hiH && enH) {
+      hiH.style.background = curLang === 'hi' ? '#f59e0b' : 'transparent';
+      hiH.style.color = curLang === 'hi' ? '#1e1b4b' : '#fde68a';
+      enH.style.background = curLang === 'en' ? '#f59e0b' : 'transparent';
+      enH.style.color = curLang === 'en' ? '#1e1b4b' : '#fde68a';
+    }
     var v14btn = document.getElementById('mjV14LangBtn');
     if (v14btn) v14btn.textContent = curLang === 'en' ? '🇮🇳 हिंदी' : '🌐 EN';
   };

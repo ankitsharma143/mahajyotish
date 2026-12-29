@@ -63,7 +63,7 @@
     hub.innerHTML =
       '<div class="mj151-hub-head">' +
         '<div class="mj151-hub-title">✨ महाज्योतिष प्रो हब — भक्ति, ज्योतिष व साधना</div>' +
-        '<span class="mj151-hub-badge">v15.1 PRO</span>' +
+        '<span class="mj151-hub-badge">v15.4 PRO</span>' +
       '</div>' +
       '<div class="mj151-grid">' +
         '<button type="button" class="mj151-tile" data-mj151-act="v10">' +

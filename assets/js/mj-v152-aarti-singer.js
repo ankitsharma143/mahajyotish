@@ -371,42 +371,34 @@
     if (state.watchdog) { clearTimeout(state.watchdog); state.watchdog = null; }
   }
 
-  function singCurrentLine(myRunId) {
-    if (!state.playing || myRunId !== state.runId) return;
-    if (state.idx >= state.lines.length) {
-      // Aarti finished!
-      state.playing = false;
-      state.paused = false;
-      stopOrchestra();
-      if (typeof window.mjPlayRealGhanti === 'function') {
-        try { window.mjPlayRealGhanti(); } catch (e) {}
-      }
-      updateUI();
-      return;
+  var ttsAudio = null;
+  var preloadAudio = null;
+  function preloadNextLine(nextIdx) {
+    if (nextIdx >= state.lines.length) return;
+    if ((location.protocol !== 'https:' && location.protocol !== 'http:') || navigator.onLine === false) return;
+    try {
+      var nextTxt = String(state.lines[nextIdx] || '').slice(0, 190);
+      if (!nextTxt) return;
+      if (!preloadAudio) preloadAudio = new Audio();
+      preloadAudio.preload = 'auto';
+      preloadAudio.src = '/api/hindi-tts?text=' + encodeURIComponent(nextTxt);
+      preloadAudio.load();
+    } catch (e) {}
+  }
+
+  function stopTtsAudio() {
+    if (ttsAudio) {
+      try {
+        ttsAudio.onended = null;
+        ttsAudio.onerror = null;
+        ttsAudio.pause();
+        ttsAudio.removeAttribute('src');
+        ttsAudio.load();
+      } catch (e) {}
     }
+  }
 
-    updateUI();
-    var line = state.lines[state.idx];
-    var isChorus = /जय|स्वामी|मैया|माता|आरती|हरि|देवा|शंभू|हनुमान/.test(line);
-
-    // Subtle bell accent on major chorus lines every 4th line
-    if (isChorus && state.idx > 0 && state.idx % 4 === 0 && orchestra.ctx && orchestra.master && !orchestra.muted) {
-      playManjira(orchestra.ctx, orchestra.master, true);
-    }
-
-    // Estimated duration for fallback/watchdog
-    var words = line.split(/\s+/).length;
-    var estMs = Math.max(2600, Math.round((words * 540) / state.rate));
-
-    function nextLine() {
-      if (!state.playing || myRunId !== state.runId) return;
-      clearTimers();
-      state.idx += 1;
-      state.lineTimer = setTimeout(function () {
-        singCurrentLine(myRunId);
-      }, 360);
-    }
-
+  function speakLineOfflineFallback(line, isChorus, estMs, myRunId, nextLine) {
     if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function') {
       try {
         window.speechSynthesis.cancel();
@@ -415,7 +407,6 @@
         if (voice) u.voice = voice;
         u.lang = (voice && voice.lang) ? voice.lang : 'hi-IN';
         u.rate = state.rate;
-        // Poetic melodic pitch rise on first half, gentle devotional resolution on alternate lines
         u.pitch = isChorus ? 1.09 : (state.idx % 2 === 0 ? 1.04 : 0.96);
         u.volume = 1.0;
 
@@ -433,7 +424,6 @@
         };
         window.speechSynthesis.speak(u);
 
-        // Watchdog in case Android WebView fails to emit onend
         clearTimers();
         state.watchdog = setTimeout(function () {
           if (!done) {
@@ -444,10 +434,86 @@
         return;
       } catch (e) {}
     }
-
-    // Pure rhythmic karaoke fallback if TTS is unavailable
     clearTimers();
     state.watchdog = setTimeout(nextLine, estMs);
+  }
+
+  function singCurrentLine(myRunId) {
+    if (!state.playing || myRunId !== state.runId) return;
+    if (state.idx >= state.lines.length) {
+      state.playing = false;
+      state.paused = false;
+      stopTtsAudio();
+      stopOrchestra();
+      if (typeof window.mjPlayRealGhanti === 'function') {
+        try { window.mjPlayRealGhanti(); } catch (e) {}
+      }
+      updateUI();
+      return;
+    }
+
+    updateUI();
+    var line = state.lines[state.idx];
+    var isChorus = /जय|स्वामी|मैया|माता|आरती|हरि|देवा|शंभू|हनुमान/.test(line);
+
+    if (isChorus && state.idx > 0 && state.idx % 4 === 0 && orchestra.ctx && orchestra.master && !orchestra.muted) {
+      playManjira(orchestra.ctx, orchestra.master, true);
+    }
+
+    var words = line.split(/\s+/).length;
+    var estMs = Math.max(2600, Math.round((words * 540) / state.rate));
+    var finished = false;
+
+    function nextLine() {
+      if (finished || !state.playing || myRunId !== state.runId) return;
+      finished = true;
+      clearTimers();
+      state.idx += 1;
+      state.lineTimer = setTimeout(function () {
+        singCurrentLine(myRunId);
+      }, 320);
+    }
+
+    // Primary Voice: Worker /api/hindi-tts MP3 (100% reliable in Android WebView APK)
+    var canTryProxy = (location.protocol === 'https:' || location.protocol === 'http:') && navigator.onLine !== false;
+    if (canTryProxy) {
+      try {
+        stopTtsAudio();
+        if (!ttsAudio) {
+          ttsAudio = new Audio();
+          ttsAudio.preload = 'auto';
+        }
+        var chunk = line.slice(0, 190);
+        ttsAudio.src = '/api/hindi-tts?text=' + encodeURIComponent(chunk);
+        ttsAudio.playbackRate = state.tempoMode === 'slow' ? 0.90 : (state.tempoMode === 'fast' ? 1.08 : 0.96);
+        ttsAudio.volume = 1.0;
+
+        var fellBack = false;
+        function fallbackOnce() {
+          if (fellBack || finished || !state.playing || myRunId !== state.runId) return;
+          fellBack = true;
+          stopTtsAudio();
+          speakLineOfflineFallback(line, isChorus, estMs, myRunId, nextLine);
+        }
+
+        ttsAudio.onended = nextLine;
+        ttsAudio.onerror = fallbackOnce;
+
+        clearTimers();
+        state.watchdog = setTimeout(function () {
+          if (!finished && !fellBack) nextLine();
+        }, estMs + 6500);
+
+        preloadNextLine(state.idx + 1);
+        var p = ttsAudio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(fallbackOnce);
+        }
+        return;
+      } catch (e) {}
+    }
+
+    speakLineOfflineFallback(line, isChorus, estMs, myRunId, nextLine);
   }
 
   function startSingingFrom(index) {
@@ -473,6 +539,7 @@
     state.paused = true;
     state.runId += 1;
     clearTimers();
+    stopTtsAudio();
     stopOrchestra();
     if (window.speechSynthesis) {
       try { window.speechSynthesis.cancel(); } catch (e) {}

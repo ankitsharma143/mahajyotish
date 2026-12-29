@@ -2724,23 +2724,7 @@
       }
     }
 
-    // Tier 2 (v9.1.0 Fast HEAD Probe): Check local aarti_<deity>.mp3 in <350ms without 3.5s audio timeout
-    for (const candidate of [info.localAarti, './assets/audio/aarti.mp3']) {
-      if (!candidate) continue;
-      try {
-        const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 350);
-        const h = await fetch(candidate, { method: 'HEAD', signal: ctrl.signal });
-        clearTimeout(tid);
-        if (h && h.ok && (h.headers.get('content-type') || '').includes('audio')) {
-          const ok = await tryPlayAudioUrl(candidate);
-          if (ok) {
-            setNowPlayingPill(true, '🔊 ' + searchTitle + ' आरती');
-            return true;
-          }
-        }
-      } catch(_) {}
-    }
+    // Tier 2: Dead local aarti_*.mp3 HEAD probes removed in v15.3.0 (handled cleanly by musical singer)
 
     // Tier 3: Instant bundled Studio MP3 fallback so Aarti ALWAYS starts immediately!
     const okFb = await tryPlayAudioUrl(info.fallback);
