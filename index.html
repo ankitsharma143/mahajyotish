@@ -30185,7 +30185,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 
 
 <script>
-// ==================== MAHAJYOTISH v7.8.0: DRIKPANCHANG-STYLE COMPLETE PANCHANG ENGINE ====================
+// ==================== MAHAJYOTISH v7.9.0: DRIKPANCHANG PRO+ (IMAGES, PUJA VIDHI, VRAT, HOLIDAYS, SHIVAVAS, HORA & SHUBH KARYA) ====================
 (function(){
   const CITIES = [
     { name:'लखनऊ', lat:26.85, lon:80.95 }, { name:'दिल्ली', lat:28.61, lon:77.21 },
@@ -30237,9 +30237,37 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     ['लाभ','उद्वेग','शुभ','अमृत','चर','रोग','काल','लाभ']
   ];
   const CHOGH_BADGE = { 'अमृत':'text-emerald-300','शुभ':'text-amber-200','लाभ':'text-sky-300','चर':'text-purple-200','उद्वेग':'text-rose-300','रोग':'text-rose-400','काल':'text-red-400' };
-  const FIXED_FESTS = {
-    '01-14':'🪁 मकर संक्रांति / उत्तरायण','01-26':'🇮🇳 गणतंत्र दिवस','08-15':'🇮🇳 स्वतंत्रता दिवस',
-    '10-02':'गांधी जयंती','12-25':'क्रिसमस'
+  const HORA_ORDER = ['सूर्य','शुक्र','बुध','चंद्र','शनि','गुरु','मंगल'];
+  const HORA_TIP = {
+    'सूर्य':'सरकारी कार्य, नेतृत्व व सम्मान हेतु शुभ',
+    'शुक्र':'यात्रा, कला, वस्त्र, विवाह व लग्ज़री हेतु उत्तम',
+    'बुध':'व्यापार, लेखा, शिक्षा व संवाद हेतु श्रेष्ठ',
+    'चंद्र':'नए संबंध, जल व गृह कार्य हेतु अनुकूल',
+    'शनि':'जमीन, लोहा व स्थायी निवेश हेतु (जल्दबाज़ी न करें)',
+    'गुरु':'विवाह, शिक्षा, धन व हर शुभ कार्य हेतु सर्वोत्तम',
+    'मंगल':'साहस, संपत्ति व कानूनी कार्य हेतु'
+  };
+
+  // Weekday Deity + Real Image + Complete Puja Vidhi, Mantra, Bhog & Daan
+  const VAR_PUJA = [
+    { deity:'सूर्यदेव एवं श्री राम', dmId:'ram', img:'./assets/img/art_10.jpg', mantra:'ॐ घृणि सूर्याय नमः', bhog:'गुड़, गेहूँ व लाल पुष्प', daan:'ताँबा, गुड़ या लाल वस्त्र दान', vidhi:'प्रातः स्नान कर तांबे के लोटे में जल, रोली व लाल फूल डालकर उगते सूर्य को अर्घ्य दें और आदित्य हृदय स्तोत्र या राम नाम जपें।' },
+    { deity:'भगवान शिव (महादेव)', dmId:'shiva', img:'./assets/img/art_12.jpg', mantra:'ॐ नमः शिवाय', bhog:'कच्चा दूध, बेलपत्र, धतूरा व सफ़ेद मिठाई', daan:'चावल, दूध या सफ़ेद वस्त्र दान', vidhi:'शिवलिंग पर शुद्ध जल व गाय के कच्चे दूध से अभिषेक करें, 3-पत्ती वाला बेलपत्र अर्पित करें और 108 बार महामृत्युंजय या पंचाक्षरी मंत्र जपें।' },
+    { deity:'श्री हनुमान जी (बजरंगबली)', dmId:'hanuman', img:'./assets/img/art_11.jpg', mantra:'ॐ हं हनुमते नमः', bhog:'बूंदी के लड्डू, गुड़-चना व सिंदूर', daan:'लाल मसूर की दाल या गुड़ दान', vidhi:'चमेली के तेल का दीपक जलाकर श्री हनुमान चालीसा व संकटमोचन अष्टक का पाठ करें, लाल पुष्प चढ़ाएँ।' },
+    { deity:'श्री गणेश जी (गजानन)', dmId:'ganesh', img:'./assets/img/art_15.jpg', mantra:'ॐ गं गणपतये नमः', bhog:'मोदक, बेसन लड्डू व 21 दूर्वा', daan:'हरी मूंग, हरा वस्त्र या गौ-सेवा', vidhi:'प्रथम पूज्य गणेश जी को सिंदूर तिलक लगाएँ, 21 दूर्वा की माला अर्पित करें और गणपति अथर्वशीर्ष या गणेश चालीसा का पाठ करें।' },
+    { deity:'भगवान श्री हरि विष्णु', dmId:'saraswati', img:'./assets/img/art_17.jpg', mantra:'ॐ नमो भगवते वासुदेवाय', bhog:'केला, पीली मिठाई व तुलसी दल', daan:'चने की दाल, हल्दी या पीला वस्त्र दान', vidhi:'पीले वस्त्र धारण कर केले के वृक्ष व श्री हरि की पूजा करें, तुलसी पत्र सहित भोग लगाएँ और विष्णु सहस्रनाम सुनें।' },
+    { deity:'माँ लक्ष्मी एवं माँ दुर्गा', dmId:'lakshmi', img:'./assets/img/art_16.jpg', mantra:'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद', bhog:'खीर, कमल पुष्प व बताशा', daan:'सफ़ेद मिठाई या कन्या पूजन', vidhi:'संध्या काल में मुख्य द्वार व पूजा घर में शुद्ध घी का दीपक जलाएँ, श्रीसूक्त व लक्ष्मी आरती का पाठ करें।' },
+    { deity:'शनिदेव एवं श्री हनुमान', dmId:'hanuman', img:'./assets/img/art_11.jpg', mantra:'ॐ शं शनैश्चराय नमः', bhog:'काले तिल, उड़द व गुड़', daan:'सरसों का तेल, काला तिल या ज़रूरतमंद को भोजन', vidhi:'संध्या समय पीपल के नीचे सरसों के तेल का दीपक जलाएँ, सुंदरकांड या शनि चालीसा का पाठ करें।' }
+  ];
+
+  // National & Bank Holidays + Fixed Festivals
+  const FIXED_HOLIDAYS = {
+    '01-01': { name:'नव वर्ष दिवस', type:'अंतर्राष्ट्रीय पर्व', isHoliday:false, img:'./assets/img/art_15.jpg' },
+    '01-14': { name:'मकर संक्रांति / पोंगल / उत्तरायण', type:'प्रमुख हिंदू पर्व • अवकाश', isHoliday:true, img:'./assets/img/art_10.jpg' },
+    '01-26': { name:'गणतंत्र दिवस (Republic Day)', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_10.jpg' },
+    '05-01': { name:'मज़दूर दिवस / महाराष्ट्र दिवस', type:'🏛️ बैंक/राज्य अवकाश', isHoliday:true, img:'./assets/img/art_15.jpg' },
+    '08-15': { name:'स्वतंत्रता दिवस (Independence Day)', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_10.jpg' },
+    '10-02': { name:'गांधी जयंती', type:'🏛️ राष्ट्रीय राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_17.jpg' },
+    '12-25': { name:'क्रिसमस दिवस', type:'🏛️ राजपत्रित अवकाश', isHoliday:true, img:'./assets/img/art_16.jpg' }
   };
 
   let dpState = {
@@ -30284,6 +30312,25 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     else if (halfTithi === 59) karana = KARANAS[10];
     else karana = KARANAS[1 + ((halfTithi - 1) % 7)];
 
+    // Moon phase illumination % & icon
+    const moonPct = Math.round((1 - Math.cos(diff * Math.PI / 180)) * 50);
+    const moonIcon = tithiIdx === 14 ? '🌕' : (tithiIdx === 29 ? '🌑' : (tithiIdx < 7 ? '🌒' : (tithiIdx < 14 ? '🌔' : (tithiIdx < 22 ? '🌖' : '🌘'))));
+
+    // Shivavas (Rudrabhishek auspiciousness) & Agnivas (Havan auspiciousness)
+    const shivaRem = ((tithiIdx + 1) * 2 + 5) % 7;
+    const shivaMap = [
+      ['श्मशान में (रुद्राभिषेक टालें)', false],
+      ['कैलाश पर (रुद्राभिषेक अति शुभ ✅)', true],
+      ['माँ गौरी के संग (अति शुभ ✅)', true],
+      ['वृषभारूढ़ (शुभ ✅)', true],
+      ['सभा में (मध्यम)', false],
+      ['क्रीड़ा में (टालें)', false],
+      ['भोजन में (टालें)', false]
+    ];
+    const shivavas = shivaMap[shivaRem];
+    const agniRem = ((tithiIdx + 1) + (dow + 1) + 1) % 4;
+    const agnivas = (agniRem === 0 || agniRem === 3) ? ['पृथ्वी पर (हवन अति शुभ ✅)', true] : (agniRem === 1 ? ['आकाश में (हवन टालें)', false] : ['पाताल में (हवन टालें)', false]);
+
     // Sunrise / Sunset / Moonrise / Moonset
     const doy = Math.floor((dt - new Date(y, 0, 0)) / 86400000);
     const seasonal = Math.cos(((doy - 172) / 365) * 2 * Math.PI);
@@ -30298,41 +30345,79 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     const moonrise = sr + (tithiIdx * 48);
     const moonset = moonrise + 720;
 
-    // Vrat / Festival badge
+    // Smart Lunar Festival + Holiday + Deity Image Resolution
     const mmdd = String(m + 1).padStart(2,'0') + '-' + String(dNum).padStart(2,'0');
-    let vrat = FIXED_FESTS[mmdd] || '';
+    let puja = Object.assign({}, VAR_PUJA[dow]);
+    let vrat = '';
+    let holidayType = '';
+    let isHoliday = false;
     let badge = '';
-    if (tithiIdx === 14) { vrat = vrat || '🌕 पूर्णिमा व्रत व सत्यनारायण पूजा'; badge = '🌕'; }
-    else if (tithiIdx === 29) { vrat = vrat || '🌑 अमावस्या (पितृ तर्पण व स्नान-दान)'; badge = '🌑'; }
-    else if (tithiIdx === 10 || tithiIdx === 25) { vrat = vrat || '🙏 एकादशी व्रत (श्री हरि विष्णु पूजा)'; badge = '🙏'; }
-    else if (tithiIdx === 12 || tithiIdx === 27) { vrat = vrat || '🔱 प्रदोष व्रत (महादेव संध्या पूजा)'; badge = '🔱'; }
-    else if (tithiIdx === 3) { vrat = vrat || '🐘 विनायक चतुर्थी (श्री गणेश व्रत)'; badge = '🐘'; }
-    else if (tithiIdx === 18) { vrat = vrat || '🐘 संकष्टी चतुर्थी (चंद्रोदय अर्घ्य)'; badge = '🐘'; }
-    else if (tithiIdx === 28) { vrat = vrat || '🕉️ मासिक शिवरात्रि'; badge = '🕉️'; }
-    else if (vrat) { badge = '🎉'; }
+
+    if (FIXED_HOLIDAYS[mmdd]) {
+      const fh = FIXED_HOLIDAYS[mmdd];
+      vrat = fh.name;
+      holidayType = fh.type;
+      isHoliday = fh.isHoliday;
+      badge = fh.isHoliday ? '🏛️' : '🎉';
+      puja.img = fh.img;
+    }
+
+    // Major Lunar Hindu Festivals & Vrats
+    if (m === 1 && tithiIdx === 28) { vrat = '🔱 महाशिवरात्रि महापर्व (रात्रि चार प्रहर पूजा)'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🔱'; puja = Object.assign({}, VAR_PUJA[1], { deity:'भगवान महादेव (महाशिवरात्रि)' }); }
+    else if (m === 2 && tithiIdx === 14) { vrat = '🎨 होली / होलिका दहन (फाल्गुन पूर्णिमा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🎨'; puja.img = './assets/img/art_13.jpg'; }
+    else if (m === 3 && tithiIdx === 8) { vrat = '🏹 श्री राम नवमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'मर्यादा पुरुषोत्तम श्री राम' }); }
+    else if (m === 3 && tithiIdx === 14) { vrat = '🚩 श्री हनुमान जन्मोत्सव'; holidayType = '🎉 प्रमुख हिंदू पर्व'; badge = '🚩'; puja = Object.assign({}, VAR_PUJA[2]); }
+    else if (m === 7 && tithiIdx === 14) { vrat = '🧵 रक्षाबंधन (श्रावण पूर्णिमा)'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🧵'; puja.img = './assets/img/art_10.jpg'; }
+    else if (m === 7 && tithiIdx === 22) { vrat = '🦚 श्रीकृष्ण जन्माष्टमी महापर्व'; holidayType = '🏛️ प्रमुख हिंदू पर्व व अवकाश'; isHoliday = true; badge = '🦚'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री राधा कृष्ण (जन्माष्टमी)', img:'./assets/img/art_13.jpg', mantra:'ॐ नमो भगवते वासुदेवाय • हरे कृष्ण' }); }
+    else if (m === 8 && tithiIdx === 3) { vrat = '🐘 गणेश चतुर्थी महापर्व'; holidayType = '🏛️ प्रमुख पर्व व अवकाश'; isHoliday = true; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
+    else if (m === 9 && tithiIdx === 9) { vrat = '🏹 विजयादशमी (दशहरा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🏹'; puja = Object.assign({}, VAR_PUJA[0], { deity:'श्री राम एवं माँ दुर्गा (विजयादशमी)', img:'./assets/img/art_14.jpg' }); }
+    else if (m === 9 && tithiIdx === 29) { vrat = '🪔 दीपावली महापर्व (लक्ष्मी-गणेश पूजा)'; holidayType = '🏛️ प्रमुख राष्ट्रीय पर्व व अवकाश'; isHoliday = true; badge = '🪔'; puja = Object.assign({}, VAR_PUJA[5], { deity:'माँ महालक्ष्मी एवं श्री गणेश' }); }
+    else if (m === 10 && tithiIdx === 10) { vrat = '🙏 देवउठनी एकादशी व तुलसी विवाह'; holidayType = '🎉 प्रमुख व्रत व पर्व'; badge = '🙏'; puja = Object.assign({}, VAR_PUJA[4]); }
+    else if (!vrat) {
+      if (tithiIdx === 14) { vrat = '🌕 पूर्णिमा व्रत व श्री सत्यनारायण पूजा'; holidayType = '🙏 मासिक व्रत'; badge = '🌕'; puja = Object.assign({}, VAR_PUJA[4], { deity:'श्री सत्यनारायण भगवान' }); }
+      else if (tithiIdx === 29) { vrat = '🌑 अमावस्या (पितृ तर्पण व पवित्र स्नान)'; holidayType = '🙏 मासिक पर्व'; badge = '🌑'; }
+      else if (tithiIdx === 10 || tithiIdx === 25) { vrat = '🙏 एकादशी व्रत (श्री हरि विष्णु आराधना)'; holidayType = '🙏 एकादशी व्रत'; badge = '🙏'; puja = Object.assign({}, VAR_PUJA[4]); }
+      else if (tithiIdx === 12 || tithiIdx === 27) { vrat = '🔱 प्रदोष व्रत (महादेव संध्या पूजा)'; holidayType = '🙏 प्रदोष व्रत'; badge = '🔱'; puja = Object.assign({}, VAR_PUJA[1]); }
+      else if (tithiIdx === 3) { vrat = '🐘 विनायक चतुर्थी व्रत'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
+      else if (tithiIdx === 18) { vrat = '🐘 संकष्टी चतुर्थी (चंद्रोदय अर्घ्य)'; holidayType = '🙏 गणेश व्रत'; badge = '🐘'; puja = Object.assign({}, VAR_PUJA[3]); }
+      else if (tithiIdx === 28) { vrat = '🕉️ मासिक शिवरात्रि व्रत'; holidayType = '🙏 शिव व्रत'; badge = '🕉️'; puja = Object.assign({}, VAR_PUJA[1]); }
+      else if (tithiIdx === 7 || tithiIdx === 22) { vrat = '🌺 दुर्गाष्टमी / कालाष्टमी पूजा'; holidayType = '🙏 शक्ति उपासना'; badge = '🌺'; puja.img = './assets/img/art_14.jpg'; }
+    }
+
+    // Shubh Karya Checker (6 Daily Life Activities)
+    const isBhadra = karana.includes('भद्रा');
+    const isRikta = [3,8,13,18,23,28].includes(tithiIdx);
+    const shubhKarya = [
+      ['🏠 गृह प्रवेश', !isBhadra && !isRikta && [1,3,4,5].includes(dow)],
+      ['💍 विवाह/सगाई', !isBhadra && ![2,6].includes(dow) && !isRikta],
+      ['🚗 वाहन खरीद', !isBhadra && [0,1,3,4,5].includes(dow)],
+      ['💼 नया व्यापार', !isBhadra && !isRikta],
+      ['✈️ यात्रा योग', !isBhadra],
+      ['✂️ मुंडन/क्षौर', ![1,2,4,6].includes(dow) && tithiIdx !== 14 && tithiIdx !== 29]
+    ];
+
+    // 8 Daytime Horas (from sunrise)
+    const dayLordOffset = [0,3,6,2,5,1,4][dow];
+    const horas = Array.from({ length: 8 }, (_, i) => {
+      const lord = HORA_ORDER[(dayLordOffset + i) % 7];
+      return { lord, time: `${fmtHM(sr + i * 60)} – ${fmtHM(sr + (i + 1) * 60)}`, tip: HORA_TIP[lord] };
+    });
 
     const tithiEndMins = sr + (1 - tithiFrac) * 1440;
     const rituList = ['शिशिर','शिशिर','वसंत','वसंत','ग्रीष्म','ग्रीष्म','वर्षा','वर्षा','शरद','शरद','हेमंत','हेमंत'];
     const ayana = (m >= 0 && m <= 5) ? 'उत्तरायण' : 'दक्षिणायन';
 
     return {
-      dt, y, m, dNum, dow,
-      varName: VARS[dow],
-      hinduMonth: HINDU_MONTHS[m],
-      vikramSamvat: y + 57,
-      shakaSamvat: y - 78,
-      tithi: TITHIS[tithiIdx],
-      tithiShort: pakshaShort + TITHI_SHORT[tithiIdx],
-      tithiEnd: fmtHM(tithiEndMins),
-      paksha, nak: NAK[nakIdx], pada, yoga: YOGAS[yogaIdx], karana,
-      bhadra: karana.includes('भद्रा') ? '⚠️ भद्रा सक्रिय (शुभ कार्य टालें)' : '✅ भद्रा नहीं है',
-      moonRashi: RASHI[Math.floor(moonSid / 30)],
-      sunRashi: RASHI[Math.floor(sunSid / 30)],
+      dt, y, m, dNum, dow, varName: VARS[dow], hinduMonth: HINDU_MONTHS[m],
+      vikramSamvat: y + 57, shakaSamvat: y - 78,
+      tithi: TITHIS[tithiIdx], tithiShort: pakshaShort + TITHI_SHORT[tithiIdx],
+      tithiEnd: fmtHM(tithiEndMins), paksha, nak: NAK[nakIdx], pada, yoga: YOGAS[yogaIdx], karana,
+      bhadra: isBhadra ? '⚠️ भद्रा सक्रिय (शुभ कार्य टालें)' : '✅ भद्रा नहीं है',
+      shivavas, agnivas, moonPct, moonIcon,
+      moonRashi: RASHI[Math.floor(moonSid / 30)], sunRashi: RASHI[Math.floor(sunSid / 30)],
       ritu: rituList[m], ayana,
-      sunrise: fmtHM(sr), sunset: fmtHM(ss),
-      moonrise: fmtHM(moonrise), moonset: fmtHM(moonset),
+      sunrise: fmtHM(sr), sunset: fmtHM(ss), moonrise: fmtHM(moonrise), moonset: fmtHM(moonset),
       brahma: `${fmtHM(sr - 96)} – ${fmtHM(sr - 48)}`,
-      pratah: `${fmtHM(sr - 72)} – ${fmtHM(sr)}`,
       abhijit: `${fmtHM(sr + dayLen/2 - 24)} – ${fmtHM(sr + dayLen/2 + 24)}`,
       vijay: `${fmtHM(sr + dayLen * 0.68)} – ${fmtHM(sr + dayLen * 0.68 + 48)}`,
       godhuli: `${fmtHM(ss - 12)} – ${fmtHM(ss + 12)}`,
@@ -30342,7 +30427,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
       gulik: `${fmtHM(sr + GULIK_SLOT[dow] * slot)} – ${fmtHM(sr + (GULIK_SLOT[dow] + 1) * slot)}`,
       durmuhurta: `${fmtHM(sr + dayLen * 0.34)} – ${fmtHM(sr + dayLen * 0.34 + 48)}`,
       disha: DISHA_SHOOL[dow],
-      vrat, badge,
+      vrat, holidayType, isHoliday, badge, puja, shubhKarya, horas,
       dayChogh: CHOGH_DAY[dow].map((n, i) => ({ name:n, time:`${fmtHM(sr + i*slot)} – ${fmtHM(sr + (i+1)*slot)}` })),
       nightChogh: CHOGH_NIGHT[dow].map((n, i) => ({ name:n, time:`${fmtHM(ss + i*nSlot)} – ${fmtHM(ss + (i+1)*nSlot)}` }))
     };
@@ -30350,7 +30435,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
 
   function populateCities() {
     const sel = document.getElementById('dpCitySelect');
-    if (!sel || sel.options && sel.options.length > 0) return;
+    if (!sel || (sel.options && sel.options.length > 0)) return;
     sel.innerHTML = CITIES.map((c, i) => `<option value="${i}" ${i===dpState.cityIdx?'selected':''}>📍 ${c.name}</option>`).join('');
   }
 
@@ -30380,11 +30465,11 @@ ${p.varName} • ${p.paksha} ${p.tithi}
       const info = calcDayPanchang(dt, city);
       const isToday = dt.getFullYear()===today.getFullYear() && dt.getMonth()===today.getMonth() && dt.getDate()===today.getDate();
       const isSel = dt.getFullYear()===sel.getFullYear() && dt.getMonth()===sel.getMonth() && dt.getDate()===sel.getDate();
-      const cls = ['dp-cell', dt.getDay()===0?'dp-sun':'', isToday?'dp-today':'', isSel?'dp-selected':''].filter(Boolean).join(' ');
-      if (info.vrat) fests.push({ d, label: `${d} ${MONTHS_HI[m]} (${info.varName})`, vrat: info.vrat });
+      const cls = ['dp-cell', (dt.getDay()===0 || info.isHoliday)?'dp-sun':'', isToday?'dp-today':'', isSel?'dp-selected':''].filter(Boolean).join(' ');
+      if (info.vrat) fests.push({ d, label: `${d} ${MONTHS_HI[m]} (${info.varName})`, vrat: info.vrat, type: info.holidayType, img: info.puja.img, isHol: info.isHoliday });
       gridHtml += `<button type="button" onclick="window.dpSelectDay(${y},${m},${d})" class="${cls}">
         <div class="flex items-center justify-between w-full">
-          <span class="text-sm font-extrabold ${dt.getDay()===0?'text-rose-200':'text-white'}">${d}</span>
+          <span class="text-sm font-extrabold ${(dt.getDay()===0 || info.isHoliday)?'text-rose-200':'text-white'}">${d}</span>
           <span class="text-[11px] leading-none">${info.badge || ''}</span>
         </div>
         <div class="text-[8.5px] leading-tight font-bold text-amber-200/95 truncate w-full">${info.tithiShort}</div>
@@ -30398,7 +30483,13 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     const fl = document.getElementById('dpMonthFestivals');
     if (fl) {
       fl.innerHTML = fests.map(f =>
-        `<button type="button" onclick="window.dpSelectDay(${y},${m},${f.d})" class="text-left p-2 rounded-xl bg-black/40 border border-amber-400/20 hover:border-amber-300 flex flex-col gap-0.5"><span class="text-[10.5px] font-extrabold text-amber-300">${f.label}</span><span class="text-[11px] text-purple-100">${f.vrat}</span></button>`
+        `<button type="button" onclick="window.dpSelectDay(${y},${m},${f.d})" class="text-left p-2 rounded-xl bg-black/45 border ${f.isHol?'border-rose-400/50':'border-amber-400/25'} hover:border-amber-300 flex items-center gap-2.5">
+          <img src="${f.img}" alt="" class="w-10 h-10 rounded-xl object-cover border border-amber-400/50 shrink-0" />
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold ${f.isHol?'text-rose-300':'text-amber-300'}">${f.label} ${f.type ? '• ' + f.type : ''}</div>
+            <div class="text-[11px] font-bold text-purple-100 truncate">${f.vrat}</div>
+          </div>
+        </button>`
       ).join('') || '<div class="text-purple-200/80">इस माह के नियमित व्रत ऊपर तिथि में देखें।</div>';
     }
 
@@ -30409,15 +30500,23 @@ ${p.varName} • ${p.paksha} ${p.tithi}
     const box = document.getElementById('dpDailySheet'); if (!box) return;
     const choghList = dpState.choghTab === 'night' ? p.nightChogh : p.dayChogh;
     box.innerHTML = `
-      <div class="rounded-2xl p-3 bg-gradient-to-r from-orange-950/65 via-amber-950/45 to-purple-950/55 border border-amber-400/45 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-sm sm:text-base font-extrabold text-amber-200">📅 ${p.dNum} ${MONTHS_HI[p.m]} ${p.y}, ${p.varName}</div>
-          <div class="text-[11px] text-amber-100/90">${p.hinduMonth} • ${p.paksha} ${p.tithi} • ${p.nak} नक्षत्र (पाद ${p.pada})</div>
+      <!-- VISUAL DEITY + VRAT/HOLIDAY + LIVE MOON PHASE HERO CARD -->
+      <div class="rounded-2xl p-3 sm:p-3.5 bg-gradient-to-r from-orange-950/75 via-[#240d2e] to-black border border-amber-400/55 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <img src="${p.puja.img}" alt="${p.puja.deity}" class="w-20 h-20 rounded-2xl object-cover border-2 border-amber-400/75 shadow-lg shrink-0" />
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-sm sm:text-base font-extrabold text-amber-200">📅 ${p.dNum} ${MONTHS_HI[p.m]} ${p.y}, ${p.varName}</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-400/45 text-indigo-100 text-[10px] font-bold">${p.moonIcon} चंद्र कला ${p.moonPct}%</span>
+          </div>
+          <div class="text-[11px] text-amber-100/90 font-semibold">${p.hinduMonth} मास • ${p.paksha} ${p.tithi} • ${p.nak} नक्षत्र (पाद ${p.pada})</div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/45 text-amber-200 text-[10px] font-extrabold">🙏 आज के देवता: ${p.puja.deity}</span>
+            ${p.vrat ? `<span class="px-2.5 py-0.5 rounded-full ${p.isHoliday?'bg-rose-500 text-white':'bg-amber-400 text-slate-950'} text-[10px] font-extrabold">${p.vrat}</span>` : ''}
+          </div>
         </div>
-        ${p.vrat ? `<span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10.5px] font-extrabold">${p.vrat}</span>` : ''}
       </div>
 
-      <!-- Sun & Moon Timings -->
+      <!-- SUN & MOON TIMINGS -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
         <div class="p-2 rounded-xl bg-amber-950/40 border border-amber-400/30"><div class="text-[10px] text-amber-300">🌅 सूर्योदय</div><div class="font-extrabold text-white">${p.sunrise}</div></div>
         <div class="p-2 rounded-xl bg-orange-950/40 border border-orange-400/30"><div class="text-[10px] text-orange-300">🌇 सूर्यास्त</div><div class="font-extrabold text-white">${p.sunset}</div></div>
@@ -30425,22 +30524,45 @@ ${p.varName} • ${p.paksha} ${p.tithi}
         <div class="p-2 rounded-xl bg-slate-900/70 border border-purple-400/30"><div class="text-[10px] text-purple-200">🌑 चंद्रास्त</div><div class="font-extrabold text-white">${p.moonset}</div></div>
       </div>
 
-      <!-- 2-Column DrikPanchang Complete Tables -->
+      <!-- TODAY'S COMPLETE PUJA VIDHI, MANTRA, BHOG & DAAN -->
+      <div class="dp-sec-card border-amber-400/45">
+        <div class="dp-sec-hdr bg-gradient-to-r from-amber-600/35 to-orange-700/30 text-amber-200">
+          <span>🪔 इस दिन की संपूर्ण पूजा विधि, मंत्र, भोग व दान</span>
+          <button type="button" onclick="window.dpOpenDayDeity('${p.puja.dmId}')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-extrabold">🛕 लाइव आरती</button>
+        </div>
+        <div class="p-3 space-y-2 text-xs">
+          <p class="text-purple-100/95 leading-relaxed"><b>विधि:</b> ${p.puja.vidhi}</p>
+          <div class="grid sm:grid-cols-3 gap-2">
+            <div class="p-2 rounded-xl bg-black/45 border border-amber-400/25"><div class="text-[10px] text-amber-300 font-bold">📿 विशेष मंत्र</div><div class="text-[11px] font-extrabold text-white mt-0.5">${p.puja.mantra}</div></div>
+            <div class="p-2 rounded-xl bg-black/45 border border-amber-400/25"><div class="text-[10px] text-emerald-300 font-bold">🍬 शुभ भोग व पुष्प</div><div class="text-[11px] text-purple-100 mt-0.5">${p.puja.bhog}</div></div>
+            <div class="p-2 rounded-xl bg-black/45 border border-amber-400/25"><div class="text-[10px] text-sky-300 font-bold">🎁 शुभ दान</div><div class="text-[11px] text-purple-100 mt-0.5">${p.puja.daan}</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHUBH KARYA CHECKER (ADVANCE FEATURE) -->
+      <div class="dp-sec-card border-emerald-400/35">
+        <div class="dp-sec-hdr bg-emerald-600/25 text-emerald-200"><span>✅ आज कौन-से कार्य शुभ हैं? (त्वरित जाँच)</span></div>
+        <div class="p-2.5 grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]">
+          ${p.shubhKarya.map(k => `<div class="px-2.5 py-1.5 rounded-xl border ${k[1]?'bg-emerald-950/45 border-emerald-400/45 text-emerald-100':'bg-rose-950/35 border-rose-400/35 text-rose-200'} font-bold flex items-center justify-between"><span>${k[0]}</span><span>${k[1]?'✅ शुभ':'⚠️ टालें'}</span></div>`).join('')}
+        </div>
+      </div>
+
+      <!-- 2-COLUMN COMPLETE PANCHANG + SHIVAVAS + AGNIVAS + MUHURAT -->
       <div class="grid md:grid-cols-2 gap-3">
-        <!-- Panchang 5 Angas & Hindu Calendar -->
         <div class="dp-sec-card">
-          <div class="dp-sec-hdr bg-orange-600/30 text-amber-200"><span>🕉️ संपूर्ण पंचांग एवं संवत</span><span>${city.name}</span></div>
+          <div class="dp-sec-hdr bg-orange-600/30 text-amber-200"><span>🕉️ संपूर्ण पंचांग, शिववास व अग्निवास</span><span>${city.name}</span></div>
           <div class="dp-row"><span>तिथि</span><span>${p.paksha} ${p.tithi} (${p.tithiEnd} तक)</span></div>
           <div class="dp-row"><span>नक्षत्र व पाद</span><span>${p.nak} (पाद ${p.pada})</span></div>
-          <div class="dp-row"><span>योग</span><span>${p.yoga}</span></div>
-          <div class="dp-row"><span>करण</span><span>${p.karana}</span></div>
+          <div class="dp-row"><span>योग / करण</span><span>${p.yoga} / ${p.karana}</span></div>
+          <div class="dp-row"><span>शिववास (रुद्राभिषेक)</span><span class="${p.shivavas[1]?'text-emerald-300':'text-amber-200'}">${p.shivavas[0]}</span></div>
+          <div class="dp-row"><span>अग्निवास (हवन)</span><span class="${p.agnivas[1]?'text-emerald-300':'text-amber-200'}">${p.agnivas[0]}</span></div>
           <div class="dp-row"><span>भद्रा स्थिति</span><span>${p.bhadra}</span></div>
           <div class="dp-row"><span>चंद्र / सूर्य राशि</span><span>${p.moonRashi} / ${p.sunRashi}</span></div>
           <div class="dp-row"><span>मास / ऋतु / अयन</span><span>${p.hinduMonth} • ${p.ritu} • ${p.ayana}</span></div>
           <div class="dp-row"><span>विक्रम / शक संवत</span><span>${p.vikramSamvat} / ${p.shakaSamvat}</span></div>
         </div>
 
-        <!-- Auspicious & Inauspicious Timings -->
         <div class="space-y-3">
           <div class="dp-sec-card border-emerald-400/35">
             <div class="dp-sec-hdr bg-emerald-600/25 text-emerald-200"><span>✨ शुभ समय (Auspicious Muhurat)</span></div>
@@ -30462,7 +30584,7 @@ ${p.varName} • ${p.paksha} ${p.tithi}
         </div>
       </div>
 
-      <!-- Day & Night Choghadiya -->
+      <!-- DAY & NIGHT CHOGHADIYA -->
       <div class="dp-sec-card">
         <div class="dp-sec-hdr bg-amber-500/20 text-amber-200">
           <span>🕒 चौघड़िया मुहूर्त (दिन व रात)</span>
@@ -30474,9 +30596,23 @@ ${p.varName} • ${p.paksha} ${p.tithi}
         <div class="p-2 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
           ${choghList.map(c => `<div class="p-2 rounded-xl bg-black/45 border border-amber-400/20 text-center"><div class="text-xs font-extrabold ${CHOGH_BADGE[c.name]||'text-amber-200'}">${c.name}</div><div class="text-[9.5px] text-purple-200/80">${c.time}</div></div>`).join('')}
         </div>
+      </div>
+
+      <!-- HORA TABLE (DAYTIME PLANETARY HOURS) -->
+      <div class="dp-sec-card border-sky-400/35">
+        <div class="dp-sec-hdr bg-sky-600/25 text-sky-200"><span>🪐 आज के प्रमुख ग्रह होरा (Hora Muhurat)</span></div>
+        <div class="p-2 grid sm:grid-cols-2 gap-1.5 text-[11px]">
+          ${p.horas.map(h => `<div class="p-2 rounded-xl bg-black/45 border border-sky-400/20 flex items-center justify-between gap-2"><div><b class="text-amber-200">${h.lord} होरा</b> <span class="text-[10px] text-purple-200/75">(${h.time})</span><div class="text-[10px] text-sky-100/85">${h.tip}</div></div></div>`).join('')}
+        </div>
       </div>`;
   }
 
+  window.dpOpenDayDeity = function(dmId) {
+    if (typeof window.switchPrimaryTab === 'function') window.switchPrimaryTab('divyamandir');
+    setTimeout(() => {
+      if (typeof window.dmOpenDeity === 'function') window.dmOpenDeity(dmId || 'shiva');
+    }, 80);
+  };
   window.dpSelectDay = function(y, m, d) {
     dpState.year = y; dpState.month = m; dpState.selected = new Date(y, m, d);
     renderAll();
@@ -30506,11 +30642,10 @@ ${p.varName} • ${p.paksha} ${p.tithi}
   };
   window.dpInit = function() { renderAll(); };
 
-  // Auto-init whenever panchang screen is opened
-  const _prevSwV78 = window.switchPrimaryTab;
-  if (typeof _prevSwV78 === 'function') {
+  const _prevSwV79 = window.switchPrimaryTab;
+  if (typeof _prevSwV79 === 'function') {
     window.switchPrimaryTab = function(tab) {
-      const r = _prevSwV78.apply(this, arguments);
+      const r = _prevSwV79.apply(this, arguments);
       if (tab === 'panchang') { try { window.dpInit(); } catch(e){} }
       return r;
     };
