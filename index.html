@@ -21997,6 +21997,411 @@
 
 
 
+
+<style id="mjDrikEyeComfortV85Styles">
+  /* =========================================================================
+     MAHAJYOTISH v8.5.0 — SOFT EYE-COMFORT DRIK PANCHANG FULL-APP THEME
+     - Zero eye strain: muted warm parchment (#F3E4BC / #FBF2D8) like 56984.png
+     - 100% readable inner screens: converts ALL .gold-card & dark boxes to soft parchment
+     - Permanently hides #mjOfflineBadge so bottom nav is never covered
+     - Preserves Sri Mandir interactive darbar (#smMandirShell) & Drik Calendar (#dpCalendarRoot)
+     ========================================================================= */
+
+  /* 1. Never show offline pill over bottom nav */
+  #mjOfflineBadge,
+  .offline-banner,
+  [id*="offlineBadge" i] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* 2. Soft, eye-friendly warm parchment global background (zero glare) */
+  :root {
+    --dp-bg-soft: #F3E4BC;
+    --dp-card-soft: #FBF2D8;
+    --dp-card-tint: #F6E7BE;
+    --dp-border-soft: #D9BF80;
+    --dp-crimson: #A81C22;
+    --dp-crimson-dark: #8A151A;
+    --dp-olive: #6F7319;
+    --dp-ink: #382006;
+    --dp-ink-muted: #5C3B14;
+  }
+
+  html, body {
+    background: var(--dp-bg-soft) !important;
+    background-image: none !important;
+    color: var(--dp-ink) !important;
+  }
+
+  /* 3. Top Header & Bottom Dock -> Classic Drik Crimson (#A81C22) */
+  header, header.sticky, .mj-app-header {
+    background: var(--dp-crimson) !important;
+    border-bottom: 1.5px solid #D9BF80 !important;
+    box-shadow: 0 3px 10px rgba(90, 18, 20, 0.25) !important;
+  }
+  header *, header h1, header p, header span {
+    color: #FFFFFF !important;
+  }
+  header #mjGlobalStepBackBtn {
+    background: #FBF2D8 !important;
+    color: #8A151A !important;
+    border: 1.5px solid #FFFFFF !important;
+  }
+  header #mjGlobalStepBackBtn * {
+    color: #8A151A !important;
+  }
+
+  #mjLuxuryBottomDock {
+    background: linear-gradient(180deg, #A81C22 0%, #8A151A 100%) !important;
+    border-top: 1.5px solid #D9BF80 !important;
+    box-shadow: 0 -4px 14px rgba(80, 16, 18, 0.28) !important;
+  }
+  #mjLuxuryBottomDock button {
+    color: #FBF2D8 !important;
+  }
+  #mjLuxuryBottomDock button[data-active="true"],
+  #mjLuxuryBottomDock button.active,
+  #mjLuxuryBottomDock button.ring-1,
+  #mjLuxuryBottomDock button.bg-amber-500\/20 {
+    background: var(--dp-olive) !important;
+    border: 1.5px solid #F6E7BE !important;
+    color: #FFFFFF !important;
+  }
+
+  /* 4. Home Screen (#dashboardView) -> Soft matte warm parchment (no harsh yellow!) */
+  #dashboardView #mjHomeFilterChips button {
+    background: var(--dp-card-soft) !important;
+    border: 1px solid var(--dp-border-soft) !important;
+    color: var(--dp-ink) !important;
+    font-weight: 700 !important;
+  }
+  #dashboardView #mjHomeFilterChips button.mj-chip-active {
+    background: var(--dp-crimson) !important;
+    border-color: var(--dp-crimson-dark) !important;
+    color: #FFFFFF !important;
+  }
+
+  #dashboardView .mj-grp-hdr {
+    background: #EEDCA8 !important;
+    border: 1px solid var(--dp-border-soft) !important;
+    border-left: 4px solid var(--dp-crimson) !important;
+    box-shadow: none !important;
+  }
+  #dashboardView .mj-grp-hdr div:first-child > div:first-child {
+    color: var(--dp-crimson) !important;
+  }
+  #dashboardView .mj-grp-hdr div:first-child > div:last-child {
+    color: var(--dp-ink-muted) !important;
+  }
+  #dashboardView .mj-grp-hdr > span {
+    background: var(--dp-olive) !important;
+    border-color: #575A11 !important;
+    color: #FFFFFF !important;
+  }
+
+  #dashboardView .mj-home-group button,
+  #dashboardView .mj-home-card {
+    background: var(--dp-card-soft) !important;
+    background-image: none !important;
+    border: 1px solid var(--dp-border-soft) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 4px rgba(84, 52, 12, 0.08) !important;
+    color: var(--dp-ink) !important;
+  }
+  #dashboardView .mj-home-group button:active,
+  #dashboardView .mj-home-card:active {
+    background: #EFE0B4 !important;
+  }
+  #dashboardView .mj-home-group button h2,
+  #dashboardView .mj-home-group button h3,
+  #dashboardView .mj-home-group button .font-bold,
+  #dashboardView .mj-home-group button .font-extrabold,
+  #dashboardView .mj-home-group button .text-sm,
+  #dashboardView .mj-home-group button .text-base,
+  #dashboardView .mj-home-card h3 {
+    color: var(--dp-crimson) !important;
+  }
+  #dashboardView .mj-home-group button p,
+  #dashboardView .mj-home-group button .text-\[11px\],
+  #dashboardView .mj-home-group button .text-\[10px\],
+  #dashboardView .mj-home-group button .text-xs {
+    color: var(--dp-ink) !important;
+  }
+  #dashboardView .mj-home-group button span[class*="rounded-full"] {
+    background: #F2E2B5 !important;
+    border: 1px solid #D4B56A !important;
+    color: #8A151A !important;
+  }
+
+  /* Soften Side Drawer to match */
+  #mjSacredDrawer {
+    background: var(--dp-card-soft) !important;
+    border-right: 1.5px solid var(--dp-border-soft) !important;
+  }
+  .mj-drw-home {
+    background: #EEDCA8 !important;
+    color: var(--dp-crimson) !important;
+    border-bottom: 1px solid var(--dp-border-soft) !important;
+  }
+  .mj-drw-cat {
+    color: var(--dp-crimson) !important;
+    border-top: 1px solid #E5CF95 !important;
+  }
+  .mj-drw-item {
+    color: var(--dp-ink) !important;
+  }
+  .mj-drw-item:active, .mj-drw-item:hover {
+    background: #EFE0B4 !important;
+    color: var(--dp-crimson) !important;
+  }
+
+  /* 5. Module Top Back Bar (#moduleScreenBar) -> Soft Parchment (no dark purple!) */
+  #moduleScreenBar {
+    background: var(--dp-card-tint) !important;
+    background-image: none !important;
+    border: 1px solid var(--dp-border-soft) !important;
+    box-shadow: 0 2px 6px rgba(74, 42, 8, 0.08) !important;
+  }
+  #moduleScreenBar #moduleScreenTitle {
+    color: var(--dp-crimson) !important;
+    text-shadow: none !important;
+  }
+  #moduleScreenBar #moduleBackBtn {
+    background: var(--dp-crimson) !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 1px solid #8A151A !important;
+    box-shadow: 0 2px 6px rgba(138, 21, 26, 0.22) !important;
+  }
+  #moduleScreenBar #moduleBackBtn * {
+    color: #FFFFFF !important;
+  }
+
+  /* 6. ALL INNER SCREENS & SUB-MENUS: Convert .gold-card, .gold-card-subtle & ALL dark boxes
+        to Soft Warm Parchment (#FBF2D8) — excluding Sri Mandir Darbar (#smMandirShell) */
+  section[id$="View"]:not(#dashboardView) .gold-card:not(#smMandirShell):not(#smDarbarStage),
+  section[id$="View"]:not(#dashboardView) .gold-card-subtle,
+  section[id$="View"]:not(#dashboardView) [class*="bg-slate-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-purple-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-indigo-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-violet-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-fuchsia-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-cyan-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-pink-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-rose-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-amber-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-emerald-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-teal-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-blue-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-zinc-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-gray-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-black/"],
+  section[id$="View"]:not(#dashboardView) [class*="from-slate-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-purple-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-indigo-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-violet-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-fuchsia-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-cyan-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-pink-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-rose-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-amber-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-emerald-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-teal-9"],
+  section[id$="View"]:not(#dashboardView) [class*="from-blue-9"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-white/5"],
+  section[id$="View"]:not(#dashboardView) [class*="bg-white/10"] {
+    background: var(--dp-card-soft) !important;
+    background-image: none !important;
+    border-color: var(--dp-border-soft) !important;
+    color: var(--dp-ink) !important;
+    box-shadow: 0 2px 8px rgba(74, 42, 8, 0.08) !important;
+  }
+
+  /* Nested cards inside .gold-card get subtle warm tint so hierarchy is crystal clear */
+  section[id$="View"]:not(#dashboardView) .gold-card .gold-card-subtle,
+  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-black/"],
+  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-purple-9"],
+  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-slate-9"],
+  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-indigo-9"],
+  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-white/5"],
+  section[id$="View"]:not(#dashboardView) .gold-card [class*="bg-white/10"] {
+    background: var(--dp-card-tint) !important;
+    background-image: none !important;
+    border: 1px solid #DFC689 !important;
+    color: var(--dp-ink) !important;
+  }
+
+  /* Pill badges inside inner cards (e.g. Lahiri Ayanamsha, Mind Reader Matrix) */
+  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-amber-400/"],
+  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-cyan-500/"],
+  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-purple-500/"],
+  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-emerald-500/"],
+  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-pink-500/"],
+  section[id$="View"]:not(#dashboardView) [class*="rounded-full"][class*="bg-indigo-500/"] {
+    background: #EFE0B4 !important;
+    border: 1px solid #D4B56A !important;
+    color: #5C2808 !important;
+  }
+
+  /* 7. CRYSTAL-CLEAR READABLE TEXT EVERYWHERE INSIDE INNER VIEWS */
+  section[id$="View"]:not(#dashboardView) h1,
+  section[id$="View"]:not(#dashboardView) h2,
+  section[id$="View"]:not(#dashboardView) h3,
+  section[id$="View"]:not(#dashboardView) h4,
+  section[id$="View"]:not(#dashboardView) .mystic-title {
+    color: var(--dp-crimson) !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: var(--dp-crimson) !important;
+  }
+
+  section[id$="View"]:not(#dashboardView) p,
+  section[id$="View"]:not(#dashboardView) label,
+  section[id$="View"]:not(#dashboardView) li,
+  section[id$="View"]:not(#dashboardView) td,
+  section[id$="View"]:not(#dashboardView) th,
+  section[id$="View"]:not(#dashboardView) [class*="text-purple-"],
+  section[id$="View"]:not(#dashboardView) [class*="text-amber-1"],
+  section[id$="View"]:not(#dashboardView) [class*="text-amber-2"],
+  section[id$="View"]:not(#dashboardView) [class*="text-amber-3"],
+  section[id$="View"]:not(#dashboardView) [class*="text-slate-1"],
+  section[id$="View"]:not(#dashboardView) [class*="text-slate-2"],
+  section[id$="View"]:not(#dashboardView) [class*="text-slate-3"],
+  section[id$="View"]:not(#dashboardView) [class*="text-cyan-1"],
+  section[id$="View"]:not(#dashboardView) [class*="text-cyan-2"],
+  section[id$="View"]:not(#dashboardView) [class*="text-cyan-3"],
+  section[id$="View"]:not(#dashboardView) [class*="text-emerald-1"],
+  section[id$="View"]:not(#dashboardView) [class*="text-emerald-2"],
+  section[id$="View"]:not(#dashboardView) [class*="text-emerald-3"],
+  section[id$="View"]:not(#dashboardView) [class*="text-fuchsia-"],
+  section[id$="View"]:not(#dashboardView) [class*="text-pink-1"],
+  section[id$="View"]:not(#dashboardView) [class*="text-pink-2"],
+  section[id$="View"]:not(#dashboardView) [class*="text-indigo-1"],
+  section[id$="View"]:not(#dashboardView) [class*="text-indigo-2"],
+  section[id$="View"]:not(#dashboardView) [class*="text-blue-2"],
+  section[id$="View"]:not(#dashboardView) .text-white {
+    color: var(--dp-ink) !important;
+    opacity: 1 !important;
+  }
+
+  /* 8. Inputs, Selects, Textareas -> Crisp Pure White with Dark Ink */
+  section[id$="View"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  section[id$="View"] select,
+  section[id$="View"] textarea {
+    background: #FFFFFF !important;
+    color: #2B1805 !important;
+    border: 1.5px solid #CFAF66 !important;
+    box-shadow: inset 0 1px 2px rgba(74, 42, 8, 0.05) !important;
+  }
+  section[id$="View"] input::placeholder,
+  section[id$="View"] textarea::placeholder {
+    color: #7D5E3A !important;
+  }
+
+  /* 9. Buttons inside Inner Screens -> Clear, High-Contrast Drik Style */
+  section[id$="View"] .btn-gold {
+    background: linear-gradient(180deg, #E5B44B 0%, #CFA034 100%) !important;
+    color: #2E1404 !important;
+    border: 1px solid #B58420 !important;
+    font-weight: 800 !important;
+  }
+  section[id$="View"] .btn-gold * {
+    color: #2E1404 !important;
+  }
+
+  section[id$="View"] .btn-outline-gold {
+    background: #F4E4B5 !important;
+    color: #8A151A !important;
+    border: 1.5px solid #C9A452 !important;
+    font-weight: 700 !important;
+  }
+  section[id$="View"] .btn-outline-gold * {
+    color: #8A151A !important;
+  }
+
+  section[id$="View"] .btn-purple,
+  section[id$="View"] button[class*="bg-emerald-6"],
+  section[id$="View"] button[class*="bg-emerald-7"],
+  section[id$="View"] button[class*="bg-red-6"],
+  section[id$="View"] button[class*="bg-crimson"],
+  section[id$="View"] button[class*="bg-amber-6"],
+  section[id$="View"] button[class*="from-emerald-6"],
+  section[id$="View"] button[class*="from-purple-6"],
+  section[id$="View"] button[class*="from-indigo-6"] {
+    background: var(--dp-crimson) !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 1px solid #8A151A !important;
+  }
+  section[id$="View"] .btn-purple *,
+  section[id$="View"] button[class*="bg-emerald-6"] *,
+  section[id$="View"] button[class*="bg-emerald-7"] *,
+  section[id$="View"] button[class*="bg-red-6"] *,
+  section[id$="View"] button[class*="bg-amber-6"] *,
+  section[id$="View"] button[class*="from-emerald-6"] *,
+  section[id$="View"] button[class*="from-purple-6"] *,
+  section[id$="View"] button[class*="from-indigo-6"] * {
+    color: #FFFFFF !important;
+  }
+
+  /* GPS button -> Drik Olive Green with crisp white text */
+  section[id$="View"] button[onclick*="GPS"],
+  section[id$="View"] button[id*="Gps"],
+  section[id$="View"] button[class*="mj-loc-gps"] {
+    background: var(--dp-olive) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #52560E !important;
+  }
+  section[id$="View"] button[onclick*="GPS"] *,
+  section[id$="View"] button[id*="Gps"] *,
+  section[id$="View"] button[class*="mj-loc-gps"] * {
+    color: #FFFFFF !important;
+  }
+
+  /* Floating "रिपोर्ट सुनें" Voice FAB -> Clean Crimson Pill with White Text */
+  #mjVoiceFab,
+  #voiceReadFab,
+  button[id*="voice" i][class*="fixed"] {
+    background: linear-gradient(135deg, #A81C22, #7E1318) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #F6E7BE !important;
+  }
+  #mjVoiceFab *, #voiceReadFab * {
+    color: #FFFFFF !important;
+  }
+
+  /* 10. PRESERVE SRI MANDIR INTERACTIVE DARBAR & DRIK CALENDAR HERO COLORS */
+  #smMandirShell, #smDarbarStage {
+    background: #240905 !important;
+    color: #FFFFFF !important;
+  }
+  #smMandirShell .sm-title-pill,
+  #smMandirShell .sm-title-pill *,
+  #smMandirShell .sm-side-label,
+  #smMandirShell .sm-tithi-ribbon,
+  #smMandirShell .sm-tithi-ribbon * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+  #dpHeroBanner, #dpHeroBanner *,
+  .dp-fest-banner, .dp-fest-banner *,
+  .dp-day-hdr, .dp-day-hdr *,
+  .dp-cell.dp-selected, .dp-cell.dp-selected * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+  .dp-cell.dp-selected {
+    background: #6F7319 !important;
+  }
+  .dp-cell {
+    background: #F7DF9C !important;
+  }
+  .dp-cell.dp-other-month {
+    background: #EFE0B4 !important;
+  }
+</style>
+
 </body></html>`;
             const blob = new Blob([txtHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -29050,21 +29455,9 @@
 
   // Subtle offline status pill
   function updateOfflinePill() {
-    if (typeof document === 'undefined' || !document.body) return;
-    let badge = document.getElementById('mjOfflineBadge');
-    const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
-    if (isOffline) {
-      if (!badge && document.createElement) {
-        badge = document.createElement('div');
-        badge.id = 'mjOfflineBadge';
-        badge.className = 'fixed bottom-3 left-1/2 -translate-x-1/2 z-[9995] px-3.5 py-1.5 rounded-full bg-emerald-950/95 border border-emerald-400/70 text-emerald-100 text-[11px] font-bold shadow-xl pointer-events-none whitespace-nowrap';
-        badge.textContent = '📴 ऑफ़लाइन मोड सक्रिय — सभी 512 तीर्थ, भजन और महाकोश उपलब्ध';
-        document.body.appendChild(badge);
-      }
-      if (badge) badge.classList.remove('hidden');
-    } else if (badge) {
-      badge.classList.add('hidden');
-    }
+    if (typeof document === 'undefined') return;
+    const badge = document.getElementById('mjOfflineBadge');
+    if (badge) badge.remove();
   }
   if (typeof window !== 'undefined' && window.addEventListener) {
     window.addEventListener('online', updateOfflinePill);
