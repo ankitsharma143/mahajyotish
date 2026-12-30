@@ -2335,18 +2335,11 @@
   document.addEventListener('click', () => setTimeout(unlockBodyScroll, 60), true);
   // v9.1.0: Removed polling interval; CSS + click/DOMContentLoaded handle unlock cleanly
 
-  // Force Service Worker to check for latest v87 immediately and auto-refresh once on new version
+  // v16.5.0: Check for Service Worker updates silently in background without jarring auto-refresh
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(regs => {
       regs.forEach(r => { try { r.update(); } catch(_) {} });
     }).catch(() => {});
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!reloaded) {
-        reloaded = true;
-        window.location.reload();
-      }
-    });
   }
 })();
 ;

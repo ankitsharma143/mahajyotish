@@ -406,6 +406,136 @@ section[id$="View"] {
   color: #fffbeb !important;
 }
 
+
+/* ============================================================================
+   5B. v16.6.0 COMPLETE ROYAL YELLOW/CREAM CARD & CONTRAST UNIFICATION
+   Converts every leftover dark purple/slate card across Panchang, Calendar,
+   Kundli, Scan, Mandir & Reports into warm Royal Cream/Gold with crisp text.
+   ============================================================================ */
+body:not(.mj-neon-mode) .dp-sec-card {
+  background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.42) !important;
+  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.1) !important;
+  color: #2b1606 !important;
+}
+
+body:not(.mj-neon-mode) .dp-sec-hdr {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+  color: #7c180f !important;
+  border-bottom: 1px solid rgba(217, 119, 6, 0.35) !important;
+}
+body:not(.mj-neon-mode) .dp-sec-hdr[class*="emerald"] {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+  color: #14532d !important;
+  border-bottom-color: rgba(22, 163, 74, 0.3) !important;
+}
+body:not(.mj-neon-mode) .dp-sec-hdr[class*="rose"],
+body:not(.mj-neon-mode) .dp-sec-hdr[class*="red"] {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+  color: #991b1b !important;
+  border-bottom-color: rgba(220, 38, 38, 0.28) !important;
+}
+
+body:not(.mj-neon-mode) .dp-row {
+  background: transparent !important;
+  border-top: 1px solid rgba(217, 119, 6, 0.18) !important;
+}
+body:not(.mj-neon-mode) .dp-row:nth-child(even) {
+  background: rgba(254, 243, 199, 0.42) !important;
+}
+body:not(.mj-neon-mode) .dp-row span:first-child {
+  color: #5b3a1c !important;
+  font-weight: 700 !important;
+}
+body:not(.mj-neon-mode) .dp-row span:last-child {
+  color: #2b1606 !important;
+  font-weight: 800 !important;
+}
+body:not(.mj-neon-mode) .dp-row [class*="text-emerald"] {
+  color: #166534 !important;
+}
+body:not(.mj-neon-mode) .dp-row [class*="text-rose"],
+body:not(.mj-neon-mode) .dp-row [class*="text-red"] {
+  color: #b91c1c !important;
+}
+body:not(.mj-neon-mode) .dp-row [class*="text-amber"],
+body:not(.mj-neon-mode) .dp-row [class*="text-orange"] {
+  color: #9a3412 !important;
+}
+
+/* Convert all remaining Tailwind dark slate/purple/indigo/tinted-950 cards in light Royal theme */
+body:not(.mj-neon-mode) main [class*="bg-slate-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
+body:not(.mj-neon-mode) main [class*="bg-slate-8"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
+body:not(.mj-neon-mode) main [class*="bg-purple-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
+body:not(.mj-neon-mode) main [class*="bg-indigo-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
+body:not(.mj-neon-mode) main [class*="bg-[#140a2a]"]:not(.mj-darbar-stage):not(.mj-tarot-table),
+body:not(.mj-neon-mode) main [class*="bg-[#0e081c]"]:not(.mj-darbar-stage):not(.mj-tarot-table),
+body:not(.mj-neon-mode) main [class*="bg-[#160f2d]"]:not(.mj-darbar-stage):not(.mj-tarot-table),
+body:not(.mj-neon-mode) main .mj-pro-hero,
+body:not(.mj-neon-mode) main .mj-home-group {
+  background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%) !important;
+  border-color: rgba(217, 119, 6, 0.36) !important;
+  color: #2b1606 !important;
+}
+
+body:not(.mj-neon-mode) main [class*="bg-amber-950"] {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+  border-color: rgba(217, 119, 6, 0.42) !important;
+  color: #451a03 !important;
+}
+body:not(.mj-neon-mode) main [class*="bg-emerald-950"] {
+  background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%) !important;
+  border-color: rgba(22, 163, 74, 0.35) !important;
+  color: #14532d !important;
+}
+body:not(.mj-neon-mode) main [class*="bg-rose-950"] {
+  background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%) !important;
+  border-color: rgba(225, 29, 72, 0.32) !important;
+  color: #881337 !important;
+}
+
+/* Ensure pale dark-mode text utilities stay crisp & dark on light Royal cards */
+body:not(.mj-neon-mode) main [class*="text-amber-100"],
+body:not(.mj-neon-mode) main [class*="text-amber-200"],
+body:not(.mj-neon-mode) main [class*="text-amber-300"] {
+  color: #92400e !important;
+}
+body:not(.mj-neon-mode) main [class*="text-emerald-100"],
+body:not(.mj-neon-mode) main [class*="text-emerald-200"],
+body:not(.mj-neon-mode) main [class*="text-emerald-300"] {
+  color: #166534 !important;
+}
+body:not(.mj-neon-mode) main [class*="text-rose-100"],
+body:not(.mj-neon-mode) main [class*="text-rose-200"],
+body:not(.mj-neon-mode) main [class*="text-rose-300"] {
+  color: #b91c1c !important;
+}
+body:not(.mj-neon-mode) main [class*="text-purple-100"],
+body:not(.mj-neon-mode) main [class*="text-purple-200"],
+body:not(.mj-neon-mode) main [class*="text-purple-300"] {
+  color: #5b3a1c !important;
+}
+body:not(.mj-neon-mode) main [class*="text-cyan-100"],
+body:not(.mj-neon-mode) main [class*="text-cyan-200"],
+body:not(.mj-neon-mode) main [class*="text-cyan-300"] {
+  color: #0e7490 !important;
+}
+body:not(.mj-neon-mode) main [class*="text-slate-100"],
+body:not(.mj-neon-mode) main [class*="text-slate-200"],
+body:not(.mj-neon-mode) main [class*="text-slate-300"] {
+  color: #3b1a08 !important;
+}
+/* Keep intentional white text on active maroon/red/orange pill buttons readable */
+body:not(.mj-neon-mode) main button[class*="bg-red-"] *,
+body:not(.mj-neon-mode) main button[class*="bg-amber-6"] *,
+body:not(.mj-neon-mode) main button[class*="bg-orange-6"] *,
+body:not(.mj-neon-mode) main button[class*="from-amber-6"] *,
+body:not(.mj-neon-mode) main button[class*="from-red-"] *,
+body:not(.mj-neon-mode) main .dp-cell-today,
+body:not(.mj-neon-mode) main .dp-cell-today * {
+  color: #fffbeb !important;
+}
+
 /* ============================================================================
    6. FULL-APP THEME #2: COSMIC NEON OLED DARK MODE (body.mj-neon-mode)
    ============================================================================ */

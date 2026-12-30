@@ -1,31 +1,32 @@
-// MAHAJYOTISH v16.4.0 Network-First HTML + Immutable Modular Assets Service Worker
-const ASSET_CACHE = 'mj-assets-v164';
-const RUNTIME_CACHE = 'mj-runtime-v164';
+// MAHAJYOTISH v16.6.0 Network-First HTML + Immutable Modular Assets Service Worker
+const ASSET_CACHE = 'mj-assets-v166';
+const RUNTIME_CACHE = 'mj-runtime-v166';
 const PRECACHE = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./assets/css/mahajyotish-theme.css?v=164",
-  "./assets/css/mj-v10-studio.css?v=164",
-  "./assets/css/mj-v11-sacred.css?v=164",
-  "./assets/css/mj-v12-deities.css?v=164",
-  "./assets/css/mj-v13-daily.css?v=164",
-  "./assets/css/mj-v14-neon.css?v=164",
-  "./assets/css/mj-v151-design.css?v=164",
-  "./assets/css/mj-v152-aarti-singer.css?v=164",
-  "./assets/js/mj-core.js?v=164",
-  "./assets/js/mj-modules.js?v=164",
-  "./assets/js/mj-mandir-ui.js?v=164",
-  "./assets/js/mj-v16-gita-moods.js?v=164",
-  "./assets/js/mj-v10-studio.js?v=164",
-  "./assets/js/mj-v11-sacred.js?v=164",
-  "./assets/js/mj-v12-deities.js?v=164",
-  "./assets/js/mj-v16-quiz500.js?v=164",
-  "./assets/js/mj-v13-daily.js?v=164",
-  "./assets/js/mj-v14-neon.js?v=164",
-  "./assets/js/mj-v15-ephemeris-i18n.js?v=164",
-  "./assets/js/mj-v151-design.js?v=164",
-  "./assets/js/mj-v152-aarti-singer.js?v=164",
+  "./assets/css/mj-critical-layout.css?v=166",
+  "./assets/css/mahajyotish-theme.css?v=166",
+  "./assets/css/mj-v10-studio.css?v=166",
+  "./assets/css/mj-v11-sacred.css?v=166",
+  "./assets/css/mj-v12-deities.css?v=166",
+  "./assets/css/mj-v13-daily.css?v=166",
+  "./assets/css/mj-v14-neon.css?v=166",
+  "./assets/css/mj-v151-design.css?v=166",
+  "./assets/css/mj-v152-aarti-singer.css?v=166",
+  "./assets/js/mj-core.js?v=166",
+  "./assets/js/mj-modules.js?v=166",
+  "./assets/js/mj-mandir-ui.js?v=166",
+  "./assets/js/mj-v16-gita-moods.js?v=166",
+  "./assets/js/mj-v10-studio.js?v=166",
+  "./assets/js/mj-v11-sacred.js?v=166",
+  "./assets/js/mj-v12-deities.js?v=166",
+  "./assets/js/mj-v16-quiz500.js?v=166",
+  "./assets/js/mj-v13-daily.js?v=166",
+  "./assets/js/mj-v14-neon.js?v=166",
+  "./assets/js/mj-v15-ephemeris-i18n.js?v=166",
+  "./assets/js/mj-v151-design.js?v=166",
+  "./assets/js/mj-v152-aarti-singer.js?v=166",
   "./assets/audio/ghanti.mp3",
   "./assets/audio/shankh.mp3",
   "./assets/img/art_10.webp",
@@ -41,9 +42,16 @@ const PRECACHE = [
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(ASSET_CACHE).then((cache) =>
-      Promise.allSettled(PRECACHE.map((url) => cache.add(url)))
-    )
+    Promise.all([
+      caches.open(ASSET_CACHE).then((cache) =>
+        Promise.allSettled(PRECACHE.map((url) => cache.add(url)))
+      ),
+      caches.open(RUNTIME_CACHE).then((cache) =>
+        fetch('https://cdn.tailwindcss.com/3.4.17', { mode: 'no-cors' })
+          .then((res) => { if (res) return cache.put('https://cdn.tailwindcss.com/3.4.17', res); })
+          .catch(() => {})
+      )
+    ])
   );
 });
 
