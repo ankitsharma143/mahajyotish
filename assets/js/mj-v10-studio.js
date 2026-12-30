@@ -109,11 +109,36 @@
   ];
 
   var PUJA_STEPS = [
-    { title: '1. आचमन व शुद्धि', secs: 60, mantra: 'ॐ अपवित्रः पवित्रो वा सर्वावस्थां गतोऽपि वा। यः स्मरेत्पुण्डरीकाक्षं स बाह्याभ्यन्तरः शुचिः॥', guide: 'साफ जल से हाथ धोएं, शांत बैठें और 3 गहरी साँसें लेकर मन को शुद्ध करें।' },
-    { title: '2. संकल्प व ध्यान', secs: 60, mantra: 'ॐ श्री गणेशाय नमः। आज मैं अपने और परिवार के सुख, शांति व सद्बुद्धि हेतु यह नित्य पूजा कर रहा/रही हूँ।', guide: 'आँखें बंद करके अपने इष्टदेव का स्मरण करें और आज के 1 अच्छे काम का संकल्प लें।' },
-    { title: '3. दीप व धूप प्रज्वलन', secs: 60, mantra: 'शुभं करोति कल्याणमारोग्यं धनसंपदा। शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तुते॥', guide: 'दीपक जलाकर उसके प्रकाश की ओर 10 सेकंड श्रद्धा से देखें।' },
-    { title: '4. मूल मंत्र जाप', secs: 60, mantra: 'ॐ नमः शिवाय ॥ • ॥ हरे कृष्ण हरे कृष्ण ॥ • ॥ श्री राम जय राम जय जय राम ॥', guide: 'अपने प्रिय मंत्र का मन ही मन 11 या 21 बार शांत भाव से जाप करें।' },
-    { title: '5. आरती व क्षमा प्रार्थना', secs: 60, mantra: 'त्वमेव माता च पिता त्वमेव... आवाहनं न जानामि न जानामि तवार्चनम्। पूजां चैव न जानामि क्षम्यतां परमेश्वर॥', guide: 'दोनों हाथ जोड़कर प्रणाम करें और सभी के मंगल की कामना के साथ पूजा पूर्ण करें।' }
+    {
+      title: '1. आचमन व शुद्धि',
+      secs: 60,
+      mantra: 'ॐ अपवित्रः पवित्रो वा सर्वावस्थां गतोऽपि वा।\nयः स्मरेत्पुण्डरीकाक्षं स बाह्याभ्यन्तरः शुचिः॥\n\nआचमन मंत्र (तीन बार जल ग्रहण करें):\nॐ केशवाय नमः। ॐ नारायणाय नमः।\nॐ माधवाय नमः। ॐ हृषीकेशाय नमः॥',
+      guide: 'साफ जल से हाथ धोएं, दाएँ हाथ में जल लेकर 3 बार आचमन करें और शांत बैठकर 3 गहरी साँसें लें।'
+    },
+    {
+      title: '2. संकल्प व ध्यान',
+      secs: 60,
+      mantra: 'ॐ श्री गणेशाय नमः।\nवक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥\n\nसंकल्प: आज मैं अपने और परिवार के सुख, शांति व सद्बुद्धि हेतु यह नित्य पूजा कर रहा/रही हूँ।',
+      guide: 'आँखें बंद करके अपने इष्टदेव का स्मरण करें और आज के 1 अच्छे काम का संकल्प लें।'
+    },
+    {
+      title: '3. दीप व धूप प्रज्वलन',
+      secs: 60,
+      mantra: 'शुभं करोति कल्याणमारोग्यं धनसंपदा।\nशत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तुते॥\nदीपो ज्योतिः परब्रह्म दीपो ज्योतिर्जनार्दनः।\nदीपो हरतु मे पापं दीपज्योतिर्नमोऽस्तुते॥',
+      guide: 'दीपक व धूप जलाकर उसके पावन प्रकाश की ओर 10 सेकंड श्रद्धा से देखें।'
+    },
+    {
+      title: '4. मूल मंत्र जाप',
+      secs: 60,
+      mantra: 'ॐ नमः शिवाय॥\nहरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे।\nश्री राम जय राम जय जय राम॥\nॐ नमो भगवते वासुदेवाय॥',
+      guide: 'अपने प्रिय इष्ट मंत्र का मन ही मन 11 या 21 बार शांत भाव से जाप करें।'
+    },
+    {
+      title: '5. आरती व क्षमा प्रार्थना',
+      secs: 60,
+      mantra: 'त्वमेव माता च पिता त्वमेव, त्वमेव बन्धुश्च सखा त्वमेव।\nत्वमेव विद्या द्रविणं त्वमेव, त्वमेव सर्वं मम देव देव॥\nआवाहनं न जानामि न जानामि तवार्चनम्।\nपूजां चैव न जानामि क्षम्यतां परमेश्वर॥',
+      guide: 'दोनों हाथ जोड़कर प्रणाम करें और सभी के मंगल की कामना के साथ पूजा पूर्ण करें।'
+    }
   ];
 
   var QUIZ_QUESTIONS = [
@@ -755,7 +780,7 @@
     var gEl = document.getElementById('mjPujaGuide');
     var btnEl = document.getElementById('mjPujaStartBtn');
     if (titleEl) titleEl.textContent = st.title;
-    if (timeEl) timeEl.textContent = '0:' + String(pujaLeft).padStart(2, '0');
+    if (timeEl) timeEl.textContent = Math.floor(pujaLeft / 60) + ':' + String(pujaLeft % 60).padStart(2, '0');
     if (lblEl) lblEl.textContent = 'चरण ' + (pujaIdx + 1) + ' / ' + PUJA_STEPS.length;
     if (mEl) mEl.textContent = st.mantra;
     if (gEl) gEl.textContent = st.guide;
@@ -793,52 +818,138 @@
     }, 1000);
   }
 
-  // ---- TAB 6: MOOD-TO-GITA ----
-  function renderMoodGita(moodId) {
-    if (moodId) {
-      curMood = GITA_MOODS.find(function (m) { return m.id === moodId; }) || GITA_MOODS[0];
+  // ---- TAB 6: MOOD-TO-GITA (70+ PROBLEMS WITH SEARCH BAR + DROPDOWN) ----
+  function getAllGitaMoods() {
+    return (Array.isArray(window.MJ_GITA_MOODS_60) && window.MJ_GITA_MOODS_60.length >= 20)
+      ? window.MJ_GITA_MOODS_60
+      : GITA_MOODS;
+  }
+
+  function renderMoodDropdown(filterText) {
+    var all = getAllGitaMoods();
+    var q = String(filterText || '').trim().toLowerCase();
+    var matched = !q ? all : all.filter(function (m) {
+      var hay = ((m.label || '') + ' ' + (m.cat || '') + ' ' + (m.kw || '') + ' ' + (m.meaning || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var sel = document.getElementById('mjMoodSelect');
+    var meta = document.getElementById('mjMoodMatchMeta');
+    if (meta) {
+      meta.textContent = q
+        ? ('🔎 "' + filterText.trim() + '" के लिए ' + matched.length + ' / ' + all.length + ' समाधान मिले')
+        : ('📚 कुल ' + all.length + ' जीवन स्थितियाँ उपलब्ध — नीचे से चुनें या खोजें');
     }
-    var box = document.getElementById('mjMoodChips');
-    if (box) {
-      box.innerHTML = GITA_MOODS.map(function (m) {
-        return '<button type="button" class="mj-mood-chip' + (m.id === curMood.id ? ' active' : '') + '" data-mood="' + m.id + '">' + m.label + '</button>';
-      }).join('');
-      box.querySelectorAll('.mj-mood-chip').forEach(function (b) {
-        b.onclick = function () {
-          recordActivity();
-          renderMoodGita(b.getAttribute('data-mood'));
-        };
+    if (!sel) return matched;
+
+    if (!matched.length) {
+      sel.innerHTML = '<option value="">कोई मिलान नहीं मिला — कृपया दूसरा शब्द लिखें</option>';
+      return matched;
+    }
+
+    // Group matching items by category for super clean dropdown navigation
+    var groups = {};
+    var order = [];
+    matched.forEach(function (m) {
+      var c = m.cat || 'अन्य स्थितियाँ';
+      if (!groups[c]) { groups[c] = []; order.push(c); }
+      groups[c].push(m);
+    });
+
+    var keepCur = matched.some(function (m) { return curMood && m.id === curMood.id; });
+    if (!keepCur) curMood = matched[0];
+
+    sel.innerHTML = order.map(function (c) {
+      return '<optgroup label="' + esc(c) + ' (' + groups[c].length + ')">' +
+        groups[c].map(function (m) {
+          var isSel = curMood && m.id === curMood.id ? ' selected' : '';
+          return '<option value="' + esc(m.id) + '"' + isSel + '>' + esc(m.label) + '</option>';
+        }).join('') +
+      '</optgroup>';
+    }).join('');
+    sel.value = curMood.id;
+    return matched;
+  }
+
+  function renderMoodGita(moodId) {
+    var all = getAllGitaMoods();
+    if (!curMood || !all.some(function (m) { return m.id === curMood.id; })) {
+      curMood = all[0];
+    }
+    if (moodId) {
+      curMood = all.find(function (m) { return m.id === moodId; }) || all[0];
+    }
+
+    var searchInp = document.getElementById('mjMoodSearch');
+    var clearBtn = document.getElementById('mjMoodClearBtn');
+    var sel = document.getElementById('mjMoodSelect');
+
+    if (searchInp && !searchInp._mjBound) {
+      searchInp._mjBound = true;
+      searchInp.addEventListener('input', function () {
+        var val = searchInp.value || '';
+        if (clearBtn) clearBtn.style.display = val.trim() ? 'inline-flex' : 'none';
+        var res = renderMoodDropdown(val);
+        if (res.length) renderMoodOutputOnly();
       });
     }
-    var out = document.getElementById('mjMoodOutput');
-    if (out) {
-      var saved = safeJsonGet(STORAGE_SAVED_GITA, []);
-      var isSaved = saved.indexOf(curMood.id) >= 0;
-      out.innerHTML =
-        '<div class="mj-shloka-box">' +
-          '<div style="font-size:11.5px;font-weight:900;color:#8b1e14;margin-bottom:5px;">' + esc(curMood.ref) + '</div>' +
-          '<div class="mj-shloka-sans">' + esc(curMood.sans) + '</div>' +
-          '<p class="mj-v10-note" style="margin:8px 0 6px;"><strong>सरल अर्थ:</strong> ' + esc(curMood.meaning) + '</p>' +
-          '<div style="background:#fffdf5;border:1px solid #d4b46a;border-radius:10px;padding:8px;font-size:12px;font-weight:700;color:#14532d;">⚡ ' + esc(curMood.action) + '</div>' +
-          '<div style="display:flex;gap:8px;margin-top:10px;">' +
-            '<button type="button" class="mj-v10-btn secondary" id="mjSaveGitaBtn">' + (isSaved ? '❤️ सेव है' : '🤍 सेव करें') + '</button>' +
-            '<button type="button" class="mj-v10-btn" id="mjGitaToCardBtn">🎴 शेयर कार्ड बनाएं</button>' +
-          '</div>' +
-        '</div>';
-      document.getElementById('mjSaveGitaBtn').onclick = function () {
-        var s = safeJsonGet(STORAGE_SAVED_GITA, []);
-        var ix = s.indexOf(curMood.id);
-        if (ix >= 0) s.splice(ix, 1); else s.push(curMood.id);
-        safeJsonSet(STORAGE_SAVED_GITA, s);
-        renderMoodGita(curMood.id);
-      };
-      document.getElementById('mjGitaToCardBtn').onclick = function () {
-        switchV10Tab('share');
-        var sel = document.getElementById('mjCardType');
-        if (sel) sel.value = 'gita';
-        drawShareCard();
+    if (clearBtn && !clearBtn._mjBound) {
+      clearBtn._mjBound = true;
+      clearBtn.onclick = function () {
+        if (searchInp) { searchInp.value = ''; searchInp.focus(); }
+        clearBtn.style.display = 'none';
+        renderMoodDropdown('');
+        renderMoodOutputOnly();
       };
     }
+    if (sel && !sel._mjBound) {
+      sel._mjBound = true;
+      sel.addEventListener('change', function () {
+        var pickedId = sel.value;
+        if (!pickedId) return;
+        recordActivity();
+        curMood = getAllGitaMoods().find(function (m) { return m.id === pickedId; }) || getAllGitaMoods()[0];
+        renderMoodOutputOnly();
+      });
+    }
+
+    renderMoodDropdown(searchInp ? searchInp.value : '');
+    renderMoodOutputOnly();
+  }
+
+  function renderMoodOutputOnly() {
+    var out = document.getElementById('mjMoodOutput');
+    if (!out || !curMood) return;
+    var saved = safeJsonGet(STORAGE_SAVED_GITA, []);
+    var isSaved = saved.indexOf(curMood.id) >= 0;
+    out.innerHTML =
+      '<div class="mj-shloka-box">' +
+        '<div class="mj-mood-out-top">' +
+          '<span class="mj-mood-out-ref">' + esc(curMood.ref) + '</span>' +
+          (curMood.cat ? '<span class="mj-mood-out-cat">' + esc(curMood.cat) + '</span>' : '') +
+        '</div>' +
+        '<div class="mj-mood-out-title">' + esc(curMood.label) + '</div>' +
+        '<div class="mj-shloka-sans">' + esc(curMood.sans) + '</div>' +
+        '<p class="mj-v10-note" style="margin:10px 0 8px;"><strong>सरल अर्थ:</strong> ' + esc(curMood.meaning) + '</p>' +
+        '<div class="mj-mood-action-box">⚡ ' + esc(curMood.action) + '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;">' +
+          '<button type="button" class="mj-v10-btn secondary" id="mjSaveGitaBtn">' + (isSaved ? '❤️ सेव है' : '🤍 सेव करें') + '</button>' +
+          '<button type="button" class="mj-v10-btn" id="mjGitaToCardBtn">🎴 शेयर कार्ड बनाएं</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('mjSaveGitaBtn').onclick = function () {
+      var s = safeJsonGet(STORAGE_SAVED_GITA, []);
+      var ix = s.indexOf(curMood.id);
+      if (ix >= 0) s.splice(ix, 1); else s.push(curMood.id);
+      safeJsonSet(STORAGE_SAVED_GITA, s);
+      renderMoodOutputOnly();
+    };
+    document.getElementById('mjGitaToCardBtn').onclick = function () {
+      switchV10Tab('share');
+      var selCard = document.getElementById('mjCardType');
+      if (selCard) selCard.value = 'gita';
+      drawShareCard();
+    };
   }
 
   // ---- TAB 7: ARCHETYPE QUIZ + 1-TAP PNG SHARE CARD ----
@@ -1054,7 +1165,7 @@
       '<div class="mj-v10-header">' +
         '<button type="button" class="mj-v10-back" id="mjV10CloseBtn">← होम</button>' +
         '<div class="mj-v10-title-wrap">' +
-          '<div class="mj-v10-title">✨ महाज्योतिष प्रो लैब (v10.0)</div>' +
+          '<div class="mj-v10-title">✨ महाज्योतिष प्रो लैब (v16.4 PRO)</div>' +
           '<div class="mj-v10-subtitle">सटीक भूत-भविष्य • अष्टकवर्ग • नाम जप • मूड-टू-गीता</div>' +
         '</div>' +
       '</div>' +
@@ -1139,7 +1250,7 @@
           '<div class="mj-v10-card" style="text-align:center;">' +
             '<h3 id="mjPujaStepTitle">1. आचमन व शुद्धि</h3>' +
             '<div class="mj-puja-ring">' +
-              '<div class="mj-puja-time" id="mjPujaTime">0:60</div>' +
+              '<div class="mj-puja-time" id="mjPujaTime">1:00</div>' +
               '<div class="mj-puja-step-lbl" id="mjPujaStepLbl">चरण 1 / 5</div>' +
             '</div>' +
             '<div class="mj-shloka-box" style="text-align:left;">' +
@@ -1156,9 +1267,16 @@
 
         '<div class="mj-v10-pane" id="mjV10Pane_gita">' +
           '<div class="mj-v10-card">' +
-            '<h3>💬 मूड-टू-गीता (Instant Problem → 1 श्लोक + एक्शन)</h3>' +
-            '<p class="mj-v10-note">अभी जिस स्थिति से गुज़र रहे हैं उसे चुनें — तुरंत 1 सटीक गीता श्लोक और 2-मिनट प्रैक्टिकल कदम पाएं:</p>' +
-            '<div class="mj-chip-wrap" id="mjMoodChips"></div>' +
+            '<h3>💬 मूड-टू-गीता (70+ समस्याएँ → सटीक श्लोक व समाधान)</h3>' +
+            '<p class="mj-v10-note">नीचे सर्च करें या ड्रॉपडाउन से अपनी स्थिति चुनें — तुरंत सटीक भगवद्गीता श्लोक, सरल अर्थ और 2-मिनट का प्रैक्टिकल समाधान पाएं:</p>' +
+            '<div class="mj-mood-controls">' +
+              '<div class="mj-mood-search-wrap">' +
+                '<input type="search" id="mjMoodSearch" class="mj-v10-input mj-mood-search" placeholder="🔍 समस्या खोजें (breakup, overthinking, job, नींद, गुस्सा, पैसा...)" autocomplete="off">' +
+                '<button type="button" id="mjMoodClearBtn" class="mj-mood-clear" style="display:none;" aria-label="साफ़ करें">✕</button>' +
+              '</div>' +
+              '<div id="mjMoodMatchMeta" class="mj-mood-meta"></div>' +
+              '<select id="mjMoodSelect" class="mj-v10-select mj-mood-select" aria-label="समस्या या मूड चुनें"></select>' +
+            '</div>' +
             '<div id="mjMoodOutput"></div>' +
           '</div>' +
         '</div>' +

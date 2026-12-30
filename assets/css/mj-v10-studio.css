@@ -447,15 +447,121 @@
   background: linear-gradient(135deg, #fff5d6, #ffefc2);
   border-left: 4px solid #8b1e14;
   border-radius: 12px;
-  padding: 12px;
-  margin-top: 8px;
+  padding: 14px 14px 14px 15px;
+  margin-top: 10px;
+  overflow: visible;
+  box-sizing: border-box;
 }
 .mj-shloka-sans {
-  font-size: 15px;
+  font-size: 14.6px;
   font-weight: 800;
   color: #5c100a;
-  line-height: 1.6;
+  line-height: 1.88;
+  white-space: pre-line;
+  overflow: visible;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  padding: 3px 0;
 }
+
+/* v16.4.0 Mood-to-Geeta Searchable Dropdown */
+.mj-mood-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mj-mood-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mj-mood-search {
+  padding-right: 36px !important;
+  font-size: 13px !important;
+  border: 1.5px solid #c99a3c !important;
+  background: #fffdf7 !important;
+}
+.mj-mood-clear {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(139, 30, 20, 0.14);
+  color: #7c180f;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mj-mood-meta {
+  font-size: 11.2px;
+  font-weight: 700;
+  color: #7c2d12;
+  padding: 0 2px;
+}
+.mj-mood-select {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  padding: 11px 12px !important;
+  border: 1.6px solid #8b1e14 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #fffdf5, #fef3c7) !important;
+  color: #3b1407 !important;
+  cursor: pointer;
+}
+.mj-mood-out-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.mj-mood-out-ref {
+  font-size: 11.8px;
+  font-weight: 900;
+  color: #8b1e14;
+}
+.mj-mood-out-cat {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(139, 30, 20, 0.1);
+  color: #7c180f;
+}
+.mj-mood-out-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #451a03;
+  margin-bottom: 6px;
+}
+.mj-mood-action-box {
+  background: #fffdf5;
+  border: 1px solid #d4b46a;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 12.2px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #14532d;
+}
+body.mj-neon-mode .mj-mood-search,
+body.mj-neon-mode .mj-mood-select {
+  background: #17132c !important;
+  color: #fef3c7 !important;
+  border-color: rgba(167, 139, 250, 0.55) !important;
+}
+body.mj-neon-mode .mj-mood-meta { color: #fde68a; }
+body.mj-neon-mode .mj-mood-out-title { color: #fef08a; }
+body.mj-neon-mode .mj-mood-out-cat { background: rgba(167, 139, 250, 0.22); color: #e9d5ff; }
+body.mj-neon-mode .mj-mood-action-box { background: rgba(15, 23, 42, 0.72); border-color: rgba(74, 222, 128, 0.4); color: #bbf7d0; }
+body.mj-pink-mode .mj-mood-select { border-color: #db2777 !important; background: linear-gradient(180deg, #fff5f8, #fce7f3) !important; color: #831843 !important; }
 
 /* 5-Min Puja Timer */
 .mj-puja-ring {
