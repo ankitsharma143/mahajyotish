@@ -1,4 +1,4 @@
-/* MAHAJYOTISH v16.6.0 — Daily Briefing, 432Hz Om Drone, Pomodoro Focus, 4-7-8 Breath, Gratitude Journal & 767-Question Randomized Sanatan/Jyotish Quiz */
+/* MAHAJYOTISH v16.7.0 — Daily Briefing, 432Hz Om Drone, Pomodoro Focus, 4-7-8 Breath, Gratitude Journal & 767-Question Randomized Sanatan/Jyotish Quiz */
 (function () {
   'use strict';
 
@@ -357,7 +357,7 @@
     ov.innerHTML =
       '<div class="mj-v13-hdr">' +
         '<button type="button" class="mj-v13-back" id="mjV13CloseBtn">← होम</button>' +
-        '<div><div style="font-size:15.5px;font-weight:900;">🌟 डेली फोकस • ॐ ध्यान • डायरी • क्विज़</div><div style="font-size:11px;color:#fde68a;">767+ अनलिमिटेड प्रश्न • सनातन साधना (v16.6 PRO)</div></div>' +
+        '<div><div style="font-size:15.5px;font-weight:900;">🌟 डेली फोकस • ॐ ध्यान • डायरी • क्विज़</div><div style="font-size:11px;color:#fde68a;">767+ अनलिमिटेड प्रश्न • सनातन साधना (v16.7 PRO)</div></div>' +
       '</div>' +
       '<div class="mj-v13-tabs">' +
         '<button type="button" class="mj-v13-tbtn active" data-t="focus">🧘 ॐ ध्यान व फोकस</button>' +

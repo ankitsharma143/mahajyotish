@@ -1274,7 +1274,7 @@
     ov.innerHTML =
       '<div class="mj-v11-hdr">' +
         '<button type="button" class="mj-v11-back" id="mjV11CloseBtn">← होम</button>' +
-        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v16.6 PRO • स्थिर दरबार • पूजा थाल • 3D टैरो</div></div>' +
+        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v16.7 PRO • स्थिर दरबार • पूजा थाल • 3D टैरो</div></div>' +
       '</div>' +
       '<div class="mj-v11-tabs">' +
         '<button type="button" class="mj-v11-tbtn active" data-t="manas">🛕 मानस पूजा</button>' +

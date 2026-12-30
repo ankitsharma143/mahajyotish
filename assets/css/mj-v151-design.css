@@ -408,15 +408,43 @@ section[id$="View"] {
 
 
 /* ============================================================================
-   5B. v16.6.0 COMPLETE ROYAL YELLOW/CREAM CARD & CONTRAST UNIFICATION
-   Converts every leftover dark purple/slate card across Panchang, Calendar,
-   Kundli, Scan, Mandir & Reports into warm Royal Cream/Gold with crisp text.
+   5B. v16.7.0 FULL-APP ROYAL YELLOW/CREAM CARD, GRADIENT & MODAL UNIFICATION
+   Eliminates EVERY leftover old dark purple/slate/navy card, gradient box,
+   Lo-Shu/Mahakosh/Dasha/Panchang card, geo dropdown, and modal across the
+   entire app in Royal Yellow (non-Neon) mode, keeping Neon OLED mode intact.
    ============================================================================ */
-body:not(.mj-neon-mode) .dp-sec-card {
+body:not(.mj-neon-mode) ::-webkit-scrollbar-track { background: #f5e6bc; }
+body:not(.mj-neon-mode) ::-webkit-scrollbar-thumb { background: #c99a3c; border-radius: 4px; }
+
+body:not(.mj-neon-mode) .dp-sec-card,
+body:not(.mj-neon-mode) .amk-card,
+body:not(.mj-neon-mode) .dsh-card,
+body:not(.mj-neon-mode) .loshu-cell,
+body:not(.mj-neon-mode) .dp-shell,
+body:not(.mj-neon-mode) .dp-grid-body,
+body:not(.mj-neon-mode) .dp-cell:not(.dp-cell-today),
+body:not(.mj-neon-mode) #dpCalendarRoot .dp81-daily-sheet,
+body:not(.mj-neon-mode) .mj-geo-dropdown,
+body:not(.mj-neon-mode) .mj-pro-hero,
+body:not(.mj-neon-mode) .mj-home-group {
   background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%) !important;
-  border: 1.5px solid rgba(217, 119, 6, 0.42) !important;
-  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.1) !important;
+  border: 1.4px solid rgba(217, 119, 6, 0.38) !important;
+  box-shadow: 0 5px 16px rgba(120, 53, 15, 0.09) !important;
   color: #2b1606 !important;
+}
+
+body:not(.mj-neon-mode) .btn-outline-gold {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+  border: 1.4px solid rgba(180, 83, 9, 0.45) !important;
+  color: #7c180f !important;
+}
+
+body:not(.mj-neon-mode) .mj-geo-dropdown * {
+  color: #2b1606 !important;
+}
+body:not(.mj-neon-mode) .mj-geo-dropdown button:hover,
+body:not(.mj-neon-mode) .mj-geo-dropdown .mj-geo-item:hover {
+  background: #fef3c7 !important;
 }
 
 body:not(.mj-neon-mode) .dp-sec-hdr {
@@ -451,81 +479,125 @@ body:not(.mj-neon-mode) .dp-row span:last-child {
   color: #2b1606 !important;
   font-weight: 800 !important;
 }
-body:not(.mj-neon-mode) .dp-row [class*="text-emerald"] {
-  color: #166534 !important;
-}
+body:not(.mj-neon-mode) .dp-row [class*="text-emerald"] { color: #166534 !important; }
 body:not(.mj-neon-mode) .dp-row [class*="text-rose"],
-body:not(.mj-neon-mode) .dp-row [class*="text-red"] {
-  color: #b91c1c !important;
-}
+body:not(.mj-neon-mode) .dp-row [class*="text-red"] { color: #b91c1c !important; }
 body:not(.mj-neon-mode) .dp-row [class*="text-amber"],
-body:not(.mj-neon-mode) .dp-row [class*="text-orange"] {
-  color: #9a3412 !important;
-}
+body:not(.mj-neon-mode) .dp-row [class*="text-orange"] { color: #9a3412 !important; }
 
-/* Convert all remaining Tailwind dark slate/purple/indigo/tinted-950 cards in light Royal theme */
-body:not(.mj-neon-mode) main [class*="bg-slate-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
-body:not(.mj-neon-mode) main [class*="bg-slate-8"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
-body:not(.mj-neon-mode) main [class*="bg-purple-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
-body:not(.mj-neon-mode) main [class*="bg-indigo-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo),
-body:not(.mj-neon-mode) main [class*="bg-[#140a2a]"]:not(.mj-darbar-stage):not(.mj-tarot-table),
-body:not(.mj-neon-mode) main [class*="bg-[#0e081c]"]:not(.mj-darbar-stage):not(.mj-tarot-table),
-body:not(.mj-neon-mode) main [class*="bg-[#160f2d]"]:not(.mj-darbar-stage):not(.mj-tarot-table),
-body:not(.mj-neon-mode) main .mj-pro-hero,
-body:not(.mj-neon-mode) main .mj-home-group {
+/* Convert ALL leftover dark Tailwind backgrounds & dark gradients anywhere in body (inside & outside <main>) */
+body:not(.mj-neon-mode) [class*="bg-slate-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo):not(.camera-fullscreen):not(.tratak-fake-fs):not(#smDarbarStage):not(#mjLiveDarshanOverlay):not(.mj-v152-singer-card),
+body:not(.mj-neon-mode) [class*="bg-slate-8"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo):not(.camera-fullscreen):not(.tratak-fake-fs):not(#smDarbarStage),
+body:not(.mj-neon-mode) [class*="bg-purple-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo):not(.camera-fullscreen):not(.tratak-fake-fs),
+body:not(.mj-neon-mode) [class*="bg-indigo-9"]:not(.mj-darbar-stage):not(.mj-tarot-table):not(.dm-divya-halo):not(.camera-fullscreen):not(.tratak-fake-fs),
+body:not(.mj-neon-mode) [class*="bg-[#140a2a]"],
+body:not(.mj-neon-mode) [class*="bg-[#0e081c]"],
+body:not(.mj-neon-mode) [class*="bg-[#160f2d]"],
+body:not(.mj-neon-mode) [class*="bg-[#1b1133]"],
+body:not(.mj-neon-mode) [class*="bg-[#130a29]"],
+body:not(.mj-neon-mode) [class*="from-purple-9"]:not(.mj-tarot-table):not(#mjV11Banner),
+body:not(.mj-neon-mode) [class*="via-purple-9"]:not(.mj-tarot-table):not(#mjV11Banner),
+body:not(.mj-neon-mode) [class*="to-purple-9"]:not(.mj-tarot-table):not(#mjV11Banner),
+body:not(.mj-neon-mode) [class*="from-indigo-9"]:not(.mj-tarot-table):not(#mjV11Banner),
+body:not(.mj-neon-mode) [class*="via-indigo-9"]:not(.mj-tarot-table):not(#mjV11Banner),
+body:not(.mj-neon-mode) [class*="to-indigo-9"]:not(.mj-tarot-table):not(#mjV11Banner),
+body:not(.mj-neon-mode) [class*="from-violet-9"]:not(.mj-tarot-table):not(#mjV11Banner),
+body:not(.mj-neon-mode) [class*="from-slate-9"]:not(.mj-tarot-table):not(#mjV11Banner):not(.camera-fullscreen),
+body:not(.mj-neon-mode) [class*="to-slate-9"]:not(.mj-tarot-table):not(#mjV11Banner):not(.camera-fullscreen) {
   background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%) !important;
   border-color: rgba(217, 119, 6, 0.36) !important;
   color: #2b1606 !important;
 }
 
-body:not(.mj-neon-mode) main [class*="bg-amber-950"] {
+body:not(.mj-neon-mode) [class*="bg-amber-950"],
+body:not(.mj-neon-mode) [class*="from-amber-950"],
+body:not(.mj-neon-mode) [class*="via-amber-950"],
+body:not(.mj-neon-mode) [class*="to-amber-950"] {
   background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
   border-color: rgba(217, 119, 6, 0.42) !important;
   color: #451a03 !important;
 }
-body:not(.mj-neon-mode) main [class*="bg-emerald-950"] {
+body:not(.mj-neon-mode) [class*="bg-emerald-950"],
+body:not(.mj-neon-mode) [class*="from-emerald-950"],
+body:not(.mj-neon-mode) [class*="via-emerald-950"],
+body:not(.mj-neon-mode) [class*="to-emerald-950"] {
   background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%) !important;
   border-color: rgba(22, 163, 74, 0.35) !important;
   color: #14532d !important;
 }
-body:not(.mj-neon-mode) main [class*="bg-rose-950"] {
+body:not(.mj-neon-mode) [class*="bg-rose-950"],
+body:not(.mj-neon-mode) [class*="from-rose-950"],
+body:not(.mj-neon-mode) [class*="via-rose-950"],
+body:not(.mj-neon-mode) [class*="to-rose-950"] {
   background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%) !important;
   border-color: rgba(225, 29, 72, 0.32) !important;
   color: #881337 !important;
 }
 
-/* Ensure pale dark-mode text utilities stay crisp & dark on light Royal cards */
+/* Ephemeris Live Planets Modal (#mjV15EphModal) & BTR/Calendar Modal (#mjV14Modal) in Royal Yellow */
+body:not(.mj-neon-mode) #mjV15EphModal > div,
+body:not(.mj-neon-mode) #mjV14Modal .mj-v14-mbox {
+  background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%) !important;
+  border: 1.5px solid #d4a33b !important;
+  color: #2b1606 !important;
+}
+body:not(.mj-neon-mode) #mjV15EphModal > div *,
+body:not(.mj-neon-mode) #mjV14Modal .mj-v14-mbox * {
+  border-color: rgba(217, 119, 6, 0.28) !important;
+}
+body:not(.mj-neon-mode) #mjV15EphModal table,
+body:not(.mj-neon-mode) #mjV15EphModal td,
+body:not(.mj-neon-mode) #mjV15EphModal th,
+body:not(.mj-neon-mode) #mjV15EphModal p,
+body:not(.mj-neon-mode) #mjV15EphModal span,
+body:not(.mj-neon-mode) #mjV15EphModal div,
+body:not(.mj-neon-mode) #mjV14Modal label,
+body:not(.mj-neon-mode) #mjV14Modal p,
+body:not(.mj-neon-mode) #mjV14Modal div {
+  color: #2b1606 !important;
+}
+body:not(.mj-neon-mode) #mjV15EphModal h3,
+body:not(.mj-neon-mode) #mjV14Modal h3 {
+  color: #7c180f !important;
+}
+body:not(.mj-neon-mode) #mjV15EphModal input,
+body:not(.mj-neon-mode) #mjV15EphModal select,
+body:not(.mj-neon-mode) #mjV14Modal input,
+body:not(.mj-neon-mode) #mjV14Modal select {
+  background: #fffdf5 !important;
+  color: #2b1606 !important;
+  border: 1.2px solid #c99a3c !important;
+}
+body:not(.mj-neon-mode) #mjV15EphModal button,
+body:not(.mj-neon-mode) #mjV14Modal button {
+  background: linear-gradient(135deg, #8b1e14, #a62b1f) !important;
+  color: #fffbeb !important;
+}
+
+/* High-contrast readable text inside light Royal containers (skipping sacred dark Darbar & Tarot) */
+body:not(.mj-neon-mode) :not(.mj-darbar-stage):not(.mj-tarot-table) > [class*="text-amber-100"],
+body:not(.mj-neon-mode) :not(.mj-darbar-stage):not(.mj-tarot-table) > [class*="text-amber-200"],
+body:not(.mj-neon-mode) :not(.mj-darbar-stage):not(.mj-tarot-table) > [class*="text-amber-300"],
 body:not(.mj-neon-mode) main [class*="text-amber-100"],
 body:not(.mj-neon-mode) main [class*="text-amber-200"],
-body:not(.mj-neon-mode) main [class*="text-amber-300"] {
-  color: #92400e !important;
-}
+body:not(.mj-neon-mode) main [class*="text-amber-300"] { color: #92400e !important; }
 body:not(.mj-neon-mode) main [class*="text-emerald-100"],
 body:not(.mj-neon-mode) main [class*="text-emerald-200"],
-body:not(.mj-neon-mode) main [class*="text-emerald-300"] {
-  color: #166534 !important;
-}
+body:not(.mj-neon-mode) main [class*="text-emerald-300"] { color: #166534 !important; }
 body:not(.mj-neon-mode) main [class*="text-rose-100"],
 body:not(.mj-neon-mode) main [class*="text-rose-200"],
-body:not(.mj-neon-mode) main [class*="text-rose-300"] {
-  color: #b91c1c !important;
-}
+body:not(.mj-neon-mode) main [class*="text-rose-300"] { color: #b91c1c !important; }
 body:not(.mj-neon-mode) main [class*="text-purple-100"],
 body:not(.mj-neon-mode) main [class*="text-purple-200"],
-body:not(.mj-neon-mode) main [class*="text-purple-300"] {
-  color: #5b3a1c !important;
-}
+body:not(.mj-neon-mode) main [class*="text-purple-300"] { color: #5b3a1c !important; }
 body:not(.mj-neon-mode) main [class*="text-cyan-100"],
 body:not(.mj-neon-mode) main [class*="text-cyan-200"],
-body:not(.mj-neon-mode) main [class*="text-cyan-300"] {
-  color: #0e7490 !important;
-}
+body:not(.mj-neon-mode) main [class*="text-cyan-300"] { color: #0e7490 !important; }
 body:not(.mj-neon-mode) main [class*="text-slate-100"],
 body:not(.mj-neon-mode) main [class*="text-slate-200"],
-body:not(.mj-neon-mode) main [class*="text-slate-300"] {
-  color: #3b1a08 !important;
-}
-/* Keep intentional white text on active maroon/red/orange pill buttons readable */
+body:not(.mj-neon-mode) main [class*="text-slate-300"] { color: #3b1a08 !important; }
+
+/* Keep white text crisp on intentional maroon/red/orange solid action buttons & active today cell */
 body:not(.mj-neon-mode) main button[class*="bg-red-"] *,
 body:not(.mj-neon-mode) main button[class*="bg-amber-6"] *,
 body:not(.mj-neon-mode) main button[class*="bg-orange-6"] *,
