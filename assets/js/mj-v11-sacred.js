@@ -341,7 +341,7 @@
       } else if (activeTool === 'bhog') {
         drawBhogThaliOnStatic(sCtx, sCan.width, sCan.height);
         _fxState.bhogPlaced = true;
-        playAudio('./assets/audio/ghanti.mp3?v=169');
+        playAudio('./assets/audio/ghanti.mp3?v=1610');
         recordSeva('bhog', '🍮 लड्डू-मोदक व तुलसी दल का पावन भोग अर्पित हुआ।');
       }
     }
@@ -384,7 +384,7 @@
         var dist = pts.length >= 2 ? Math.hypot(pts[pts.length - 1].x - pts[0].x, pts[pts.length - 1].y - pts[0].y) : 0;
         if (dist >= 12) {
           paintRealisticTilakStroke(sCtx, pts);
-          playAudio('./assets/audio/ghanti.mp3?v=169');
+          playAudio('./assets/audio/ghanti.mp3?v=1610');
           recordSeva('tilak', '🔱 भगवान के मस्तक पर पावन चंदन-रोली तिलक अर्पित हुआ!');
         } else {
           var cap = document.getElementById('mjDarbarStatusMsg');
@@ -574,7 +574,7 @@
       var tObj = PUJA_TOOLS.find(function (x) { return x.id === tid; });
       if (!tObj) return;
       if (tid === 'ghanti') {
-        playAudio('./assets/audio/ghanti.mp3?v=169');
+        playAudio('./assets/audio/ghanti.mp3?v=1610');
         var bl = document.getElementById('mjBellL'), br = document.getElementById('mjBellR');
         if (bl) { bl.classList.remove('ring'); void bl.offsetWidth; bl.classList.add('ring'); }
         if (br) { br.classList.remove('ring'); void br.offsetWidth; br.classList.add('ring'); }
@@ -582,7 +582,7 @@
         return;
       }
       if (tid === 'shankh') {
-        playAudio('./assets/audio/shankh.mp3?v=169');
+        playAudio('./assets/audio/shankh.mp3?v=1610');
         var stageEl = document.getElementById('mjDarbarStage');
         if (stageEl) {
           stageEl.classList.remove('shankh-pulse');
@@ -613,8 +613,8 @@
         var s = safeGet(STORE_SEVA, { totalOffers: 0, completedPujas: 0 });
         s.completedPujas += 1;
         safeSet(STORE_SEVA, s);
-        playAudio('./assets/audio/shankh.mp3?v=169');
-        playAudio('./assets/audio/ghanti.mp3?v=169');
+        playAudio('./assets/audio/shankh.mp3?v=1610');
+        playAudio('./assets/audio/ghanti.mp3?v=1610');
         var capF = document.getElementById('mjDarbarStatusMsg');
         if (capF) capF.textContent = '🙏 मानस पूजा पूर्ण हुई! ' + curDeity.name + ' की कृपा सदैव बनी रहे।';
         return;
@@ -629,7 +629,7 @@
         if (scB) {
           drawBhogThaliOnStatic(scB.getContext('2d'), scB.width, scB.height);
           _fxState.bhogPlaced = true;
-          playAudio('./assets/audio/ghanti.mp3?v=169');
+          playAudio('./assets/audio/ghanti.mp3?v=1610');
           recordSeva('bhog', '🍮 लड्डू-मोदक व तुलसी दल का पावन भोग अर्पित हुआ।');
           return;
         }
@@ -783,7 +783,7 @@
           var target = box.querySelector('.mj-sh-cell[data-si="' + pos + '"]');
           if (target) target.classList.add(k === 0 ? 'start' : 'hit');
         }
-        playAudio('./assets/audio/ghanti.mp3?v=169');
+        playAudio('./assets/audio/ghanti.mp3?v=1610');
         document.getElementById('mjShalakaOut').innerHTML =
           '<div class="mj-shloka-box" style="background:#fff5d6;border-left:4px solid #8b1e14;padding:11px;border-radius:10px;">' +
             '<div style="font-size:11.5px;font-weight:900;color:#8b1e14;">' + ch.verdict + ' (चयनित अक्षर #' + (start + 1) + ' से हर 9वां अक्षर)</div>' +
@@ -799,7 +799,7 @@
         box.querySelectorAll('.mj-han-cell').forEach(function (b) { b.classList.remove('picked'); });
         btn.classList.add('picked');
         var res = HANUMAN_RESULTS[(n - 1) % HANUMAN_RESULTS.length];
-        playAudio('./assets/audio/ghanti.mp3?v=169');
+        playAudio('./assets/audio/ghanti.mp3?v=1610');
         document.getElementById('mjHanOut').innerHTML =
           '<div style="background:#fff5d6;border-left:4px solid #b45309;padding:10px;border-radius:10px;">' +
             '<div style="font-size:12px;font-weight:900;color:#8b1e14;">कोष्ठक #' + n + ' • ' + res.tag + '</div>' +
@@ -1274,7 +1274,7 @@
     ov.innerHTML =
       '<div class="mj-v11-hdr">' +
         '<button type="button" class="mj-v11-back" id="mjV11CloseBtn">← होम</button>' +
-        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v16.9 PRO • स्थिर दरबार • पूजा थाल • 3D टैरो</div></div>' +
+        '<div><div class="mj-v11-hdr-title">🛕 मानस पूजा • रामशलाका • 78 टैरो • महा-ज्योतिष</div><div class="mj-v11-hdr-sub">MAHAJYOTISH v16.10 PRO • स्थिर दरबार • पूजा थाल • 3D टैरो</div></div>' +
       '</div>' +
       '<div class="mj-v11-tabs">' +
         '<button type="button" class="mj-v11-tbtn active" data-t="manas">🛕 मानस पूजा</button>' +

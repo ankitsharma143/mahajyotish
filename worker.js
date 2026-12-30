@@ -1541,7 +1541,7 @@ Provide exactly 4 distinct flattering colors in best_colors.`;
     if (env && env.ASSETS) {
       const assetRes = await env.ASSETS.fetch(request);
       const p = url.pathname || '/';
-      if (p === '/' || p.endsWith('.html') || p === '/sw.js') {
+      if (p === '/' || p.endsWith('.html') || p === '/sw.js' || p === '/version.json') {
         const hdrs = new Headers(assetRes.headers);
         hdrs.set('Cache-Control', 'no-cache, no-store, must-revalidate');
         hdrs.set('Pragma', 'no-cache');

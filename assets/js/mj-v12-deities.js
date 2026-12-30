@@ -22,7 +22,7 @@
     var ctx = getAudioCtx();
     if (!ctx || !window.fetch) return;
     _loading[kind] = true;
-    var url = './assets/audio/' + kind + '.mp3?v=169';
+    var url = './assets/audio/' + kind + '.mp3?v=1610';
     fetch(url).then(function (r) { return r.arrayBuffer(); })
       .then(function (ab) { return ctx.decodeAudioData(ab); })
       .then(function (buf) { _buffers[kind] = buf; _loading[kind] = false; })
@@ -53,7 +53,7 @@
     } catch (e) {}
     // Instant HTML5 fallback at FULL volume
     try {
-      var a = new Audio('./assets/audio/' + kind + '.mp3?v=169');
+      var a = new Audio('./assets/audio/' + kind + '.mp3?v=1610');
       a.volume = 1.0;
       a.play().catch(function () {});
     } catch (e2) {}

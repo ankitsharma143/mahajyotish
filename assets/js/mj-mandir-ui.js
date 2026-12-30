@@ -1286,7 +1286,7 @@
   // Rich Layered WebAudio Brass Temple Bell & Shankh
   function playBrassBell(baseFreq){
     if (typeof window.mjPlayRealGhanti === 'function') { window.mjPlayRealGhanti(); return; }
-    try { var _a = new Audio('./assets/audio/ghanti.mp3?v=169'); _a.volume = 1.0; _a.play().catch(function(){}); return; } catch(_){}
+    try { var _a = new Audio('./assets/audio/ghanti.mp3?v=1610'); _a.volume = 1.0; _a.play().catch(function(){}); return; } catch(_){}
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -1307,7 +1307,7 @@
 
   function playShankhSound(){
     if (typeof window.mjPlayRealShankh === 'function') { window.mjPlayRealShankh(); return; }
-    try { var _s = new Audio('./assets/audio/shankh.mp3?v=169'); _s.volume = 1.0; _s.play().catch(function(){}); return; } catch(_){}
+    try { var _s = new Audio('./assets/audio/shankh.mp3?v=1610'); _s.volume = 1.0; _s.play().catch(function(){}); return; } catch(_){}
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -2351,12 +2351,96 @@
   document.addEventListener('click', () => setTimeout(unlockBodyScroll, 60), true);
   // v9.1.0: Removed polling interval; CSS + click/DOMContentLoaded handle unlock cleanly
 
-  // v16.5.0: Check for Service Worker updates silently in background without jarring auto-refresh
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => {
-      regs.forEach(r => { try { r.update(); } catch(_) {} });
-    }).catch(() => {});
+  // v16.10.0: Smart APK/PWA Live Update Banner (checks version.json + Service Worker without jarring auto-refresh)
+  window.MJ_APP_VERSION = '16.10.0';
+  var _mjUpdateShown = false;
+  var _mjUpdateDismissed = false;
+
+  function showMjUpdateBanner(newVerLabel) {
+    if (_mjUpdateShown || _mjUpdateDismissed) return;
+    _mjUpdateShown = true;
+    var existing = document.getElementById('mjUpdateBanner');
+    if (existing) existing.remove();
+    var bar = document.createElement('div');
+    bar.id = 'mjUpdateBanner';
+    bar.className = 'mj-update-banner';
+    var verTxt = newVerLabel ? (' (' + newVerLabel + ')') : '';
+    bar.innerHTML =
+      '<button type="button" class="mj-ub-action" id="mjUbRefreshBtn">' +
+        '<span>✨ नया अपडेट उपलब्ध है' + verTxt + ' — टैप करके रिफ्रेश करें</span>' +
+      '</button>' +
+      '<button type="button" class="mj-ub-close" id="mjUbCloseBtn" aria-label="बंद करें">✕</button>';
+    document.body.appendChild(bar);
+    var refBtn = document.getElementById('mjUbRefreshBtn');
+    if (refBtn) {
+      refBtn.onclick = function () {
+        refBtn.disabled = true;
+        refBtn.innerHTML = '<span>🔄 नया वर्ज़न लोड हो रहा है...</span>';
+        var clearP = (window.caches && caches.keys)
+          ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }).catch(function () {})
+          : Promise.resolve();
+        var swP = ('serviceWorker' in navigator)
+          ? navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (r) {
+                try { if (r.waiting) r.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+                return r.update().catch(function () {});
+              }));
+            }).catch(function () {})
+          : Promise.resolve();
+        Promise.all([clearP, swP]).finally(function () {
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set('_mjv', String(Date.now()));
+            window.location.replace(u.toString());
+          } catch (_) {
+            window.location.reload();
+          }
+        });
+      };
+    }
+    var clsBtn = document.getElementById('mjUbCloseBtn');
+    if (clsBtn) {
+      clsBtn.onclick = function () {
+        _mjUpdateDismissed = true;
+        bar.remove();
+      };
+    }
   }
+
+  function checkMjRemoteUpdate() {
+    if (_mjUpdateShown || _mjUpdateDismissed) return;
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (r) {
+          try {
+            if (r.waiting) showMjUpdateBanner('');
+            r.update().catch(function () {});
+          } catch (_) {}
+        });
+      }).catch(function () {});
+    }
+    if (window.fetch && /^https?:/i.test(window.location.protocol)) {
+      fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.version && String(d.version) !== String(window.MJ_APP_VERSION)) {
+            showMjUpdateBanner(d.badge || ('v' + d.version));
+          }
+        })
+        .catch(function () {});
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    var _hadCtrl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (_hadCtrl) showMjUpdateBanner('');
+    });
+  }
+  setTimeout(checkMjRemoteUpdate, 1800);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') setTimeout(checkMjRemoteUpdate, 600);
+  });
 })();
 ;
 // --- UI MODULE 19 (id="mjV89OverflowRedCornerBackScript") ---

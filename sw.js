@@ -1,34 +1,34 @@
-// MAHAJYOTISH v16.9.0 Network-First HTML + Immutable Modular Assets Service Worker
-const ASSET_CACHE = 'mj-assets-v169';
-const RUNTIME_CACHE = 'mj-runtime-v169';
+// MAHAJYOTISH v16.10.0 Network-First HTML + Immutable Modular Assets Service Worker
+const ASSET_CACHE = 'mj-assets-v1610';
+const RUNTIME_CACHE = 'mj-runtime-v1610';
 const PRECACHE = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./assets/css/mj-critical-layout.css?v=169",
-  "./assets/css/mahajyotish-theme.css?v=169",
-  "./assets/css/mj-v10-studio.css?v=169",
-  "./assets/css/mj-v11-sacred.css?v=169",
-  "./assets/css/mj-v12-deities.css?v=169",
-  "./assets/css/mj-v13-daily.css?v=169",
-  "./assets/css/mj-v14-neon.css?v=169",
-  "./assets/css/mj-v151-design.css?v=169",
-  "./assets/css/mj-v152-aarti-singer.css?v=169",
-  "./assets/js/mj-core.js?v=169",
-  "./assets/js/mj-modules.js?v=169",
-  "./assets/js/mj-mandir-ui.js?v=169",
-  "./assets/js/mj-v16-gita-moods.js?v=169",
-  "./assets/js/mj-v10-studio.js?v=169",
-  "./assets/js/mj-v11-sacred.js?v=169",
-  "./assets/js/mj-v12-deities.js?v=169",
-  "./assets/js/mj-v16-quiz500.js?v=169",
-  "./assets/js/mj-v13-daily.js?v=169",
-  "./assets/js/mj-v14-neon.js?v=169",
-  "./assets/js/mj-v15-ephemeris-i18n.js?v=169",
-  "./assets/js/mj-v151-design.js?v=169",
-  "./assets/js/mj-v152-aarti-singer.js?v=169",
-  "./assets/audio/ghanti.mp3?v=169",
-  "./assets/audio/shankh.mp3?v=169",
+  "./assets/css/mj-critical-layout.css?v=1610",
+  "./assets/css/mahajyotish-theme.css?v=1610",
+  "./assets/css/mj-v10-studio.css?v=1610",
+  "./assets/css/mj-v11-sacred.css?v=1610",
+  "./assets/css/mj-v12-deities.css?v=1610",
+  "./assets/css/mj-v13-daily.css?v=1610",
+  "./assets/css/mj-v14-neon.css?v=1610",
+  "./assets/css/mj-v151-design.css?v=1610",
+  "./assets/css/mj-v152-aarti-singer.css?v=1610",
+  "./assets/js/mj-core.js?v=1610",
+  "./assets/js/mj-modules.js?v=1610",
+  "./assets/js/mj-mandir-ui.js?v=1610",
+  "./assets/js/mj-v16-gita-moods.js?v=1610",
+  "./assets/js/mj-v10-studio.js?v=1610",
+  "./assets/js/mj-v11-sacred.js?v=1610",
+  "./assets/js/mj-v12-deities.js?v=1610",
+  "./assets/js/mj-v16-quiz500.js?v=1610",
+  "./assets/js/mj-v13-daily.js?v=1610",
+  "./assets/js/mj-v14-neon.js?v=1610",
+  "./assets/js/mj-v15-ephemeris-i18n.js?v=1610",
+  "./assets/js/mj-v151-design.js?v=1610",
+  "./assets/js/mj-v152-aarti-singer.js?v=1610",
+  "./assets/audio/ghanti.mp3?v=1610",
+  "./assets/audio/shankh.mp3?v=1610",
   "./assets/img/art_10.webp",
   "./assets/img/art_11.webp",
   "./assets/img/art_12.webp",
@@ -90,7 +90,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // API requests: pure network
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname === '/version.json') return;
 
   // Versioned modular assets (/assets/*): Cache-First from ASSET_CACHE then network
   if (url.origin === self.location.origin && url.pathname.startsWith('/assets/')) {
