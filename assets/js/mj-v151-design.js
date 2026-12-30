@@ -1,5 +1,5 @@
 /* ============================================================================
-   MAHAJYOTISH v16.7.0 — Home-Only Pro Hub, Sleek Header & 4 Full-App Themes
+   MAHAJYOTISH v16.8.0 — Home-Only Pro Hub, Sleek Header & 5 Full-App Themes
    (Royal • Cosmic Neon • Lovely Pink • Rainbow)
    ============================================================================ */
 (function () {
@@ -7,13 +7,48 @@
 
   var THEME_KEY = 'mj_v16_theme_mode';
   var LEGACY_NEON_KEY = 'mj_v14_neon_theme';
-  var THEMES = ['royal', 'neon', 'pink', 'rainbow'];
+  var THEMES = ['royal', 'neon', 'pink', 'lavender', 'rainbow'];
   var THEME_META = {
-    royal:   { icon: '☀️', label: 'Royal Theme',       next: 'Neon' },
-    neon:    { icon: '🌙', label: 'Cosmic Neon Theme', next: 'Lovely Pink' },
-    pink:    { icon: '💖', label: 'Lovely Pink Theme', next: 'Rainbow' },
-    rainbow: { icon: '🌈', label: 'Rainbow Theme',     next: 'Royal' }
+    royal:    { icon: '☀️', label: 'Royal Gold Theme',      next: 'Neon' },
+    neon:     { icon: '🌙', label: 'Cosmic Neon Theme',     next: 'Lovely Pink Glow' },
+    pink:     { icon: '💖', label: 'Lovely Pink Glow',      next: 'Lavender Glow' },
+    lavender: { icon: '💜', label: 'Lavender Heart Glow',   next: 'Rainbow' },
+    rainbow:  { icon: '🌈', label: 'Rainbow Theme',         next: 'Royal' }
   };
+
+  function syncThemeRain(mode) {
+    var existing = document.getElementById('mjThemeRainLayer');
+    if (mode !== 'pink' && mode !== 'lavender') {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing && existing.getAttribute('data-rain-mode') === mode) return;
+    if (existing) existing.remove();
+
+    var layer = document.createElement('div');
+    layer.id = 'mjThemeRainLayer';
+    layer.setAttribute('data-rain-mode', mode);
+    layer.setAttribute('aria-hidden', 'true');
+
+    var glyphs = mode === 'pink'
+      ? ['💖', '💕', '💋', '🌸', '💗', '🌹', '😘', '🌺', '💞', '🌷', '💖', '💋']
+      : ['💜', '💖', '💋', '🪻', '🌸', '🫶', '💐', '💕', '🌷', '✨', '💜', '💋'];
+
+    var count = 22;
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      var g = glyphs[i % glyphs.length];
+      var leftPct = ((i * 19 + 7) % 96) + 2;
+      var dur = (7.5 + (i % 7) * 1.15).toFixed(2);
+      var delay = (-1 * ((i * 1.37) % 12)).toFixed(2);
+      var sz = (14 + (i % 5) * 3) + 'px';
+      var drift = ((i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 8)) + 'px';
+      html += '<span class="mj-rain-drop" style="left:' + leftPct + '%;font-size:' + sz +
+        ';animation-duration:' + dur + 's;animation-delay:' + delay + 's;--mj-drift:' + drift + ';">' + g + '</span>';
+    }
+    layer.innerHTML = html;
+    document.body.appendChild(layer);
+  }
 
   function getSavedTheme() {
     try {
@@ -42,10 +77,12 @@
 
   function applyAppTheme(mode) {
     if (THEMES.indexOf(mode) === -1) mode = 'royal';
-    document.body.classList.remove('mj-neon-mode', 'mj-pink-mode', 'mj-rainbow-mode');
+    document.body.classList.remove('mj-neon-mode', 'mj-pink-mode', 'mj-lavender-mode', 'mj-rainbow-mode');
     if (mode === 'neon') document.body.classList.add('mj-neon-mode');
     else if (mode === 'pink') document.body.classList.add('mj-pink-mode');
+    else if (mode === 'lavender') document.body.classList.add('mj-lavender-mode');
     else if (mode === 'rainbow') document.body.classList.add('mj-rainbow-mode');
+    syncThemeRain(mode);
 
     try {
       localStorage.setItem(THEME_KEY, mode);
@@ -127,7 +164,7 @@
       hub.innerHTML =
         '<div class="mj151-hub-head">' +
           '<div class="mj151-hub-title">✨ महाज्योतिष प्रो हब — भक्ति, ज्योतिष व साधना</div>' +
-          '<span class="mj151-hub-badge">v16.7 PRO</span>' +
+          '<span class="mj151-hub-badge">v16.8 PRO</span>' +
         '</div>' +
         '<div class="mj151-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box;">' +
           '<button type="button" class="mj151-tile" data-mj151-act="v10" style="display:flex;align-items:center;gap:8px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;padding:9px 8px;text-align:left;">' +
@@ -176,7 +213,8 @@
         '<div class="mj151-theme-row" aria-label="App Themes">' +
           '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="royal">☀️ Royal</button>' +
           '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="neon">🌙 Neon</button>' +
-          '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="pink">💖 Lovely Pink</button>' +
+          '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="pink">💖 Pink Glow</button>' +
+          '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="lavender">💜 Lavender Glow</button>' +
           '<button type="button" class="mj151-chip mj151-theme-btn" data-mj16-theme="rainbow">🌈 Rainbow</button>' +
         '</div>' +
         '<div class="mj151-util-strip">' +

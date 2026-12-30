@@ -1231,3 +1231,363 @@ body.mj-rainbow-mode #mjLuxuryBottomDock .mj-dock-btn.active {
   color: #ffffff !important;
   box-shadow: 0 3px 12px rgba(139, 92, 246, 0.38) !important;
 }
+
+/* ============================================================================
+   9. v16.8.0 ANIMATED HEARTS, KISSES & FLOWER DROPS RAIN LAYER
+   ============================================================================ */
+#mjThemeRainLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mj-rain-drop {
+  position: absolute;
+  top: -42px;
+  user-select: none;
+  will-change: transform, opacity;
+  animation-name: mjHeartKissFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0.58;
+}
+body.mj-pink-mode .mj-rain-drop {
+  filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.65));
+}
+body.mj-lavender-mode .mj-rain-drop {
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.65));
+}
+@keyframes mjHeartKissFall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.92); opacity: 0; }
+  12%  { opacity: 0.62; }
+  50%  { transform: translate3d(var(--mj-drift, 18px), 52vh, 0) rotate(14deg) scale(1.04); opacity: 0.56; }
+  88%  { opacity: 0.5; }
+  100% { transform: translate3d(calc(var(--mj-drift, 18px) * -0.5), 112vh, 0) rotate(-14deg) scale(0.9); opacity: 0; }
+}
+
+/* ============================================================================
+   10. ROYAL YELLOW TAROT TABLE (SO NOTHING STAYS UNEXPECTEDLY DARK IN ROYAL)
+   ============================================================================ */
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-table {
+  background: linear-gradient(160deg, #fffdf5 0%, #fef3c7 55%, #fde68a 100%) !important;
+  border: 1.6px solid #d4a33b !important;
+  color: #3b1407 !important;
+  box-shadow: 0 10px 26px rgba(120, 53, 15, 0.14) !important;
+}
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-head h3 { color: #7c180f !important; }
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-head p { color: #5b3a1c !important; }
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tqchip {
+  background: #fffbeb !important;
+  color: #7c180f !important;
+  border-color: rgba(217, 119, 6, 0.45) !important;
+}
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-inp {
+  background: #fffdf5 !important;
+  color: #2b1606 !important;
+  border-color: #d4a33b !important;
+}
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tctrl:not(.active):not(.shuffle) {
+  background: #fffbeb !important;
+  color: #451a03 !important;
+  border-color: rgba(217, 119, 6, 0.45) !important;
+}
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-reading-card,
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-summary {
+  background: #fffdf5 !important;
+  color: #2b1606 !important;
+  border-color: rgba(217, 119, 6, 0.4) !important;
+}
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-reading-card *,
+body:not(.mj-neon-mode):not(.mj-pink-mode):not(.mj-lavender-mode) .mj-tarot-summary * {
+  color: #2b1606 !important;
+}
+
+/* ============================================================================
+   11. LOVELY PINK HEART GLOW UPGRADE (100% FULL-APP READABILITY + PINK GLOW)
+   ============================================================================ */
+body.mj-pink-mode #mjV13DailyCard,
+body.mj-pink-mode #mjV151ProHub,
+body.mj-pink-mode .mj-v10-card,
+body.mj-pink-mode .mj-v11-card,
+body.mj-pink-mode .mj-v12-card,
+body.mj-pink-mode .mj-v13-card,
+body.mj-pink-mode .dp-sec-card,
+body.mj-pink-mode .amk-card,
+body.mj-pink-mode .dsh-card,
+body.mj-pink-mode .loshu-cell,
+body.mj-pink-mode .dp-shell,
+body.mj-pink-mode .dp-grid-body,
+body.mj-pink-mode .dp-cell:not(.dp-cell-today),
+body.mj-pink-mode #dpCalendarRoot .dp81-daily-sheet,
+body.mj-pink-mode .mj-tarot-table,
+body.mj-pink-mode main [class*="bg-slate-9"]:not(.mj-darbar-stage):not(.camera-fullscreen):not(.tratak-fake-fs):not(#smDarbarStage),
+body.mj-pink-mode main [class*="bg-purple-9"]:not(.mj-darbar-stage),
+body.mj-pink-mode main [class*="bg-indigo-9"]:not(.mj-darbar-stage),
+body.mj-pink-mode main [class*="from-purple-9"],
+body.mj-pink-mode main [class*="from-amber-950"],
+body.mj-pink-mode main [class*="bg-amber-950"],
+body.mj-pink-mode #mjV15EphModal > div,
+body.mj-pink-mode #mjV14Modal .mj-v14-mbox {
+  background: linear-gradient(165deg, #ffffff 0%, #fff1f7 60%, #ffe4f1 100%) !important;
+  border: 1.5px solid rgba(236, 72, 153, 0.42) !important;
+  box-shadow: 0 6px 22px rgba(219, 39, 119, 0.14), 0 0 16px rgba(244, 114, 182, 0.24) !important;
+  color: #500724 !important;
+}
+body.mj-pink-mode .dp-sec-hdr {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%) !important;
+  color: #831843 !important;
+  border-bottom-color: rgba(236, 72, 153, 0.35) !important;
+}
+body.mj-pink-mode .dp-row:nth-child(even) { background: rgba(252, 231, 243, 0.55) !important; }
+body.mj-pink-mode .dp-row span:first-child { color: #831843 !important; }
+body.mj-pink-mode .dp-row span:last-child { color: #500724 !important; }
+body.mj-pink-mode #mjV10StudioOverlay,
+body.mj-pink-mode #mjV11Overlay,
+body.mj-pink-mode #mjV12Overlay,
+body.mj-pink-mode #mjV13Overlay {
+  background: linear-gradient(180deg, #fff0f6 0%, #ffe4ef 100%) !important;
+  color: #500724 !important;
+}
+body.mj-pink-mode .mj-v10-hdr,
+body.mj-pink-mode .mj-v11-hdr,
+body.mj-pink-mode .mj-v12-hdr,
+body.mj-pink-mode .mj-v13-hdr {
+  background: linear-gradient(135deg, #be185d 0%, #ec4899 100%) !important;
+  border-bottom-color: #fbcfe8 !important;
+  color: #ffffff !important;
+}
+body.mj-pink-mode .mj-v10-tabs,
+body.mj-pink-mode .mj-v11-tabs,
+body.mj-pink-mode .mj-v13-tabs {
+  background: #fce7f3 !important;
+  border-bottom-color: rgba(236, 72, 153, 0.32) !important;
+}
+body.mj-pink-mode .mj-v10-tbtn.active,
+body.mj-pink-mode .mj-v11-tbtn.active,
+body.mj-pink-mode .mj-v13-tbtn.active,
+body.mj-pink-mode .mj-v10-btn:not(.secondary),
+body.mj-pink-mode .mj-v11-btn:not(.alt),
+body.mj-pink-mode .mj-v13-btn:not(.alt) {
+  background: linear-gradient(135deg, #be185d, #ec4899) !important;
+  color: #ffffff !important;
+  border-color: #f472b6 !important;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.32) !important;
+}
+body.mj-pink-mode .mj-shloka-box {
+  background: linear-gradient(135deg, #fff5fa, #fce7f3) !important;
+  border-left-color: #db2777 !important;
+}
+body.mj-pink-mode .mj-shloka-sans { color: #831843 !important; }
+body.mj-pink-mode .mj-tarot-head h3 { color: #9d174d !important; }
+body.mj-pink-mode .mj-tarot-head p,
+body.mj-pink-mode .mj-tarot-reading-card *,
+body.mj-pink-mode .mj-tarot-summary * { color: #500724 !important; }
+body.mj-pink-mode .mj-tarot-inp,
+body.mj-pink-mode .mj-tqchip,
+body.mj-pink-mode .mj-tarot-reading-card,
+body.mj-pink-mode .mj-tarot-summary {
+  background: #fff5fa !important;
+  color: #500724 !important;
+  border-color: rgba(236, 72, 153, 0.4) !important;
+}
+
+/* ============================================================================
+   12. FULL-APP THEME #4: LAVENDER HEART GLOW (body.mj-lavender-mode)
+   ============================================================================ */
+body.mj-lavender-mode,
+body.mj-lavender-mode main,
+body.mj-lavender-mode #dashboardView,
+body.mj-lavender-mode section[id$="View"] {
+  background: linear-gradient(180deg, #f5f0ff 0%, #ede9fe 52%, #f3e8ff 100%) !important;
+  color: #2e1065 !important;
+}
+
+body.mj-lavender-mode header {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 55%, #e9d5ff 100%) !important;
+  border-bottom: 1.5px solid rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(109, 40, 217, 0.14) !important;
+}
+body.mj-lavender-mode header #mjDrawerMenuBtn,
+body.mj-lavender-mode header #mjGlobalStepBackBtn,
+body.mj-lavender-mode header #openToolsDrawerBtn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(139, 92, 246, 0.45) !important;
+  color: #5b21b6 !important;
+}
+body.mj-lavender-mode header #mjHeaderNeonBtn {
+  background: linear-gradient(135deg, #7c3aed, #a855f7) !important;
+  border-color: #ddd6fe !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.35) !important;
+}
+body.mj-lavender-mode header img[alt*="MAHAJYOTISH"] {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35) !important;
+}
+body.mj-lavender-mode header h1.mystic-title { color: #4c1d95 !important; }
+body.mj-lavender-mode header #brandSubtitle { color: #6d28d9 !important; }
+body.mj-lavender-mode header .inline-flex:has(#langHiBtn) {
+  background: rgba(139, 92, 246, 0.14) !important;
+  border-color: rgba(139, 92, 246, 0.38) !important;
+}
+body.mj-lavender-mode header #langHiBtn,
+body.mj-lavender-mode header #langEnBtn { color: #4c1d95 !important; }
+body.mj-lavender-mode header #langHiBtn.mj-lang-active,
+body.mj-lavender-mode header #langEnBtn.mj-lang-active {
+  background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+  color: #ffffff !important;
+}
+
+/* Lavender Heart Glow Cards Everywhere */
+body.mj-lavender-mode #mjV13DailyCard,
+body.mj-lavender-mode #mjV151ProHub,
+body.mj-lavender-mode .mj-v10-card,
+body.mj-lavender-mode .mj-v11-card,
+body.mj-lavender-mode .mj-v12-card,
+body.mj-lavender-mode .mj-v13-card,
+body.mj-lavender-mode .dp-sec-card,
+body.mj-lavender-mode .amk-card,
+body.mj-lavender-mode .dsh-card,
+body.mj-lavender-mode .loshu-cell,
+body.mj-lavender-mode .dp-shell,
+body.mj-lavender-mode .dp-grid-body,
+body.mj-lavender-mode .dp-cell:not(.dp-cell-today),
+body.mj-lavender-mode #dpCalendarRoot .dp81-daily-sheet,
+body.mj-lavender-mode .mj-tarot-table,
+body.mj-lavender-mode .mj-home-group,
+body.mj-lavender-mode .mj-pro-hero,
+body.mj-lavender-mode .mj-bento-card,
+body.mj-lavender-mode main [class*="bg-slate-9"]:not(.mj-darbar-stage):not(.camera-fullscreen):not(.tratak-fake-fs):not(#smDarbarStage),
+body.mj-lavender-mode main [class*="bg-purple-9"]:not(.mj-darbar-stage),
+body.mj-lavender-mode main [class*="bg-indigo-9"]:not(.mj-darbar-stage),
+body.mj-lavender-mode main [class*="from-purple-9"],
+body.mj-lavender-mode main [class*="from-amber-950"],
+body.mj-lavender-mode main [class*="bg-amber-950"],
+body.mj-lavender-mode #mjV15EphModal > div,
+body.mj-lavender-mode #mjV14Modal .mj-v14-mbox {
+  background: linear-gradient(165deg, #ffffff 0%, #f5f3ff 58%, #ede9fe 100%) !important;
+  border: 1.5px solid rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 6px 22px rgba(109, 40, 217, 0.14), 0 0 18px rgba(167, 139, 250, 0.28) !important;
+  color: #2e1065 !important;
+}
+
+body.mj-lavender-mode #mjV13DailyCard .mj-v13-badge,
+body.mj-lavender-mode .mj151-hub-badge {
+  background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+  color: #ffffff !important;
+}
+body.mj-lavender-mode .mj151-hub-title,
+body.mj-lavender-mode .mj-v13-vibe,
+body.mj-lavender-mode h2,
+body.mj-lavender-mode h3 { color: #4c1d95 !important; }
+
+body.mj-lavender-mode .mj151-tile,
+body.mj-lavender-mode .mj-v13-qbtn,
+body.mj-lavender-mode .mj151-chip {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
+  color: #3b0764 !important;
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.09) !important;
+}
+body.mj-lavender-mode .mj151-tile-name { color: #2e1065 !important; }
+body.mj-lavender-mode .mj151-tile-sub { color: #6d28d9 !important; }
+body.mj-lavender-mode .mj151-theme-btn.active {
+  background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+  color: #ffffff !important;
+  border-color: #c4b5fd !important;
+  box-shadow: 0 3px 14px rgba(124, 58, 237, 0.38) !important;
+}
+
+/* Lavender Bottom Dock */
+body.mj-lavender-mode #mjLuxuryBottomDock {
+  background: linear-gradient(180deg, rgba(245, 243, 255, 0.97), rgba(233, 213, 255, 0.98)) !important;
+  border-top: 1.5px solid rgba(139, 92, 246, 0.42) !important;
+  box-shadow: 0 -6px 20px rgba(109, 40, 217, 0.14) !important;
+}
+body.mj-lavender-mode #mjLuxuryBottomDock button { color: #4c1d95 !important; }
+body.mj-lavender-mode #mjLuxuryBottomDock button.active,
+body.mj-lavender-mode #mjLuxuryBottomDock button[aria-current="page"] {
+  background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+  color: #ffffff !important;
+}
+
+/* Lavender Panchang Rows, Overlays, Inputs, Shlokas & Tarot */
+body.mj-lavender-mode .dp-sec-hdr {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%) !important;
+  color: #4c1d95 !important;
+  border-bottom-color: rgba(139, 92, 246, 0.34) !important;
+}
+body.mj-lavender-mode .dp-row:nth-child(even) { background: rgba(237, 233, 254, 0.55) !important; }
+body.mj-lavender-mode .dp-row span:first-child { color: #5b21b6 !important; }
+body.mj-lavender-mode .dp-row span:last-child { color: #2e1065 !important; }
+body.mj-lavender-mode #mjV10StudioOverlay,
+body.mj-lavender-mode #mjV11Overlay,
+body.mj-lavender-mode #mjV12Overlay,
+body.mj-lavender-mode #mjV13Overlay {
+  background: linear-gradient(180deg, #f5f0ff 0%, #ede9fe 100%) !important;
+  color: #2e1065 !important;
+}
+body.mj-lavender-mode .mj-v10-hdr,
+body.mj-lavender-mode .mj-v11-hdr,
+body.mj-lavender-mode .mj-v12-hdr,
+body.mj-lavender-mode .mj-v13-hdr {
+  background: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%) !important;
+  border-bottom-color: #ddd6fe !important;
+  color: #ffffff !important;
+}
+body.mj-lavender-mode .mj-v10-tabs,
+body.mj-lavender-mode .mj-v11-tabs,
+body.mj-lavender-mode .mj-v13-tabs {
+  background: #ede9fe !important;
+  border-bottom-color: rgba(139, 92, 246, 0.32) !important;
+}
+body.mj-lavender-mode .mj-v10-tbtn.active,
+body.mj-lavender-mode .mj-v11-tbtn.active,
+body.mj-lavender-mode .mj-v13-tbtn.active,
+body.mj-lavender-mode .mj-v10-btn:not(.secondary),
+body.mj-lavender-mode .mj-v11-btn:not(.alt),
+body.mj-lavender-mode .mj-v13-btn:not(.alt) {
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6) !important;
+  color: #ffffff !important;
+  border-color: #c4b5fd !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.32) !important;
+}
+body.mj-lavender-mode .mj-shloka-box {
+  background: linear-gradient(135deg, #faf5ff, #ede9fe) !important;
+  border-left-color: #7c3aed !important;
+}
+body.mj-lavender-mode .mj-shloka-sans { color: #3b0764 !important; }
+body.mj-lavender-mode .mj-mood-select {
+  border-color: #7c3aed !important;
+  background: linear-gradient(180deg, #ffffff, #f3e8ff) !important;
+  color: #2e1065 !important;
+}
+body.mj-lavender-mode .mj-puja-tray-wrap {
+  background: linear-gradient(135deg, #ffffff, #ede9fe) !important;
+  border-color: rgba(139, 92, 246, 0.42) !important;
+}
+body.mj-lavender-mode .mj-ptool.active {
+  background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+  border-color: #ddd6fe !important;
+  color: #ffffff !important;
+}
+body.mj-lavender-mode .mj-tarot-head h3 { color: #5b21b6 !important; }
+body.mj-lavender-mode .mj-tarot-head p,
+body.mj-lavender-mode .mj-tarot-reading-card *,
+body.mj-lavender-mode .mj-tarot-summary * { color: #2e1065 !important; }
+body.mj-lavender-mode .mj-tarot-inp,
+body.mj-lavender-mode .mj-tqchip,
+body.mj-lavender-mode .mj-tarot-reading-card,
+body.mj-lavender-mode .mj-tarot-summary {
+  background: #faf5ff !important;
+  color: #2e1065 !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+}
+body.mj-lavender-mode input,
+body.mj-lavender-mode select,
+body.mj-lavender-mode textarea {
+  background: #ffffff !important;
+  color: #2e1065 !important;
+  border-color: rgba(139, 92, 246, 0.42) !important;
+}
