@@ -1165,7 +1165,7 @@
       '<div class="mj-v10-header">' +
         '<button type="button" class="mj-v10-back" id="mjV10CloseBtn">← होम</button>' +
         '<div class="mj-v10-title-wrap">' +
-          '<div class="mj-v10-title">✨ महाज्योतिष प्रो लैब (v16.8 PRO)</div>' +
+          '<div class="mj-v10-title">✨ महाज्योतिष प्रो लैब (v16.9 PRO)</div>' +
           '<div class="mj-v10-subtitle">सटीक भूत-भविष्य • अष्टकवर्ग • नाम जप • मूड-टू-गीता</div>' +
         '</div>' +
       '</div>' +

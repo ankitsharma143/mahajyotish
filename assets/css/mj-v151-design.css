@@ -1591,3 +1591,77 @@ body.mj-lavender-mode textarea {
   color: #2e1065 !important;
   border-color: rgba(139, 92, 246, 0.42) !important;
 }
+
+/* ============================================================================
+   13. v16.9.0 MANDIR SHANKH BUTTON & LIVE PLAYER VIDEO CONTROLS / FULL DISPLAY
+   ============================================================================ */
+.sm-btn-shankh {
+  left: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+#smDarbarStage.sm-shankh-glow {
+  animation: smShankhGlow 1.1s ease-out;
+}
+@keyframes smShankhGlow {
+  0% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.9), inset 0 0 60px rgba(253, 224, 71, 0.7); }
+  100% { box-shadow: none; }
+}
+
+.mj-live-player-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.mj-live-ctrl-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  background: linear-gradient(135deg, #8b1e14, #b45309);
+  color: #fffbeb;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mj-live-ctrl-btn:active { transform: scale(0.95); }
+
+#mjLivePlayerStage.mj-live-cinema-fs {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10200 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: #050509 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+#mjLivePlayerStage.mj-live-cinema-fs .mj-live-iframe-wrap {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  padding-top: 0 !important;
+  min-height: 68vh !important;
+}
+#mjLivePlayerStage.mj-live-cinema-fs .mj-live-iframe-wrap iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+#mjLivePlayerStage.mj-live-cinema-fs .mj-live-player-bar {
+  background: rgba(15, 10, 22, 0.96) !important;
+  color: #fffbeb !important;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+}
+#mjLivePlayerStage.mj-live-cinema-fs .mj-live-player-bar * {
+  color: #fffbeb !important;
+}
+.mj-live-thumb img.mj-live-dham-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  transition: opacity 0.25s ease;
+}

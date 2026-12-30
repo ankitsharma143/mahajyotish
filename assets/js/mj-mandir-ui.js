@@ -1286,7 +1286,7 @@
   // Rich Layered WebAudio Brass Temple Bell & Shankh
   function playBrassBell(baseFreq){
     if (typeof window.mjPlayRealGhanti === 'function') { window.mjPlayRealGhanti(); return; }
-    try { var _a = new Audio('./assets/audio/ghanti.mp3?v=150'); _a.volume = 1.0; _a.play().catch(function(){}); return; } catch(_){}
+    try { var _a = new Audio('./assets/audio/ghanti.mp3?v=169'); _a.volume = 1.0; _a.play().catch(function(){}); return; } catch(_){}
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -1307,7 +1307,7 @@
 
   function playShankhSound(){
     if (typeof window.mjPlayRealShankh === 'function') { window.mjPlayRealShankh(); return; }
-    try { var _s = new Audio('./assets/audio/shankh.mp3?v=150'); _s.volume = 1.0; _s.play().catch(function(){}); return; } catch(_){}
+    try { var _s = new Audio('./assets/audio/shankh.mp3?v=169'); _s.volume = 1.0; _s.play().catch(function(){}); return; } catch(_){}
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -1328,6 +1328,18 @@
       osc.start(now); osc.stop(now + 2.0);
     } catch(_){}
   }
+
+  window.smPlayShankh = function(){
+    playShankhSound();
+    addPunya(2);
+    showToast('🐚 पावन शंखनाद गूँज उठा! (+2 पुण्य)');
+    const stg = document.getElementById('smDarbarStage');
+    if (stg) {
+      stg.classList.remove('sm-shankh-glow');
+      void stg.offsetWidth;
+      stg.classList.add('sm-shankh-glow');
+    }
+  };
 
   window.smRingBell = function(side){
     const el = document.getElementById(side === 'left' ? 'smBellLeft' : 'smBellRight');
@@ -1618,6 +1630,10 @@
         <button type="button" onclick="window.smToggleAutoAarti()" class="sm-side-btn sm-btn-lt">
           <span class="sm-side-ico">🪔</span>
           <span class="sm-side-lbl">आरती</span>
+        </button>
+        <button type="button" onclick="window.smPlayShankh()" class="sm-side-btn sm-btn-shankh" title="शंखनाद करें">
+          <span class="sm-side-ico" style="background:radial-gradient(circle at 30% 30%,#E0F2FE,#0284C7);">🐚</span>
+          <span class="sm-side-lbl">शंख</span>
         </button>
         <button type="button" onclick="window.switchView ? window.switchView('panchang') : (window.mjDrawerGo && window.mjDrawerGo('panchang'))" class="sm-side-btn sm-btn-lb">
           <span class="sm-side-ico" style="background:radial-gradient(circle at 30% 30%,#FEF08A,#D97706);">📅</span>
@@ -4749,7 +4765,10 @@
               '<div id="mjLiveNowSub" class="mj-live-player-sub"></div>' +
             '</div>' +
             '<div class="mj-live-player-btns">' +
-              '<button type="button" id="mjLiveRefreshBtn" class="mj-ubp-btn-close">🔄 रिफ्रेश</button>' +
+              '<button type="button" id="mjLivePlayPauseBtn" class="mj-live-ctrl-btn" title="प्ले / पॉज़">⏸ पॉज़</button>' +
+              '<button type="button" id="mjLiveMuteBtn" class="mj-live-ctrl-btn" title="आवाज़ बंद/चालू">🔊 आवाज़</button>' +
+              '<button type="button" id="mjLiveFullBtn" class="mj-live-ctrl-btn" title="फुल डिस्प्ले">⛶ फुल स्क्रीन</button>' +
+              '<button type="button" id="mjLiveRefreshBtn" class="mj-live-back-btn">🔄 रिफ्रेश</button>' +
               '<button type="button" id="mjLiveStopPlayerBtn" class="mj-live-back-btn">✕ बंद</button>' +
             '</div>' +
           '</div>' +
@@ -4775,8 +4794,60 @@
     document.getElementById('mjLiveStopPlayerBtn').onclick = function () {
       stopLivePlayer();
     };
+    var _livePaused = false;
+    var _liveMuted = false;
+    function postYtCmd(func) {
+      var ifr = document.getElementById('mjLiveIframe');
+      if (!ifr || !ifr.contentWindow) return;
+      try {
+        ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
+      } catch (e) {}
+    }
+    var ppBtn = document.getElementById('mjLivePlayPauseBtn');
+    if (ppBtn) {
+      ppBtn.onclick = function () {
+        _livePaused = !_livePaused;
+        postYtCmd(_livePaused ? 'pauseVideo' : 'playVideo');
+        ppBtn.textContent = _livePaused ? '▶ प्ले' : '⏸ पॉज़';
+      };
+    }
+    var muBtn = document.getElementById('mjLiveMuteBtn');
+    if (muBtn) {
+      muBtn.onclick = function () {
+        _liveMuted = !_liveMuted;
+        postYtCmd(_liveMuted ? 'mute' : 'unMute');
+        muBtn.textContent = _liveMuted ? '🔇 म्यूट' : '🔊 आवाज़';
+      };
+    }
+    var fsBtn = document.getElementById('mjLiveFullBtn');
+    if (fsBtn) {
+      fsBtn.onclick = function () {
+        var stg = document.getElementById('mjLivePlayerStage');
+        var wrap = stg ? stg.querySelector('.mj-live-iframe-wrap') : null;
+        if (!stg) return;
+        var isCinema = stg.classList.contains('mj-live-cinema-fs');
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+          stg.classList.remove('mj-live-cinema-fs');
+          fsBtn.textContent = '⛶ फुल स्क्रीन';
+          return;
+        }
+        if (isCinema) {
+          stg.classList.remove('mj-live-cinema-fs');
+          fsBtn.textContent = '⛶ फुल स्क्रीन';
+          return;
+        }
+        stg.classList.add('mj-live-cinema-fs');
+        fsBtn.textContent = '🗗 सामान्य';
+        if (wrap && (wrap.requestFullscreen || wrap.webkitRequestFullscreen)) {
+          try { (wrap.requestFullscreen || wrap.webkitRequestFullscreen).call(wrap).catch(function(){}); } catch (e) {}
+        }
+      };
+    }
     document.getElementById('mjLiveRefreshBtn').onclick = function () {
       if (curLiveTemple) {
+        _livePaused = false;
+        if (ppBtn) ppBtn.textContent = '⏸ पॉज़';
         delete resolveCache[curLiveTemple.id];
         playTempleLive(curLiveTemple);
       }
@@ -4806,7 +4877,8 @@
     var stage = document.getElementById('mjLivePlayerStage');
     var ifr = document.getElementById('mjLiveIframe');
     if (ifr) ifr.src = 'about:blank';
-    if (stage) stage.classList.remove('active');
+    if (stage) { stage.classList.remove('active'); stage.classList.remove('mj-live-cinema-fs'); }
+    var fsB = document.getElementById('mjLiveFullBtn'); if (fsB) fsB.textContent = '⛶ फुल स्क्रीन';
     renderLiveCards();
   }
 
@@ -4850,7 +4922,7 @@
     }
 
     var embedUrl = '';
-    var commonParams = 'autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&fs=1';
+    var commonParams = 'autoplay=1&controls=1&enablejsapi=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&fs=1';
     if (resolved && resolved.liveVideoId) {
       embedUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(resolved.liveVideoId) + '?' + commonParams;
       if (sub) sub.textContent = '🔴 अभी लाइव प्रसारण जारी है • ' + temple.aarti;
@@ -4877,6 +4949,90 @@
     }
   }
 
+  var DHAM_WIKI_MAP = {"mahakaleshwar": "Mahakaleshwar_Jyotirlinga", "somnath": "Somnath_temple", "kashi": "Kashi_Vishwanath_Temple", "omkareshwar": "Omkareshwar_Temple", "srisailam": "Mallikarjuna_Temple,_Srisailam", "trimbakeshwar": "Trimbakeshwar_Shiva_Temple", "baidyanath": "Baidyanath_Temple", "kedarnath": "Kedarnath_Temple", "bhimashankar": "Bhimashankar_Temple", "nageshwar": "Nageshvara_Jyotirlinga", "rameswaram": "Ramanathaswamy_Temple", "grishneshwar": "Grishneshwar_Temple", "pashupatinath": "Pashupatinath_Temple", "vaishnodevi": "Vaishno_Devi", "ambaji": "Ambaji", "pavagadh": "Kalika_Mata_Temple,_Pavagadh", "kamakhya": "Kamakhya_Temple", "dakshineswar": "Dakshineswar_Kali_Temple", "vindhyachal": "Vindhyachal", "maihar": "Sharda_Devi_Temple,_Maihar", "tuljabhavani": "Tulja_Bhavani_Temple", "mahalaxmi_kolhapur": "Mahalakshmi_Temple,_Kolhapur", "kanakadurga": "Kanaka_Durga_Temple", "chintpurni": "Chintpurni", "jwala_ji": "Jwalamukhi_Temple", "naina_devi": "Naina_Devi_Temple", "harsiddhi": "Harsiddhi_Temple", "mansa_devi": "Mansa_Devi_Temple,_Haridwar", "kalkaji": "Kalkaji_Mandir", "chhatarpur": "Chhatarpur_Temple", "jhandewalan": "Jhandewalan_Temple", "khodaldham": "Khodaldham", "umiya_sidsar": "Umiya_Mata", "karni_mata": "Karni_Mata_Temple", "chamunda_dhamanva": "Chotila", "chamundeshwari": "Chamundeshwari_Temple", "meenakshi": "Meenakshi_Temple", "saptashrungi": "Saptashrungi", "baglamukhi_bankhandi": "Baglamukhi_Temple,_Bankhandi", "danteshwari": "Danteshwari_Temple", "bhadrakali_kurukshetra": "Bhadrakali_Temple,_Kurukshetra", "kalighat": "Kalighat_Kali_Temple", "tarapith": "Tarapith", "chamunda_kangra": "Chamunda_Devi_Temple,_Kangra", "brajeshwari_kangra": "Vajreshwari_Temple,_Kangra", "gadkalika_ujjain": "Gadkalika_Temple", "dhari_devi": "Dhari_Devi_Temple", "bamleshwari": "Bambleshwari_Temple", "chhinnamasta_rajrappa": "Chhinnamasta_Temple,_Rajrappa", "kanchi_kamakshi": "Kamakshi_Amman_Temple", "kollur_mookambika": "Mookambika_Temple", "sringeri_sharada": "Sringeri_Sharada_Peetham", "shakambhari_devi": "Shakumbhari_Devi_Temple,_Saharanpur", "sheetla_mata_gurugram": "Sheetla_Mata_Mandir_Gurgaon", "tanot_mata": "Tanot_Mata", "hinglaj_mata": "Hinglaj_Mata_Mandir", "guhyeshwari_nepal": "Guhyeshwari_Temple", "dwarkadhish": "Dwarkadhish_Temple", "jagannath_puri": "Jagannath_Temple,_Puri", "tirupati": "Venkateswara_Temple,_Tirumala", "tirupati_hd": "Tirumala_Venkateswara_Temple", "ayodhya_ram": "Ram_Mandir", "bankebihari": "Banke_Bihari_Temple", "dakor": "Ranchhodrai_Temple,_Dakor", "shrinathji": "Shrinathji_Temple", "guruvayur": "Guruvayur_Temple", "pandharpur": "Vithoba_Temple,_Pandharpur", "govinddevji": "Govind_Dev_Ji_Temple", "iskcon_vrindavan": "Krishna_Balaram_Mandir", "iskcon_mayapur": "Temple_of_the_Vedic_Planetarium,_Mayapur", "iskcon_bangalore": "ISKCON_Temple_Bangalore", "iskcon_juhu": "ISKCON_Temple,_Mumbai", "iskcon_chowpatty": "Sri_Sri_Radha_Gopinath_Mandir", "iskcon_kolkata": "ISKCON_Temple,_Kolkata", "iskcon_hyderabad": "ISKCON_Temple,_Hyderabad", "iskcon_noida": "ISKCON_Temple,_Noida", "iskcon_ujjain": "ISKCON_Temple,_Ujjain", "iskcon_ahmedabad": "ISKCON_Temple,_Ahmedabad", "iskcon_dwarka": "ISKCON_Temple,_Delhi", "iskcon_pune": "ISKCON_NVCC_Temple", "iskcon_jaipur": "ISKCON_Temple,_Jaipur", "iskcon_delhi": "ISKCON_Temple,_Delhi", "khatu_shyam": "Khatu_Shyam_Temple", "badrinath": "Badrinath_Temple", "sanwaliya_seth": "Sanwaliaji_Temple", "salangpur": "Kashtabhanjan_Hanuman_Temple,_Sarangpur", "salasar": "Salasar_Balaji", "mahavir_patna": "Mahavir_Mandir,_Patna", "bageshwar": "Bageshwar_Dham_Sarkar", "balaji_dwarka": "Hanuman_Temple,_Connaught_Place", "dagdusheth": "Dagadusheth_Halwai_Ganapati_Temple", "siddhivinayak": "Siddhivinayak_Temple,_Mumbai", "hanuman_garhi": "Hanuman_Garhi,_Ayodhya", "mehandipur_balaji": "Mehandipur_Balaji_Temple", "parmarth_ganga": "Parmarth_Niketan", "harkipauri_ganga": "Har_Ki_Pauri", "kashi_ganga": "Dashashwamedh_Ghat", "shirdi": "Sai_Baba_of_Shirdi", "vadtal": "Swaminarayan_Mandir,_Vadtal", "bhuj_mandir": "Shri_Swaminarayan_Mandir,_Bhuj", "kalupur": "Shri_Swaminarayan_Mandir,_Ahmedabad", "baps_ahmedabad": "BAPS_Shri_Swaminarayan_Mandir_Ahmedabad", "maninagar": "Swaminarayan_Gadi", "rajkot_gurukul": "Shree_Swaminarayan_Gurukul", "mantralayam": "Mantralayam", "sabarimala": "Sabarimala_Temple", "golden_temple": "Golden_Temple", "saryu_aarti_ayodhya": "Ram_Ki_Paidi", "narmada_aarti": "Gwarighat", "shani_shingnapur": "Shani_Shingnapur"};
+  var DHAM_PHOTO_STORE = 'mj_v169_dham_photos';
+  var _dhamPhotoCache = (function () {
+    try { return JSON.parse(localStorage.getItem(DHAM_PHOTO_STORE) || '{}') || {}; } catch (e) { return {}; }
+  })();
+  var _dhamInFlight = {};
+  var _dhamSaveTimer = null;
+  function saveDhamCache() {
+    clearTimeout(_dhamSaveTimer);
+    _dhamSaveTimer = setTimeout(function () {
+      try { localStorage.setItem(DHAM_PHOTO_STORE, JSON.stringify(_dhamPhotoCache)); } catch (e) {}
+    }, 600);
+  }
+  function fetchRealDhamPhoto(temple, imgEl) {
+    if (!temple || !imgEl) return;
+    var cached = _dhamPhotoCache[temple.id];
+    if (cached && cached !== 'none') {
+      if (imgEl.src !== cached) imgEl.src = cached;
+      return;
+    }
+    if (cached === 'none' || _dhamInFlight[temple.id]) return;
+    _dhamInFlight[temple.id] = true;
+    var wikiTitle = DHAM_WIKI_MAP[temple.id];
+    if (!wikiTitle) { _dhamInFlight[temple.id] = false; return; }
+    var url = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(wikiTitle);
+    fetch(url)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var src = data && data.thumbnail && data.thumbnail.source ? data.thumbnail.source : '';
+        if (src) {
+          // Request crisp 480px width thumbnail from Wikimedia Commons
+          src = src.replace(/\/\d+px-/, '/480px-');
+          _dhamPhotoCache[temple.id] = src;
+          saveDhamCache();
+          if (imgEl && imgEl.isConnected) imgEl.src = src;
+          return;
+        }
+        // Fallback: Wikipedia search query for temple photo
+        var qUrl = 'https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
+          encodeURIComponent(wikiTitle.replace(/_/g, ' ')) +
+          '&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&origin=*';
+        return fetch(qUrl)
+          .then(function (r2) { return r2.ok ? r2.json() : null; })
+          .then(function (d2) {
+            var pages = d2 && d2.query && d2.query.pages ? Object.values(d2.query.pages) : [];
+            var src2 = pages[0] && pages[0].thumbnail && pages[0].thumbnail.source ? pages[0].thumbnail.source : '';
+            if (src2) {
+              _dhamPhotoCache[temple.id] = src2;
+              saveDhamCache();
+              if (imgEl && imgEl.isConnected) imgEl.src = src2;
+            } else {
+              _dhamPhotoCache[temple.id] = 'none';
+              saveDhamCache();
+            }
+          });
+      })
+      .catch(function () {})
+      .finally(function () { _dhamInFlight[temple.id] = false; });
+  }
+  var _dhamObserver = null;
+  function observeDhamImg(imgEl, temple) {
+    if (!imgEl || !temple) return;
+    if (_dhamPhotoCache[temple.id] && _dhamPhotoCache[temple.id] !== 'none') {
+      imgEl.src = _dhamPhotoCache[temple.id];
+      return;
+    }
+    if ('IntersectionObserver' in window) {
+      if (!_dhamObserver) {
+        _dhamObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var el = en.target;
+            _dhamObserver.unobserve(el);
+            if (el._mjTemple) fetchRealDhamPhoto(el._mjTemple, el);
+          });
+        }, { rootMargin: '220px 0px' });
+      }
+      imgEl._mjTemple = temple;
+      _dhamObserver.observe(imgEl);
+    } else {
+      fetchRealDhamPhoto(temple, imgEl);
+    }
+  }
+
   function renderLiveCards() {
     var grid = document.getElementById('mjLiveCardGrid');
     if (!grid) return;
@@ -4898,7 +5054,7 @@
       var badgeText = t.handle ? 'LIVE / दर्शन' : 'दर्शन / आरती';
       card.innerHTML =
         '<div class="mj-live-thumb">' +
-          '<img src="' + t.img + '" alt="' + t.name + '" loading="lazy" decoding="async" />' +
+          '<img class="mj-live-dham-img" src="' + ((_dhamPhotoCache[t.id] && _dhamPhotoCache[t.id] !== 'none') ? _dhamPhotoCache[t.id] : t.img) + '" data-fallback="' + t.img + '" alt="' + t.name + '" loading="lazy" decoding="async" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" />' +
           '<span class="mj-live-badge"><span class="mj-live-dot" style="width:6px;height:6px;background:#fff;"></span> ' + badgeText + '</span>' +
         '</div>' +
         '<div class="mj-live-card-body">' +
@@ -4909,6 +5065,8 @@
         '</div>';
       card.onclick = function () { playTempleLive(t); };
       grid.appendChild(card);
+      var dImg = card.querySelector('.mj-live-dham-img');
+      if (dImg) observeDhamImg(dImg, t);
     });
   }
 
